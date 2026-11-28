@@ -4,6 +4,7 @@
 
 [返回研发文档导航](../README.md)
 
+- [开发计划编写指南](<开发计划编写指南 Development Plan Writing Guide.md>)
 - [技能目录](../../skills/)
 - [工具目录](../../tools/)
 - [CPU 内存清理工具入口](../../tools/cpu-memory-cleanup/README.md)
