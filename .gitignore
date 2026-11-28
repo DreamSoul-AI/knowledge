@@ -150,3 +150,7 @@ scripts/
 /USER.md
 /.shared/
 /.tmp/
+
+!/skills/code-architecture-analysis/scripts/
+/skills/code-architecture-analysis/scripts/*
+!/skills/code-architecture-analysis/scripts/python_ast.py

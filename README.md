@@ -53,7 +53,8 @@ conversation-archive requires the complete conversation-review package beside it
 
 | **Skill** | **Purpose** | **Usage** |
 | --- | --- | --- |
-| [code-architecture-analysis](skills/code-architecture-analysis/SKILL.md) | Verify architecture claims against source and runtime evidence | [Usage](skills/code-architecture-analysis/SKILL.md) |
+| [code-architecture-analysis](skills/code-architecture-analysis/SKILL.md) | Analyze existing architecture and file structure using source, AST candidates and runtime evidence | [Usage](skills/code-architecture-analysis/SKILL.md) |
+| [code-design](skills/code-design/SKILL.md) | Design target responsibilities and file layout, with tradeoffs and acceptance checks | [Usage](skills/code-design/SKILL.md) |
 | [python-environment](skills/python-environment/SKILL.md) | Inspect, prepare and troubleshoot Python environments | [English](skills/python-environment/references/README.md) / [中文](skills/python-environment/references/README_zh.md) |
 | [public-website-deployment](skills/public-website-deployment/SKILL.md) | Deploy and update static sites, manage domains and migrations | [English](skills/public-website-deployment/references/README.md) / [中文](skills/public-website-deployment/references/README_zh.md) |
 | [agent-experiment](skills/agent-experiment/SKILL.md) | Run bounded Agent experiments and assess observed behavior | [English](skills/agent-experiment/references/README.md) / [中文](skills/agent-experiment/references/README_zh.md) |
