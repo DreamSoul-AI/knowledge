@@ -1,4 +1,4 @@
 interface:
-  display_name: "代码分析 code-architecture-analysis"
-  short_description: "分析架构与文件结构，连接AST候选、源码和运行证据"
-  default_prompt: "用 $code-architecture-analysis 核对这条架构结论，给出源码路径、实际条件和能支持它的运行证据。"
+  display_name: "代码分析旧入口 code-architecture-analysis"
+  short_description: "兼容旧调用并转交code-analysis，统一交付架构和结构两份报告"
+  default_prompt: "用 $code-architecture-analysis 转交 code-analysis，按本次范围完成代码分析。"
