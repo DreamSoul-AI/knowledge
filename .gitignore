@@ -154,3 +154,7 @@ scripts/
 !/skills/code-architecture-analysis/scripts/
 /skills/code-architecture-analysis/scripts/*
 !/skills/code-architecture-analysis/scripts/python_ast.py
+
+!/skills/code-analysis/scripts/
+/skills/code-analysis/scripts/*
+!/skills/code-analysis/scripts/python_ast.py
