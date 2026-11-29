@@ -139,6 +139,9 @@ scripts/
 !skills/knowledge-update/scripts/
 !skills/knowledge-update/scripts/*.py
 
+!skills/multi-agent/scripts/
+!skills/multi-agent/scripts/prepare_protocol.py
+
 !skills/conversation-resume/scripts/
 !skills/conversation-resume/scripts/classify.py
 
