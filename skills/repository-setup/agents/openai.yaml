@@ -1,0 +1,4 @@
+interface:
+  display_name: "新建仓库 repository-setup"
+  short_description: "从用途选择模板，完成本地初始化与首次验证，按授权接续远端交付"
+  default_prompt: "用 $repository-setup 为这个项目选择适用模板，完成本地初始化和首次可验证交付。"
