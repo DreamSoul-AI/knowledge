@@ -222,6 +222,8 @@ check-cleanup 检查已接收原文的完整性及源当前版本。工作树正
 
 核对所选仓库的开放 PR、目标与来源分支、草稿和必要检查状态，以及限定分支的固定顶端及可取得的保护要求。分别报告有待处理 PR、已合并但仍留分支、活跃工作树和访问缺口。一个旧分支是否可清理由未合入内容、当前用途和采用规则共同判断，不按名称、数量或年龄自动删除。
 
+先确认目标分支存在，再分别查询[按分支生效的 Rulesets](https://docs.github.com/en/rest/repos/rules#get-rules-for-a-branch)（`GET /repos/{owner}/{repo}/rules/branches/{branch}`，完整分页）和[传统分支保护](https://docs.github.com/en/rest/branches/branch-protection#get-branch-protection)（`GET /repos/{owner}/{repo}/branches/{branch}/protection`）。前者包含各层级的生效规则，不返回 evaluate 或 disabled 的规则；接口也可查询不存在的分支名，因此有规则不证明分支存在。传统保护返回 404 不代表没有 Rulesets；结合具体错误、分支及权限判断，空列表和读取被拒分别记录。这些查询不产生合并、删除或修改规则的授权。
+
 完整列出分页结果；只取有限样本时标出上限。分支文件内容固定于提交，PR 和平台开关属于读取时现状，不把它们混作同一快照。需要改 PR、分支或保护设置时另按已授权范围执行。
 
 ## （四）导航和结果
