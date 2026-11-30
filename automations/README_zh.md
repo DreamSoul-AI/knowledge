@@ -4,6 +4,10 @@
 
 这里维护可复用的定时任务提示词和配置示例。任务通过已安装的 Skills 处理内容，通过对应工具访问平台。实际调度、账号授权和运行状态由使用者环境维护。
 
+## Codex 部署
+
+在 Codex 中默认用本机 Heartbeat 接续指定会话；只有明确要求独立项目任务或每轮新任务时，才采用对应的本地独立项目 cron 模式。这是 Codex 的部署选择，不作为其他平台规则。具体会话、时刻及状态由使用者通过宿主调度工具配置，不写入共用提示词。
+
 ## 任务总表
 
 | **任务** | **参考安排** | **定义状态** | **验证状态** | **入口** |
@@ -11,6 +15,7 @@
 | 定时会议总结 scheduled-meeting-summary | 由部署者配置频率、时间及时区 | 首版 | 手动核验通过，新增写入及触发待覆盖 | [说明](scheduled-meeting-summary/README_zh.md) / [提示词](scheduled-meeting-summary/prompt.md) / [配置](scheduled-meeting-summary/config.example.yaml) |
 | 定时电子邮件总结 scheduled-email-summary | 由使用者配置 | 首版定义 | Outlook 只读及摘要格式已验证，其他平台及调度待验证 | [说明](scheduled-email-summary/README_zh.md) / [提示词](scheduled-email-summary/prompt.md) / [配置](scheduled-email-summary/config.example.yaml) |
 | 定时工作区同步 scheduled-workspace-sync | 由部署者配置频率、时间及时区 | 首版定义 | 整轮只检查已验证，更新、刷新及触发待验 | [说明](scheduled-workspace-sync/README_zh.md) / [提示词](scheduled-workspace-sync/prompt.md) / [配置](scheduled-workspace-sync/config.example.yaml) |
+| 定时经验整理 scheduled-learning | 由部署者配置频率、时间及时区 | 首版定义 | 隔离收件、日期与目标核验，调度待验 | [说明](scheduled-learning/README_zh.md) / [提示词](scheduled-learning/prompt.md) / [配置](scheduled-learning/config.example.yaml) |
 
 总表登记本仓库实际存在的任务定义，后续新增任务继续加行，维护其目录和验证状态。参考安排不代表任务已启用，运行账号、承载聊天、平台任务标识和部署状态留在各使用者环境。
 

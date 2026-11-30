@@ -105,6 +105,7 @@ conversation-archive 依赖同级完整 conversation-review。同装两个技能
 | [定时会议总结 scheduled-meeting-summary](automations/scheduled-meeting-summary/) | 增量归档会议、整理总结并按授权交付 | 首版，手动复用流程已验证 | [中文](automations/scheduled-meeting-summary/README_zh.md) / [English](automations/scheduled-meeting-summary/README.md) |
 | [定时电子邮件总结 scheduled-email-summary](automations/scheduled-email-summary/) | 按自定义邮箱整理主题、下一步行动及原邮件入口 | 首版定义，Outlook 读取与格式已验证，调度待验证 | [中文](automations/scheduled-email-summary/README_zh.md) / [English](automations/scheduled-email-summary/README.md) |
 | [定时工作区同步 scheduled-workspace-sync](automations/scheduled-workspace-sync/) | 更新已采用工作区，接续已采用技能和工具 | 整轮只检查已验证，更新与触发待验 | [中文](automations/scheduled-workspace-sync/README_zh.md) / [English](automations/scheduled-workspace-sync/README.md) |
+| [定时经验整理 scheduled-learning](automations/scheduled-learning/) | 增量收件、同题归并及获准的词库更新 | 共用定义，隔离核验，调度未验 | [中文](automations/scheduled-learning/README_zh.md) / [English](automations/scheduled-learning/README.md) |
 
 实际项目按自己的配置和授权部署。最近手动运行未触发新增生成、上传写入和实际定时触发，具体覆盖范围见 [任务总表](automations/README_zh.md)。
 
