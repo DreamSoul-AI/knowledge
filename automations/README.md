@@ -4,6 +4,10 @@ English | [简体中文](README_zh.md)
 
 Reusable prompts and configuration examples for recurring tasks. Automations compose installed skills and platform tools. The user's environment maintains scheduling, authorization and runtime state.
 
+## Codex deployment
+
+In Codex, default to a local Heartbeat continuing the specified chat. Use a standalone local project cron only when explicitly requested for independent project work or a new task per run. This is a Codex deployment choice, not a rule for other platforms. Configure the actual chat, timing and state through the host scheduler, outside shared prompts.
+
 ## Automation registry
 
 | **Automation** | **Reference schedule** | **Definition status** | **Validation** | **Entry points** |
@@ -11,6 +15,7 @@ Reusable prompts and configuration examples for recurring tasks. Automations com
 | scheduled-meeting-summary | Deployer-configured frequency, time and timezone | First version | Manual checks passed; new writes and triggering pending | [Guide](scheduled-meeting-summary/README.md) / [Prompt](scheduled-meeting-summary/prompt.md) / [Configuration](scheduled-meeting-summary/config.example.yaml) |
 | scheduled-email-summary | User-configured | First definition | Outlook read and summary format verified; other providers and scheduling pending | [Guide](scheduled-email-summary/README.md) / [Prompt](scheduled-email-summary/prompt.md) / [Configuration](scheduled-email-summary/config.example.yaml) |
 | scheduled-workspace-sync | Deployer-configured frequency, time and timezone | First definition | Full check validated; updates, refresh and triggering unverified | [Guide](scheduled-workspace-sync/README.md) / [Prompt](scheduled-workspace-sync/prompt.md) / [Configuration](scheduled-workspace-sync/config.example.yaml) |
+| scheduled-learning | Deployer-configured frequency, time and timezone | First definition | Isolated intake/date/target checks; scheduler unverified | [Guide](scheduled-learning/README.md) / [Prompt](scheduled-learning/prompt.md) / [Configuration](scheduled-learning/config.example.yaml) |
 
 Register task definitions that actually exist in this repository. Add a row and maintain its directory and validation status when adding a task. A reference schedule does not mean a task is enabled. Accounts, hosting chats, scheduler identifiers and deployment status remain in each operator's environment.
 
