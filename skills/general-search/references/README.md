@@ -70,7 +70,7 @@ Determine scale from the user's purpose, breadth of questions, range of objects 
 
 In the outline, give actual section titles, the questions they answer, expected evidence, and unresolved points. Plan which concepts benefit from prose, an editable Mermaid diagram, or a justified LaTeX expression. Include a separate plan for References that connects source groups, representative systems or protocols, and priority readings to specific questions.
 
-For a comprehensive topic, show the real hierarchy of headings and subheadings. Use consecutive levels, starting with H1 for first-level sections where the delivery format follows that convention. Brief, single-purpose sections can remain at the top level. For each substantive section, state its question, representative evidence, and relationship to adjacent sections. Organize task metadata, the heading tree, and the reference plan separately. Revise the outline when evidence changes the classification and reconcile it with the final report.
+For a comprehensive topic, show the real hierarchy of headings and subheadings. Determine the starting level of body sections from the applicable document standard for the selected publishing platform, then use consecutive levels according to the content hierarchy. Brief, single-purpose sections can remain at the top level. For each substantive section, state its question, representative evidence, and relationship to adjacent sections. Organize task metadata, the heading tree, and the reference plan separately. Revise the outline when evidence changes the classification and reconcile it with the final report.
 
 ### Classification and axes
 
@@ -337,7 +337,7 @@ Record the date, reason, affected sections, and revised findings. Preserve histo
 
 ## 8. Delivery checks
 
-Verify that the report answers its core questions, explains mechanisms and conclusions, and gives traceable evidence and applicable conditions. Keep the outline, report, source index, and attachments aligned. Inspect the actual heading tree, required subtopics, and question and evidence notes against the report. Check nearby citations, full References, and core reading entries separately. Verify that the reader can understand the source content, relationships, and reason for using each core source from the report and notes.
+Verify that the report answers its core questions, explains mechanisms and conclusions, and gives traceable evidence and applicable conditions. Keep the outline, report, source index, and attachments aligned. Open the actual outline and report against the selected publishing platform’s document standard. Inspect heading hierarchy, numbering, anchors and affected navigation, keeping subheadings justified by their content. Read the main comparisons as a reader would: align comparable information in corresponding columns, use one dimension per column, and explain mechanisms in nearby prose rather than replacing needed side-by-side comparisons with long paragraphs. Check required subtopics and question and evidence notes against the report. Symbol counts and successful parsing do not establish readable content or structure. Explicitly narrow short answers may remain lightweight. Check nearby citations, full References, and core reading entries separately. Verify that the reader can understand the source content, relationships, and reason for using each core source from the report and notes.
 
 Give the first draft enough depth to cover the main branches. Run the evidence and coverage checks in Section 3 and deliver the complete report.
 
