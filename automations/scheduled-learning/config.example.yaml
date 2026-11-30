@@ -1,0 +1,31 @@
+# Agent 读取的示例，不是已实现的配置解析器。个人值只填在实际部署配置。
+project_root: null
+skills:
+  learn: null  # 已采用技能的实际路径/固定版本
+sources: []  # 允许的仓库、对话或收件入口及范围；可用本次明确交接补充
+receiver:
+  root: null
+  current_state: null
+reporting:
+  period: natural_day  # natural_day / incremental
+  timezone: null
+scan:
+  start: null  # 人工明确范围须同时指定带时区的起止
+  end_exclusive: null
+state:
+  successful_coverage: null
+  pending: null
+  receipts: null
+vocabulary:
+  project_targets: []
+  personal_target: null
+execution:
+  mode: preview  # preview / update
+  allowed_targets: []  # 路径、方向及实际允许动作；未填写不写目标
+  advance_checkpoint: false
+  external_feedback: false
+deployment:
+  enabled: false
+  frequency: null
+  time: null
+  timezone: null
