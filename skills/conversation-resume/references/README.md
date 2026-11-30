@@ -17,6 +17,8 @@ A user pause or stop is not an accidental execution failure. A new explicit resu
 
 The `completed` status describes a turn. It does not prove the whole task is done: the turn may have asked a question or completed one stage. Check the actual output and artifacts.
 
+For an explicit task, project, chat or time range, use that scope. Continue the current task directly when that is the request. With no target specified, a standalone resume request discovers all unarchived chats on every accessible Codex host, following pagination to its end; pinned and recent chats only affect priority. Verify and process each candidate as it is found rather than waiting for all pages or deep reads. Recheck idle status, authority and stop reason before each send. An inaccessible host or page is a reported coverage gap, not a reason to block independent accessible hosts or pages.
+
 # 2. Distinct mechanisms
 
 Messaging a desktop chat, continuing the current chat and resuming a CLI session are different operations. For CLI recovery, consult the installed CLI help and select the correct existing session. Reload applicable instructions and necessary files after compaction or an environment change, without discarding confirmed task facts. Success through one mechanism does not validate all the others.
