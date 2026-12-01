@@ -4,9 +4,9 @@
 
 | 请求 | 继续使用 |
 | --- | --- |
-| 第一次建立 Workspace | [workspace-install](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/workspace-install) |
+| 第一次建立 Workspace | [工作区安装 workspace-install](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/workspace-install) |
 | 已有 Workspace 同步 | [workspace-sync](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/workspace-sync) |
-| 只首装 Knowledge，或整套首次安装 | [knowledge-install](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/knowledge-install) |
+| 只首装 Knowledge，或整套首次安装 | [知识库首装 knowledge-install](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/knowledge-install) |
 | 只更新已采用技能或工具 | [knowledge-update](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/knowledge-update) |
 
 ## 单独安装后怎样接依赖

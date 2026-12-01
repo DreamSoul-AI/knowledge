@@ -1,4 +1,4 @@
-# 工作区首次准备 workspace-install
+# 工作区安装 workspace-install
 
 第一次准备 Workspace 的专门入口，执行仍调用 knowledge-install。默认通用或研发模板加两个必要更新技能，不默认全量安装。已有工作区同步请用 workspace-sync；只装 Knowledge 或整套首装请直接用 knowledge-install。
 
