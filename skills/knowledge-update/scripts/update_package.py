@@ -76,8 +76,12 @@ def merged_text(current, base, incoming, work):
         for i, info in enumerate(texts):
             p = Path(directory) / str(i)
             p.write_bytes(info[0].encode('utf-8'))
-            paths.append(str(p))
-        result = subprocess.run(['git', 'merge-file', '-p', '--diff3', *paths], capture_output=True)
+            paths.append(p.name)
+        try:
+            result = subprocess.run(['git', 'merge-file', '-p', '--diff3', *paths], cwd=directory, capture_output=True)
+        except OSError:
+            # An unusable subprocess directory cannot safely resolve a text merge.
+            return None
         if result.returncode != 0:
             return None
         return encode_for(result.stdout.decode('utf-8'), current)
@@ -87,14 +91,31 @@ def within(path, root):
     return path == root or root in path.parents
 
 
+def io_path(path):
+    """Use absolute extended Windows paths for local filesystem operations."""
+    value = str(path)
+    if os.name != 'nt' or value.startswith('\\\\?\\'):
+        return path
+    if value.startswith('\\\\'):
+        return Path('\\\\?\\UNC\\' + value[2:])
+    return Path('\\\\?\\' + value)
+
+
+def display_path(path):
+    value = str(path)
+    if value.startswith('\\\\?\\UNC\\'):
+        return '\\\\' + value[8:]
+    return value[4:] if value.startswith('\\\\?\\') else value
+
+
 def update_package(current, incoming, base=None, apply=False, work_dir=None, before_apply=None):
-    current, incoming = Path(current).resolve(), Path(incoming).resolve()
-    base = Path(base).resolve() if base else None
+    current, incoming = io_path(Path(current).resolve()), io_path(Path(incoming).resolve())
+    base = io_path(Path(base).resolve()) if base else None
     roots = [current, incoming] + ([base] if base else [])
     if any(within(current, p) or within(p, current) for p in roots[1:]):
         raise ValueError('Installed package must be separate from source snapshots')
     if work_dir:
-        work = Path(work_dir).resolve()
+        work = io_path(Path(work_dir).resolve())
         if any(within(work, p) or within(p, work) for p in roots):
             raise ValueError('Work directory must be separate from package directories')
         work.mkdir(parents=True, exist_ok=True)
@@ -137,7 +158,7 @@ def update_package(current, incoming, base=None, apply=False, work_dir=None, bef
             entry['status'] = 'conflict'
         plan.append(entry)
     changes = [e for e in plan if e['status'] in ['replace', 'remove', 'merge']]
-    result = {'mode': 'update' if apply else 'check', 'current': str(current), 'incoming': str(incoming), 'base': str(base) if base else None,
+    result = {'mode': 'update' if apply else 'check', 'current': display_path(current), 'incoming': display_path(incoming), 'base': display_path(base) if base else None,
               'status': 'conflict' if any(e['status'] == 'conflict' for e in plan) else 'changes' if changes else 'unchanged',
               'files': [{k: v for k, v in e.items() if not k.startswith('_')} for e in plan], 'changed_count': 0}
     if not apply or result['status'] in ['conflict', 'unchanged']:
@@ -201,7 +222,7 @@ def update_package(current, incoming, base=None, apply=False, work_dir=None, bef
             target = current / name
             if (digest(target) if target.exists() else None) != expected:
                 raise RuntimeError(f'Readback differs: {name}')
-        result.update(status='updated', changed_count=len(changes), backup=str(backup))
+        result.update(status='updated', changed_count=len(changes), backup=display_path(backup))
     except Exception as error:
         recovery = []
         for name, expected in reversed(applied):
@@ -221,7 +242,7 @@ def update_package(current, incoming, base=None, apply=False, work_dir=None, bef
                 directory.rmdir()
             except OSError:
                 pass
-        result.update(status='failed', error=str(error), backup=str(backup), recovery_conflicts=recovery)
+        result.update(status='failed', error=str(error), backup=display_path(backup), recovery_conflicts=recovery)
     return result
 
 

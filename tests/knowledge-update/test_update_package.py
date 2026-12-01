@@ -194,6 +194,89 @@ class PackageUpdateTests(unittest.TestCase):
         self.assertEqual(self.run_update(apply=True)['status'], 'conflict')
         self.assertEqual(self.snapshot(), before)
 
+    @unittest.skipUnless(shutil.which('git'), 'Text merge needs Git')
+    def test_merge_uses_relative_names_in_its_work_directory(self):
+        self.seed('SKILL.md', 'title\na\nb\nc\nd\ne\nend\n')
+        self.put(self.current, 'SKILL.md', 'local title\na\nb\nc\nd\ne\nend\n')
+        self.put(self.new, 'SKILL.md', 'title\na\nb\nc\nd\ne\nnew end\n')
+        run = subprocess.run
+        with patch.object(updater.subprocess, 'run', wraps=run) as observed:
+            self.assertEqual(self.run_update(apply=True)['status'], 'updated')
+        args, kwargs = observed.call_args
+        self.assertEqual(args[0][-3:], ['0', '1', '2'])
+        self.assertIn('cwd', kwargs)
+        self.assertIn('local title', (self.current / 'SKILL.md').read_text())
+        self.assertIn('new end', (self.current / 'SKILL.md').read_text())
+
+    def test_unusable_merge_directory_keeps_entire_package(self):
+        self.seed('SKILL.md', 'old\n')
+        self.put(self.current, 'SKILL.md', 'local\n')
+        self.put(self.new, 'SKILL.md', 'upstream\n')
+        self.put(self.new, 'new.md', 'do not partly install\n')
+        before = self.snapshot()
+        with patch.object(updater.subprocess, 'run', side_effect=OSError('unusable subprocess cwd')):
+            self.assertEqual(self.run_update(apply=True)['status'], 'conflict')
+        self.assertEqual(self.snapshot(), before)
+
+    @unittest.skipUnless(os.name == 'nt', 'Windows extended paths')
+    def test_drive_unc_prefix_and_display_roundtrip(self):
+        for raw in [r'C:\packages\skill', r'\\server\share\packages\skill']:
+            with self.subTest(raw=raw):
+                extended = updater.io_path(Path(raw))
+                self.assertTrue(str(extended).startswith('\\\\?\\'))
+                self.assertEqual(updater.io_path(extended), extended)
+                self.assertEqual(updater.display_path(extended), raw)
+        # Mixed ordinary/extended spellings must not bypass overlap checks.
+        nested = updater.io_path(self.current / 'output')
+        with self.assertRaisesRegex(ValueError, 'Work directory'):
+            updater.update_package(self.current, self.new, self.base, work_dir=nested)
+        self.assertFalse(nested.exists())
+
+    @unittest.skipUnless(os.name == 'nt', 'Windows long-path copy')
+    def test_long_paths_copy_backup_preserve_and_repeat(self):
+        deep = self.root / ('a' * 90) / ('b' * 90) / ('c' * 90)
+        self.assertTrue(deep.is_relative_to(self.root))
+        self.addCleanup(shutil.rmtree, updater.io_path(self.root / ('a' * 90)))
+        self.current, self.base, self.new, self.work = [
+            updater.io_path(deep / name) for name in ['current', 'base', 'new', 'work']]
+        for directory in [self.current, self.base, self.new]:
+            directory.mkdir(parents=True)
+        self.seed('nested/asset.bin', b'\x00old')
+        self.put(self.new, 'nested/asset.bin', b'\x00new')
+        self.put(self.current, 'personal.md', 'keep local\n')
+        before = self.snapshot()
+        self.assertEqual(self.run_update()['status'], 'changes')
+        self.assertEqual(self.snapshot(), before)
+        result = self.run_update(apply=True)
+        self.assertEqual(result['status'], 'updated')
+        self.assertGreater(len(result['current']), 260)
+        self.assertFalse(result['backup'].startswith('\\\\?\\'))
+        backup = updater.io_path(Path(result['backup']))
+        self.assertEqual((backup / 'nested/asset.bin').read_bytes(), b'\x00old')
+        self.assertEqual((self.current / 'nested/asset.bin').read_bytes(), b'\x00new')
+        self.assertEqual((self.current / 'personal.md').read_text(), 'keep local\n')
+        before = self.snapshot()
+        self.assertEqual(updater.update_package(self.current, self.new, self.new, True, self.work)['status'], 'unchanged')
+        self.assertEqual(self.snapshot(), before)
+
+    @unittest.skipUnless(os.name == 'nt' and shutil.which('git'), 'Windows Git text merge')
+    def test_long_target_merges_with_short_external_work_directory(self):
+        deep = self.root / ('a' * 90) / ('b' * 90) / ('c' * 90)
+        self.assertTrue(deep.is_relative_to(self.root))
+        self.addCleanup(shutil.rmtree, updater.io_path(self.root / ('a' * 90)))
+        self.current, self.base, self.new = [updater.io_path(deep / name)
+                                             for name in ['current', 'base', 'new']]
+        for directory in [self.current, self.base, self.new]:
+            directory.mkdir(parents=True)
+        self.seed('SKILL.md', 'title\na\nb\nc\nd\ne\nend\n')
+        self.put(self.current, 'SKILL.md', 'local title\na\nb\nc\nd\ne\nend\n')
+        self.put(self.new, 'SKILL.md', 'title\na\nb\nc\nd\ne\nnew end\n')
+        result = self.run_update(apply=True)
+        self.assertEqual(result['status'], 'updated')
+        self.assertGreater(len(result['current']), 260)
+        self.assertEqual((self.current / 'SKILL.md').read_text(),
+                         'local title\na\nb\nc\nd\ne\nnew end\n')
+
 
 if __name__ == '__main__':
     unittest.main()
