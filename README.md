@@ -59,10 +59,8 @@ conversation-archive requires the complete conversation-review package beside it
 | [public-website-deployment](skills/public-website-deployment/SKILL.md) | Deploy and update static sites, manage domains and migrations | [English](skills/public-website-deployment/references/README.md) / [中文](skills/public-website-deployment/references/README_zh.md) |
 | [agent-experiment](skills/agent-experiment/SKILL.md) | Run bounded Agent experiments and assess observed behavior | [English](skills/agent-experiment/references/README.md) / [中文](skills/agent-experiment/references/README_zh.md) |
 | [multi-agent](skills/multi-agent/SKILL.md) | Coordinate Agents and adapt roles as needed; Codex trial | [Usage (Chinese)](skills/multi-agent/SKILL.md) |
-| [knowledge-install](skills/knowledge-install/SKILL.md) | First setup from empty targets, with public skills and authorized Workspace templates | [English](skills/knowledge-install/references/README.md) / [中文](skills/knowledge-install/references/README_zh.md) |
-| [knowledge-update](skills/knowledge-update/SKILL.md) | Check or update adopted skills and tools, preserving local changes | [English](skills/knowledge-update/references/README.md) / [中文](skills/knowledge-update/references/README_zh.md) |
+| [workspace-management](skills/workspace-management/SKILL.md) | Choose Workspace/Knowledge first setup or updates | [English](skills/workspace-management/references/README.md) / [中文](skills/workspace-management/references/README_zh.md) · [Workspace first setup](skills/workspace-install/SKILL.md) |
 | [repository-setup](skills/repository-setup/SKILL.md) | Set up a repository from its purpose through templates, local initialization and a verified first delivery | [Usage](skills/repository-setup/SKILL.md) |
-| [workspace-sync](skills/workspace-sync/SKILL.md) | Update local workspaces by default, with optional organization distribution | [English](skills/workspace-sync/references/README.md) / [中文](skills/workspace-sync/references/README_zh.md) |
 
 ### Platform integrations
 
@@ -110,10 +108,10 @@ Deployment uses the actual project's configuration and confirmed scheduler scope
 
 ## Install in Codex
 
-For first setup without a local Workspace checkout, use [knowledge-install](skills/knowledge-install/references/README.md). Send this to Codex before the skill is installed:
+For Workspace or Knowledge setup/update, start with [workspace-management](skills/workspace-management/references/README.md). First Workspace preparation uses workspace-install; the existing direct entry skills remain available. Before the router is installed, send:
 
 ```text
-Use the existing skill-installer to install https://github.com/DreamSoul-AI/knowledge/tree/main/skills/knowledge-install, then use it to prepare my selected Workspace and Knowledge targets. Continue public installation if private Workspace access is unavailable.
+Use the existing skill-installer to install https://github.com/DreamSoul-AI/knowledge/tree/main/skills/workspace-management, then choose the setup/update route for my Workspace and Knowledge targets and fetch only missing dependencies. Continue public first installation if private Workspace access is unavailable.
 ```
 
 Send this message to Codex to install one skill:
