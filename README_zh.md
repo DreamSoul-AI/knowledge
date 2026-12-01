@@ -79,7 +79,7 @@ conversation-archive 依赖同级完整 conversation-review。同装两个技能
 
 | **平台** | **技能** | **用途** | **安装** |
 | --- | --- | --- | --- |
-| Figma | [Figma 设计 figma-design](https://github.com/DreamSoul-AI/figma/blob/main/src/figma-design/SKILL.md) | 按独立维护的完整工作流制作可编辑设计稿并验证原型 | [v1.1.1 安装包与说明](https://github.com/DreamSoul-AI/figma/releases/tag/figma-design-v1.1.1)，需要 Figma 仓库访问权限 |
+| Figma | [Figma 设计 figma-design](https://github.com/DreamSoul-AI/figma/blob/main/src/figma-design/SKILL.md) | 制作可编辑设计稿，写清交互策略并按实际结果验收原型 | [v1.1.2 安装包与说明](https://github.com/DreamSoul-AI/figma/releases/tag/figma-design-v1.1.2)，需要 Figma 仓库访问权限 |
 
 完整工作流与互译手册统一在 Figma 仓库维护，knowledge 只保留发现和安装入口，不维护第二份正文。
 

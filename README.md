@@ -80,7 +80,7 @@ conversation-archive requires the complete conversation-review package beside it
 
 | **Platform** | **Skill** | **Purpose** | **Installation** |
 | --- | --- | --- | --- |
-| Figma | [figma-design](https://github.com/DreamSoul-AI/figma/blob/main/src/figma-design/SKILL.md) | Create or revise editable designs using the independently maintained Figma workflow | [v1.1.1 release and installation](https://github.com/DreamSoul-AI/figma/releases/tag/figma-design-v1.1.1) · Figma repository access required |
+| Figma | [figma-design](https://github.com/DreamSoul-AI/figma/blob/main/src/figma-design/SKILL.md) | Create editable designs, define interaction strategies and verify actual prototype outcomes | [v1.1.2 release and installation](https://github.com/DreamSoul-AI/figma/releases/tag/figma-design-v1.1.2) · Figma repository access required |
 
 The complete workflow and translation manuals are maintained in the Figma repository; knowledge provides discovery and installation links without a second maintained copy.
 
