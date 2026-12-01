@@ -166,3 +166,8 @@ scripts/
 !skills/work-message/scripts/
 skills/work-message/scripts/*
 !skills/work-message/scripts/check_board_publication.py
+
+# Distribute the first-adoption orchestrator; update algorithms remain in knowledge-update.
+!skills/knowledge-install/scripts/
+skills/knowledge-install/scripts/*
+!skills/knowledge-install/scripts/install.py
