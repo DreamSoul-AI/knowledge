@@ -161,3 +161,8 @@ scripts/
 !/skills/code-analysis/scripts/
 /skills/code-analysis/scripts/*
 !/skills/code-analysis/scripts/python_ast.py
+
+# Distribute only the work-message snapshot checker.
+!skills/work-message/scripts/
+skills/work-message/scripts/*
+!skills/work-message/scripts/check_board_publication.py
