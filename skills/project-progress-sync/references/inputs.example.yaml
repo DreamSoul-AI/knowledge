@@ -27,3 +27,16 @@ execution:
   directions: [] # log_to_table, table_to_log, or both when selected.
   confirmed_changes: null # Existing review/accepted changes; no mandatory new schema.
   receipt: null # Reuse existing mappings, baselines and readback evidence.
+
+# Example handoff from a work conversation (synthetic values)
+# Supply the handoff and evidence in sources.supplementary_materials alongside the existing log and table inputs.
+# Source: work conversation EX-17, turn R-03, with acceptance receipt E-03.
+# The fixed-sample export check passed offline. Live timing and full acceptance are pending.
+# Quarterly log: 2026 Q2 / Engineering / Export optimization (log-ex-1042, unchecked).
+# Task: task-ex-1042 in the Engineering delivery task table, project project-ex-14, owner owner-ex-a, 2026 Q2.
+# The description records the bottleneck. Progress is 60%, the due date is 2026-06-30, and the actual completion date is blank.
+# Verify the mapping and propose appending only the stage result and its evidence to the original log item and task.
+# When authorized to sync, preserve the parent checkbox, progress, dates and current manual edits such as P1.
+# Read back both targets and retain the mapping in the existing receipt. A rerun with both updates present writes nothing.
+# If the description changed after review, preserve it for review. An independently supported, authorized log note can proceed.
+# A checked daily item with the same title alone leaves the quarterly match unresolved. Make no writes.
