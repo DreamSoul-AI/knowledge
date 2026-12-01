@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "data": {
+    "document": {
+      "document_id": "synthetic-board-b",
+      "revision_id": 2,
+      "content": "<fragment mode=\"section\" requested-start=\"synthetic-day\"><h2>2026年3月4日</h2><h3>接收组</h3><h4>合成作者</h4><ol><li id=\"b1\" seq-marker=\"1.\">原有事项</li><li id=\"b2\" seq-marker=\"2.\"><cite type=\"doc\" token=\"synthetic-guide\">公开指南</cite></li></ol></fragment>",
+      "reference_map": {
+        "comments": {
+          "ref-one": {
+            "data": "<comment comment-id=\"comment-one\" block-id=\"a1\" />"
+          }
+        }
+      }
+    }
+  }
+}
