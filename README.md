@@ -59,6 +59,7 @@ conversation-archive requires the complete conversation-review package beside it
 | [public-website-deployment](skills/public-website-deployment/SKILL.md) | Deploy and update static sites, manage domains and migrations | [English](skills/public-website-deployment/references/README.md) / [中文](skills/public-website-deployment/references/README_zh.md) |
 | [agent-experiment](skills/agent-experiment/SKILL.md) | Run bounded Agent experiments and assess observed behavior | [English](skills/agent-experiment/references/README.md) / [中文](skills/agent-experiment/references/README_zh.md) |
 | [multi-agent](skills/multi-agent/SKILL.md) | Coordinate Agents and adapt roles as needed; Codex trial | [Usage (Chinese)](skills/multi-agent/SKILL.md) |
+| [knowledge-install](skills/knowledge-install/SKILL.md) | First setup from empty targets, with public skills and authorized Workspace templates | [English](skills/knowledge-install/references/README.md) / [中文](skills/knowledge-install/references/README_zh.md) |
 | [knowledge-update](skills/knowledge-update/SKILL.md) | Check or update adopted skills and tools, preserving local changes | [English](skills/knowledge-update/references/README.md) / [中文](skills/knowledge-update/references/README_zh.md) |
 | [repository-setup](skills/repository-setup/SKILL.md) | Set up a repository from its purpose through templates, local initialization and a verified first delivery | [Usage](skills/repository-setup/SKILL.md) |
 | [workspace-sync](skills/workspace-sync/SKILL.md) | Update local workspaces by default, with optional organization distribution | [English](skills/workspace-sync/references/README.md) / [中文](skills/workspace-sync/references/README_zh.md) |
@@ -109,6 +110,12 @@ Deployment uses the actual project's configuration and confirmed scheduler scope
 
 ## Install in Codex
 
+For first setup without a local Workspace checkout, use [knowledge-install](skills/knowledge-install/references/README.md). Send this to Codex before the skill is installed:
+
+```text
+Use the existing skill-installer to install https://github.com/DreamSoul-AI/knowledge/tree/main/skills/knowledge-install, then use it to prepare my selected Workspace and Knowledge targets. Continue public installation if private Workspace access is unavailable.
+```
+
 Send this message to Codex to install one skill:
 
 ```text
@@ -153,7 +160,7 @@ See [repository conventions](REPO.md) and the [engineering document index](docs/
 
 Repository: [DreamSoul-AI/knowledge](https://github.com/DreamSoul-AI/knowledge). Read [AGENTS.md](AGENTS.md) for repository maintenance and shared-reference discovery. These rules govern maintainers; installing a skill does not require access to DreamSoul private documents.
 
-This repository distributes Markdown instructions, YAML metadata and bundled scripts. Runtime requirements and checks belong to each skill or tool guide; there is no single repository-wide install, build or test command. Keep guides, scripts, references and licenses together.
+This repository distributes Markdown instructions, YAML metadata and bundled scripts. Runtime requirements and checks belong to each skill or tool guide; there is no single repository-wide build or test command. Keep guides, scripts, references and licenses together.
 
 Repository-wide execution evidence is available in [Run Record](<docs/运行记录 Run Record/>), and change descriptions in [Development Record](<docs/开发记录 Development Record/>). General Research, architecture, code structure, development plan and active defects do not yet have separate repository-wide entries. Track these gaps without treating per-skill user guides as completed project engineering documents. No standalone literature review or research plan is currently maintained for this distribution repository. Keep both root READMEs consistent when entries, requirements or scope change.
 
