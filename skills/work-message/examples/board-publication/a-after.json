@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "data": {
+    "document": {
+      "document_id": "synthetic-board-a",
+      "revision_id": 2,
+      "content": "<fragment mode=\"section\" requested-start=\"synthetic-day\"><h2>2026年3月4日</h2><h3>接收组</h3><h4>合成作者</h4><ol><li id=\"a1\" seq-marker=\"1.\" comment-refs=\"ref-one\">基线说明</li></ol><p><img id=\"image-one\" name=\"synthetic-chart.png\" src=\"synthetic-asset\" /></p><ol><li id=\"a2\" seq-marker=\"2.\">原有事项</li></ol><ol><li id=\"a3\" seq-marker=\"3.\"><cite type=\"doc\" token=\"synthetic-guide\">公开指南</cite></li><li id=\"a4\" seq-marker=\"4.\">本组事项</li></ol></fragment>",
+      "reference_map": {
+        "comments": {
+          "ref-one": {
+            "data": "<comment comment-id=\"comment-one\" block-id=\"a1\" />"
+          }
+        }
+      }
+    }
+  }
+}
