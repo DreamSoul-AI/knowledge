@@ -17,4 +17,6 @@ For a directory already selected and pinned, the optional [helper](../scripts/up
 
 Personal skills may use a confirmed username branch while common skills retain their own release sources. Pin each adopted item's commit: inherited common files on a personal branch are not a reason to downgrade them. Do not merge personal skills into common branches by default. A personal branch retains the repository's visibility, and a review-only draft is not an installed or released skill.
 
+Windows file operations support extended long paths while results display ordinary paths. If Git cannot start in an excessively deep work directory, the helper leaves text merges in conflict without changing the target. Use a shorter external `--work-dir`; the target package can stay in place. Actual UNC share access still depends on the environment and permissions.
+
 [Skill](../SKILL.md) · [Comparison helper](updating.md) · [中文](README_zh.md)
