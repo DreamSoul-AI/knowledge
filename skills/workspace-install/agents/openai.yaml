@@ -1,4 +1,4 @@
 interface:
-  display_name: "工作区首次准备 workspace-install"
+  display_name: "工作区安装 workspace-install"
   short_description: "首次准备通用或研发 Workspace，复用已发布首装流程并接续缺失依赖"
   default_prompt: "用 $workspace-install 在指定目录首次准备工作区，先核对类型、依赖和权限。"

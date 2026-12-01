@@ -59,7 +59,7 @@ conversation-archive 依赖同级完整 conversation-review。同装两个技能
 | [公开网站部署 public-website-deployment](skills/public-website-deployment/SKILL.md) | 发布和更新静态网站，管理域名及迁移 | [English](skills/public-website-deployment/references/README.md) / [中文](skills/public-website-deployment/references/README_zh.md) |
 | [Agent 实验执行 agent-experiment](skills/agent-experiment/SKILL.md) | 实跑有界 Agent 实验，核对实际行为和结论 | [English](skills/agent-experiment/references/README.md) / [中文](skills/agent-experiment/references/README_zh.md) |
 | [多 Agent 协作 multi-agent](skills/multi-agent/SKILL.md) | 组织分工、验收与接续，条件变化时按需调整角色；Codex 试用版 | [使用说明](skills/multi-agent/SKILL.md) |
-| [工作区管理 workspace-management](skills/workspace-management/SKILL.md) | 统一选择 Workspace／Knowledge 首次准备或更新路径 | [English](skills/workspace-management/references/README.md) / [中文](skills/workspace-management/references/README_zh.md) · [工作区首次准备 workspace-install](skills/workspace-install/SKILL.md) |
+| [工作区管理 workspace-management](skills/workspace-management/SKILL.md) | 统一选择 Workspace／Knowledge 首次准备或更新路径 | [English](skills/workspace-management/references/README.md) / [中文](skills/workspace-management/references/README_zh.md) · [工作区安装 workspace-install](skills/workspace-install/SKILL.md) |
 | [新建仓库 repository-setup](skills/repository-setup/SKILL.md) | 按用途选模板，完成本地初始化与首次可验证交付 | [用法](skills/repository-setup/SKILL.md) |
 
 ### 平台接入
@@ -110,7 +110,7 @@ conversation-archive 依赖同级完整 conversation-review。同装两个技能
 
 ## 在 Codex 中安装
 
-Workspace 或 Knowledge 的首次准备和更新从[工作区管理 workspace-management](skills/workspace-management/references/README_zh.md)进入；工作区首次准备使用 workspace-install，原专门技能仍可直接调用。管理入口尚未装时，向 Codex 发送：
+Workspace 或 Knowledge 的首次准备和更新从[工作区管理 workspace-management](skills/workspace-management/references/README_zh.md)进入；工作区安装使用 workspace-install，原专门技能仍可直接调用。管理入口尚未装时，向 Codex 发送：
 
 ```text
 请用已有 skill-installer 安装 https://github.com/DreamSoul-AI/knowledge/tree/main/skills/workspace-management 的完整技能，再按我的目标选择安装或更新路径，只补缺失依赖；首次准备时缺私有 Workspace 权限则继续公共安装。

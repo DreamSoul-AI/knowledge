@@ -3,7 +3,7 @@ name: workspace-install
 description: 第一次准备 Workspace，选择通用或研发模板并接续缺失依赖，复用 knowledge-install 的现有模板和首装流程。适用于空目录或尚无本地 Workspace 的接入；已有工作区同步交 workspace-sync。
 ---
 
-# 工作区首次准备 workspace-install
+# 工作区安装 workspace-install
 
 只聚焦第一次准备 Workspace。先确认目标、通用／研发类型及已有内容；已有工作区只需同步时使用 workspace-sync。用户同时要求全部 Knowledge 的整套首装时直接交 knowledge-install，不把工作区首次准备默认扩大为全量技能安装。
 
