@@ -59,6 +59,7 @@ conversation-archive 依赖同级完整 conversation-review。同装两个技能
 | [公开网站部署 public-website-deployment](skills/public-website-deployment/SKILL.md) | 发布和更新静态网站，管理域名及迁移 | [English](skills/public-website-deployment/references/README.md) / [中文](skills/public-website-deployment/references/README_zh.md) |
 | [Agent 实验执行 agent-experiment](skills/agent-experiment/SKILL.md) | 实跑有界 Agent 实验，核对实际行为和结论 | [English](skills/agent-experiment/references/README.md) / [中文](skills/agent-experiment/references/README_zh.md) |
 | [多 Agent 协作 multi-agent](skills/multi-agent/SKILL.md) | 组织分工、验收与接续，条件变化时按需调整角色；Codex 试用版 | [使用说明](skills/multi-agent/SKILL.md) |
+| [首次安装 knowledge-install](skills/knowledge-install/SKILL.md) | 从空目录首装公开技能及获准 Workspace 模板 | [English](skills/knowledge-install/references/README.md) / [中文](skills/knowledge-install/references/README_zh.md) |
 | [能力更新 knowledge-update](skills/knowledge-update/SKILL.md) | 检查或更新已采用技能和工具，保留定制 | [English](skills/knowledge-update/references/README.md) / [中文](skills/knowledge-update/references/README_zh.md) |
 | [新建仓库 repository-setup](skills/repository-setup/SKILL.md) | 按用途选模板，完成本地初始化与首次可验证交付 | [用法](skills/repository-setup/SKILL.md) |
 | [工作区同步 workspace-sync](skills/workspace-sync/SKILL.md) | 默认更新本地工作区，可选组织仓库分发 | [English](skills/workspace-sync/references/README.md) / [中文](skills/workspace-sync/references/README_zh.md) |
@@ -111,6 +112,12 @@ conversation-archive 依赖同级完整 conversation-review。同装两个技能
 
 ## 在 Codex 中安装
 
+新机器或没有本地 Workspace 时，先用[首次安装 knowledge-install](skills/knowledge-install/references/README_zh.md)。技能尚未装时，直接向 Codex 发送：
+
+```text
+请用已有 skill-installer 安装 https://github.com/DreamSoul-AI/knowledge/tree/main/skills/knowledge-install 的完整技能，再用它首次准备我选择的 Workspace 和 Knowledge；缺私有 Workspace 权限时继续公共安装。
+```
+
 把下面这段消息发给 Codex，即可安装一个技能：
 
 ```text
@@ -151,7 +158,7 @@ https://github.com/DreamSoul-AI/knowledge/tree/main/skills/paper-analysis
 
 仓库：[DreamSoul-AI/knowledge](https://github.com/DreamSoul-AI/knowledge)。维护工作先读 [AGENTS.md](AGENTS.md) 的协作与资料定位要求；这些规则约束维护者，不将 DreamSoul 私有资料访问变成安装技能的前置条件。
 
-本仓库分发 Markdown 指令、YAML 元数据和随包脚本。运行条件与验证命令在各技能或工具的使用说明中维护，没有全仓统一安装、构建或测试命令。说明、脚本、引用资源与许可证保持完整。
+本仓库分发 Markdown 指令、YAML 元数据和随包脚本。运行条件与验证命令在各技能或工具的使用说明中维护，没有全仓统一构建或测试命令。说明、脚本、引用资源与许可证保持完整。
 
 项目级执行证据从 [运行记录 Run Record](<docs/运行记录 Run Record/>) 定位，变更说明从 [开发记录 Development Record](<docs/开发记录 Development Record/>) 定位。通用调研 General Research、架构设计、代码结构设计、开发计划和缺陷记录尚无独立项目级当前入口，不能用各技能的使用说明冒充已完成的项目工程文档。本分发仓库当前没有独立维护的文献调研或研究计划。入口、依赖或范围变化时同步维护中英文 README。
 
