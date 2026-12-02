@@ -17,6 +17,8 @@ state:
   pending: null
   receipts: null
 vocabulary:
+  mode: inline  # inline / external; 与独立词库维护同装时选 external
+  receipt: null  # external 模式下只读同范围已核对的词库回执
   project_targets: []
   personal_target: null
 execution:

@@ -1,0 +1,17 @@
+# Agent 读取的示例。配置不注册调度，运行身份和真实路径留在本地。
+project_root: null
+deployment:
+  enabled: false
+  frequency: null
+  time: null
+  timezone: null
+execution:
+  mode: preview  # preview / update
+  allowed_targets: []
+skills:
+  lexicon: null
+sources: []  # 已核定可读取的来源和范围
+dictionary_targets: []  # 按实际项目、仓库或个人范围列允许写入的目标
+state:
+  checkpoint: null
+  receipt: null

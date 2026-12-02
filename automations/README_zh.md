@@ -16,6 +16,11 @@
 | 定时电子邮件总结 scheduled-email-summary | 由使用者配置 | 首版定义 | Outlook 只读及摘要格式已验证，其他平台及调度待验证 | [说明](scheduled-email-summary/README_zh.md) / [提示词](scheduled-email-summary/prompt.md) / [配置](scheduled-email-summary/config.example.yaml) |
 | 定时工作区同步 scheduled-workspace-sync | 由部署者配置频率、时间及时区 | 首版定义 | 整轮只检查已验证，更新、刷新及触发待验 | [说明](scheduled-workspace-sync/README_zh.md) / [提示词](scheduled-workspace-sync/prompt.md) / [配置](scheduled-workspace-sync/config.example.yaml) |
 | 定时经验整理 scheduled-learning | 由部署者配置频率、时间及时区 | 首版定义 | 隔离收件、日期与目标核验，调度待验 | [说明](scheduled-learning/README_zh.md) / [提示词](scheduled-learning/prompt.md) / [配置](scheduled-learning/config.example.yaml) |
+| 定时词库维护 scheduled-lexicon | 每日；参考 08:15 | 首版 | 定义试跑按部署记录 | [说明](scheduled-lexicon/README_zh.md) / [提示词](scheduled-lexicon/prompt.md) / [配置](scheduled-lexicon/config.example.yaml) |
+| 定时工作总结 scheduled-work-summary | 每周；需要日报时选每日。每周参考周六 00:00 | 首版 | 定义试跑按部署记录 | [说明](scheduled-work-summary/README_zh.md) / [提示词](scheduled-work-summary/prompt.md) / [配置](scheduled-work-summary/config.example.yaml) |
+| 定时会议背景 scheduled-meeting-background | 会前；每周例会参考周一 08:00 | 首版 | 定义试跑按部署记录 | [说明](scheduled-meeting-background/README_zh.md) / [提示词](scheduled-meeting-background/prompt.md) / [配置](scheduled-meeting-background/config.example.yaml) |
+
+参考时刻采用北京时间（Asia/Shanghai），安装时可配置。工作总结的每日和每周实例按各自范围和草稿位置部署。会议背景按会议系列分配，可共用定义。首次批量接入用[自动化安装](../skills/automation-install/SKILL.md)。
 
 总表登记本仓库实际存在的任务定义，后续新增任务继续加行，维护其目录和验证状态。参考安排不代表任务已启用，运行账号、承载聊天、平台任务标识和部署状态留在各使用者环境。
 

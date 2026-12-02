@@ -16,6 +16,7 @@ Browse general workflows by purpose. Skills tied to a specific service appear un
 | [wrap-up](skills/wrap-up/SKILL.md) | Inspect closeout readiness first; execute remaining steps when requested | [English](skills/wrap-up/references/README.md) / [中文](skills/wrap-up/references/README_zh.md) |
 | [work-summary](skills/work-summary/SKILL.md) | Consolidate results, evidence and unfinished work | [English](skills/work-summary/references/README.md) / [中文](skills/work-summary/references/README_zh.md) |
 | [learn](skills/learn/SKILL.md) | Turn work evidence and feedback into reusable practices, retaining cases and adoption status | [Usage](skills/learn/SKILL.md) |
+| [lexicon](skills/lexicon/SKILL.md) | Resolve ambiguous names and maintain scoped dictionaries of canonical terms | [Maintenance](skills/lexicon/references/maintenance.md) |
 | [work-message](skills/work-message/SKILL.md) | Prepare board-specific work messages and deliver as authorized | [English](skills/work-message/references/README.md) / [中文](skills/work-message/references/README_zh.md) |
 | [meeting-minutes](skills/meeting-minutes/SKILL.md) | Summarize meetings using supplied material and rules | [English](skills/meeting-minutes/references/README.md) / [中文](skills/meeting-minutes/references/README_zh.md) |
 
@@ -98,13 +99,18 @@ For Figma Design, download the ZIP from the Figma release page. Extract the enti
 
 Automations are maintained separately in [automations](automations/README.md), composing skills through task prompts and external configuration.
 
+Use [automation-install](skills/automation-install/SKILL.md) for first-time batch setup. Review existing tasks and preferred timing, then use local Heartbeats by default.
+
 | Automation | Purpose | Status | Usage |
 | --- | --- | --- | --- |
 | [scheduled-meeting-summary](automations/scheduled-meeting-summary/) | Incremental meeting archiving, summaries and authorized delivery | First version; manual reuse path verified | [English](automations/scheduled-meeting-summary/README.md) / [中文](automations/scheduled-meeting-summary/README_zh.md) |
 | [scheduled-email-summary](automations/scheduled-email-summary/) | Summarize user-configured mailboxes with topics, next actions and original links | First definition; Outlook read and format verified, scheduling pending | [English](automations/scheduled-email-summary/README.md) / [中文](automations/scheduled-email-summary/README_zh.md) |
 | [scheduled-workspace-sync](automations/scheduled-workspace-sync/) | Update adopted workspaces, skills and tools | Full check validated; updates and triggering pending | [English](automations/scheduled-workspace-sync/README.md) / [中文](automations/scheduled-workspace-sync/README_zh.md) |
-| [scheduled-learning](automations/scheduled-learning/) | Incremental learning intake, topic consolidation and authorized vocabulary updates | Shared definition; isolated checks, scheduler not tested | [English](automations/scheduled-learning/README.md) / [中文](automations/scheduled-learning/README_zh.md) |
+| [scheduled-learning](automations/scheduled-learning/) | Incremental learning intake, topic consolidation and dictionary handoff | Shared definition; isolated checks, scheduler not tested | [English](automations/scheduled-learning/README.md) / [中文](automations/scheduled-learning/README_zh.md) |
 
+| [scheduled-lexicon](automations/scheduled-lexicon/) | Maintain scoped dictionaries | First version | [English](automations/scheduled-lexicon/README.md) / [中文](automations/scheduled-lexicon/README_zh.md) |
+| [scheduled-work-summary](automations/scheduled-work-summary/) | Summarize work over a daily or weekly window | First version | [English](automations/scheduled-work-summary/README.md) / [中文](automations/scheduled-work-summary/README_zh.md) |
+| [scheduled-meeting-background](automations/scheduled-meeting-background/) | Prepare the background for a configured meeting series | First version | [English](automations/scheduled-meeting-background/README.md) / [中文](automations/scheduled-meeting-background/README_zh.md) |
 Deployment uses the actual project's configuration and confirmed scheduler scope. New generation, upload writes and scheduled triggering were not exercised in the latest manual run; see the [automation registry](automations/README.md) for validation details.
 
 ## Install in Codex
