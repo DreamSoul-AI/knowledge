@@ -1,0 +1,4 @@
+interface:
+  display_name: "自动化安装"
+  short_description: "按当前宿主批量接入可用的定时任务并核对冲突"
+  default_prompt: "使用 $automation-install 盘点我能安装的定时任务，给我一份批量安装方案。"

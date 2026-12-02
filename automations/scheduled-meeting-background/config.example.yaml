@@ -1,0 +1,23 @@
+# Agent 读取的示例。配置不注册调度，运行身份和真实路径留在本地。
+project_root: null
+deployment:
+  enabled: false
+  frequency: null
+  time: null
+  timezone: null
+execution:
+  mode: preview  # preview / update
+  allowed_targets: []
+skills:
+  meeting-background: null
+meeting:
+  series: null
+  author_source: USER.md
+  calendar: null
+sources:
+  logs: null
+  current_plan: null
+  previous_confirmed_background: null
+output:
+  target: null
+  cloud_write: false
