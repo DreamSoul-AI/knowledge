@@ -3,7 +3,7 @@ name: knowledge-install
 description: 在新机器或空目录首次准备 Knowledge 技能，并按权限接入 Workspace 模板；支持正式清单全量或选装，保留已有内容和独立初始化事项。适用于尚无本地 Workspace 或尚未采用这些能力的首次接入，后续更新交给 workspace-sync 和 knowledge-update。
 ---
 
-# 知识库首装 knowledge-install
+# Knowledge 安装 knowledge-install
 
 把首次接入收在一个入口，不要求先有本地 Workspace。先读[中文启动与使用](references/README_zh.md)或[English](references/README.md)，核对宿主、Python、实际技能发现位置、目标工作区和本轮安装选择。技能尚未安装时，从公开 Knowledge 下载完整本技能或让宿主已有的 skill-installer 安装它，再继续同一流程。不能把演练目录当成真实生效位置。
 
