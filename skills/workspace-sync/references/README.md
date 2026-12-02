@@ -12,6 +12,8 @@ This skill owns Workspace templates and delegates adopted skills and tools to [k
 
 [Skill](../SKILL.md) · [中文](README_zh.md)
 
+See [workspace path reconciliation](workspace-paths.md) for Feishu-to-local moves, local-to-Feishu moves, and changes on both sides. Write only in the selected direction and with effective permission. Use `document-sync` to compare document contents against the latest successful baseline for the same pair.
+
 ## Optional private Git
 
 The default pulls and merges local templates/rules and calls knowledge-update once. Private Git is off unless explicitly selected with private_git.enabled, repo, branch, allowlist and required dependencies. See [private Git](private-git.md) and [configuration](config.example.yaml). Organization distribution remains independently selected by github_distribution.enabled. Check mode writes to neither remote path.

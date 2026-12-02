@@ -12,6 +12,8 @@
 
 [技能正文](../SKILL.md) · [English](README.md)
 
+从飞书接回路径、将本地归位同步到飞书，或核对两边都已更新的情况，见[工作区路径对照](workspace-paths.md)。写入沿本次选定的方向和权限。文档正文使用同一配对最近的成功基线，交给 `document-sync`。
+
 ## 可选私有 Git
 
 默认拉模板/规则及接 knowledge-update，不写个人 Git。只有显式选择并配置 private_git.enabled、repo、branch、allowlist 和必要依赖时，才按 [私有 Git 同步](private-git.md) 写入。组织分发独立沿 github_distribution.enabled，清单存在不代表启用。检查模式所有目标只读。配置示例见 [配置](config.example.yaml)。
