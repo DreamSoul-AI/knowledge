@@ -1,0 +1,4 @@
+interface:
+  display_name: "词库"
+  short_description: "查用模糊词和常用写法，按项目、仓库和个人范围维护词库"
+  default_prompt: "使用 $lexicon 核对这次用词纠正，归入适用的词库。"

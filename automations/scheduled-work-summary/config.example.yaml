@@ -1,0 +1,21 @@
+# Agent 读取的示例。配置不注册调度，运行身份和真实路径留在本地。
+project_root: null
+deployment:
+  enabled: false
+  frequency: null
+  time: null
+  timezone: null
+execution:
+  mode: preview  # preview / update
+  allowed_targets: []
+skills:
+  work-summary: null
+sources: []  # 可访问且获准使用的来源
+reporting:
+  period: weekly  # daily / weekly / explicit
+  week_start: null
+  week_end_exclusive: null
+  window: null  # 明确范围时使用，含时区及不含结束边界
+output:
+  target: null
+  external_delivery: false

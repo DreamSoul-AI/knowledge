@@ -4,6 +4,8 @@ English | [简体中文](README_zh.md)
 
 Run the adopted [learn](../../skills/learn/SKILL.md) against configured or explicitly handed-off incremental sources. Deduplicate into existing canonical topics and the current status entry. Vocabulary accepts explicit corrections only, preserving project-specific terms and evidence for cross-project personal use.
 
+When [scheduled lexicon maintenance](../scheduled-lexicon/README.md) handles the same scope, set `vocabulary.mode` to `external`. Scheduled learning then reads verified dictionary receipts or hands off candidate entries. Existing standalone deployments can keep inline handling.
+
 ## Use
 
 - Read the [prompt](prompt.md) and supply a local [configuration](config.example.yaml). An Agent interprets the configuration; there is no standalone parser or background service.

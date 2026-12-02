@@ -171,3 +171,8 @@ skills/work-message/scripts/*
 !skills/knowledge-install/scripts/
 skills/knowledge-install/scripts/*
 !skills/knowledge-install/scripts/install.py
+
+# Distribute only the automation installation planner.
+!skills/automation-install/scripts/
+skills/automation-install/scripts/*
+!skills/automation-install/scripts/plan_install.py

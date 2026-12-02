@@ -4,6 +4,8 @@
 
 按配置或明确交接的来源增量调用 [learn](../../skills/learn/SKILL.md)，查重并归入唯一主题和当前状态。词库只接明确纠正，保留项目专用与个人通用的差别，写入目标单独授权。
 
+若同一作用域部署[定时词库维护](../scheduled-lexicon/README_zh.md)，把本配置的 `vocabulary.mode` 设为 `external`，经验整理只收候选或回读已核对的词库回执。既有单任务可沿用内联方式。
+
 ## 使用
 
 - [提示词](prompt.md) 管一轮整理，[配置示例](config.example.yaml) 由 Agent 读取，未实现独立解析器或常驻服务。
