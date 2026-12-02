@@ -1,0 +1,3 @@
+interface:
+  display_name: "Grok"
+  short_description: "核对 Grok Bot 会话并通过独立 Grok Build 执行或接续任务"
