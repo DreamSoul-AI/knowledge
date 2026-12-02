@@ -1,4 +1,4 @@
-# 知识库首装 knowledge-install
+# Knowledge 安装 knowledge-install
 
 一个入口首次准备公开 Knowledge 与可访问的 Workspace，不要求本机先有 Workspace 检出。Workspace 私有权限不足时，公共技能仍可安装，回执明确列出尚未初始化的 Workspace；恢复权限后沿同一工作目录接续。后续更新交 workspace-sync／knowledge-update。
 

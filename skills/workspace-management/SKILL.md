@@ -9,9 +9,9 @@ description: 作为工作区与 Knowledge 能力的管理入口，按首次准�
 
 | 本次要做什么 | 实际入口 |
 | --- | --- |
-| 第一次准备 Workspace，包括没有本地检出 | 工作区安装 workspace-install，复用知识库首装 knowledge-install 的模板及必要依赖首装 |
+| 第一次准备 Workspace，包括没有本地检出 | 工作区安装 workspace-install，复用Knowledge 安装 knowledge-install 的模板及必要依赖首装 |
 | 同步已存在的 Workspace | workspace-sync |
-| 首装 Knowledge，或整套首次准备 Workspace＋Knowledge | 知识库首装 knowledge-install |
+| 首装 Knowledge，或整套首次准备 Workspace＋Knowledge | Knowledge 安装 knowledge-install |
 | 只检查／更新已采用的技能或工具 | knowledge-update |
 
 先找实际可读的依赖安装目录，读取所选技能；没有安装时，从同一固定正式来源用宿主已有 skill-installer 取得完整包，再接回原任务。独立安装本技能不等于依赖已装好。[双语路由与补依赖用法](references/README_zh.md)给出公开入口和具体接续，不能只尝试一个不存在的同级路径就停下。
