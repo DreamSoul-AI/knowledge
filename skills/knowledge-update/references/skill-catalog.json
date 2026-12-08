@@ -1,0 +1,13 @@
+{
+  "compatibility_entries": ["code-architecture-analysis", "ai-work-message"],
+  "renames": {
+    "codex-conversation-management": "conversation-management",
+    "codex-conversation-review": "conversation-review",
+    "codex-conversation-archive": "conversation-archive",
+    "resume-interrupted-chat": "conversation-resume",
+    "resume-chat": "conversation-resume",
+    "refresh-chat": "conversation-refresh",
+    "ai-work-message": "work-message",
+    "workspace-update": "workspace-sync"
+  }
+}
