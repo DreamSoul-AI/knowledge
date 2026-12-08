@@ -14,6 +14,10 @@ This skill owns Workspace templates and delegates adopted skills and tools to [k
 
 See [workspace path reconciliation](workspace-paths.md) for Feishu-to-local moves, local-to-Feishu moves, and changes on both sides. Write only in the selected direction and with effective permission. Use `document-sync` to compare document contents against the latest successful baseline for the same pair.
 
+## Optional Drive downloads
+
+When requested or selected by `drive_download`, follow [Drive intake](drive-download.md) to discover original objects under configured roots. Complete the initial recursive pagination, then reconcile changes, unpaired originals and retries. An inventory entry without a verified content pair remains pending. Deduplicate shortcuts by original type and token, use the latest successful document-sync baseline for existing pairs, and resolve actual local targets before downloading new originals. Check mode only prepares a queue; cloud deletion never deletes local material, and downloads do not expand a private-Git allowlist.
+
 ## Optional private Git
 
 The default pulls and merges local templates/rules and calls knowledge-update once. Private Git is off unless explicitly selected with private_git.enabled, repo, branch, allowlist and required dependencies. See [private Git](private-git.md) and [configuration](config.example.yaml). Organization distribution remains independently selected by github_distribution.enabled. Check mode writes to neither remote path.

@@ -16,3 +16,11 @@ private_git:
   branch: null
   allowlist: []
   dependencies: []
+
+drive_download:
+  enabled: false # Separate from scheduling, template updates and private Git.
+  roots: [] # Each configured root identifies root_token, local_prefix and private checkpoint.
+  exclusions: [] # Preserve per-item reasons in the discovery report.
+  max_pages_per_run: 20
+  max_items_per_run: 20
+  pairs: null # Existing original type/token to verified local path; reuse per-document receipts.
