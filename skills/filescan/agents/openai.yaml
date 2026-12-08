@@ -1,0 +1,3 @@
+interface:
+  display_name: "FileScan 源码扫描"
+  short_description: "用源码节点和关系表核对现有代码结构、架构证据及改造影响"
