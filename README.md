@@ -55,6 +55,7 @@ conversation-archive requires the complete conversation-review package beside it
 | **Skill** | **Purpose** | **Usage** |
 | --- | --- | --- |
 | [code-analysis](skills/code-analysis/SKILL.md) | Deliver separate architecture and source-structure reports from the same code version | [Usage and migration](skills/code-analysis/references/README.md) |
+| [filescan](skills/filescan/SKILL.md) | Build or reuse source evidence tables for code analysis and changes to existing systems | [Skill](skills/filescan/SKILL.md) / [separate CLI](https://github.com/DreamSoul-AI/filescan) |
 | [code-design](skills/code-design/SKILL.md) | Design target responsibilities and file layout, with tradeoffs and acceptance checks | [Usage](skills/code-design/SKILL.md) |
 | [python-environment](skills/python-environment/SKILL.md) | Inspect, prepare and troubleshoot Python environments | [English](skills/python-environment/references/README.md) / [中文](skills/python-environment/references/README_zh.md) |
 | [public-website-deployment](skills/public-website-deployment/SKILL.md) | Deploy and update static sites, manage domains and migrations | [English](skills/public-website-deployment/references/README.md) / [中文](skills/public-website-deployment/references/README_zh.md) |
