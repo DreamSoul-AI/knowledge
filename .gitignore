@@ -176,3 +176,8 @@ skills/knowledge-install/scripts/*
 !skills/automation-install/scripts/
 skills/automation-install/scripts/*
 !skills/automation-install/scripts/plan_install.py
+
+# Distribute the bounded cloud-to-local discovery and receipt queue.
+!/skills/workspace-sync/scripts/
+/skills/workspace-sync/scripts/*
+!/skills/workspace-sync/scripts/feishu_pull_queue.py
