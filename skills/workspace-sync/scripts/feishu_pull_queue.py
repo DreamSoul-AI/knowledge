@@ -22,6 +22,7 @@ ROUTES = {
 FINISHED = {"downloaded", "reused"}
 OUTCOMES = FINISHED | {"denied", "unsupported", "conflict", "pending-verification", "failed"}
 PRIVATE_DIRECTORIES = {".git", ".agents", ".codex", ".workspace", ".tmp"}
+LOCAL_CONFIG_NAMES = {"agents.md", "agents.override.md", "repo.md", "user.md", ".gitignore", ".gitattributes", ".gitmodules"}
 IDENTITY = re.compile(r"[A-Za-z0-9_-]+")
 UNSAFE_NAME = re.compile(r'[<>:"/\\|?*\x00-\x1f]')
 WINDOWS_RESERVED = re.compile(r"(?:CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³])(?:\.|$)", re.I)
@@ -44,6 +45,8 @@ def path_inside(workspace, value, empty=False):
     parts = tuple(component(part) for part in value.split("/") if value)
     if any(part.casefold() in PRIVATE_DIRECTORIES for part in parts):
         raise ValueError("target is inside a private or runtime directory")
+    if parts and parts[-1].casefold() in LOCAL_CONFIG_NAMES:
+        raise ValueError("target is a repository or Agent configuration file")
     destination = workspace / PurePosixPath(*parts)
     if destination.resolve() != destination:
         raise ValueError("target path includes a link or redirected directory")
