@@ -42,3 +42,6 @@ private_git:
   branch: null
   allowlist: []
   dependencies: []
+
+# install_all is not a scope override: reuse selection and skills_dir from adopted_record.
+# Additional writable layers maintain their own adopted items unless explicitly selected as install destinations.

@@ -54,3 +54,5 @@ python <本技能目录>/scripts/install.py --skills-dir <宿主实际技能目�
 原 Windows 宿主验收证明两个更新技能在隔离 CODEX_HOME 首装后被发现并读取完整正文，使用本机协议回执，不代表真实模型业务执行。当前编排的空目标、权限负例及复跑验收见 PR 随附脱敏记录；真实新设备、所有平台、账号与定时启用不因此算通过。
 
 [技能入口](../SKILL.md) · [English](README.md)
+
+采用回执保留 selection.mode（all 或 selected），后续 knowledge-update 按该范围在原 skills_dir 补新增。其他可写层不自动成为全量目标。旧记录没有范围字段时只沿已有采用，详见[持续采用与迁移](../../knowledge-update/references/adoption.md)。

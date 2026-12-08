@@ -20,3 +20,5 @@ Personal skills may use a confirmed username branch while common skills retain t
 Windows file operations support extended long paths while results display ordinary paths. If Git cannot start in an excessively deep work directory, the helper leaves text merges in conflict without changing the target. Use a shorter external `--work-dir`; the target package can stay in place. Actual UNC share access still depends on the environment and permissions.
 
 [Skill](../SKILL.md) · [Comparison helper](updating.md) · [中文](README_zh.md)
+
+For an explicitly adopted full catalog, install later primary additions at the recorded adoption destination. Selected mode stays selected; missing scope means adopted items only. Other writable layers do not become full-install targets. Published renames are reconciled per authorized layer after full new-package readback, retaining customizations and backups; still-published compatibility entries remain. See [adoption and migration](adoption.md) for the executable helper and scope record.

@@ -23,3 +23,5 @@
 此前能力子步骤检查六项完整包均无需内容更新。后续已对一个明确资料工作区核对正式源、模板采用入口和个人适配，没有新增适用模板正文，未写目标。这组定义核对未验证真实更新后刷新或定时触发。conversation-refresh 的正式版本及可读采用入口另行核对，本定义不代表它已发布或已安装。
 
 依赖入口：[workspace-sync](../../skills/workspace-sync/SKILL.md) / [knowledge-update](../../skills/knowledge-update/SKILL.md)。可选刷新入口：[conversation-refresh](../../skills/conversation-refresh/SKILL.md)，以实际已采用或明确配置的可读版本为准。需要安装时保留使用者确认版本的完整包，定义中的入口不代表宿主已经加载。
+
+后续新增沿采用范围：全量采用在原安装目标跟随固定主要清单，选装保持选择，缺范围只沿已有采用。其他获准层可更新已有包及迁移正式退休旧名，不自动全装。此定义本身不修改真实调度。

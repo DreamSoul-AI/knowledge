@@ -16,3 +16,5 @@ private_git:
   branch: null
   allowlist: []
   dependencies: []
+
+# Adoption scope and installation layers come from adopted_record; write access alone does not select a catalog.
