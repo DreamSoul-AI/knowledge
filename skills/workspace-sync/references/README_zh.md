@@ -14,6 +14,10 @@
 
 从飞书接回路径、将本地归位同步到飞书，或核对两边都已更新的情况，见[工作区路径对照](workspace-paths.md)。写入沿本次选定的方向和权限。文档正文使用同一配对最近的成功基线，交给 `document-sync`。
 
+## 可选云盘资料接收
+
+已要求从云盘拉资料或配置启用 `drive_download` 时，按[云盘资料接收](drive-download.md)从所选根目录主动发现原件，首次完整分页、后续补变化和失败项。目录已盘点但缺正文配对的原件仍入队；按类型与 token 去重快捷方式。已有配对沿最新成功基线交 document-sync 下载；新原件核实本地映射、权限和保真后落盘。检查只出队列，云端删除不删本地，私有 Git 允许清单不扩大。
+
 ## 可选私有 Git
 
 默认拉模板/规则及接 knowledge-update，不写个人 Git。只有显式选择并配置 private_git.enabled、repo、branch、allowlist 和必要依赖时，才按 [私有 Git 同步](private-git.md) 写入。组织分发独立沿 github_distribution.enabled，清单存在不代表启用。检查模式所有目标只读。配置示例见 [配置](config.example.yaml)。
