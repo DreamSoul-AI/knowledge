@@ -37,7 +37,7 @@ Choose `--knowledge-only` to skip Workspace explicitly; `--workspace` is then op
 
 ## Preserve and report
 
-Existing skill packages are left intact, with differences referred to knowledge-update. Template comparison, conflicts, backup and readback reuse the formal updater; USER and unrelated project files remain local. A cache mismatch is rejected. `adoption.json` records adopted items and incomplete layers; successful template baselines survive a later installation failure. Keep private caches, backups and receipts local.
+Existing skill packages are left intact, with differences referred to knowledge-update. Template comparison, conflicts, backup and readback reuse the formal updater; USER and unrelated project files remain local. A cache mismatch is rejected. `adoption.json` records adopted items and incomplete layers; successful template baselines survive a later installation failure. Save the adoption record in the workspace's existing private configuration and keep its path available to later updates. It records the chosen catalog scope and installation root. Keep private caches, backups and receipts local.
 
 Report tools/runtime setup, platform accounts/resource access, shared-resource links and scheduling as separate follow-up work. This entry does not install global tool packages, copy credentials, register Heartbeat, enable private Git synchronization or distribute rules to other repositories. Copying skills is not proof of runtime readiness or host discovery.
 

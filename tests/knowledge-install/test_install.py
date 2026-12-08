@@ -59,6 +59,26 @@ class FirstInstallTests(unittest.TestCase):
             shutil.copytree(self.source / path, dest / Path(path).name)
         return subprocess.CompletedProcess(command, 0, stdout=b'installed', stderr=b'')
 
+    def test_receipt_keeps_explicit_scope_and_installation_root(self):
+        for mode, arguments in (
+            ('all', {'all_skills': True}),
+            ('selected', {'skills': ['knowledge-update']}),
+        ):
+            with self.subTest(mode=mode):
+                work = self.root / f'work-{mode}'
+                dest = self.root / f'skills-{mode}'
+                args = self.args(work_dir=str(work), skills_dir=str(dest), apply=True,
+                                 knowledge_only=True, **arguments)
+                with patch.object(entry, 'fetch', side_effect=self.fetch), patch.object(
+                    entry.subprocess, 'run', side_effect=self.external_install
+                ):
+                    entry.install(args)
+
+                receipt = json.loads((work / 'adoption.json').read_text(encoding='utf-8'))
+                self.assertEqual(receipt['selection']['mode'], mode)
+                self.assertEqual(Path(receipt['skills_dir']), dest)
+                self.assertEqual(set(receipt['selection']['skills']), {p.name for p in dest.iterdir()})
+
     def test_permission_failure_does_not_block_public_first_install(self):
         with patch.object(entry, 'fetch', side_effect=self.fetch), patch.object(entry.subprocess, 'run', side_effect=self.external_install):
             result = entry.install(self.args(apply=True))

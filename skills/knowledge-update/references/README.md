@@ -1,6 +1,6 @@
 # knowledge-update
 
-Check or update adopted Knowledge skills and tools while preserving local customizations. It does not install every available skill or upgrade the whole environment.
+Check or update adopted Knowledge skills and tools while preserving local customizations. An explicit full-catalog adoption follows the pinned official catalog and installs new packages at the recorded destination during updates. A selected adoption follows its selection. If the scope is missing, only confirmed adopted items are maintained.
 
 ```text
 Use $knowledge-update to inspect this project's adopted skills and tools. Show differences without changing installations.
@@ -18,5 +18,7 @@ For a directory already selected and pinned, the optional [helper](../scripts/up
 Personal skills may use a confirmed username branch while common skills retain their own release sources. Pin each adopted item's commit: inherited common files on a personal branch are not a reason to downgrade them. Do not merge personal skills into common branches by default. A personal branch retains the repository's visibility, and a review-only draft is not an installed or released skill.
 
 Windows file operations support extended long paths while results display ordinary paths. If Git cannot start in an excessively deep work directory, the helper leaves text merges in conflict without changing the target. Use a shorter external `--work-dir`; the target package can stay in place. Actual UNC share access still depends on the environment and permissions.
+
+Preview official renames and any missing packages before writing. See the [adoption and rename procedure](adoption.md) for layer routing, backups and the package entry point.
 
 [Skill](../SKILL.md) · [Comparison helper](updating.md) · [中文](README_zh.md)
