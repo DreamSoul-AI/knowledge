@@ -1,0 +1,252 @@
+"""Adjacent synthetic sources and real isolated filesystem writes; no live installations."""
+import importlib.util
+import json
+from pathlib import Path
+import shutil
+import tempfile
+import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
+
+REPO = Path(__file__).resolve().parents[2]
+SPEC = importlib.util.spec_from_file_location('update_adoption', REPO / 'skills/knowledge-update/scripts/update_adoption.py')
+api = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(api)
+REV = 'b' * 40
+
+class AdoptionTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.old, self.new = self.root / 'old', self.root / 'new'
+        for source in [self.old, self.new]:
+            p = source / 'skills/knowledge-update/references/skill-catalog.json'
+            p.parent.mkdir(parents=True)
+            p.write_text(json.dumps({'compatibility_entries': ['compat-entry'], 'renames': {'old-name': 'new-name'}}))
+        self.package(self.old, 'old-name', 'version one')
+        self.package(self.new, 'new-name', 'version two')
+        self.package(self.old, 'stable-name', 'version one')
+        self.package(self.new, 'stable-name', 'version two')
+        self.package(self.new, 'new-addition', 'new capability')
+        self.package(self.new, 'compat-entry', 'retained compatibility')
+        self.user = self.root / 'user/skills'
+        self.project = self.root / 'project/.agents/skills'
+        self.user.mkdir(parents=True); self.project.mkdir(parents=True)
+        self.record = {'repository': 'Synthetic/knowledge', 'selection': {'mode': 'all'},
+                       'layers': [{'path': str(self.user), 'writable': True, 'adopted': ['old-name', 'stable-name']}]}
+        self.state = self.root / 'state'
+        # The unit suite uses a filesystem adapter. The host test uses the real installer.
+        self.installer = SimpleNamespace(
+            _validate_skill=lambda package, _: (Path(package) / 'SKILL.md').read_bytes(),
+            _copy_skill=shutil.copytree,
+        )
+
+    def package(self, source, name, version):
+        p = source / 'skills' / name
+        p.mkdir(parents=True, exist_ok=True)
+        (p / 'SKILL.md').write_text('---\nname: '+name+'\ndescription: Synthetic migration fixture.\n---\n\n# '+name+'\n\n'+version+'\n\nStable local notes below.\n', encoding='utf-8')
+        (p / 'references').mkdir(exist_ok=True)
+        (p / 'references/data.txt').write_text(version, encoding='utf-8')
+        return p
+
+    def seed(self, name, root=None):
+        target = (root or self.user) / name
+        shutil.copytree(self.old / 'skills' / name, target)
+        return target
+
+    def run_update(self, apply=True, record=None):
+        return self.reconcile(self.new, REV, record or self.record, apply, self.old)
+
+    def reconcile(self, source, revision, record, apply, base):
+        load_module = api.load_module
+        with patch.object(api, 'load_module', side_effect=lambda name, path: (
+            self.installer if name == 'existing_skill_installer' else load_module(name, path)
+        )):
+            return api.reconcile(source, revision, record, self.state, self.root / 'work',
+                                 apply, base, self.root / 'installer-placeholder')
+
+    def snapshot(self, path):
+        return {p.relative_to(path).as_posix(): (p.read_bytes(), p.stat().st_mtime_ns)
+                for p in path.rglob('*') if p.is_file()} if path.exists() else {}
+
+    def test_check_mode_never_mutates_targets_or_durable_state(self):
+        self.seed('old-name')
+        before = self.snapshot(self.user)
+        result = self.run_update(False)
+        self.assertEqual(result['status'], 'complete')
+        self.assertTrue(any(i['skill'] == 'new-addition' for i in result['layers'][0]['items']))
+        self.assertEqual(self.snapshot(self.user), before)
+        self.assertFalse(self.state.exists())
+
+    def test_all_adds_complete_packages_migrates_custom_and_rerun_is_noop(self):
+        old = self.seed('old-name'); self.seed('stable-name')
+        with (old / 'SKILL.md').open('a', encoding='utf-8') as f: f.write('\nPersonal note preserved.\n')
+        (old / 'extra.txt').write_text('local extra')
+        result = self.run_update()
+        self.assertEqual(result['status'], 'complete')
+        self.assertFalse(old.exists())
+        self.assertIn('Personal note preserved.', (self.user/'new-name/SKILL.md').read_text())
+        self.assertEqual((self.user/'new-name/extra.txt').read_text(), 'local extra')
+        self.assertTrue((self.user/'new-addition/references/data.txt').is_file())
+        self.assertFalse((self.user/'compat-entry').exists())
+        before = self.snapshot(self.user); state = self.snapshot(self.state)
+        second = self.run_update()
+        self.assertTrue(all(i['status']=='unchanged' for i in second['layers'][0]['items']))
+        self.assertEqual(self.snapshot(self.user), before)
+        self.assertEqual(self.snapshot(self.state), state)
+
+    def test_cross_layer_new_and_old_retire_only_old_in_its_layer(self):
+        self.seed('old-name')
+        shutil.copytree(self.new/'skills/new-name', self.project/'new-name')
+        self.record['layers'].append({'path':str(self.project),'writable':False,'adopted':['new-name']})
+        self.record['selection']={'mode':'selected','skills':['new-name']}
+        self.record['skills_dir'] = str(self.project)
+        before=self.snapshot(self.project)
+        result=self.run_update()
+        self.assertEqual(result['status'],'complete')
+        self.assertFalse((self.user/'old-name').exists())
+        self.assertTrue((self.user/'new-name').exists())
+        self.assertEqual(before,self.snapshot(self.project))
+
+    def test_catalog_expansion_only_at_the_adopted_root(self):
+        self.seed('old-name')
+        shutil.copytree(self.new / 'skills/new-name', self.project / 'new-name')
+        self.record['skills_dir'] = str(self.project)
+        self.record['layers'].append({'path': str(self.project), 'writable': True, 'adopted': ['new-name']})
+
+        result = self.run_update()
+
+        self.assertEqual(result['status'], 'complete')
+        self.assertEqual({p.name for p in self.user.iterdir()}, {'new-name', 'stable-name'})
+        self.assertEqual({p.name for p in self.project.iterdir()}, {'new-name', 'stable-name', 'new-addition'})
+        self.assertFalse((self.user / 'new-addition').exists())
+
+    def test_selected_additions_only_at_the_adopted_root(self):
+        self.seed('old-name')
+        self.record['selection'] = {'mode': 'selected', 'skills': ['new-addition'], 'path': str(self.project)}
+        self.record['layers'][0]['adopted'] = ['old-name']
+        self.record['layers'].append({'path': str(self.project), 'writable': True, 'adopted': []})
+
+        self.assertEqual(self.run_update()['status'], 'complete')
+        self.assertEqual({p.name for p in self.user.iterdir()}, {'new-name'})
+        self.assertEqual({p.name for p in self.project.iterdir()}, {'new-addition'})
+
+    def test_ambiguous_multi_layer_scope_keeps_known_items_without_expansion(self):
+        self.seed('old-name')
+        self.record['layers'][0]['adopted'] = ['old-name']
+        self.record['layers'].append({'path': str(self.project), 'writable': True, 'adopted': []})
+
+        result = self.run_update()
+
+        self.assertEqual(result['status'], 'partial')
+        self.assertEqual(result['scope_status'], 'missing-selection-path')
+        self.assertEqual({p.name for p in self.user.iterdir()}, {'new-name'})
+        self.assertEqual(list(self.project.iterdir()), [])
+
+    def test_undeclared_selection_path_fails_before_write(self):
+        self.record['selection']['path'] = str(self.project)
+        before = self.snapshot(self.user)
+        with self.assertRaisesRegex(ValueError, 'declared installation layer'):
+            self.run_update()
+        self.assertEqual(self.snapshot(self.user), before)
+        self.assertFalse(self.state.exists())
+
+    def test_known_legacy_caller_holds_only_the_affected_package(self):
+        old = self.seed('old-name')
+        self.record['layers'][0]['keep_legacy'] = ['old-name']
+        before = self.snapshot(old)
+
+        result = self.run_update()
+
+        legacy = next(item for item in result['layers'][0]['items'] if item['skill'] == 'new-name')
+        self.assertEqual(legacy['status'], 'legacy-references-pending')
+        self.assertEqual(legacy['reference_review'], ['old-name'])
+        self.assertEqual(self.snapshot(old), before)
+        self.assertFalse((self.user / 'new-name').exists())
+        self.assertTrue((self.user / 'new-addition').exists())
+
+    def test_non_authorized_layer_is_unchanged(self):
+        self.seed('old-name')
+        self.record['layers'][0]['writable']=False
+        before=self.snapshot(self.user)
+        self.assertEqual(self.run_update()['status'],'partial')
+        self.assertEqual(before,self.snapshot(self.user))
+
+    def test_selected_and_unrecorded_do_not_expand(self):
+        self.seed('stable-name')
+        self.record['selection']={'mode':'selected','skills':['stable-name']}
+        self.run_update()
+        self.assertEqual({p.name for p in self.user.iterdir()},{'stable-name'})
+        self.record.pop('selection')
+        self.record['layers'][0]['adopted']=['stable-name']
+        self.assertEqual([i['skill'] for i in self.run_update()['layers'][0]['items']],['stable-name'])
+
+    def test_published_compatibility_is_preserved_and_explicitly_selectable(self):
+        self.package(self.new,'old-name','still published compatibility')
+        self.seed('old-name')
+        self.record['selection']={'mode':'selected','skills':['old-name']}
+        self.assertEqual(self.run_update()['status'],'complete')
+        self.assertTrue((self.user/'old-name').is_dir())
+        self.assertFalse((self.user/'new-name').exists())
+
+    def test_exclusions_and_local_untracked_skills(self):
+        (self.user/'unrelated').mkdir();(self.user/'unrelated/note').write_text('keep')
+        self.record['selection']['exclusions']=['new-addition']
+        self.run_update()
+        self.assertFalse((self.user/'new-addition').exists())
+        self.assertEqual((self.user/'unrelated/note').read_text(),'keep')
+
+    def test_conflict_keeps_legacy_and_other_work_continues(self):
+        self.seed('old-name')
+        (self.user/'old-name/references/data.txt').write_text('human conflict')
+        result=self.run_update()
+        self.assertEqual(result['status'],'partial')
+        self.assertTrue((self.user/'old-name').exists())
+        self.assertFalse((self.user/'new-name').exists())
+        self.assertTrue((self.user/'new-addition').exists())
+
+    def test_backups_outside_discovery_preserve_original_package(self):
+        self.seed('old-name')
+        original=api.updater.inventory(self.user/'old-name')
+        result=self.run_update()
+        item=next(i for i in result['layers'][0]['items'] if i['skill']=='new-name')
+        self.assertEqual(api.updater.inventory(Path(item['backup'])/'retired-old-name'),original)
+        self.assertFalse(Path(item['backup']).is_relative_to(self.user))
+
+    def test_concurrent_change_after_backup_is_not_overwritten(self):
+        self.seed('stable-name')
+        self.record['selection']={'mode':'selected','skills':['stable-name']}
+        original=api.shutil.copytree
+        def copy(src,dst,*args,**kwargs):
+            result=original(src,dst,*args,**kwargs)
+            if 'backups' in Path(dst).parts:
+                (self.user/'stable-name/references/data.txt').write_text('parallel human')
+            return result
+        with patch.object(api.shutil,'copytree',side_effect=copy): result=self.run_update()
+        self.assertEqual(result['status'],'partial')
+        self.assertEqual((self.user/'stable-name/references/data.txt').read_text(),'parallel human')
+
+    def test_installer_adoption_record_is_accepted_conservatively(self):
+        self.seed('stable-name')
+        record={'versions':{'knowledge':{'repository':'Synthetic/knowledge'}},'skills_dir':str(self.user),
+                'knowledge':[{'skill':'stable-name','status':'adopted'},
+                             {'skill':'new-addition','status':'failed'}]}
+        self.assertEqual([i['skill'] for i in self.run_update(False,record)['layers'][0]['items']],['stable-name'])
+
+    def test_tracked_old_state_key_migrates_and_does_not_reappear(self):
+        self.seed('old-name')
+        self.record.pop('selection')
+        self.record['layers'][0]['adopted']=['old-name']
+        first=self.reconcile(self.old,'a'*40,self.record,True,None)
+        self.assertEqual(first['status'],'complete')
+        second=self.run_update()
+        self.assertEqual(second['status'],'complete')
+        state=json.loads((self.state/'adoption-update.json').read_text())
+        self.assertNotIn('old-name',state['layers'][str(self.user.resolve())])
+        again=self.run_update()
+        self.assertEqual(again['status'],'complete')
+        self.assertEqual([i['skill'] for i in again['layers'][0]['items']],['new-name'])
+
+
+if __name__=='__main__': unittest.main()
