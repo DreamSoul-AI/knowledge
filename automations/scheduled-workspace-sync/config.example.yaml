@@ -10,7 +10,7 @@ deployment:
   thread: null
 scope:
   workspace: null
-  adopted_record: null
+  adopted_record: null # Includes confirmed full/selected scope and the authorized installation roots.
   capabilities: [] # Source/ref, actual install path and retained customizations come from adoption records.
   include_workspace_templates: true
   exclusions: []
@@ -18,7 +18,6 @@ execution:
   mode: check # update requires confirmed scope and authorization.
   source_policy: adopted_sources
   fixed_revision_per_run: true
-  install_all: false
 github_distribution:
   enabled: false # Separate from scheduler enablement and check/update mode.
   organizations: [] # Use existing adoption records when the selected scope is already known.

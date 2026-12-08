@@ -176,8 +176,16 @@ def install(args):
     spec = importlib.util.spec_from_file_location('official_updater', updater_path)
     updater = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(updater)
-    catalog = {p.name: p for p in (knowledge / 'skills').iterdir()
-               if p.is_dir() and (p / 'SKILL.md').is_file() and p.name not in ('code-architecture-analysis', 'ai-work-message')}
+    catalog_helper = knowledge / 'skills/knowledge-update/scripts/catalog.py'
+    if catalog_helper.is_file():
+        catalog_module = importlib.util.spec_from_file_location('official_catalog', catalog_helper)
+        catalog_api = importlib.util.module_from_spec(catalog_module)
+        catalog_module.loader.exec_module(catalog_api)
+        catalog = catalog_api.primary_catalog(knowledge)
+    else:
+        # Older pinned releases predate the shared catalog; preserve their selection behavior.
+        catalog = {p.name: p for p in (knowledge / 'skills').iterdir()
+                   if p.is_dir() and (p / 'SKILL.md').is_file() and p.name not in ('code-architecture-analysis', 'ai-work-message')}
     names = sorted(catalog) if args.all_skills else args.skills or ['workspace-sync', 'knowledge-update']
     if not names or len(set(names)) != len(names) or any(x not in catalog for x in names):
         raise ValueError('Select distinct skills from the pinned primary catalog')
@@ -258,7 +266,8 @@ def install(args):
         adopted = [{'skill': x['skill'], 'status': 'adopted' if x['status'] in ('installed', 'unchanged') else x['status']}
                    for x in result['knowledge']]
         workspace_status = result['workspace']['status']
-        save(work / 'adoption.json', {'versions': pins, 'skills_dir': str(skills), 'workspace': str(workspace) if workspace else None,
+        selection = {'mode': 'all' if args.all_skills else 'selected', 'skills': names, 'exclusions': []}
+        save(work / 'adoption.json', {'versions': pins, 'selection': selection, 'skills_dir': str(skills), 'workspace': str(workspace) if workspace else None,
                                      'target_type': args.target_type, 'knowledge': adopted,
                                      'workspace_status': 'adopted' if workspace_status in ('updated', 'unchanged') else workspace_status})
     return result

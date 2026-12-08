@@ -1,0 +1,361 @@
+"""Reconcile a pinned source with explicitly adopted skills and authorized layers.
+
+Source acquisition uses knowledge-install; package merges use update_package.
+Does not edit callers, schedulers, accounts or source repositories.
+"""
+import argparse
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import uuid
+
+HERE = Path(__file__).resolve().parent
+sys.dont_write_bytecode = True
+
+
+def load_module(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    sys.path.insert(0, str(path.parent))
+    try:
+        spec.loader.exec_module(module)
+    finally:
+        sys.path.pop(0)
+    return module
+
+
+updater = load_module('adoption_package_updater', HERE / 'update_package.py')
+catalogue = load_module('adoption_catalog', HERE / 'catalog.py')
+
+
+def save_if_changed(path, value):
+    raw = (json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
+    if not path.exists() or path.read_bytes() != raw:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        pending = path.with_name(path.name + '.pending-' + uuid.uuid4().hex)
+        try:
+            pending.write_bytes(raw)
+            os.replace(pending, path)
+        finally:
+            if pending.exists():
+                pending.unlink()
+
+
+def identity(package):
+    text = (package / 'SKILL.md').read_text(encoding='utf-8-sig')
+    match = re.search(r'^name:\s*[\"\']?([a-z0-9-]+)[\"\']?\s*$', text, re.M)
+    if not match:
+        raise ValueError('Missing skill name: ' + str(package))
+    return match.group(1)
+
+
+def authorized_paths(record):
+    # First-install adoption.json remains a valid input. No all-mode inference.
+    layers = record.get('layers')
+    if layers is None:
+        layers = [{'path': record['skills_dir'], 'writable': False, 'adopted': [
+            item['skill'] for item in record.get('knowledge', [])
+            if item.get('status') in (None, 'adopted')
+        ]}]
+    return layers
+
+
+def selection_target(record, selection, roots):
+    if selection.get('mode', 'adopted') == 'adopted':
+        return None
+    configured = selection.get('path') or record.get('skills_dir')
+    if configured:
+        target = Path(configured).resolve()
+        if target not in roots:
+            raise ValueError('Selection path must identify a declared installation layer')
+        return target
+    return roots[0] if len(roots) == 1 else None
+
+
+def verify_source(source, revision):
+    """Accept a fixed Git tree or knowledge-install's verified download receipt."""
+    source = Path(source).resolve()
+    receipt = source.with_suffix('.json')
+    if receipt.is_file():
+        value = json.loads(receipt.read_text(encoding='utf-8'))
+        if value.get('commit') != revision or value.get('files') != updater.inventory(source):
+            raise ValueError('Source differs from knowledge-install download receipt')
+        return
+    head = subprocess.run(['git', '-C', str(source), 'rev-parse', 'HEAD'], capture_output=True, text=True)
+    if head.returncode or head.stdout.strip() != revision:
+        raise ValueError('Source must be the fixed Git checkout or verified knowledge-install cache')
+    files = subprocess.check_output(['git', '-C', str(source), 'ls-tree', '-r', '--name-only', '-z', revision, '--', 'skills']).decode().split('\0')
+    expected = set(filter(None, files))
+    actual = {'skills/' + name for name in updater.inventory(source / 'skills')}
+    if expected != actual:
+        raise ValueError('Source skills differ from fixed tree inventory')
+    for name in expected:
+        raw = subprocess.check_output(['git', '-C', str(source), 'show', revision + ':' + name])
+        # Checkouts may convert line endings; compare using the package updater's text rules.
+        data = (source / name).read_bytes()
+        if data != raw and data.replace(b'\r\n', b'\n') != raw.replace(b'\r\n', b'\n'):
+            raise ValueError('Source differs from fixed Git tree: ' + name)
+
+
+def reconcile(source, revision, record, state_dir, work_dir, apply=False, base_source=None, installer=None):
+    if not re.fullmatch(r'[0-9a-f]{40}', revision):
+        raise ValueError('Use a fixed full source commit')
+    source = Path(source).resolve()
+    base_source = Path(base_source).resolve() if base_source else None
+    state_dir, work_dir = Path(state_dir).resolve(), Path(work_dir).resolve()
+    rules = catalogue.manifest(source)
+    install_module = None
+    if installer:
+        install_module = load_module('existing_skill_installer', Path(installer).resolve())
+    primary = catalogue.primary_catalog(source, rules)
+    layers = authorized_paths(record)
+    roots = [Path(layer['path']).resolve() for layer in layers]
+    if len(set(roots)) != len(roots):
+        raise ValueError('Duplicate layer path')
+    for root in roots:
+        for other in [source, state_dir, work_dir] + ([base_source] if base_source else []):
+            if updater.within(root, other) or updater.within(other, root):
+                raise ValueError('Source, state, work and installation roots must be separate')
+        if any(updater.within(root, other) for other in roots if other != root):
+            raise ValueError('Nested skill layers are ambiguous')
+        if root.exists():
+            updater.inventory(root)  # Refuse linked/reparse descendants before any write.
+    if updater.within(work_dir, state_dir) or updater.within(state_dir, work_dir):
+        raise ValueError('Work and durable state directories must be separate')
+    selection = record.get('selection') or {'mode': 'adopted'}
+    mode = selection.get('mode', 'adopted')
+    if mode not in ('all', 'selected', 'adopted'):
+        raise ValueError('Unknown adoption selection mode')
+    target_root = selection_target(record, selection, roots)
+    exclusions = {catalogue.canonical(name, source, rules) for name in selection.get('exclusions', [])}
+    selected = {catalogue.canonical(name, source, rules) for name in selection.get('skills', [])}
+    receipt_path = state_dir / 'adoption-update.json'
+    state = json.loads(receipt_path.read_text(encoding='utf-8')) if receipt_path.exists() else {'layers': {}}
+    repository = record.get('repository') or record.get('versions', {}).get('knowledge', {}).get('repository')
+    if not repository:
+        raise ValueError('Adoption source repository is required')
+    if state.get('repository', repository) != repository:
+        raise ValueError('State belongs to another source repository')
+    result = {'mode': 'update' if apply else 'check', 'revision': revision, 'selection': mode,
+              'layers': [], 'source_repository': repository}
+    if mode != 'adopted' and target_root is None:
+        result['scope_status'] = 'missing-selection-path'
+    if target_root is not None:
+        result['selection_path'] = str(target_root)
+    next_state = json.loads(json.dumps(state))
+    next_state.update(repository=repository, selection=selection)
+    for layer in layers:
+        if set(layer.get('keep_legacy', [])) - rules['renames'].keys():
+            raise ValueError('keep_legacy must name an official legacy identity')
+        for name in layer.get('adopted', []):
+            catalogue.canonical(name, source, rules)
+    work_dir.mkdir(parents=True, exist_ok=True)
+    for layer, root in zip(layers, roots):
+        key = str(root)
+        keep_legacy = set(layer.get('keep_legacy', []))
+        layer_state = state['layers'].get(key, {})
+        next_layer = dict(layer_state)
+        known = {catalogue.canonical(name, source, rules)
+                 for name in set(layer.get('adopted', [])) | layer_state.keys()}
+        wanted = known
+        if root == target_root:
+            if mode == 'all':
+                compatibility = rules['compatibility_entries'] + list(rules['renames'])
+                wanted = set(primary) | {name for name in known if name in compatibility}
+            elif mode == 'selected':
+                wanted = selected
+        wanted = wanted - exclusions
+        report = {'path': key, 'authorized_write': layer.get('writable') is True, 'items': []}
+        result['layers'].append(report)
+        for name in sorted(wanted):
+            item = {'skill': name}
+            report['items'].append(item)
+            incoming = source / 'skills' / name
+            if not (incoming / 'SKILL.md').is_file():
+                item.update(status='missing-source'); continue
+            updater.inventory(incoming)
+            if identity(incoming) != name:
+                item.update(status='conflict', reason='Source directory/name mismatch'); continue
+            # Only retired mappings are removed; published compatibility entries stay.
+            old_names = [old for old, new in rules['renames'].items() if new == name
+                         and not (source / 'skills' / old / 'SKILL.md').is_file() and (root / old).exists()]
+            target = root / name
+            old_packages = [(root / old, updater.inventory(root / old)) for old in old_names]
+            current_hash = updater.inventory(target) if target.exists() else None
+            if target.exists() and identity(target) != name:
+                item.update(status='conflict', reason='Installed directory/name mismatch'); continue
+            item['retire'] = old_names
+            item['reference_review'] = old_names[:]  # Caller references are not silently rewritten.
+            held_names = sorted(keep_legacy.intersection(old_names))
+            if held_names:
+                item.update(status='legacy-references-pending', retire=[], retained_legacy=held_names)
+                continue
+            # Current tracked baselines outrank an older source snapshot on rerun.
+            saved_base = Path(str(layer_state.get(name, {}).get('baseline', 'missing')))
+            if saved_base.is_absolute() or '..' in saved_base.parts:
+                raise ValueError('Invalid saved baseline path')
+            base = state_dir / 'baselines' / saved_base
+            base = base if (base / 'SKILL.md').is_file() else None
+            if base is None and base_source and (base_source / 'skills' / name / 'SKILL.md').is_file():
+                base = base_source / 'skills' / name
+            prepared = None
+            with tempfile.TemporaryDirectory(prefix='adoption-', dir=work_dir) as temp:
+                staging = Path(temp)
+                if target.exists():
+                    prepared = staging / name
+                    shutil.copytree(target, prepared)
+                    update = updater.update_package(prepared, incoming, base, True, staging / 'merge')
+                    if update['status'] not in ('updated', 'unchanged'):
+                        item.update(status=update['status'], detail=update); continue
+                for old, original in old_packages:
+                    old_base = None
+                    old_saved = layer_state.get(old.name, {}).get('baseline')
+                    if old_saved:
+                        path = Path(old_saved)
+                        if path.is_absolute() or '..' in path.parts:
+                            raise ValueError('Invalid saved legacy baseline path')
+                        candidate_base = state_dir / 'baselines' / path
+                        if (candidate_base / 'SKILL.md').is_file(): old_base = candidate_base
+                    if old_base is None and base_source and (base_source / 'skills' / old.name / 'SKILL.md').is_file():
+                        old_base = base_source / 'skills' / old.name
+                    if identity(old) != old.name:
+                        item.update(status='conflict', reason='Legacy directory/name mismatch'); break
+                    migrated = staging / ('migrated-' + old.name)
+                    shutil.copytree(old, migrated)
+                    merge = updater.update_package(migrated, incoming, old_base, True, staging / 'merge')
+                    if merge['status'] not in ('updated', 'unchanged') or identity(migrated) != name:
+                        item.update(status='conflict', reason='Legacy customization needs resolution', detail=merge); break
+                    if prepared is None:
+                        prepared = staging / name; shutil.copytree(migrated, prepared)
+                    else:
+                        # Combine both layers of customization against the new source, never pick one whole side.
+                        merge = updater.update_package(prepared, migrated, incoming, True, staging / 'merge')
+                        if merge['status'] not in ('updated', 'unchanged'):
+                            item.update(status='conflict', reason='Old/new customizations overlap', detail=merge); break
+                if item.get('status') == 'conflict':
+                    continue
+                if prepared is None:
+                    prepared = staging / name; shutil.copytree(incoming, prepared)
+                full = updater.inventory(prepared)
+                if not set(updater.inventory(incoming)).issubset(full) or identity(prepared) != name:
+                    item.update(status='conflict', reason='Prepared package incomplete'); continue
+                changes = current_hash != full or bool(old_names)
+                item['status'] = 'changes' if changes else 'unchanged'
+                if not apply:
+                    continue
+                if layer.get('writable') is not True:
+                    if changes: item['status'] = 'needs-permission'
+                    continue
+                if changes and not target.exists() and install_module is None:
+                    item.update(status='missing-installer'); continue
+                # Re-read originals after staging. Ordinary failure leaves all legacy entries intact.
+                if (updater.inventory(target) if target.exists() else None) != current_hash or any(updater.inventory(p) != h for p, h in old_packages):
+                    item.update(status='conflict', reason='Concurrent installation change'); continue
+                if changes:
+                    backup = state_dir / 'backups' / uuid.uuid4().hex
+                    backup.mkdir(parents=True)
+                    for old, _ in old_packages:
+                        shutil.copytree(old, backup / old.name)
+                    if target.exists(): shutil.copytree(target, backup / name)
+                    item['backup'] = str(backup)
+                    if target.exists():
+                        # Desired stage already includes preserved local content. Compare to a frozen current baseline.
+                        frozen = staging / 'target-base'; shutil.copytree(target, frozen)
+                        if updater.inventory(frozen) != current_hash or updater.inventory(target) != current_hash:
+                            item.update(status='conflict', reason='Concurrent change before package write'); continue
+                        write = updater.update_package(target, prepared, frozen, True, staging / 'write')
+                        if write['status'] not in ('updated', 'unchanged'):
+                            item.update(status=write['status'], detail=write); continue
+                    else:
+                        root.mkdir(parents=True, exist_ok=True)
+                        temporary = root / ('.install-' + uuid.uuid4().hex)
+                        try:
+                            if install_module is None:
+                                raise ValueError('Missing skill-installer for a new package; existing updates remain separate')
+                            install_module._validate_skill(str(prepared), str(staging))
+                            install_module._copy_skill(str(prepared), str(temporary))
+                            if updater.inventory(temporary) != full: raise ValueError('Staged installation readback mismatch')
+                            temporary.rename(target)
+                        finally:
+                            if temporary.exists(): shutil.rmtree(temporary)
+                    if updater.inventory(target) != full:
+                        raise ValueError('New package readback mismatch; legacy entries retained')
+                    # Move to a non-discovery backup only after the entire new package is readable.
+                    for old, h in old_packages:
+                        if updater.inventory(old) != h:
+                            item.update(status='conflict', reason='Legacy changed before retirement'); break
+                    if item.get('status') == 'conflict': continue
+                    for old, _ in old_packages:
+                        shutil.move(str(old), str(backup / ('retired-' + old.name)))
+                    item['status'] = 'updated' if current_hash is not None else 'installed'
+                # Persist each completed item so partial failures resume from real baselines.
+                relative = Path(hashlib_key(key)) / name / revision
+                baseline_dir = state_dir / 'baselines' / relative
+                if not baseline_dir.exists():
+                    baseline_dir.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copytree(incoming, baseline_dir)
+                elif updater.inventory(baseline_dir) != updater.inventory(incoming):
+                    raise ValueError('Saved baseline changed')
+                next_layer[name] = {'revision': revision, 'baseline': relative.as_posix(),
+                                    'retained_local': updater.inventory(target) != updater.inventory(incoming)}
+                for old_name in list(next_layer):
+                    if old_name != name and catalogue.canonical(old_name, source, rules) == name:
+                        next_layer.pop(old_name)
+                next_state['layers'][key] = next_layer
+                save_if_changed(receipt_path, next_state)
+    incomplete = {'conflict', 'failed', 'needs-permission', 'missing-source', 'missing-installer', 'legacy-references-pending'}
+    has_incomplete_items = any(item['status'] in incomplete for layer in result['layers'] for item in layer['items'])
+    result['status'] = 'partial' if 'scope_status' in result or has_incomplete_items else 'complete'
+    return result
+
+
+def hashlib_key(value):
+    return hashlib.sha256(value.encode('utf-8')).hexdigest()[:16]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--source', required=True, help='Prepared immutable source tree from knowledge-install fetch')
+    parser.add_argument('--revision', required=True)
+    parser.add_argument('--record', required=True)
+    parser.add_argument('--base-source')
+    parser.add_argument('--base-revision', help='Required with a prepared previous source tree')
+    parser.add_argument('--state-dir', required=True)
+    parser.add_argument('--work-dir', required=True)
+    parser.add_argument('--apply', action='store_true')
+    parser.add_argument('--installer', help='Existing skill-installer script for missing packages')
+    parser.add_argument('--allow-layer', nargs='*', default=[], help='Authorized installation roots from this run; does not grant OS permission')
+    args = parser.parse_args()
+    try:
+        verify_source(args.source, args.revision)
+        if args.base_source:
+            if not args.base_revision:
+                raise ValueError('Provide the fixed --base-revision with --base-source')
+            verify_source(args.base_source, args.base_revision)
+        record = json.loads(Path(args.record).read_text(encoding='utf-8'))
+        if args.allow_layer:
+            layers = authorized_paths(record)
+            allowed = {str(Path(p).resolve()) for p in args.allow_layer}
+            known = {str(Path(layer['path']).resolve()) for layer in layers}
+            if not allowed <= known:
+                raise ValueError('--allow-layer must identify an already declared installation layer')
+            record['layers'] = [dict(layer, writable=True) if str(Path(layer['path']).resolve()) in allowed else layer for layer in layers]
+        result = reconcile(args.source, args.revision, record,
+                           args.state_dir, args.work_dir, args.apply, args.base_source, args.installer)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 2 if result['status'] == 'partial' else 0
+    except (OSError, ValueError, KeyError) as error:
+        print(json.dumps({'status': 'failed', 'error': str(error)}, ensure_ascii=False))
+        return 2
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
