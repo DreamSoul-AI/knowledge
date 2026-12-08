@@ -109,6 +109,7 @@ class FeishuQueueTests(unittest.TestCase):
             child("file", "attachment", "memo.md", "root"),
             child("docx", "untrusted", "../bad", "root"),
             child("folder", "hidden", ".git", "root"),
+            child("docx", "rule", "AGENTS", "root"),
             child("docx", "elsewhere", "outside", "wrong-parent"),
             child("file", "local", "draft.md", "root"),
             child("mindnote", "unknown", "topic", "root"),
@@ -121,6 +122,7 @@ class FeishuQueueTests(unittest.TestCase):
         self.assertEqual(outcome["ready_total"], 0)
         self.assertEqual(outcome["issues"]["docx:memo"]["keys"], ["docx:memo", "file:attachment"])
         self.assertIn("private", outcome["issues"]["folder:hidden"]["reason"])
+        self.assertIn("configuration", outcome["issues"]["docx:rule"]["reason"])
         self.assertIn("different parent", outcome["issues"]["docx:elsewhere"]["reason"])
         self.assertIn("without a verified file pairing", outcome["issues"]["file:local"]["reason"])
         self.assertIn("faithful", outcome["issues"]["mindnote:unknown"]["reason"])
