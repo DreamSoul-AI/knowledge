@@ -1,0 +1,3 @@
+interface:
+  display_name: "头脑风暴 brainstorm"
+  short_description: "从已有结果和约束出发，比较研究与设计方向，给出能够区分它们的最小验证"
