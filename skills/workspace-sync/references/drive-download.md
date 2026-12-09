@@ -22,6 +22,25 @@ python feishu_pull_queue.py --state <私有状态.json> --workspace <实际工�
 
 同一根由同一个执行方串行运行从重新核对队列到传输及回读的流程。状态更新自身有写锁，读到锁后先确认有无在跑的写者；重试前回查最后一笔动作。丢失旧分页位置时，保留已有配对和失败记录，重新核对该根。可处理当轮已完整列完父目录的独立原件；若不能证明新目标无冲突，先保留该项。
 
+### 已登记的云名称映射
+
+云目录名不能直接作为本地路径段时，仅对已核实的原件类型、token 和完整云名称登记单个本地名称；不全局替换斜杠或其他字符。运行配置可用 `drive_download.name_map` 指向本机 JSON，并在同组全局参数中传 `--name-map <名称映射.json>`。例如：
+
+```json
+{
+  "folder:example-folder": {
+    "cloud_name": "model/benchmark",
+    "local_name": "model／benchmark"
+  }
+}
+```
+
+`local_name` 必须是一个安全路径段，原有私有目录、配置文件、路径穿越和重名保护仍生效；可选 `parent` 进一步限定已核实父目录。原件身份或云名称不匹配时留待核，不套同名映射。登记保存在 checkpoint 的 `windows_names`，兼容已有同形记录，跨页和后续扫描继续使用；与旧登记冲突时停止，不静默改写既有配对或目标。
+
+检查仅在内存中采用登记，更新沿原 `--persist` 保存；没有额外参数时仍会核对已保存登记。新登记不会伪造漏扫子树已完成：在下一轮根扫描或已获准的父目录重读中实际发现该原件。同一父级、原件键的旧 `unsafe local name` 记录可在匹配后清除，其他冲突保持。云端名称、token 及原响应不重写，正文仍沿 `--pairs` 的实际路径与最新成功基线。
+
+Name bindings are opt-in: pass `--name-map` with exact `type:token`, `cloud_name` and a single safe `local_name` (optionally `parent`). Existing `windows_names` registrations and `--pairs` remain in use. Mismatched identities/names, unsafe targets and collisions stay blocked; this is not global sanitization or a rename of the cloud object.
+
 ## 三、确认落点并传输正文
 
 已有配对优先使用实际路径、已登记例外和同一配对最新成功回执，包含后续上传成功建立的新基线；不拿旧下载记录覆盖它。仅云端修订号和树位置不能替代双侧正文基线。
@@ -39,3 +58,24 @@ Docx 正文交 document-sync，传 `download`、原件身份、实际路径和�
 范围内已跟踪原件本轮缺失时，先核覆盖、权限和移动，保留本地资料及配对，不传播删除或自动重建。记录发现覆盖、排除、已下载／复用、待核、失败和下次入口；覆盖完整与正文全部落盘分别报告。私有 Git 仍只纳原允许清单，不因下载成功自动加入。
 
 [工作区路径对照](workspace-paths.md)处理位置变化；[文档同步](../../document-sync/SKILL.md)处理逐对正文；[配置示例](config.example.yaml)只提供停用字段，不代表已启用生产任务。
+
+
+## 五、持续核对已有正文配对
+
+目录发现与新增下载之外，每轮还要核对范围内已有 Docx 全文配对，不能只筛本轮新建或未配对原件。由当前执行方按现有权限取得本轮完整 XML 观察，与同配对最近一次成功回执比较；量大时在私有观察记录中保留轮转位置及未覆盖范围。新原件仍走原队列，同一实际工作区只保留一个正文写入方。
+
+用随包 [reconcile_existing_docx.py](../scripts/reconcile_existing_docx.py) 只读比较：
+
+```text
+python reconcile_existing_docx.py <本轮请求.json>
+```
+
+请求字段为 `workspace`、`receipt_root`、队列 `state`、全文 `pairs`、本轮 `observations`，以及上次的 `previous`。`pairs` 按 `docx:<原件token>` 保存 `url` 和工作区相对 `local_path`；只接原件全文链接，不接区块锚点。`observations` 按同一键给经权限核对、完整读取的本轮 XML JSON 回执路径，不拿旧快照冒充本轮读取。快照含 `ok: true`、`identity: user`、`data.document` 中的 `document_id`、整数 `revision_id` 和 XML `content`。
+
+成功回执需含同一 `key`、`local_path`、`local_sha256`、`source_revision`、成功 `status` 及 `origin_layout`（兼容 `source_notes`）中相邻 `remote-xml.json` 的文件哈希。队列保存该回执的 `evidence`、`verified_path` 和对应指纹。旧成功记录可沿 `last_result` 校验；后续失败保留 `last_success`。若后续上传已产生更新的成功基线，先沿原配对接入该基线再比较；证据格式不符就保留待核，不降回更旧基线。
+
+脚本只读本地正文、队列和回执，输出结果，不调用飞书、不写正文或推进成功基线。输出 `next_previous` 由执行方另存为观察状态，并作为下一轮 `previous`；它不替代成功同步回执。`new_count` 只计新增或改变的观察，`rows` 仍保留所有本轮状态；相同输入重复运行不重复报新。云端修订增加但结构化正文及引用相同，不单独报内容变化。
+
+`unchanged` 复用且不重写；`local_changed` 保留在改稿；`remote_changed` 沿原方向与授权交 document-sync；`both_changed` 交该技能判断兼容增量与真实冲突，不直接覆盖。资源待验、回执不全、权限不足或缺本轮观察分别保留原因，继续独立项。已由使用者接受的缺件可由部署传 `closed_exceptions`，只关闭对应资源例外，不跳过所属文档。写入前仍重读源和目标；观察后继续发生的人工修改不能由旧结果覆盖。
+
+摘要分开列新增下载、存量变化和仍待核事项。报告本轮实际覆盖及未读范围，不把重复观察去重当作已完成同步。
