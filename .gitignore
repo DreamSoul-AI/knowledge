@@ -181,3 +181,5 @@ skills/automation-install/scripts/*
 !/skills/workspace-sync/scripts/
 /skills/workspace-sync/scripts/*
 !/skills/workspace-sync/scripts/feishu_pull_queue.py
+
+!/skills/workspace-sync/scripts/reconcile_existing_docx.py
