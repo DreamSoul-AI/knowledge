@@ -57,6 +57,7 @@ conversation-archive 依赖同级完整 conversation-review。同装两个技能
 | [代码分析 code-analysis](skills/code-analysis/SKILL.md) | 同版源码分别交付架构与代码结构分析 | [用法与旧调用接续](skills/code-analysis/references/README_zh.md) |
 | [FileScan 源码扫描 filescan](skills/filescan/SKILL.md) | 用节点表、关系表和源码位置支撑代码分析与存量改造 | [技能用法](skills/filescan/SKILL.md) / [独立 CLI](https://github.com/DreamSoul-AI/filescan) |
 | [代码设计 code-design](skills/code-design/SKILL.md) | 设计目标职责与文件布局，说明取舍和验收 | [用法](skills/code-design/SKILL.md) |
+| [代码复刻 Figma code-to-figma-workflow](skills/code-to-figma-workflow/SKILL.md) | 从代码复刻可编辑的 Figma，交付功能目录、设计规范和验收记录 | [English](skills/code-to-figma-workflow/references/README.md) / [中文](skills/code-to-figma-workflow/references/README_zh.md) |
 | [Python 环境管理与排障 python-environment](skills/python-environment/SKILL.md) | 检查、准备与诊断项目环境，优先复用已有环境 | [English](skills/python-environment/references/README.md) / [中文](skills/python-environment/references/README_zh.md) |
 | [公开网站部署 public-website-deployment](skills/public-website-deployment/SKILL.md) | 发布和更新静态网站，管理域名及迁移 | [English](skills/public-website-deployment/references/README.md) / [中文](skills/public-website-deployment/references/README_zh.md) |
 | [Agent 实验执行 agent-experiment](skills/agent-experiment/SKILL.md) | 实跑有界 Agent 实验，核对实际行为和结论 | [English](skills/agent-experiment/references/README.md) / [中文](skills/agent-experiment/references/README_zh.md) |
