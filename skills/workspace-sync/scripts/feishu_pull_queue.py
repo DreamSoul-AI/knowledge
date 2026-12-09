@@ -61,6 +61,34 @@ def stable_key(kind, token):
     return f"{kind}:{token}"
 
 
+def register_names(state, mappings):
+    """Accept explicit, exact original-name bindings; never sanitize names globally."""
+    current = state.get("windows_names", {})
+    if not isinstance(current, dict) or not isinstance(mappings, dict):
+        raise ValueError("name mappings must be an object keyed by Drive type:token")
+    merged = dict(current)
+    for key, binding in mappings.items():
+        if key in merged and merged[key] != binding:
+            raise ValueError("name mapping differs from the registered original")
+        merged[key] = binding
+    for key, binding in merged.items():
+        if not isinstance(key, str) or ":" not in key:
+            raise ValueError("name mapping needs a Drive type:token")
+        stable_key(*key.split(":", 1))
+        if not isinstance(binding, dict) or set(binding) - {"parent", "cloud_name", "local_name"}:
+            raise ValueError("invalid original-name binding")
+        cloud_name = binding.get("cloud_name")
+        if not isinstance(cloud_name, str) or not cloud_name or cloud_name in (".", ".."):
+            raise ValueError("name mapping needs one exact cloud name")
+        local_name = component(binding.get("local_name"))
+        if local_name.casefold() in PRIVATE_DIRECTORIES | LOCAL_CONFIG_NAMES:
+            raise ValueError("name mapping targets a private or configuration name")
+        if binding.get("parent") is not None:
+            stable_key("folder", binding["parent"])
+    if merged:
+        state["windows_names"] = merged
+
+
 def empty_state(scope):
     return {"schema": 1, "scope": scope, "scan": 0, "folders": {}, "objects": {}, "issues": {}}
 
@@ -157,15 +185,33 @@ def add_page(state, token, page):
             key = stable_key(kind, child)
             if raw.get("parent_token") not in (None, "", token):
                 raise ValueError("Drive response belongs to a different parent")
-            name = component(raw["name"])
+            binding = state.get("windows_names", {}).get(key)
+            if binding is not None:
+                if (raw["name"] != binding["cloud_name"]
+                        or binding.get("parent") not in (None, token)):
+                    raise ValueError("cloud identity or name differs from the registered mapping")
+                name = component(binding["local_name"])
+            else:
+                name = component(raw["name"])
         except (TypeError, KeyError, ValueError) as error:
             state["issues"][key] = {"parent": token, "reason": str(error)}
             continue
         path = (PurePosixPath(folder["path"]) / name).as_posix()
+        previous_issue = state["issues"].get(key, {})
+        if (binding is not None and previous_issue.get("parent") == token
+                and previous_issue.get("reason") == "unsafe local name"):
+            state["issues"].pop(key)
         if excluded(state, key, path):
             state["issues"][key] = {"parent": token, "reason": "excluded by configured scope", "excluded": True}
             continue
         if kind == "folder":
+            collisions = [other for other, entry in state["folders"].items()
+                          if other != child and entry["path"].casefold() == path.casefold()]
+            if collisions:
+                for original in [child, *collisions]:
+                    state["issues"][stable_key("folder", original)] = {
+                        "parent": token, "reason": "multiple folders map to the same local path"}
+                continue
             if name.casefold() in PRIVATE_DIRECTORIES:
                 state["issues"][key] = {"parent": token, "reason": "private or runtime directory name"}
             elif child not in state["folders"]:
@@ -178,7 +224,8 @@ def add_page(state, token, page):
             state["issues"][key] = {"parent": token, "reason": "original appeared at multiple paths"}
         entry = {"type": kind, "token": child, "parent": token, "cloud_path": path,
                  "url": raw.get("url"), "modified_time_hint": raw.get("modified_time"),
-                 "seen_scan": state["scan"], "last_result": previous.get("last_result")}
+                 "seen_scan": state["scan"], "last_result": previous.get("last_result"),
+                 "last_success": previous.get("last_success")}
         if kind == "shortcut":
             target = raw.get("shortcut_info") or {}
             entry["target"] = {"type": target.get("target_type"), "token": target.get("target_token")}
@@ -204,7 +251,8 @@ def discover(state, get_page, max_pages, next_pass=False, save_page=lambda: None
     failed_here = set()
     for _ in range(max_pages):
         token = next((key for key, value in state["folders"].items()
-                      if value["status"] != "listed" and key not in failed_here), None)
+                      if value["status"] != "listed" and key not in failed_here
+                      and stable_key("folder", key) not in state["issues"]), None)
         if token is None:
             break
         folder = state["folders"][token]
@@ -247,6 +295,14 @@ def queue(state, workspace, pair_paths, limit):
             continue
         if kind not in ROUTES:
             issues[key] = {"reason": "no confirmed faithful download route", "type": kind}
+            continue
+        ambiguous_parent = any(
+            stable_key("folder", token) in state["issues"]
+            and entry["cloud_path"].startswith(folder["path"] + "/")
+            for token, folder in state["folders"].items()
+        )
+        if ambiguous_parent:
+            issues[key] = {"reason": "parent folder has an unresolved path conflict"}
             continue
         route, suffix = ROUTES[kind]
         proposed = entry["cloud_path"]
@@ -316,9 +372,14 @@ def record(state, workspace, pair_paths, result):
         if digest.hexdigest() != file_digest:
             raise ValueError("local file differs from the transfer readback")
         verified_path = local_path
-    entry["last_result"] = {"scan": scan, "status": status, "verified_path": verified_path,
-                            "evidence": evidence, "source_revision": result.get("source_revision"),
-                            "local_sha256": file_digest}
+    outcome = {"scan": scan, "status": status, "verified_path": verified_path,
+               "evidence": evidence, "source_revision": result.get("source_revision"),
+               "local_sha256": file_digest}
+    if status in FINISHED:
+        entry["last_success"] = outcome
+    elif not entry.get("last_success") and last.get("status") in FINISHED:
+        entry["last_success"] = last
+    entry["last_result"] = outcome
 
 
 def main():
@@ -328,6 +389,7 @@ def main():
     parser.add_argument("--root-token", required=True)
     parser.add_argument("--local-prefix", default="")
     parser.add_argument("--pairs", type=Path, help="Verified originals as {type:token: workspace/relative/path}")
+    parser.add_argument("--name-map", type=Path, help="Explicit {type:token: {cloud_name, local_name, optional parent}} bindings")
     parser.add_argument("--exclude", action="append", default=[], help="Relative path or Drive type:token; repeat as needed")
     actions = parser.add_subparsers(dest="action", required=True)
     scan = actions.add_parser("scan")
@@ -359,6 +421,7 @@ def main():
             raise ValueError("expected a verified file-pair map")
         write = args.action == "record" or (args.action == "scan" and args.persist)
         with checkpoint(args.state, scope, write) as state:
+            register_names(state, read_json(args.name_map) if args.name_map else {})
             if args.action == "record":
                 record(state, workspace, pairs, read_json(args.result))
                 save(args.state, state)
