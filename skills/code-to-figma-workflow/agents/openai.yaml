@@ -1,0 +1,3 @@
+interface:
+  display_name: "代码复刻 Figma code-to-figma-workflow"
+  short_description: "从代码生成产品文档、可编辑 Figma 界面、组件规范和逐项验收记录"
