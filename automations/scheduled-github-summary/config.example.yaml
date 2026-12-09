@@ -1,0 +1,34 @@
+# Agent-readable preparation only. No scheduler is registered or enabled.
+deployment:
+  enabled: false
+  frequency: null # Daily recommended; other cadences are allowed.
+  time: null # Optional example: 08:30 in the operator's configured timezone.
+  timezone: null
+  project: null
+  thread: null
+  codex_mode: heartbeat # Continue the selected chat; independent modes need an explicit choice.
+scope:
+  repositories: [] # Explicit owner/repo and branches; no implicit whole-organization scan.
+  issue_intake_repositories: [] # Additional explicitly selected experience inbox repositories.
+  local_sources: []
+  exclusions: []
+rules: [] # Existing external project/company rules; no policy copied into the shared definition.
+skills:
+  github_summary: null
+  learn: null
+window:
+  from: last_successful_coverage
+  until: scheduled_time
+execution:
+  mode: check # Read sources and prepare local reports; does not authorize remote changes.
+  allowed_actions: [] # Explicit actions AND targets when separately authorized.
+experience:
+  mode: handoff # Reuse the existing learning writer; merge only with explicit sole-writer authority.
+  recipients: [] # Actual receiving projects/workspaces and access boundaries.
+  learning_receipt: null
+output:
+  directory: null
+  destination: current_task_chat
+state:
+  checkpoint: null # Coverage and unfinished pages per source, distinct from experience adoption.
+  receipt: null

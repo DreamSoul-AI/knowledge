@@ -1,6 +1,6 @@
 # DreamSoul Knowledge
 
-**English**&nbsp; | &nbsp;[**简体中文**](README_zh.md)
+**English**&nbsp; | &nbsp;[**中文**](README_zh.md)
 
 Reusable Agent Skills, standalone Tools and automation definitions. Each skill contains its own
 instructions and reference material, so it can be installed independently.
@@ -71,7 +71,7 @@ conversation-archive requires the complete conversation-review package beside it
 | **Platform** | **Skill** | **Purpose** | **Usage** |
 | --- | --- | --- | --- |
 | Feishu | [calendar-meeting-archive](skills/calendar-meeting-archive/SKILL.md) | Reuse existing results and archive calendar meetings by ownership | [English](skills/calendar-meeting-archive/references/README.md) / [中文](skills/calendar-meeting-archive/references/README_zh.md) |
-| Feishu | [document-sync](skills/document-sync/SKILL.md) | Sync selected documents with baseline and conflict checks; Feishu supported | [English](skills/document-sync/references/README.md) / [简体中文](skills/document-sync/references/README_zh.md) |
+| Feishu | [document-sync](skills/document-sync/SKILL.md) | Sync selected documents with baseline and conflict checks; Feishu supported | [English](skills/document-sync/references/README.md) / [中文](skills/document-sync/references/README_zh.md) |
 | Feishu | [lark-auth-reuse](skills/lark-auth-reuse/SKILL.md) | Reuse existing Feishu authorization across chats and diagnose execution-identity differences | [English](skills/lark-auth-reuse/references/README.md) / [中文](skills/lark-auth-reuse/references/README_zh.md) |
 | Grok | [grok](skills/grok/SKILL.md) | Choose Grok Bot or the standalone Grok Build CLI; resume tasks and verify actual results | [Unified entry](skills/grok/SKILL.md) / [Bot skill](skills/grok-bot-cli/SKILL.md) / [Bot guide](skills/grok-bot-cli/references/connection.md) |
 | GitHub | [github-summary](skills/github-summary/SKILL.md) | Receive versioned Learnings and consolidate them by recipient | [English](skills/github-summary/references/README.md) / [中文](skills/github-summary/references/README_zh.md) |
@@ -101,18 +101,19 @@ For Figma Design, download the ZIP from the Figma release page. Extract the enti
 
 Automations are maintained separately in [automations](automations/README.md), composing skills through task prompts and external configuration.
 
-Use [automation-install](skills/automation-install/SKILL.md) for first-time batch setup. Review existing tasks and preferred timing, then use local Heartbeats by default.
+Use [automation-install](skills/automation-install/SKILL.md) for first-time batch setup. In Codex, review existing tasks and timing, then default to a local Heartbeat continuing the specified chat. Use the corresponding independent mode only when explicitly requested for project work or a new task per run; see [Codex deployment](automations/README.md#codex-deployment).
 
 | Automation | Purpose | Status | Usage |
 | --- | --- | --- | --- |
 | [scheduled-meeting-summary](automations/scheduled-meeting-summary/) | Incremental meeting archiving, summaries and authorized delivery | First version; manual reuse path verified | [English](automations/scheduled-meeting-summary/README.md) / [中文](automations/scheduled-meeting-summary/README_zh.md) |
 | [scheduled-email-summary](automations/scheduled-email-summary/) | Summarize user-configured mailboxes with topics, next actions and original links | First definition; Outlook read and format verified, scheduling pending | [English](automations/scheduled-email-summary/README.md) / [中文](automations/scheduled-email-summary/README_zh.md) |
 | [scheduled-workspace-sync](automations/scheduled-workspace-sync/) | Update adopted workspaces, skills and tools | Full check validated; updates and triggering pending | [English](automations/scheduled-workspace-sync/README.md) / [中文](automations/scheduled-workspace-sync/README_zh.md) |
+| [scheduled-github-summary](automations/scheduled-github-summary/) | Inspect repositories, PR/CI and Issues; hand off experience candidates | Shared definition; bounded preview verified, triggering unverified | [English](automations/scheduled-github-summary/README.md) / [中文](automations/scheduled-github-summary/README_zh.md) |
 | [scheduled-learning](automations/scheduled-learning/) | Incremental learning intake, topic consolidation and dictionary handoff | Shared definition; isolated checks, scheduler not tested | [English](automations/scheduled-learning/README.md) / [中文](automations/scheduled-learning/README_zh.md) |
-
 | [scheduled-lexicon](automations/scheduled-lexicon/) | Maintain scoped dictionaries | First version | [English](automations/scheduled-lexicon/README.md) / [中文](automations/scheduled-lexicon/README_zh.md) |
 | [scheduled-work-summary](automations/scheduled-work-summary/) | Summarize work over a daily or weekly window | First version | [English](automations/scheduled-work-summary/README.md) / [中文](automations/scheduled-work-summary/README_zh.md) |
 | [scheduled-meeting-background](automations/scheduled-meeting-background/) | Prepare the background for a configured meeting series | First version | [English](automations/scheduled-meeting-background/README.md) / [中文](automations/scheduled-meeting-background/README_zh.md) |
+
 Deployment uses the actual project's configuration and confirmed scheduler scope. New generation, upload writes and scheduled triggering were not exercised in the latest manual run; see the [automation registry](automations/README.md) for validation details.
 
 ## Install in Codex
@@ -169,11 +170,11 @@ Repository: [DreamSoul-AI/knowledge](https://github.com/DreamSoul-AI/knowledge).
 
 This repository distributes Markdown instructions, YAML metadata and bundled scripts. Runtime requirements and checks belong to each skill or tool guide; there is no single repository-wide build or test command. Keep guides, scripts, references and licenses together.
 
-Repository-wide execution evidence is available in [Run Record](<docs/运行记录 Run Record/>), and change descriptions in [Development Record](<docs/开发记录 Development Record/>). General Research, architecture, code structure, development plan and active defects do not yet have separate repository-wide entries. Track these gaps without treating per-skill user guides as completed project engineering documents. No standalone literature review or research plan is currently maintained for this distribution repository. Keep both root READMEs consistent when entries, requirements or scope change.
+Repository-wide execution evidence is available in [Run Record](<docs/运行记录 Run Record/>), and change descriptions in [Development Record](<docs/开发记录 Development Record/>). General Search, architecture, code structure, development plan and active defects do not yet have separate repository-wide entries. Track these gaps without treating per-skill user guides as completed project engineering documents. No standalone literature review or research plan is currently maintained for this distribution repository. Keep both root READMEs consistent when entries, requirements or scope change.
 
 Candidate-specific work is tracked in the [shared-resource integration plan](<docs/开发 Development/开发计划 Development Plan 多仓库共享资源接入.md>). This does not complete repository-wide engineering documentation.
 
-Document roles follow AGENTS.md: General Research covers mechanisms, options, sources and current conclusions. Design decisions, migrations and fixes belong in Development Record; executions and past results belong in Run Record, without history-summary chapters in research documents. Designs describe the chosen direction and implementation gaps; plans describe future work and acceptance criteria. Review and migrate existing content file by file where needed; renaming alone does not complete this work.
+Document roles follow AGENTS.md: General Search covers mechanisms, options, sources and current conclusions. Design decisions, migrations and fixes belong in Development Record; executions and past results belong in Run Record, without history-summary chapters in research documents. Designs describe the chosen direction and implementation gaps; plans describe future work and acceptance criteria. Review and migrate existing content file by file where needed; renaming alone does not complete this work.
 
 Common development uses `dev` for integration and `main` for published versions. Registered personal long-lived branches follow [repository conventions](REPO.md) and are excluded from task-branch cleanup. Start necessary short-lived branches from `dev`, merge through a reviewed and validated PR, then release with a `dev → main` PR. Delete completed remote and unused local short-lived branches during the same closeout; preserve uncommitted work and check attached worktrees before cleanup.
 
