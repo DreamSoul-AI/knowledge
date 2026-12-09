@@ -201,5 +201,136 @@ class FeishuQueueTests(unittest.TestCase):
                                    "bitable": "资料/bitable.base", "slides": "资料/slides.pptx"})
 
 
+    def binding(self, key="folder:daily", cloud="model/benchmark", local="model／benchmark", **extra):
+        return {key: dict(cloud_name=cloud, local_name=local, **extra)}
+
+    def test_exact_registered_folder_keeps_identity_and_input(self):
+        API.register_names(self.state, self.binding(parent="root"))
+        response = page(child("folder", "daily", "model/benchmark", "root"))
+        API.discover(self.state, lambda token, _: response if token == "root" else
+                     page(child("docx", "report", "Daily result", "daily")), 5)
+        self.assertEqual(response["files"][0]["name"], "model/benchmark")
+        self.assertEqual(self.state["folders"]["daily"]["path"], "资料/model／benchmark")
+        self.assertEqual(self.report()["ready"][0]["key"], "docx:report")
+        self.assertEqual(self.report()["ready"][0]["local_path"], "资料/model／benchmark/Daily result.md")
+
+    def test_unregistered_other_identity_and_cloud_name_are_rejected(self):
+        for token, name, parent in [("other", "model/benchmark", "root"),
+                                     ("daily", "different/name", "root"),
+                                     ("daily", "model/benchmark", "different-parent")]:
+            with self.subTest(token=token, name=name, parent=parent):
+                state = API.empty_state(self.scope)
+                API.register_names(state, self.binding(parent="root"))
+                API.start_pass(state)
+                API.add_page(state, "root", page(child("folder", token, name, parent)))
+                self.assertIn("folder:" + token, state["issues"])
+                self.assertNotIn(token, state["folders"])
+
+    def test_other_unsafe_names_stay_blocked(self):
+        names = ["a/b", "a\\b", "bad:name", "..", "CON", "name.", "name ", "a\x01b"]
+        API.register_names(self.state, self.binding())
+        API.discover(self.state, lambda *_: page(*[
+            child("folder", f"bad{i}", name, "root") for i, name in enumerate(names)]), 2)
+        self.assertEqual(len(self.state["issues"]), len(names))
+        self.assertFalse(self.report()["discovery_complete"])
+        self.assertFalse(self.report()["ready"])
+
+    def test_unsafe_mapping_targets_and_invalid_keys_do_not_modify_registry(self):
+        API.register_names(self.state, self.binding())
+        original = json.loads(json.dumps(self.state))
+        for target in ["../escape", "a/b", "..", "CON", ".git", ".workspace", "USER.md", "name."]:
+            with self.subTest(target=target), self.assertRaises(ValueError):
+                API.register_names(self.state, self.binding(key="folder:other", local=target))
+            self.assertEqual(self.state, original)
+        for key in ["*", "folder:*", "folder:a:b"]:
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                API.register_names(self.state, self.binding(key=key))
+        self.assertEqual(self.state, original)
+
+    def test_registered_binding_cannot_be_silently_replaced(self):
+        API.register_names(self.state, self.binding())
+        with self.assertRaisesRegex(ValueError, "differs"):
+            API.register_names(self.state, self.binding(local="different"))
+        self.assertEqual(self.state["windows_names"]["folder:daily"]["local_name"], "model／benchmark")
+
+    def test_saved_windows_names_and_pair_paths_are_preserved(self):
+        self.state["windows_names"] = self.binding(key="docx:report", cloud="Cloud/report", local="Cloud／report", parent="root")
+        API.register_names(self.state, {})
+        API.discover(self.state, lambda *_: page(child("docx", "report", "Cloud/report", "root")), 2)
+        result = self.report({"docx:report": "existing/kept.md"})
+        self.assertEqual(result["ready"][0]["local_path"], "existing/kept.md")
+        self.assertEqual(self.state["windows_names"]["docx:report"]["cloud_name"], "Cloud/report")
+
+    def test_registered_mapping_survives_saved_cursor_restart(self):
+        calls = []
+        def fetch(token, cursor):
+            calls.append((token, cursor))
+            if (token, cursor) == ("root", None):
+                return page(cursor="page2")
+            if (token, cursor) == ("root", "page2"):
+                return page(child("folder", "daily", "model/benchmark", "root"))
+            return page(child("docx", "report", "Result", "daily"))
+        with API.checkpoint(self.checkpoint, self.scope, True) as state:
+            API.register_names(state, self.binding())
+            API.discover(state, fetch, 1, save_page=lambda: API.save(self.checkpoint, state))
+        with API.checkpoint(self.checkpoint, self.scope, True) as state:
+            API.register_names(state, {})
+            API.discover(state, fetch, 10, next_pass=True)
+            self.assertEqual(self.report(state=state)["ready"][0]["local_path"], "资料/model／benchmark/Result.md")
+            self.assertEqual(state["scan"], 1)
+        self.assertEqual(calls, [("root", None), ("root", "page2"), ("daily", None)])
+
+    def test_file_name_collision_is_not_resolved_by_mapping(self):
+        API.register_names(self.state, self.binding(key="docx:first", cloud="a/b", local="a／b"))
+        API.discover(self.state, lambda *_: page(child("docx", "first", "a/b", "root"),
+                                              child("docx", "second", "a／b", "root")), 2)
+        self.assertFalse(self.report()["ready"])
+        self.assertIn("docx:first", self.report()["issues"])
+        self.assertIn("docx:second", self.report()["issues"])
+
+    def test_folder_collision_blocks_both_descendant_routes(self):
+        API.register_names(self.state, self.binding())
+        API.start_pass(self.state)
+        API.add_page(self.state, "root", page(child("folder", "daily", "model/benchmark", "root")))
+        API.add_page(self.state, "daily", page(child("docx", "inside", "Already seen", "daily")))
+        API.add_page(self.state, "root", page(child("folder", "other", "model／benchmark", "root")))
+        self.assertFalse(self.report()["ready"])
+        self.assertIn("folder:daily", self.state["issues"])
+        self.assertIn("folder:other", self.state["issues"])
+        self.assertIn("docx:inside", self.report()["issues"])
+
+    def test_only_matching_prior_unsafe_issue_is_cleared(self):
+        API.start_pass(self.state)
+        response = page(child("folder", "daily", "model/benchmark", "root"))
+        API.add_page(self.state, "root", response)
+        API.register_names(self.state, self.binding())
+        API.add_page(self.state, "root", response)
+        self.assertNotIn("folder:daily", self.state["issues"])
+        self.state["issues"]["folder:daily"] = {"parent": "root", "reason": "unrelated conflict"}
+        API.add_page(self.state, "root", response)
+        self.assertEqual(self.state["issues"]["folder:daily"]["reason"], "unrelated conflict")
+
+    def test_cli_name_map_preview_does_not_write_checkpoint(self):
+        import subprocess
+        import sys
+        API.register_names(self.state, self.binding())
+        API.discover(self.state, lambda token, _: page(child("folder", "daily", "model/benchmark", "root"))
+                     if token == "root" else page(child("docx", "report", "Result", "daily")), 5)
+        self.checkpoint.parent.mkdir(parents=True)
+        API.save(self.checkpoint, self.state)
+        names = self.folder / "names.json"
+        names.write_text(json.dumps(self.binding(), ensure_ascii=False), encoding="utf-8")
+        before = self.checkpoint.read_bytes()
+        script = ROOT / "skills/workspace-sync/scripts/feishu_pull_queue.py"
+        run = subprocess.run([sys.executable, "-B", str(script), "--state", str(self.checkpoint),
+                              "--workspace", str(self.workspace), "--root-token", "root", "--local-prefix", "资料",
+                              "--name-map", str(names), "queue"], capture_output=True, encoding="utf-8")
+        self.assertEqual(run.returncode, 0, run.stderr)
+        result = json.loads(run.stdout)
+        self.assertEqual(result["ready"][0]["local_path"], "资料/model／benchmark/Result.md")
+        self.assertEqual(self.checkpoint.read_bytes(), before)
+        self.assertEqual(list(self.workspace.iterdir()), [])
+
+
 if __name__ == "__main__":
     unittest.main()

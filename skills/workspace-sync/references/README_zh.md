@@ -23,3 +23,8 @@
 默认拉模板/规则及接 knowledge-update，不写个人 Git。只有显式选择并配置 private_git.enabled、repo、branch、allowlist 和必要依赖时，才按 [私有 Git 同步](private-git.md) 写入。组织分发独立沿 github_distribution.enabled，清单存在不代表启用。检查模式所有目标只读。配置示例见 [配置](config.example.yaml)。
 
 knowledge-update 保留名称，不反向调用。
+
+
+已登记的云名称可通过 `drive_download.name_map` / `--name-map` 接入，按原件及完整云名称精确匹配，见[名称映射](drive-download.md#已登记的云名称映射)。已有实际配对优先，不自动改字符或搬文件。
+
+已有 Docx 配对每轮也要核对，不能只拉新原件。[只读比较入口](drive-download.md#五持续核对已有正文配对)读取真实成功回执和本轮完整观察，单存观察状态以稳定去重；后续失败不丢成功基线，本地在改稿保留。完整安装包含两个脚本、元数据和参考说明。
