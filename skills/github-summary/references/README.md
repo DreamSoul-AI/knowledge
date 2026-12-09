@@ -62,6 +62,10 @@ Continue from the last confirmed inspection and cleanup receipts. Compare workfl
 
 Read access does not authorize changes. Before an authorized cleanup, verify complete intake, recovery material, project-specific prerequisites and the current source. Preserve concurrent changes and distinguish a proposed cleanup from one that was merged and read back.
 
+## Scheduled reuse
+
+Use [scheduled GitHub summaries](../../../automations/scheduled-github-summary/README.md) for a configured daily or other cadence. Reuse this skill with selected repositories, branches, external rules, a fixed cutoff and successful coverage records. Default to read-only repository, PR/CI and Issue discovery. Hand versioned, deduplicated experience candidates to learn or the existing scheduled-learning writer; do not create duplicate intake issues or consolidate the same topic concurrently. The shared example is disabled. In Codex, default to a local Heartbeat, and distinguish an immediate preview from a natural trigger.
+
 ## Repeatable intake and recovery
 
 With an existing local Git checkout, run from the skill directory:
