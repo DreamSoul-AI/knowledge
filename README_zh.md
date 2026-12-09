@@ -1,6 +1,6 @@
 # DreamSoul Knowledge
 
-[**English**](README.md)&nbsp; | &nbsp;**简体中文**
+[**English**](README.md)&nbsp; | &nbsp;**中文**
 
 可复用的 Agent 技能、独立工具和定时任务定义。每个技能都包含自己的执行说明和参考资料，可以独立安装。
 
@@ -101,18 +101,19 @@ conversation-archive 依赖同级完整 conversation-review。同装两个技能
 
 定时任务在 [automations](automations/README_zh.md) 独立维护，通过提示词和外部配置组合已有技能。
 
-首次批量接入使用[自动化安装 automation-install](skills/automation-install/SKILL.md)，核对现有任务，选择运行时段，默认用本机 Heartbeat。
+首次批量接入使用[自动化安装 automation-install](skills/automation-install/SKILL.md)，在 Codex 中核对现有任务和运行时段，默认用本机 Heartbeat 接续指定对话；只有明确要求独立项目任务或每轮新任务时才用对应模式，见[Codex 部署](automations/README_zh.md#codex-部署)。
 
 | 定时任务 | 用途 | 状态 | 说明 |
 | --- | --- | --- | --- |
 | [定时会议总结 scheduled-meeting-summary](automations/scheduled-meeting-summary/) | 增量归档会议、整理总结并按授权交付 | 首版，手动复用流程已验证 | [中文](automations/scheduled-meeting-summary/README_zh.md) / [English](automations/scheduled-meeting-summary/README.md) |
 | [定时电子邮件总结 scheduled-email-summary](automations/scheduled-email-summary/) | 按自定义邮箱整理主题、下一步行动及原邮件入口 | 首版定义，Outlook 读取与格式已验证，调度待验证 | [中文](automations/scheduled-email-summary/README_zh.md) / [English](automations/scheduled-email-summary/README.md) |
 | [定时工作区同步 scheduled-workspace-sync](automations/scheduled-workspace-sync/) | 更新已采用工作区，接续已采用技能和工具 | 整轮只检查已验证，更新与触发待验 | [中文](automations/scheduled-workspace-sync/README_zh.md) / [English](automations/scheduled-workspace-sync/README.md) |
+| [定时 GitHub 汇总 scheduled-github-summary](automations/scheduled-github-summary/) | 盘点仓库、PR／CI 及 Issues，交接经验候选 | 共用定义，有限预演已验，自然触发未验 | [English](automations/scheduled-github-summary/README.md) / [中文](automations/scheduled-github-summary/README_zh.md) |
 | [定时经验整理 scheduled-learning](automations/scheduled-learning/) | 增量收件、同题归并及词库回执衔接 | 共用定义，隔离核验，调度未验 | [中文](automations/scheduled-learning/README_zh.md) / [English](automations/scheduled-learning/README.md) |
-
 | [定时词库维护 scheduled-lexicon](automations/scheduled-lexicon/) | 按范围维护词库.md | 首版 | [中文](automations/scheduled-lexicon/README_zh.md) / [English](automations/scheduled-lexicon/README.md) |
 | [定时工作总结 scheduled-work-summary](automations/scheduled-work-summary/) | 按日或周汇总工作 | 首版 | [中文](automations/scheduled-work-summary/README_zh.md) / [English](automations/scheduled-work-summary/README.md) |
 | [定时会议背景 scheduled-meeting-background](automations/scheduled-meeting-background/) | 按会议系列准备当期背景草稿 | 首版 | [中文](automations/scheduled-meeting-background/README_zh.md) / [English](automations/scheduled-meeting-background/README.md) |
+
 实际项目按自己的配置和授权部署。最近手动运行未触发新增生成、上传写入和实际定时触发，具体覆盖范围见 [任务总表](automations/README_zh.md)。
 
 ## 在 Codex 中安装
@@ -165,7 +166,7 @@ https://github.com/DreamSoul-AI/knowledge/tree/main/skills/paper-analysis
 
 本仓库分发 Markdown 指令、YAML 元数据和随包脚本。运行条件与验证命令在各技能或工具的使用说明中维护，没有全仓统一构建或测试命令。说明、脚本、引用资源与许可证保持完整。
 
-项目级执行证据从 [运行记录 Run Record](<docs/运行记录 Run Record/>) 定位，变更说明从 [开发记录 Development Record](<docs/开发记录 Development Record/>) 定位。通用调研 General Research、架构设计、代码结构设计、开发计划和缺陷记录尚无独立项目级当前入口，不能用各技能的使用说明冒充已完成的项目工程文档。本分发仓库当前没有独立维护的文献调研或研究计划。入口、依赖或范围变化时同步维护中英文 README。
+项目级执行证据从 [运行记录 Run Record](<docs/运行记录 Run Record/>) 定位，变更说明从 [开发记录 Development Record](<docs/开发记录 Development Record/>) 定位。通用调研 General Search、架构设计、代码结构设计、开发计划和缺陷记录尚无独立项目级当前入口，不能用各技能的使用说明冒充已完成的项目工程文档。本分发仓库当前没有独立维护的文献调研或研究计划。入口、依赖或范围变化时同步维护中英文 README。
 
 专项候选的后续工作见 [多仓库共享资源接入计划](<docs/开发 Development/开发计划 Development Plan 多仓库共享资源接入.md>)，不代表全仓开发文档已经补齐。
 
