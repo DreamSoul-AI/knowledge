@@ -7,6 +7,7 @@
 | 定时会议总结 | [scheduled-meeting-summary](https://github.com/DreamSoul-AI/knowledge/tree/main/automations/scheduled-meeting-summary) | 会议来源、归档路径及已有汇总覆盖。发布留言或同步云端按使用者配置 |
 | 定时电子邮件总结 | [scheduled-email-summary](https://github.com/DreamSoul-AI/knowledge/tree/main/automations/scheduled-email-summary) | 邮箱、范围、摘要输出位置 |
 | 定时工作区同步 | [scheduled-workspace-sync](https://github.com/DreamSoul-AI/knowledge/tree/main/automations/scheduled-workspace-sync) | 工作区、基础模板、已采用技能。组织分发、私有 Git 和云端写入分别检查 |
+| 定时 GitHub 汇总 | [scheduled-github-summary](https://github.com/DreamSoul-AI/knowledge/tree/main/automations/scheduled-github-summary) | 建议每日，可参考本人所配时区 08:30。核对仓库／分支、Issues 收件入口、截止和经验唯一写入方；默认只读来源 |
 | 定时经验整理 | [scheduled-learning](https://github.com/DreamSoul-AI/knowledge/tree/main/automations/scheduled-learning) | 可读来源、经验归属、接收位置和收件权限 |
 | 定时词库维护 | `scheduled-lexicon` 或已采用的 `lexicon` | 推荐每日，参考 08:15。AGENTS.md 指出项目 `词库.md`，按需找 REPO.md、USER.md |
 | 定时工作总结 | `scheduled-work-summary` 或已采用的 `work-summary` | 推荐每周，参考周六 00:00；需要日报时选每日。逐项核对报告窗口和草稿目标 |
