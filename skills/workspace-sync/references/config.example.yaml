@@ -19,6 +19,7 @@ private_git:
 
 drive_download:
   enabled: false # Separate from scheduling, template updates and private Git.
+  name_map: null # Optional local JSON: exact original type/token and cloud_name -> one safe local_name.
   roots: [] # Each configured root identifies root_token, local_prefix and private checkpoint.
   exclusions: [] # Preserve per-item reasons in the discovery report.
   max_pages_per_run: 20

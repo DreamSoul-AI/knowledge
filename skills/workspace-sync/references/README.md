@@ -18,8 +18,13 @@ See [workspace path reconciliation](workspace-paths.md) for Feishu-to-local move
 
 When requested or selected by `drive_download`, follow [Drive intake](drive-download.md) to discover original objects under configured roots. Complete the initial recursive pagination, then reconcile changes, unpaired originals and retries. An inventory entry without a verified content pair remains pending. Deduplicate shortcuts by original type and token, use the latest successful document-sync baseline for existing pairs, and resolve actual local targets before downloading new originals. Check mode only prepares a queue; cloud deletion never deletes local material, and downloads do not expand a private-Git allowlist.
 
+Exact cloud-name bindings can be supplied through `drive_download.name_map` / `--name-map`; see [registered names](drive-download.md#已登记的云名称映射). A binding applies to one original type/token and cloud name, retains existing pair paths, and does not relax unsafe-name or collision checks.
+
 ## Optional private Git
 
 The default pulls and merges local templates/rules and calls knowledge-update once. Private Git is off unless explicitly selected with private_git.enabled, repo, branch, allowlist and required dependencies. See [private Git](private-git.md) and [configuration](config.example.yaml). Organization distribution remains independently selected by github_distribution.enabled. Check mode writes to neither remote path.
 
 knowledge-update retains its name and does not call back.
+
+
+Existing Docx pairs are reconciled every round as well as discovering new originals. The bundled `reconcile_existing_docx.py` reads verified success receipts and current whole-document observations without network or document writes; see [existing pairs](drive-download.md#五持续核对已有正文配对). Store returned observation state separately for stable repeat detection. Later failures retain the last successful baseline; local edits and unresolved native resources remain protected. Complete installation includes both scripts, metadata and references.
