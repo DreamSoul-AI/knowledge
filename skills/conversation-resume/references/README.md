@@ -40,3 +40,11 @@ Distinguish submission, acceptance, running, turn completion and actual task com
 Limited synthetic experiments support concise messages when context is sufficient. Small input differences in a target recovery turn do not establish whole-workflow token or monetary savings, or a causal cache benefit. Complex writes, approval recovery and compaction recovery remain outside those results.
 
 Install the complete package, including SKILL, agents, references and scripts, from a fixed version of the selected source. Verify the actual read path and recovery results separately; readable source files do not establish installation or automatic discovery.
+
+For host-managed goals, distinguish user pauses, account credits, goal token budgets and ordinary idle chats. Mark unavailable fields unknown. Goal recovery requires an authorized native action and readback of that goal; a new turn after a resume message does not establish a native Resume action or a budget reset.
+
+## Codex goal-control adapter
+
+Use only when the connected host is confirmed to own the target and exposes the required protocol; check its actual version/schema and target identity. An isolated synthetic test on App Server `0.174.0-alpha.17` observed that `thread/resume` left a goal paused. `thread/goal/set` with only the same `threadId` and `status: "active"` changed that goal; notification, independent `thread/goal/get`, and a restarted server all read active. Change only the authorized status, preserving the objective, budget and accounting; do not clear or increase tokenBudget as part of recovery.
+
+That fixture had no budget limit, zero usage and no message or business turn. Cross-host control, desktop buttons, production budgets and credit-exhaustion recovery were not established. Check explicit user pauses and current continuation authority first. Running, approval-dependent or input-dependent work keeps its existing handling. If the connector lacks goal control or host identity is unknown, report that boundary; a separate isolated server is not a substitute for control of a production target.
