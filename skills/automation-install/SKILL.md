@@ -3,11 +3,11 @@ name: automation-install
 description: 批量安装或补齐 Codex 定时任务。盘点可用定义和现有调度，一次确认运行时段与任务范围，默认用本机 Heartbeat，处理重复任务、争用和写入冲突，并立即验证。
 ---
 
-# 自动化安装 Automation Install
+# 自动化安装 automation-install
 
 ## 一、选择要装的任务
 
-“装全部”指当前使用者和宿主能配置的任务。先查已安装的技能、目标项目规则和 [任务目录](references/catalog.md)。工作区或技能缺失时，按已选任务接入 Workspace Management、Workspace Install 或 Knowledge Install。由实际使用者提供自己的账号、资料入口、权限和产物位置。
+“装全部”指当前使用者和宿主能配置的任务。先查已安装的技能、目标项目规则和 [任务目录](references/catalog.md)。工作区或技能缺失时，按已选任务接入 [workspace-management](../workspace-management/SKILL.md)、[workspace-install](../workspace-install/SKILL.md) 或 [knowledge-install](../knowledge-install/SKILL.md)。由实际使用者提供自己的账号、资料入口、权限和产物位置。
 
 用 Codex 原生工具盘点选定宿主可访问的定时任务及其承载对话。核对现有任务的状态、时区、作用范围、提示词、写入目标和成功游标。现有侧栏分区可帮助发现，是否启用和实际接收者以任务配置及回读为准。保留不同宿主、账号和项目各自的归属。
 
