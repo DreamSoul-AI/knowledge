@@ -1,0 +1,4 @@
+interface:
+  display_name: "Antigravity 安装 antigravity-setup"
+  short_description: "发现并准备 Antigravity App 与 CLI，核对 Windows、PATH、认证和验收。"
+  default_prompt: "Use $antigravity-setup for the user-requested scope and verify the actual result."
