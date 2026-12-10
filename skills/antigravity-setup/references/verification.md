@@ -38,7 +38,7 @@ agy --sandbox --mode plan --disable-slash-commands --settings $probeSettings -p 
 ## 桌面 App 的 MCP 配置与刷新
 
 - 在桌面 App 的侧栏打开 **Customizations → Installed → MCP Servers**，使用该区域的 **Copy Config File Path** 核对实际读取的配置。IDE 扩展有独立的 Agent 面板菜单。更新配置或本地 stdio 脚本后，先对目标服务器使用 **Restart** 或该版本可见的刷新入口，再查它是否已连接及新工具是否出现。单服务器刷新没有应用变更时，等活动任务结束后按已有授权重启 App，并用低风险工具检查结果。 [Google MCP 管理入口](https://antigravity.google/docs/mcp/)
-- 桌面 App 的 Auto 预设对 MCP 默认仍是 Ask，显式规则按 Deny → Ask → Allow 的优先级判定。现场有新工具分别提示确认的记录。如已获准长期放行一个明确的工具，只调整对应的 `mcp(server/tool)` 范围并核对效果。一次性任务使用当前工具的单次确认。Turbo 会关闭终端沙箱、扩大文件访问和工具自动许可，适用于另有明确授权的专用隔离环境。不能用切换预设绕过已有拒绝或扩大本次授权；常规安装验收沿用当前预设。 [Google 权限预设和资源规则](https://antigravity.google/docs/permissions/)
+- 桌面 App 的 Auto 预设对 MCP 默认仍是 Ask，显式规则按 Deny → Ask → Allow 的优先级判定。现场有新工具分别提示确认的记录。如已获准长期放行一个明确的工具，只调整对应的 `mcp(server/tool)` 范围并核对效果。一次性任务使用当前工具的单次确认。Turbo 会关闭终端沙箱、扩大文件访问和工具自动许可；仅在使用者已明确授权且信任该专用隔离环境与本轮范围时考虑。在桌面按 `Ctrl+,` 打开 Settings，从该版本的权限预设（Permission Preset；全局或指定项目）选择 Turbo，先核实际生效范围；有远端入口的版本还需区分本机与远端设置。不能用切换预设绕过已有 Deny、明确拒绝或扩大本次授权；常规安装验收沿用当前预设，不为减少弹窗自动切换。 [Google 权限预设和资源规则](https://antigravity.google/docs/permissions/)
 
 ## 已有证据支持到哪一层
 
