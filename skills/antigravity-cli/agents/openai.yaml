@@ -1,0 +1,4 @@
+interface:
+  display_name: "Antigravity CLI"
+  short_description: "向 Antigravity CLI 新建或按已核会话 ID 接续获准任务并回读。"
+  default_prompt: "Use $antigravity-cli for the user-requested scope and verify the actual result."
