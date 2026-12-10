@@ -19,3 +19,5 @@ For a simple question, deliver the conclusion, observations and applicable condi
 Use synthetic or permitted inputs and preserve business data and persistent configuration by default. External writes, cleanup and publication remain subject to the current authorization. A limited sample does not establish behavior across every model or setting.
 
 See the [execution reference](execution.md) for conditional technical guidance; Codex CLI and App Server are optional platform-specific paths. Use the applicable research workflow for a full scientific study and the development workflow for maintaining skill implementations.
+
+Follow question/hypothesis, fixed data and baseline, design/criteria, execution/review, then analysis/delivery; brief probes can keep this to a few sentences. Independent agents may run different conditions concurrently and delegate within each group. Share controlled inputs and comparisons, while isolating histories, answers and outputs. Conditions, samples, repeats and random seeds are distinct. Rerun the baseline under changed data or scoring, and preserve counterexamples and actual resource use. See the execution reference for details.
