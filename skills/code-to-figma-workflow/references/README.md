@@ -14,13 +14,16 @@ See the [workflow rules](../SKILL.md) and the [Chinese guide](README_zh.md).
 
 ```text
 Use $code-to-figma-workflow for the full code-to-Figma workflow.
-If it is not installed, read this skill's SKILL.md in my checkout.
+Read the full official SKILL.md and record the exact source and commit in the delivery README.
+https://github.com/DreamSoul-AI/knowledge/blob/main/skills/code-to-figma-workflow/SKILL.md
 
 Source: [repository URL or local path, with branch, commit, or version]
 Figma target: [file URL]
 Document destination: [directory, or leave blank]
 
-Inventory the product and trace each feature and UI state to source, Figma,
+Inventory the product. Use the product overview structure in SKILL.md, including
+the two opening sections and nine chapters, or verify their equivalents in the project template.
+Trace each feature and UI state to source, Figma,
 and evidence. Deliver the editable UI, clickable prototype, UX, wireframes,
 components and specifications, and acceptance records.
 
@@ -30,6 +33,7 @@ alternative, use 交付/<project name> under the current workspace.
 
 Link the code version, launch instructions, Figma design and playback, and
 local deliverables from README.md. Verify visual fidelity, Figma structure,
-and actual prototype playback separately. Record blocked items and continue
-with the remaining work in scope.
+and actual prototype playback separately. Report passed and applicable totals for
+each type of check, and list items pending, blocked, or needing fixes. Continue
+remaining work in scope and mark complete only when all applicable requirements pass.
 ```
