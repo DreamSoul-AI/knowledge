@@ -1,0 +1,4 @@
+interface:
+  display_name: "招聘计划 recruitment-plan"
+  short_description: "按招聘启事准备渠道文案，核对启动条件、实际发布状态和备用渠道"
+  default_prompt: "请用 $recruitment-plan 根据招聘启事和已有回执制定招聘计划，给出渠道文案及待确认事项。"
