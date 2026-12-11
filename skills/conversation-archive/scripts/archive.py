@@ -100,6 +100,94 @@ def conflicts(text):
     return marker is not None
 
 
+_REPLY_FENCE = re.compile(r" {0,3}(\x60{3,}|~{3,})(.*)")
+_REPLY_LIST_FENCE = re.compile(r"((?: {0,3}(?:[-+*]|\d{1,9}[.)])[ \t]+)+)(\x60{3,}|~{3,})(.*)")
+_REPLY_ATX = re.compile(r"( {0,3})#{1,6}(?:[ \t]+|$)(.*)")
+_REPLY_HEADING_RENDERER = "reply_headings_v1"
+
+
+def reply_fence_lines(lines):
+    """Mark fenced code, including fences starting immediately after a list marker."""
+    protected = []
+    marker, list_indent = "", 0
+    for line in lines:
+        body = line.rstrip("\r\n")
+        expanded = body.expandtabs(4)
+        indent = len(expanded) - len(expanded.lstrip(" "))
+        if marker and list_indent and expanded.strip(" ") and indent < list_indent:
+            # Leaving a list closes the contained code block.
+            marker, list_indent = "", 0
+        if marker:
+            end = _REPLY_FENCE.fullmatch(expanded[list_indent:])
+            if end and end[1][0] == marker[0] and len(end[1]) >= len(marker) and not end[2].strip(" "):
+                marker, list_indent = "", 0
+            protected.append(True)
+            continue
+        opening = _REPLY_FENCE.fullmatch(expanded)
+        listed = _REPLY_LIST_FENCE.fullmatch(expanded) if not opening else None
+        if opening:
+            run, info = opening.groups()
+        elif listed:
+            prefix, run, info = listed.groups()
+        else:
+            protected.append(False)
+            continue
+        # Backticks in a backtick fence's info string invalidate the opener.
+        if run[0] == chr(96) and chr(96) in info:
+            protected.append(False)
+            continue
+        marker, list_indent = run, len(prefix) if listed else 0
+        protected.append(True)
+    return protected, bool(marker)
+
+
+def render_reply_headings(original):
+    lines = re.findall(r"[^\r\n]+(?:\r\n|\r|\n)?|\r\n|\r|\n", original)
+    protected, unclosed = reply_fence_lines(lines)
+    if unclosed:
+        return original, [], True
+    pieces, edits, outline, position = [], [], [], 0
+    for index, line in enumerate(lines):
+        body = line.rstrip("\r\n")
+        ending = line[len(body):]
+        heading = None if protected[index] else _REPLY_ATX.fullmatch(body)
+        value = line
+        if heading:
+            label = re.sub(r"(?:^|[ \t]+)#+[ \t]*$", "", heading[2]).strip(" \t")
+            separator = ending or "\n"
+            if label:
+                marker = "__" if label.startswith("*") or label.endswith("*") else "**"
+                value = heading[1] + marker + label + marker + ending
+                if index and lines[index - 1].strip(" \t\r\n"):
+                    value = separator + value
+                if index + 1 < len(lines) and lines[index + 1].strip(" \t\r\n"):
+                    value += separator
+            else:
+                value = ending
+            edits.append({"start": position, "end": position + len(value), "source_line": line,
+                          "display_sha256": digest(value.encode("utf-8"))})
+        pieces.append(value)
+        # Ignore protected code for the outline conflict check without changing its display.
+        outline.append((ending or "\n") if protected[index] else value)
+        position += len(value)
+    if conflicts("".join(outline)):
+        return original, [], True
+    return "".join(pieces), edits, False
+
+
+def restore_reply_headings(display, edits):
+    pieces, position = [], 0
+    for edit in edits:
+        start, end = edit["start"], edit["end"]
+        if (not position <= start <= end <= len(display)
+                or digest(display[start:end].encode("utf-8")) != edit["display_sha256"]):
+            raise ValueError("Displayed reply heading altered")
+        pieces.extend((display[position:start], edit["source_line"]))
+        position = end
+    pieces.append(display[position:])
+    return "".join(pieces)
+
+
 def command_results(output):
     """Reuse the sample's structured-result detection; never parse embedded logs recursively."""
     results = []
@@ -138,6 +226,10 @@ def render(events, summary, session, title, timing=None):
     spans, agent_open, operations_open, fenced = [], False, False, []
     for event in events:
         kind = event["kind"]
+        heading_edits = []
+        unclassified_reply = kind == "commentary" and event.get("native_phase") == "unclassified"
+        is_reply = kind == "final_answer" or unclassified_reply
+        is_operation = kind in {"commentary", "tool_call", "tool_output"} and not is_reply
         if kind in {"user", "attachment_context"}:
             document += "## 用户\n\n"
             if timing is not None and kind == "user":
@@ -146,7 +238,7 @@ def render(events, summary, session, title, timing=None):
         elif not agent_open:
             document += "### Agent\n\n"
             agent_open = True
-        if kind in {"commentary", "tool_call", "tool_output"}:
+        if is_operation:
             if not operations_open:
                 document += "#### 推理与操作记录\n\n"
                 operations_open = True
@@ -170,9 +262,9 @@ def render(events, summary, session, title, timing=None):
             text, transformation = quoted(event["text"]), "escaped_quote"
         else:
             operations_open = False
-            if kind == "final_answer":
-                document += "#### 正式回复\n\n"
-                if timing is not None:
+            if is_reply:
+                document += ("#### 公开回复（阶段未标记）\n\n" if unclassified_reply else "#### 正式回复\n\n")
+                if timing is not None and (not unclassified_reply or event["id"] in timing["messages"]):
                     document += "*" + timing["messages"][event["id"]]["display"] + "*\n\n"
             elif kind == "relay":
                 document += ("**转达消息开始（Agent 转达，非用户直接发言）**\n\n"
@@ -180,7 +272,13 @@ def render(events, summary, session, title, timing=None):
             elif kind == "attachment_context":
                 document += "### 附件与上下文\n\n平台提供的附件包装，非用户直接发言。\n\n"
             text, transformation = event["text"], "none"
-            if kind == "attachment_context" or conflicts(text):
+            if is_reply:
+                text, heading_edits, must_fence = render_reply_headings(text)
+                if heading_edits:
+                    transformation = _REPLY_HEADING_RENDERER
+            else:
+                must_fence = kind == "attachment_context" or conflicts(text)
+            if must_fence:
                 opening, closing = fence(text)
                 document += opening
                 fenced.append(event["id"])
@@ -190,7 +288,9 @@ def render(events, summary, session, title, timing=None):
         document += text
         spans.append({"id": event["id"], "kind": kind, "start": start, "end": len(document),
                       "sha256": digest(event["text"].encode("utf-8")), "transformation": transformation})
-        if kind != "commentary":
+        if heading_edits:
+            spans[-1]["heading_edits"] = heading_edits
+        if not is_operation:
             document += closing
         document += "\n\n"
         if kind == "relay":
@@ -202,6 +302,8 @@ def render(events, summary, session, title, timing=None):
         value = document[span["start"]:span["end"]]
         if span["transformation"] == "escaped_quote":
             value = unquoted(value)
+        elif span["transformation"] == _REPLY_HEADING_RENDERER:
+            value = restore_reply_headings(value, span["heading_edits"])
         if value != originals[span["id"]]:
             raise ValueError("Original text altered: " + span["id"])
     return document, spans, fenced
@@ -211,14 +313,19 @@ def default_summary():
     return load_review().archive_summary_template()
 
 
-def run(source, session, title, output, rules, through_id=None, summary=None, utc_offset="+08:00", review_skill=None):
+def run(source, session, title, output, rules, through_id=None, summary=None, utc_offset="+08:00", review_skill=None,
+        source_format="codex", full_source=None):
     if not re.fullmatch(r"[\w\u4e00-\u9fff ()（）.-]+", title) or title in {".", ".."}:
         raise ValueError("Title must be a safe local filename")
     rules_bytes = rules.read_bytes()
     if "#### 推理与操作记录" not in rules_bytes.decode("utf-8-sig"):
         raise ValueError("Rules do not contain the supported H4 operation layout")
     records = load_review(review_skill)
-    prepared = records.prepare(source, session, through_id, utc_offset)
+    if source_format == "codex" and full_source is None:
+        prepared = records.prepare(source, session, through_id, utc_offset)
+    else:
+        prepared = records.prepare(source, session, through_id, utc_offset,
+                                   source_format=source_format, full_source=full_source)
     events, exclusions, warnings = prepared["events"], prepared["exclusions"], prepared["warnings"]
     timing = prepared["timing"]
     output.mkdir(parents=True, exist_ok=True)
@@ -244,7 +351,11 @@ def run(source, session, title, output, rules, through_id=None, summary=None, ut
     archive = {"session_id": session, "events": events}
     archive_bytes = encode(archive)
     timing_bytes = encode(timing)
-    version = digest(archive_bytes + document.encode("utf-8") + timing_bytes + rules_bytes + title.encode("utf-8"))
+    version_bytes = archive_bytes + document.encode("utf-8") + timing_bytes + rules_bytes + title.encode("utf-8")
+    reply_heading_version = _REPLY_HEADING_RENDERER if any("heading_edits" in span for span in spans) else None
+    if reply_heading_version:
+        version_bytes += b"\0" + reply_heading_version.encode("ascii")
+    version = digest(version_bytes)
     target = output / "versions" / version
     filename = "AI 沟通流程 " + title + ".md"
     counts = dict(Counter(e["kind"] for e in events))
@@ -262,10 +373,21 @@ def run(source, session, title, output, rules, through_id=None, summary=None, ut
                     "limits": ["Only available source records checked; no fresh UI export comparison",
                                "Non-text attachments not copied", "Truncated source output not reconstructed",
                                "Unknown Codex record formats stop processing", "No cloud sync or scheduling"]}
+    if reply_heading_version:
+        verification["reply_heading_render_version"] = reply_heading_version
     files = {"archive.json": archive_bytes, filename: document.encode("utf-8"),
              "timing.json": timing_bytes,
              "tools.json": encode([e for e in events if e["kind"].startswith("tool_")]),
              "verification.json": encode(verification)}
+    if source_format == "antigravity":
+        verification.update(source_format=source_format, source_cutoff_step=prepared["through_id"],
+                            full_source_sha256=prepared["full_source_sha256"],
+                            restored_fields=prepared["restored_fields"], identity_basis=prepared["identity_basis"])
+        verification["limits"] = ["Only verified public projection preserved; GENERIC/system/thinking excluded",
+                                  "Only declared truncated fields restored from uniquely matched full records",
+                                  "Planner reply phase unclassified; no final status or native duration inferred",
+                                  "Non-text attachments not copied; no cloud sync or scheduling"]
+        files["verification.json"] = encode(verification)
     target.mkdir(parents=True, exist_ok=True)
     for name, value in list(files.items()):
         path = target / name
@@ -304,6 +426,8 @@ def main():
                         default=Path(__file__).resolve().parents[1] / "references" / "archive-standard.md",
                         help="Workspace standard; defaults to the bundled archive standard")
     parser.add_argument("--review-skill", type=Path, help="Installed conversation-review directory; defaults to sibling skill")
+    parser.add_argument("--source-format", choices=["codex", "antigravity"], default="codex")
+    parser.add_argument("--full-source", type=Path, help="Matching Antigravity transcript_full.jsonl; defaults to its sibling")
     parser.add_argument("--through-id")
     parser.add_argument("--summary", type=Path)
     parser.add_argument("--utc-offset", default="+08:00", help="Display offset, default Beijing +08:00")
