@@ -35,6 +35,12 @@ python -B -m pip --version
 python -B -m pip check
 ```
 
+Check the launcher and working directory for the actual shell, IDE, notebook or
+job. Invoking an absolute Python path can avoid shell activation but may still
+need the manager's native-library runtime setup. If the current shell does not
+find a project import, check the project's source-layout or test entry point
+before treating it as an installation gap.
+
 Use pip checks only when pip is available and relevant; missing pip is not a reason
 to install it during diagnosis. `pip check` checks installed dependency metadata.
 It does not establish native DLL availability, successful imports, GPU compatibility
@@ -55,6 +61,11 @@ the tested cause and operation; it is not a verified permanent repair.
   extraneous packages by default. For diagnosis prefer the existing interpreter;
   use `uv run --no-sync` only after confirming the existing environment, command
   and installed version. Do not bootstrap a missing interpreter or environment
+- Before applying a requirements file, review its pins and hash policy, indexes or
+  other remote sources, editable installs and build steps. A requirements file
+  may cover only part of a dependency graph. Where it is not a lock, keep using
+  the project's declared resolver. Do not loosen pins, drop hashes or fall back
+  to global installation to make a failed operation pass
 - In mixed Conda/pip environments, inspect how packages were installed before
   proposing changes. Do not repeatedly run the two solvers to repair each other's
   results. If recovery needs a new environment, keep that a separate authorized
