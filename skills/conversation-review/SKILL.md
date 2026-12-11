@@ -1,6 +1,6 @@
 ---
 name: conversation-review
-description: 回看指定对话或用户提供的聊天记录，梳理目标、方案变化、决定、纠正和未完事项，默认在对话回答。支持直接阅读Markdown等可读记录，Codex原始JSONL由现有适配读取。
+description: 回看指定对话或用户提供的聊天记录，梳理目标、方案变化、决定、纠正和未完事项，默认在对话回答。支持Markdown等可读记录，以及Codex和Antigravity的已验证公开JSONL记录适配。
 ---
 
 # 对话回顾 conversation-review
@@ -12,6 +12,8 @@ description: 回看指定对话或用户提供的聊天记录，梳理目标、�
 先判断用户提供的实际来源。普通 Markdown、文本或已给出的公开对话可直接阅读，不要求先转换成 Codex JSONL，也不为回顾虚构 session ID、时间戳或工具证据。保留原记录，按文件行、章节或已有发言标识定位决定；缺说话人、日期、附件或中间记录时说明缺口，不补成“完整平台记录”。具体见 [普通记录阅读](references/markdown-source.md)。
 
 平台会话先沿该宿主当前可用工具取得指定范围的公开记录；只有摘要时不能声称读全。下面是已实现的 Codex 适配，其 session_meta、JSONL 命令和分页字段不套用到其他来源。
+
+指定 Antigravity 原生日志时，显式选择 `--source-format antigravity`，按 [Antigravity 来源适配](references/antigravity-source.md)核对会话目录、短/完整文件、逐步截止和公开边界。只把已验证公开请求、回复与工具调用交给后续，GENERIC上下文不当作完整工具结果，thinking不作为素材。
 
 ## Codex 定位和阅读
 
