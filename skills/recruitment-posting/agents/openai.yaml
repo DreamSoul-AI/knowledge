@@ -1,0 +1,4 @@
+interface:
+  display_name: "招聘启事 recruitment-posting"
+  short_description: "按已确认岗位输入起草候选人可读启事，保留现有大纲并分开内部接续"
+  default_prompt: "请用 $recruitment-posting 校准这份岗位说明，给我完整成稿及需要确认的关键条件。"

@@ -33,6 +33,16 @@
 
 conversation-archive 依赖同级完整 conversation-review。同装两个技能目录，或解压归档 ZIP 中的两个完整包；conversation-review 也可单独使用。
 
+### 招聘
+
+| **技能** | **用途** | **说明** |
+| --- | --- | --- |
+| [招聘启事 recruitment-posting](skills/recruitment-posting/SKILL.md) | 沿用团队现用版式，拟定候选人可读的岗位启事 | [用法](skills/recruitment-posting/SKILL.md) |
+| [招聘计划 recruitment-plan](skills/recruitment-plan/SKILL.md) | 准备渠道文案、启动条件和招聘交接 | [用法](skills/recruitment-plan/SKILL.md) |
+| [招聘调研 recruitment-research](skills/recruitment-research/SKILL.md) | 查证可比岗位、公开薪酬和招聘渠道，保留来源 | [用法](skills/recruitment-research/SKILL.md) |
+
+按技能目录单独安装，在存放招聘资料的工作区用岗位名调用。通过项目说明或招聘索引登记现用模板、获准对外的共用公司简介和岗位文档。读取云文档需要可用的连接工具和访问权限。招聘启事的对外发布另行授权。
+
 ### 项目管理
 
 | **技能** | **用途** | **说明** |
