@@ -8,8 +8,31 @@
 | 仓库专用工作约定 | [REPO.md](../REPO.md) |
 | knowledge 文档规范 | [首页、说明、命名与分发一致性](<knowledge 文档规范.md>) |
 | 中文安装与技能指南 | [README_zh.md](../README_zh.md) |
+| 安装、依赖与旧名迁移 | [中文](安装与使用.md) · [English](<Installation and usage.md>) |
 | 技能目录 | [skills](../skills/) |
 | 对话能力与迁移 | [五项入口、平台支持及历史范围](对话技能入口.md) |
+| 工具目录 | [tools](../tools/) |
+| 开发与验证 | [开发与验证](<开发 Development/README.md>) |
+| 定时任务 | [任务总表](../automations/README_zh.md) |
+| 共享资源接入候选 | [范围与开发计划](<开发 Development/开发计划 Development Plan 多仓库共享资源接入.md>) |
+| 实际运行证据 | [运行记录](<运行记录 Run Record/>) |
+| 变更说明 | [开发记录](<开发记录 Development Record/>) |
+
+现行设计与计划从对应入口维护。历史开发、运行证据和研究素材按原有记录定位，保留实际日期、版本及证据来源。
+
+## 共用定时定义
+
+- [当前任务总表](../automations/README_zh.md)
+- [迁接记录](<开发记录 Development Record/2026-11-29 共用定时定义迁接.md>)
+- [核对范围](<运行记录 Run Record/2026-11-29 共用定时定义核对.md>)
+
+## 历史变更与验证
+
+<details>
+<summary>展开按主题保留的历史入口</summary>
+
+| 任务 | 入口 |
+| --- | --- |
 | 调研范围与能力衔接 | [改动](<开发记录 Development Record/2026-11-28 调研范围与能力衔接.md>) · [验证](<运行记录 Run Record/2026-11-28 调研与授权衔接核对.md>) |
 | 对话读取与归档的历史依据 | [2026年11月28日分工](<开发记录 Development Record/2026-11-28 Codex 对话回顾与归档分工.md>) · [当时验证范围](<运行记录 Run Record/2026-11-28 对话回顾归档验证.md>) |
 | 项目进展与工作整理 | [调整说明](<开发记录 Development Record/2026-11-27 项目进展与工作整理技能.md>) · [有限验证](<运行记录 Run Record/2026-11-27 四技能有限验证.md>) |
@@ -23,20 +46,53 @@
 | 中断恢复更名 | [更名与迁移说明](<开发记录 Development Record/2026-11-25 中断恢复更名.md>) |
 | 工作留言通用表达 | [调整说明](<开发记录 Development Record/2026-11-25 工作留言通用表达.md>) · [有限验证](<运行记录 Run Record/2026-11-25 工作留言有限验证.md>) |
 | GitHub汇总排除 | [调整说明](<开发记录 Development Record/2026-11-24 GitHub汇总临时目录排除.md>) · [验证结果](<运行记录 Run Record/2026-11-24 GitHub汇总排除验证.md>) |
-| 工具目录 | [tools](../tools/) |
-| 开发与验证 | [开发与验证](<开发 Development/README.md>) |
-| 定时任务 | [任务总表](../automations/README_zh.md) |
-| 共享资源接入候选 | [范围与开发计划](<开发 Development/开发计划 Development Plan 多仓库共享资源接入.md>) |
 | 共享资源入口命名验证 | [本轮验证](<运行记录 Run Record/2026-11-23 共享资源入口命名验证.md>) |
 | 网站发布方法 | [多来源组装](../skills/public-website-deployment/references/multi-source-sites.md) · [ESA 旧域名迁移](../skills/public-website-deployment/references/esa-domain-migration.md) · [ESA 续订检查](../skills/public-website-deployment/references/esa-renewal.md) · [提炼记录](<开发记录 Development Record/2026-11-20 网站发布通用方法提炼.md>) |
 | 网站发布方法集成 | [调整说明](<开发记录 Development Record/2026-11-23 网站发布方法集成.md>) · [验证结果](<运行记录 Run Record/2026-11-23 网站发布方法集成检查.md>) |
-| 实际运行证据 | [运行记录](<运行记录 Run Record/>) |
-| 变更说明 | [开发记录](<开发记录 Development Record/>) |
 
-现行设计与计划从对应入口维护。历史开发、运行证据和研究素材按原有记录定位，保留实际日期、版本及证据来源。
+</details>
 
-## 共用定时定义
+## 维护说明
 
-- [当前任务总表](../automations/README_zh.md)
-- [迁接记录](<开发记录 Development Record/2026-11-29 共用定时定义迁接.md>)
-- [核对范围](<运行记录 Run Record/2026-11-29 共用定时定义核对.md>)
+仓库：[DreamSoul-AI/knowledge](https://github.com/DreamSoul-AI/knowledge)。维护工作先读 [AGENTS.md](../AGENTS.md) 的协作与资料定位要求；这些规则约束维护者，不将 DreamSoul 私有资料访问变成安装技能的前置条件。
+
+本仓库分发 Markdown 指令、YAML 元数据和随包脚本。运行条件与验证命令在各技能或工具的使用说明中维护，没有全仓统一构建或测试命令。说明、脚本、引用资源与许可证保持完整。
+
+项目级执行证据从 [运行记录 Run Record](<../docs/运行记录 Run Record/>) 定位，变更说明从 [开发记录 Development Record](<../docs/开发记录 Development Record/>) 定位。通用调研 General Search、架构设计、代码结构设计、开发计划和缺陷记录尚无独立项目级当前入口，不能用各技能的使用说明冒充已完成的项目工程文档。本分发仓库当前没有独立维护的文献调研或研究计划。入口、依赖或范围变化时同步维护中英文 README。
+
+专项候选的后续工作见 [多仓库共享资源接入计划](<../docs/开发 Development/开发计划 Development Plan 多仓库共享资源接入.md>)，不代表全仓开发文档已经补齐。
+
+文档职责按 AGENTS.md 维护：通用调研只回答机制、方案、来源与当前判断，历史设计、迁移和修复经过归开发记录，实际执行及旧结果归运行记录，不保留历史摘要章。设计呈现当前选定方向及实现差距，计划维护后续工作与判据。已有内容尚未符合时逐文件迁移并登记缺口，不能只改名或把旧验证记为当前结果。
+
+通用开发使用 `main`（正式发布）和 `dev`（开发集成），已登记的个人长期分支按[仓库约定](../REPO.md)保留，不纳入任务分支清理。日常从 `dev` 建必要的短期分支，通过 PR 核验后集成，稳定后以 `dev → main` 发布 PR 合入正式版。合并完成当轮清理对应远端和不再使用的本地短期分支；清理前保存未提交改动并核对关联工作区。
+
+## 研发维护
+
+维护入口见 [仓库约定](../REPO.md) 和 [研发文档导航](../docs/README.md)。
+
+### 待评估能力
+
+**多仓库共享资源接入**：已提供可配置目录资源和逐仓库映射的 [工具](../tools/shared-repository-resources/README_zh.md)，研发惯例作为可选示例。Agent 侧的识别与迁移编排仍属候选，尚未新增独立技能。后续范围及采用边界见 [当前计划](<../docs/开发 Development/开发计划 Development Plan 多仓库共享资源接入.md>)。
+
+<details>
+<summary>Maintenance notes in English</summary>
+
+See [repository conventions](../REPO.md) and the [engineering document index](../docs/README.md) for maintenance.
+
+Repository: [DreamSoul-AI/knowledge](https://github.com/DreamSoul-AI/knowledge). Read [AGENTS.md](../AGENTS.md) for repository maintenance and shared-reference discovery. These rules govern maintainers; installing a skill does not require access to DreamSoul private documents.
+
+This repository distributes Markdown instructions, YAML metadata and bundled scripts. Runtime requirements and checks belong to each skill or tool guide; there is no single repository-wide build or test command. Keep guides, scripts, references and licenses together.
+
+Repository-wide execution evidence is available in [Run Record](<../docs/运行记录 Run Record/>), and change descriptions in [Development Record](<../docs/开发记录 Development Record/>). General Search, architecture, code structure, development plan and active defects do not yet have separate repository-wide entries. Track these gaps without treating per-skill user guides as completed project engineering documents. No standalone literature review or research plan is currently maintained for this distribution repository. Keep both root READMEs consistent when entries, requirements or scope change.
+
+Candidate-specific work is tracked in the [shared-resource integration plan](<../docs/开发 Development/开发计划 Development Plan 多仓库共享资源接入.md>). This does not complete repository-wide engineering documentation.
+
+Document roles follow AGENTS.md: General Search covers mechanisms, options, sources and current conclusions. Design decisions, migrations and fixes belong in Development Record; executions and past results belong in Run Record, without history-summary chapters in research documents. Designs describe the chosen direction and implementation gaps; plans describe future work and acceptance criteria. Review and migrate existing content file by file where needed; renaming alone does not complete this work.
+
+Common development uses `dev` for integration and `main` for published versions. Registered personal long-lived branches follow [repository conventions](../REPO.md) and are excluded from task-branch cleanup. Start necessary short-lived branches from `dev`, merge through a reviewed and validated PR, then release with a `dev → main` PR. Delete completed remote and unused local short-lived branches during the same closeout; preserve uncommitted work and check attached worktrees before cleanup.
+
+### Capability candidates
+
+**Shared resources across repositories**: the [tool](../tools/shared-repository-resources/README.md) now accepts arbitrary directory resource names and per-repository mappings. A research profile is an optional example. Agent-level discovery and migration orchestration remain candidates; no separate skill has been added. See the [current plan](<../docs/开发 Development/开发计划 Development Plan 多仓库共享资源接入.md>) for remaining work and adoption boundaries.
+
+</details>

@@ -1,0 +1,60 @@
+# Installation and usage
+
+[中文](安装与使用.md) · [Back to home](../README.md)
+
+## Install in Codex
+
+For Workspace or Knowledge setup/update, start with [workspace-management](../skills/workspace-management/references/README.md). First Workspace preparation uses workspace-install; the existing direct entry skills remain available. Before the router is installed, send:
+
+```text
+Use the existing skill-installer to install https://github.com/DreamSoul-AI/knowledge/tree/main/skills/workspace-management, then choose the setup/update route for my Workspace and Knowledge targets and fetch only missing dependencies. Continue public first installation if private Workspace access is unavailable.
+```
+
+Send this message to Codex to install one skill:
+
+```text
+$skill-installer
+Install the skill at:
+https://github.com/DreamSoul-AI/knowledge/tree/main/skills/paper-analysis
+```
+
+Replace paper-analysis with the directory name of a skill hosted in this repository.
+To install manually for a project, copy the entire skill directory into
+`<project>/.agents/skills/`. Keep SKILL.md and all bundled directories, including scripts/, together.
+
+After installation, ask Codex to use the skill, for example:
+“Use paper-analysis to analyze this paper.”
+
+The former `ai-work-message` skill is now `work-message`. Install the complete
+[work-message directory](../skills/work-message/). Preserve personal changes before
+replacing an old installation, and keep only the new skill active. Old document
+URLs remain migration notices; they are not a second installable package.
+
+Conversation skills now use `conversation-management`, `conversation-review`, `conversation-archive`, `conversation-resume` and `conversation-refresh`. Previous names `codex-conversation-management`, `codex-conversation-review`, `codex-conversation-archive`, `resume-chat` (earlier `resume-interrupted-chat`) and `refresh-chat` are migration references only. Preserve personal changes when replacing complete packages and keep only the current names discoverable; do not install old names as additional active skills.
+
+## Structure
+
+- `skills/<name>/SKILL.md`: when to use the skill and how to perform the task.
+- `skills/<name>/agents/openai.yaml`: Codex interface metadata.
+- `skills/<name>/references/`: English and Chinese guides, read when relevant.
+- `tools/<name>/`: standalone tools with their own scripts and guides.
+- `automations/<name>/`: task prompts, example configuration and bilingual guides.
+
+Each guide is maintained inside its skill. Links to other skills on GitHub are
+further reading unless explicitly declared as required dependencies. For example, conversation-archive requires the complete conversation-review package.
+
+## Conversations
+
+Use the available records and tools for the current platform. The bundled raw-record reader and verified immutable archive currently target Codex JSONL. Codex project/sidebar changes and remote resume or refresh require the relevant native chat tools; a generic skill name does not imply those operations are supported on every platform. Supplied public Markdown or text can be reviewed within its actual coverage without claiming access to a Codex original.
+
+conversation-archive requires the complete conversation-review package beside it. Install both paths or extract both directories from the archive ZIP. conversation-review can also be used independently.
+
+## Recruiting
+
+Install any skill by its directory, then invoke it with a role name from the workspace that contains your recruiting materials. Point its project instructions or recruiting index to your current template, approved public company introduction and role documents. Cloud documents require an available connector and access. Publishing skills does not publish job postings.
+
+## Design
+
+The complete workflow and translation manuals are maintained in the Figma repository; knowledge provides discovery and installation links without a second maintained copy.
+
+For Figma Design, download the ZIP from the Figma release page. Extract the entire `figma-design` folder into `<project>/.agents/skills/`, then invoke `$figma-design` in Codex. The ZIP includes the instructions, Node.js tools, and bundled dependencies. Use the install steps on the release page for runtime requirements. If upgrading an installation named `figma-design-delivery`, preserve personal changes before replacing it with the complete new package, and avoid loading both names.
