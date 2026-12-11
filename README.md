@@ -34,6 +34,16 @@ Use the available records and tools for the current platform. The bundled raw-re
 
 conversation-archive requires the complete conversation-review package beside it. Install both paths or extract both directories from the archive ZIP. conversation-review can also be used independently.
 
+### Recruiting
+
+| **Skill** | **Purpose** | **Usage** |
+| --- | --- | --- |
+| [recruitment-posting](skills/recruitment-posting/SKILL.md) | Draft a candidate-facing job posting in the team's current format | [Usage](skills/recruitment-posting/SKILL.md) |
+| [recruitment-plan](skills/recruitment-plan/SKILL.md) | Prepare channel copy, start conditions and the recruiting handoff | [Usage](skills/recruitment-plan/SKILL.md) |
+| [recruitment-research](skills/recruitment-research/SKILL.md) | Research comparable jobs, compensation and channels with traceable evidence | [Usage](skills/recruitment-research/SKILL.md) |
+
+Install any skill by its directory, then invoke it with a role name from the workspace that contains your recruiting materials. Point its project instructions or recruiting index to your current template, approved public company introduction and role documents. Cloud documents require an available connector and access. Publishing skills does not publish job postings.
+
 ### Project management
 
 | **Skill** | **Purpose** | **Usage** |
