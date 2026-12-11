@@ -1,0 +1,4 @@
+interface:
+  display_name: "招聘调研 recruitment-research"
+  short_description: "查可比岗位、候选人画像、公开薪酬和渠道，交付可追溯的招聘调研"
+  default_prompt: "请用 $recruitment-research 调研这个岗位的可比样本、候选人画像和公开薪酬，注明来源与结论边界。"
