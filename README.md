@@ -17,18 +17,18 @@ Install the complete Agent Skill package at https://github.com/DreamSoul-AI/know
 
 See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping, manual setup, external Figma installation, and legacy name migration. Install complete packages and preserve personal edits; prepare external tools, accounts, and schedules as documented.
 
-## Catalog overview
+## Overview
 
-| **Layer** | **Category** | **Scope** | **Count** |
+| **Group** | **Category** | **Scope** | **Count** |
 | --- | --- | --- | --- |
-| General & Agent | [Setup and installation](#setup-and-installation) | Workspace bootstrap, Knowledge install/update, automation setup | 6 |
-| General & Agent | [Conversations and Agents](#conversations-and-agents) | Conversation lifecycle (`conversation-wrap-up`), multi-agent ops, learning & lexicon | 10 |
-| General & Agent | [Platform and tool integrations](#platform-and-tool-integrations) | Antigravity, Grok, Feishu, and Windows utilities | 7 |
-| Business | [Product](#product) | Product & project management (progress, meetings, summaries), Design (Figma) | 7 |
-| Business | [R&D](#rd) | Research (search, literature, papers, study plans) & Engineering (code, repos, runtime) | 13 |
-| Business | [Management](#management) | HR & Recruiting; extensible to admin, finance, and legal | 3 |
+| General | [Setup and installation](#setup-and-installation) | Workspace bootstrap, Knowledge install/update, automation setup | 6 |
+| General | [Conversations and Agents](#conversations-and-agents) | Conversation lifecycle (`conversation-wrap-up`), multi-agent ops, learning & lexicon | 10 |
+| General | [Platform integrations and system](#platform-integrations-and-system) | Platform integrations (Antigravity, Grok, Feishu) & hardware/system management | 7 |
+| Departments | [Product](#product) | Product & project management (progress, meetings, summaries), Design (Figma) | 7 |
+| Departments | [R&D](#rd) | Research (search, literature, papers, study plans) & Engineering (code, repos, runtime) | 13 |
+| Departments | [Management](#management) | HR & Recruiting; extensible to admin, finance, and legal | 3 |
 
-## General & Agent capabilities
+## General skills
 
 ### Setup and installation
 
@@ -63,7 +63,9 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 | [learn](skills/learn/SKILL.md) | Turn work evidence and feedback into reusable practices, retaining cases and adoption status | [English](skills/learn/references/README.md) / [中文](skills/learn/references/README_zh.md) |
 | [lexicon](skills/lexicon/SKILL.md) | Resolve ambiguous names and maintain scoped dictionaries of canonical terms | [English](skills/lexicon/references/README.md) / [中文](skills/lexicon/references/README_zh.md) |
 
-### Platform and tool integrations
+### Platform integrations and system
+
+#### Platform integrations
 
 | **Platform** | **Skill** | **Purpose** | **Docs** |
 | --- | --- | --- | --- |
@@ -73,9 +75,14 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 | Grok | [grok-bot-cli](skills/grok-bot-cli/SKILL.md) | Query bots, inspect sessions and send authorized messages via Grok Bot CLI or MCP | [English](skills/grok-bot-cli/references/README.md) / [中文](skills/grok-bot-cli/references/README_zh.md) |
 | Feishu | [document-sync](skills/document-sync/SKILL.md) | Sync selected documents with baseline and conflict checks; Feishu supported | [English](skills/document-sync/references/README.md) / [中文](skills/document-sync/references/README_zh.md) |
 | Feishu | [lark-auth-reuse](skills/lark-auth-reuse/SKILL.md) | Reuse existing Feishu authorization across chats and diagnose execution-identity differences | [English](skills/lark-auth-reuse/references/README.md) / [中文](skills/lark-auth-reuse/references/README_zh.md) |
+
+#### Hardware and system management
+
+| **Platform** | **Skill** | **Purpose** | **Docs** |
+| --- | --- | --- | --- |
 | Windows | [cpu-memory-cleanup](skills/cpu-memory-cleanup/SKILL.md) | Read Windows memory and perform requested working-set cleanup | [English](skills/cpu-memory-cleanup/references/README.md) / [中文](skills/cpu-memory-cleanup/references/README_zh.md) |
 
-## Business functions
+## Department skills
 
 ### Product
 

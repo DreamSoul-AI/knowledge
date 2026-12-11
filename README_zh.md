@@ -19,16 +19,16 @@
 
 ## 能力总览
 
-| **层级** | **大类** | **涵盖范围** | **数量** |
+| **分类** | **模块** | **涵盖范围** | **数量** |
 | --- | --- | --- | --- |
-| 通用与 Agent | [环境与安装](#环境与安装) | 工作区准备、Knowledge 安装更新、自动化接入 | 6 |
-| 通用与 Agent | [对话与 Agent](#对话与-agent) | 对话管理（含 `conversation-wrap-up`）、多 Agent 协作、实验与沉淀词库 | 10 |
-| 通用与 Agent | [平台与工具接入](#平台与工具接入) | Antigravity、Grok、飞书与 Windows 系统接入 | 7 |
-| 业务条线 | [产品](#产品) | 产品与项目管理（进展、会议、总结留言）、设计（Figma） | 7 |
-| 业务条线 | [研发](#研发) | 研究（调研、文献论文库、研究计划）、开发（代码仓库、环境部署） | 13 |
-| 业务条线 | [管理](#管理) | 人事（招聘全流程，后续可扩展行政、财务、商务、法务） | 3 |
+| 通用技能 | [环境与安装](#环境与安装) | 工作区准备、Knowledge 安装更新、自动化接入 | 6 |
+| 通用技能 | [对话与 Agent](#对话与-agent) | 对话管理（含 `conversation-wrap-up`）、多 Agent 协作、实验与沉淀词库 | 10 |
+| 通用技能 | [平台接入与硬件管理](#平台接入与硬件管理) | 平台接入（Antigravity / Grok / 飞书）、硬件与系统管理 | 7 |
+| 部门技能 | [产品](#产品) | 产品与项目管理（进展、会议、总结留言）、设计（Figma） | 7 |
+| 部门技能 | [研发](#研发) | 研究（调研、文献论文库、研究计划）、开发（代码仓库、环境部署） | 13 |
+| 部门技能 | [管理](#管理) | 人事（招聘全流程，后续可扩展行政、财务、商务、法务） | 3 |
 
-## 通用与 Agent 能力
+## 通用技能
 
 ### 环境与安装
 
@@ -63,7 +63,9 @@
 | [学习与经验提炼 learn](skills/learn/SKILL.md) | 回看过程、积累案例并提炼有依据的可复用做法 | [English](skills/learn/references/README.md) / [中文](skills/learn/references/README_zh.md) |
 | [词库 lexicon](skills/lexicon/SKILL.md) | 查用模糊词和常用写法，按项目、仓库及个人维护词库 | [English](skills/lexicon/references/README.md) / [中文](skills/lexicon/references/README_zh.md) |
 
-### 平台与工具接入
+### 平台接入与硬件管理
+
+#### 平台接入
 
 | **平台** | **技能** | **用途** | **说明** |
 | --- | --- | --- | --- |
@@ -73,9 +75,14 @@
 | Grok | [Grok Bot 接入 grok-bot-cli](skills/grok-bot-cli/SKILL.md) | 通过本机 Grok Bot CLI 或 MCP 查询 Bot、检查会话及收发消息 | [English](skills/grok-bot-cli/references/README.md) / [中文](skills/grok-bot-cli/references/README_zh.md) |
 | 飞书 | [文档同步 document-sync](skills/document-sync/SKILL.md) | 同步指定文档，检查基线和冲突，目前支持飞书 | [English](skills/document-sync/references/README.md) / [中文](skills/document-sync/references/README_zh.md) |
 | 飞书 | [飞书授权复用 lark-auth-reuse](skills/lark-auth-reuse/SKILL.md) | 复用对话间已有飞书授权，诊断执行身份差异 | [English](skills/lark-auth-reuse/references/README.md) / [中文](skills/lark-auth-reuse/references/README_zh.md) |
+
+#### 硬件与系统管理
+
+| **平台** | **技能** | **用途** | **说明** |
+| --- | --- | --- | --- |
 | Windows | [CPU 内存清理 cpu-memory-cleanup](skills/cpu-memory-cleanup/SKILL.md) | 读取 Windows 内存，按请求整理工作集 | [English](skills/cpu-memory-cleanup/references/README.md) / [中文](skills/cpu-memory-cleanup/references/README_zh.md) |
 
-## 业务条线
+## 部门技能
 
 ### 产品
 
