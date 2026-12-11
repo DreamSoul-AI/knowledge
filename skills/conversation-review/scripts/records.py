@@ -282,8 +282,21 @@ def locate_source(session, source=None, sessions_root=None):
     return matches[0]
 
 
-def prepare(source, session, through_id=None, utc_offset="+08:00"):
+def prepare(source, session, through_id=None, utc_offset="+08:00", source_format="codex", full_source=None):
     """Return full traceable public records, never a replacement summary."""
+    if source_format == "antigravity":
+        import importlib.util
+        adapter_path = Path(__file__).with_name("antigravity.py")
+        if not adapter_path.is_file():
+            raise RuntimeError("Missing Antigravity adapter; use the complete conversation-review package")
+        spec = importlib.util.spec_from_file_location("conversation_antigravity_records", adapter_path)
+        adapter = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(adapter)
+        return adapter.prepare(source, session, through_id, utc_offset,
+                               display_timezone=display_timezone, message_time=message_time,
+                               full_source=full_source)
+    if source_format != "codex" or full_source is not None:
+        raise ValueError("Unknown source format or full-source supplied for a non-Antigravity source")
     data = Path(source).read_bytes()
     events, exclusions, warnings = extract(data, session, through_id)
     timing, timing_warnings = collect_timing(data, events, utc_offset)
