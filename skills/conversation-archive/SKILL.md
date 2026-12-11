@@ -1,6 +1,6 @@
 ---
 name: conversation-archive
-description: 保存指定对话的可追溯原始记录与回顾，保留来源、版本和完整性边界。当前Codex适配支持原始JSONL的保真增量归档；其他可读来源按实际材料保存，不冒充平台原始导出。
+description: 保存指定对话的可追溯公开记录与回顾，保留来源、版本和完整性边界。支持Codex及Antigravity已验证公开JSONL记录的增量归档；其他来源按实际材料保存，不冒充完整平台导出。
 ---
 
 # 对话归档 conversation-archive
@@ -9,6 +9,7 @@ description: 保存指定对话的可追溯原始记录与回顾，保留来源�
 
 - 用户给定普通Markdown/文本且要求保存时，在明确本地目标中保留原文件的原始字节、来源身份与内容哈希，回顾另存；已有文件不同则保留旧版，不用摘要替换原件。只宣称所给材料的保存范围，缺消息/附件/角色/时间时如实注明。没有目标时先核对影响写入的必要位置，不默认上传
 - Codex完整原始JSONL使用下面已有解析、版本、原话与时间校验流程。它是当前具体适配；archive.py不接受普通Markdown，不生成假session_meta绕过适配
+- Antigravity原生日志显式用 `--source-format antigravity`，读取与截断恢复统一交review的[来源适配](../conversation-review/references/antigravity-source.md)，再复用本归档版本与原话校验。仅保存已验证公开投影，GENERIC结果尚未接入，不称全源或工具结果完整归档
 - 其他宿主只有在有实际可读原始导出及合适能力时才执行对应归档；能力不足交付已取得材料及缺口，不声称平台保真能力已经实现
 
 ## Codex 归档适配
