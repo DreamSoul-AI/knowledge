@@ -20,6 +20,12 @@ The first page returns `through_id`, `source_prefix_sha256`, `total_items` and `
 
 Each page rereads the same file; this is not byte-offset acceleration. Later appended messages stay outside the fixed cutoff. A changed prefix stops processing. Pass all events from records view or Python `records.prepare` to archive, never just message pages. See [record boundaries](record-format.md) for supported formats, missing timing, partial lines and attachments.
 
+## Antigravity source
+
+Use `--source-format antigravity` with the exact conversation's `--source transcript.jsonl`, `--session` and an integer `--through-id` step index. The matching `--full-source transcript_full.jsonl` must belong to the same conversation directory; when omitted, only that sibling filename is checked. Missing or ambiguous recovery for a declared public truncated field fails. See [source identity and public boundaries](antigravity-source.md) before using either review or archive.
+
+Only verified user requests, public planner content (`commentary` with `native_phase=unclassified`) and known tool calls are included. Hidden thinking/system fields and unverified GENERIC contexts are excluded; this is not a complete tool-result export. The same adapter is used by archive, which retains versioning and original-text checks. Codex remains the default and the session-root lookup above is Codex-specific.
+
 ## Review and archive
 
 Use [review organization](review-standard.md) to interpret the records. The script provides public evidence and timing, not an automatic decision summary or hidden reasoning.
