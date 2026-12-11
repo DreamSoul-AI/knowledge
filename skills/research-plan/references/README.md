@@ -118,12 +118,14 @@ costly runs. Select main comparisons, ablations, robustness checks, and failure
 analysis for the actual claim; not every study needs every type.
 
 Prefer the authors' official implementation and configuration. Record its source,
-version or commit, license, and meaningful adaptations. If unavailable, summarize
-where you looked and label the alternative implementation. A representative
-reproduction of the main results or trends is usually sufficient to establish a
-baseline; exact agreement and rerunning the entire paper are not universal gates.
-Investigate gaps that could change the conclusion. State whether you evaluated
-released weights or also ran training or the method's generation procedure.
+version or commit, license, and meaningful adaptations. Using the original
+repository is fine. If unavailable, summarize where you looked and identify the
+code as third-party or your own. Reproduce enough representative results to
+understand the leading behavior or trend. Require tighter tolerances only
+when numerical precision affects the claim. A full rerun, copied source tree,
+and per-file hashes are optional. Investigate material gaps before attributing
+a negative result to the method. Say whether you evaluated released weights
+or ran training or generation. Retrain when training matters to the question.
 Choose key ablations, starting simply where useful, and explain differences in
 coverage, intervention location, or protocol. Preserve the sources of key numbers.
 
@@ -140,9 +142,12 @@ coverage, intervention location, or protocol. Preserve the sources of key number
   observation model, utility, and constraints [7].
 
 Optimization seeks good configurations; a scientific comparison tests a claim.
-Document adaptive trials and budget fairness, and independently evaluate chosen
-settings. Specify statistical handling when adaptive sampling, repeated looks,
-or multiple comparisons affect inference. Preserve failed and negative runs.
+Document adaptive trials and comparable tuning and resource budgets. Keep
+selection on development data and reserve an independent evaluation for the
+chosen settings. Specify statistical handling when adaptive sampling, repeated
+looks, or multiple comparisons affect inference. Preserve failed and negative
+runs, and label what the authors report, what code inspection establishes,
+and what you ran.
 
 ## Copyable plan template
 
