@@ -2,25 +2,35 @@
 
 **English** | [**中文**](README_zh.md)
 
-Reusable Agent skills, standalone tools and automation definitions. Choose by purpose; each skill maintains its own instructions, bilingual documentation and actual dependencies.
+Open, reusable **Agent Skills**, standalone **Tools**, and **Automation** definitions. Built around the standard `SKILL.md` + `references/` layout so they work across Codex, Antigravity, Cursor, Claude Code, and other Agent Skills-compatible agents.
 
 ## Get started
 
-- For environment setup or updates, start with [workspace-management](skills/workspace-management/SKILL.md). Direct entries below also cover Knowledge-only installation, Workspace preparation and updates to adopted capabilities.
-- To install a single skill, send the example below to Codex and replace `paper-analysis` with the target skill directory name.
+- **Install a single skill with any Agent**: send the prompt below to your agent and replace `paper-analysis` with the target skill directory name.
 
 ```text
-$skill-installer
-Install the complete skill package at https://github.com/DreamSoul-AI/knowledge/tree/main/skills/paper-analysis.
+Install the complete Agent Skill package at https://github.com/DreamSoul-AI/knowledge/tree/main/skills/paper-analysis into my local skills directory, keeping SKILL.md and all referenced files intact.
 ```
 
-See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping the management entry, manual installation, external Figma installation and old-name migration. Install complete packages and preserve personal changes; prepare tools, accounts and scheduling as documented.
+- **Shortcuts**: in Codex you can prefix with `$skill-installer`; for manual setup, clone this repo and copy the full `skills/<skill-name>/` directory into your agent's skills folder.
+- **Full environment setup or batch updates**: start with [workspace-management](skills/workspace-management/SKILL.md), or use the direct entries under [Setup and installation](#setup-and-installation).
 
-## Skills
+See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping, manual setup, external Figma installation, and legacy name migration. Install complete packages and preserve personal edits; prepare external tools, accounts, and schedules as documented.
 
-[Environment and installation](#environment-and-installation) · [Work and collaboration](#work-and-collaboration) · [Conversations](#conversations) · [Research](#research) · [Engineering and runtime](#engineering-and-runtime) · [Platform integrations](#platform-integrations) · [Design](#design)
+## Catalog overview
 
-### Environment and installation
+| **Layer** | **Category** | **Sub-groups** | **Count** |
+| --- | --- | --- | --- |
+| General & Agent | [Setup and installation](#setup-and-installation) | Workspace bootstrap, Knowledge install/update, automation setup | 6 |
+| General & Agent | [Conversations and Agents](#conversations-and-agents) | Conversation lifecycle (`wrap-up`), multi-agent ops, learning & lexicon | 10 |
+| General & Agent | [Platform and tool integrations](#platform-and-tool-integrations) | Cross-agent bridges (Antigravity, Grok), Feishu & system utilities | 7 |
+| Business | [Product](#product) | Product & project management (meetings, summaries, progress), Design (Figma) | 7 |
+| Business | [R&D](#rd) | Research (ideation, search, literature/papers), Engineering (code, repos, runtime) | 13 |
+| Business | [Management](#management) | Recruiting (research, posting, plan); extensible to admin, finance, legal | 3 |
+
+## General & Agent capabilities
+
+### Setup and installation
 
 | **Skill** | **Purpose** | **Docs** |
 | --- | --- | --- |
@@ -31,22 +41,9 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 | [workspace-sync](skills/workspace-sync/SKILL.md) | Merge workspace rules and hand off adopted-capability updates and configured document sync | [English](skills/workspace-sync/references/README.md) / [中文](skills/workspace-sync/references/README_zh.md) |
 | [automation-install](skills/automation-install/SKILL.md) | Inspect existing schedules and deploy selected automation definitions | [English](skills/automation-install/references/README.md) / [中文](skills/automation-install/references/README_zh.md) |
 
-### Work and collaboration
+### Conversations and Agents
 
-| **Skill** | **Purpose** | **Docs** |
-| --- | --- | --- |
-| [wrap-up](skills/wrap-up/SKILL.md) | Inspect closeout readiness first; execute remaining steps when requested | [English](skills/wrap-up/references/README.md) / [中文](skills/wrap-up/references/README_zh.md) |
-| [work-summary](skills/work-summary/SKILL.md) | Consolidate results, evidence and unfinished work | [English](skills/work-summary/references/README.md) / [中文](skills/work-summary/references/README_zh.md) |
-| [learn](skills/learn/SKILL.md) | Turn work evidence and feedback into reusable practices, retaining cases and adoption status | [English](skills/learn/references/README.md) / [中文](skills/learn/references/README_zh.md) |
-| [lexicon](skills/lexicon/SKILL.md) | Resolve ambiguous names and maintain scoped dictionaries of canonical terms | [English](skills/lexicon/references/README.md) / [中文](skills/lexicon/references/README_zh.md) |
-| [work-message](skills/work-message/SKILL.md) | Prepare board-specific work messages and deliver as authorized | [English](skills/work-message/references/README.md) / [中文](skills/work-message/references/README_zh.md) |
-| [meeting-minutes](skills/meeting-minutes/SKILL.md) | Summarize meetings using supplied material and rules | [English](skills/meeting-minutes/references/README.md) / [中文](skills/meeting-minutes/references/README_zh.md) |
-| [project-progress-sync](skills/project-progress-sync/SKILL.md) | Reconcile logs and tasks, then synchronize authorized progress changes | [English](skills/project-progress-sync/references/README.md) / [中文](skills/project-progress-sync/references/README_zh.md) |
-| [recruitment-posting](skills/recruitment-posting/SKILL.md) | Draft a candidate-facing job posting in the team's current format | [English](skills/recruitment-posting/references/README.md) / [中文](skills/recruitment-posting/references/README_zh.md) |
-| [recruitment-plan](skills/recruitment-plan/SKILL.md) | Prepare channel copy, start conditions and the recruiting handoff | [English](skills/recruitment-plan/references/README.md) / [中文](skills/recruitment-plan/references/README_zh.md) |
-| [recruitment-research](skills/recruitment-research/SKILL.md) | Research comparable jobs, compensation and channels with traceable evidence | [English](skills/recruitment-research/references/README.md) / [中文](skills/recruitment-research/references/README_zh.md) |
-
-### Conversations
+#### Conversation lifecycle
 
 | **Skill** | **Purpose** | **Docs** |
 | --- | --- | --- |
@@ -55,53 +52,105 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 | [conversation-archive](skills/conversation-archive/SKILL.md) | Preserve original records using the supported adapter | [English](skills/conversation-archive/references/README.md) / [中文](skills/conversation-archive/references/README_zh.md) |
 | [conversation-resume](skills/conversation-resume/SKILL.md) | Continue authorized work from its actual stopping point | [English](skills/conversation-resume/references/README.md) / [中文](skills/conversation-resume/references/README_zh.md) |
 | [conversation-refresh](skills/conversation-refresh/SKILL.md) | Read affected workspace rules in the selected chats | [English](skills/conversation-refresh/references/README.md) / [中文](skills/conversation-refresh/references/README_zh.md) |
+| [wrap-up](skills/wrap-up/SKILL.md) | Inspect closeout readiness for the current chat; execute remaining steps when requested | [English](skills/wrap-up/references/README.md) / [中文](skills/wrap-up/references/README_zh.md) |
 
-### Research
+#### Agent coordination, experiments and memory
+
+| **Skill** | **Purpose** | **Docs** |
+| --- | --- | --- |
+| [multi-agent](skills/multi-agent/SKILL.md) | Coordinate Agents and adapt roles as needed | [English](skills/multi-agent/references/README.md) / [中文](skills/multi-agent/references/README_zh.md) |
+| [agent-experiment](skills/agent-experiment/SKILL.md) | Run bounded Agent experiments and assess observed behavior | [English](skills/agent-experiment/references/README.md) / [中文](skills/agent-experiment/references/README_zh.md) |
+| [learn](skills/learn/SKILL.md) | Turn work evidence and feedback into reusable practices, retaining cases and adoption status | [English](skills/learn/references/README.md) / [中文](skills/learn/references/README_zh.md) |
+| [lexicon](skills/lexicon/SKILL.md) | Resolve ambiguous names and maintain scoped dictionaries of canonical terms | [English](skills/lexicon/references/README.md) / [中文](skills/lexicon/references/README_zh.md) |
+
+### Platform and tool integrations
+
+#### Cross-agent bridges
+
+| **Platform** | **Skill** | **Purpose** | **Docs** |
+| --- | --- | --- | --- |
+| Antigravity | [antigravity-setup](skills/antigravity-setup/SKILL.md) | Prepare App/CLI, Windows entry points, authentication and MCP verification | [English](skills/antigravity-setup/references/README.md) / [中文](skills/antigravity-setup/references/README_zh.md) |
+| Antigravity | [antigravity-cli](skills/antigravity-cli/SKILL.md) | Dispatch and resume authorized CLI tasks; verify adopted desktop bridge handoffs | [English](skills/antigravity-cli/references/README.md) / [中文](skills/antigravity-cli/references/README_zh.md) |
+| Grok | [grok](skills/grok/SKILL.md) | Choose Grok Bot or the standalone Grok Build CLI; resume tasks and verify actual results | [English](skills/grok/references/README.md) / [中文](skills/grok/references/README_zh.md) |
+| Grok | [grok-bot-cli](skills/grok-bot-cli/SKILL.md) | Query bots, inspect sessions and send authorized messages via Grok Bot CLI or MCP | [English](skills/grok-bot-cli/references/README.md) / [中文](skills/grok-bot-cli/references/README_zh.md) |
+
+#### Feishu and system utilities
+
+| **Platform** | **Skill** | **Purpose** | **Docs** |
+| --- | --- | --- | --- |
+| Feishu | [document-sync](skills/document-sync/SKILL.md) | Sync selected documents with baseline and conflict checks; Feishu supported | [English](skills/document-sync/references/README.md) / [中文](skills/document-sync/references/README_zh.md) |
+| Feishu | [lark-auth-reuse](skills/lark-auth-reuse/SKILL.md) | Reuse existing Feishu authorization across chats and diagnose execution-identity differences | [English](skills/lark-auth-reuse/references/README.md) / [中文](skills/lark-auth-reuse/references/README_zh.md) |
+| Windows | [cpu-memory-cleanup](skills/cpu-memory-cleanup/SKILL.md) | Read Windows memory and perform requested working-set cleanup | [English](skills/cpu-memory-cleanup/references/README.md) / [中文](skills/cpu-memory-cleanup/references/README_zh.md) |
+
+## Business functions
+
+### Product
+
+#### Product and project management
+
+| **Skill** | **Purpose** | **Docs** |
+| --- | --- | --- |
+| [project-progress-sync](skills/project-progress-sync/SKILL.md) | Reconcile logs and tasks, then synchronize authorized progress changes | [English](skills/project-progress-sync/references/README.md) / [中文](skills/project-progress-sync/references/README_zh.md) |
+| [meeting-minutes](skills/meeting-minutes/SKILL.md) | Summarize meetings using supplied material and rules | [English](skills/meeting-minutes/references/README.md) / [中文](skills/meeting-minutes/references/README_zh.md) |
+| [calendar-meeting-archive](skills/calendar-meeting-archive/SKILL.md) | Reuse existing results and archive calendar meetings by ownership | [English](skills/calendar-meeting-archive/references/README.md) / [中文](skills/calendar-meeting-archive/references/README_zh.md) |
+| [work-summary](skills/work-summary/SKILL.md) | Consolidate results, evidence and unfinished work | [English](skills/work-summary/references/README.md) / [中文](skills/work-summary/references/README_zh.md) |
+| [work-message](skills/work-message/SKILL.md) | Prepare board-specific work messages and deliver as authorized | [English](skills/work-message/references/README.md) / [中文](skills/work-message/references/README_zh.md) |
+
+#### Design
+
+| **Platform** | **Skill** | **Purpose** | **Docs** |
+| --- | --- | --- | --- |
+| Figma | [figma-design](https://github.com/DreamSoul-AI/figma/blob/main/src/figma-design/SKILL.md) | Create editable designs, define interaction strategies and verify actual prototype outcomes | [Release & install (v1.1.2)](https://github.com/DreamSoul-AI/figma/releases/tag/figma-design-v1.1.2) · [Installation guide](<docs/Installation and usage.md>) (Figma repo access required) |
+| Figma | [code-to-figma-workflow](skills/code-to-figma-workflow/SKILL.md) | Reconstruct editable Figma from code and deliver a feature inventory, specs and acceptance records | [English](skills/code-to-figma-workflow/references/README.md) / [中文](skills/code-to-figma-workflow/references/README_zh.md) |
+
+### R&D
+
+#### Research — Ideation, search and study planning
 
 | **Skill** | **Purpose** | **Docs** |
 | --- | --- | --- |
 | [brainstorm](skills/brainstorm/SKILL.md) | Compare research or design directions, then turn the chosen direction into a proportionate design | [English](skills/brainstorm/references/README.md) / [中文](skills/brainstorm/references/README_zh.md) |
 | [general-search](skills/general-search/SKILL.md) | Research technologies, tools and engineering practices | [English](skills/general-search/references/README.md) / [中文](skills/general-search/references/README_zh.md) |
+| [research-plan](skills/research-plan/SKILL.md) | Research ideas, study plans, and experiment protocols | [English](skills/research-plan/references/README.md) / [中文](skills/research-plan/references/README_zh.md) |
+
+#### Research — Academic literature and paper library
+
+| **Skill** | **Purpose** | **Docs** |
+| --- | --- | --- |
 | [literature-search](skills/literature-search/SKILL.md) | Search academic literature, synthesize reviews and reusable research assets | [English](skills/literature-search/references/README.md) / [中文](skills/literature-search/references/README_zh.md) |
 | [paper-intake](skills/paper-intake/SKILL.md) | Verify and file selected papers, reconcile indexes and hand off configured sync targets | [English](skills/paper-intake/references/README.md) / [中文](skills/paper-intake/references/README_zh.md) |
 | [paper-analysis](skills/paper-analysis/SKILL.md) | Critical reading of selected papers | [English](skills/paper-analysis/references/README.md) / [中文](skills/paper-analysis/references/README_zh.md) |
-| [research-plan](skills/research-plan/SKILL.md) | Research ideas, study plans, and experiment protocols | [English](skills/research-plan/references/README.md) / [中文](skills/research-plan/references/README_zh.md) |
 
-### Engineering and runtime
+#### Engineering — Code architecture and repositories
 
 | **Skill** | **Purpose** | **Docs** |
 | --- | --- | --- |
 | [code-analysis](skills/code-analysis/SKILL.md) | Deliver separate architecture and source-structure reports from the same code version | [English](skills/code-analysis/references/README.md) / [中文](skills/code-analysis/references/README_zh.md) |
 | [filescan](skills/filescan/SKILL.md) | Build or reuse source evidence tables for code analysis and changes to existing systems | [English](skills/filescan/references/README.md) / [中文](skills/filescan/references/README_zh.md) |
 | [code-design](skills/code-design/SKILL.md) | Design target responsibilities and file layout, with tradeoffs and acceptance checks | [English](skills/code-design/references/README.md) / [中文](skills/code-design/references/README_zh.md) |
-| [code-to-figma-workflow](skills/code-to-figma-workflow/SKILL.md) | Reconstruct editable Figma from code and deliver a feature inventory, specs and acceptance records | [English](skills/code-to-figma-workflow/references/README.md) / [中文](skills/code-to-figma-workflow/references/README_zh.md) |
+| [repository-setup](skills/repository-setup/SKILL.md) | Set up a repository from its purpose through templates, local initialization and a verified first delivery | [English](skills/repository-setup/references/README.md) / [中文](skills/repository-setup/references/README_zh.md) |
+| [github-summary](skills/github-summary/SKILL.md) | Receive versioned Learnings and consolidate them by recipient | [English](skills/github-summary/references/README.md) / [中文](skills/github-summary/references/README_zh.md) |
+
+#### Engineering — Runtime environment and deployment
+
+| **Skill** | **Purpose** | **Docs** |
+| --- | --- | --- |
 | [python-environment](skills/python-environment/SKILL.md) | Inspect, prepare and troubleshoot Python environments | [English](skills/python-environment/references/README.md) / [中文](skills/python-environment/references/README_zh.md) |
 | [public-website-deployment](skills/public-website-deployment/SKILL.md) | Deploy and update static sites, manage domains and migrations | [English](skills/public-website-deployment/references/README.md) / [中文](skills/public-website-deployment/references/README_zh.md) |
-| [agent-experiment](skills/agent-experiment/SKILL.md) | Run bounded Agent experiments and assess observed behavior | [English](skills/agent-experiment/references/README.md) / [中文](skills/agent-experiment/references/README_zh.md) |
-| [multi-agent](skills/multi-agent/SKILL.md) | Coordinate Agents and adapt roles as needed | [English](skills/multi-agent/references/README.md) / [中文](skills/multi-agent/references/README_zh.md) |
-| [repository-setup](skills/repository-setup/SKILL.md) | Set up a repository from its purpose through templates, local initialization and a verified first delivery | [English](skills/repository-setup/references/README.md) / [中文](skills/repository-setup/references/README_zh.md) |
 
-### Platform integrations
+### Management
 
-| **Platform** | **Skill** | **Purpose** | **Docs** |
-| --- | --- | --- | --- |
-| Feishu | [calendar-meeting-archive](skills/calendar-meeting-archive/SKILL.md) | Reuse existing results and archive calendar meetings by ownership | [English](skills/calendar-meeting-archive/references/README.md) / [中文](skills/calendar-meeting-archive/references/README_zh.md) |
-| Feishu | [document-sync](skills/document-sync/SKILL.md) | Sync selected documents with baseline and conflict checks; Feishu supported | [English](skills/document-sync/references/README.md) / [中文](skills/document-sync/references/README_zh.md) |
-| Feishu | [lark-auth-reuse](skills/lark-auth-reuse/SKILL.md) | Reuse existing Feishu authorization across chats and diagnose execution-identity differences | [English](skills/lark-auth-reuse/references/README.md) / [中文](skills/lark-auth-reuse/references/README_zh.md) |
-| Antigravity | [antigravity-setup](skills/antigravity-setup/SKILL.md) | Prepare App/CLI, Windows entry points, authentication and MCP verification | [English](skills/antigravity-setup/references/README.md) / [中文](skills/antigravity-setup/references/README_zh.md) |
-| Antigravity | [antigravity-cli](skills/antigravity-cli/SKILL.md) | Dispatch and resume authorized CLI tasks; verify adopted desktop bridge handoffs | [English](skills/antigravity-cli/references/README.md) / [中文](skills/antigravity-cli/references/README_zh.md) |
-| Grok | [grok](skills/grok/SKILL.md) | Choose Grok Bot or the standalone Grok Build CLI; resume tasks and verify actual results | [English](skills/grok/references/README.md) / [中文](skills/grok/references/README_zh.md) |
-| Grok | [grok-bot-cli](skills/grok-bot-cli/SKILL.md) | Query bots, inspect sessions and send authorized messages via Grok Bot CLI or MCP | [English](skills/grok-bot-cli/references/README.md) / [中文](skills/grok-bot-cli/references/README_zh.md) |
-| GitHub | [github-summary](skills/github-summary/SKILL.md) | Receive versioned Learnings and consolidate them by recipient | [English](skills/github-summary/references/README.md) / [中文](skills/github-summary/references/README_zh.md) |
-| Windows | [cpu-memory-cleanup](skills/cpu-memory-cleanup/SKILL.md) | Read Windows memory and perform requested working-set cleanup | [English](skills/cpu-memory-cleanup/references/README.md) / [中文](skills/cpu-memory-cleanup/references/README_zh.md) |
+#### Recruiting
 
-### Design
-
-| **Platform** | **Skill** | **Purpose** | **Docs** |
-| --- | --- | --- | --- |
-| Figma | [figma-design](https://github.com/DreamSoul-AI/figma/blob/main/src/figma-design/SKILL.md) | Create editable designs, define interaction strategies and verify actual prototype outcomes | [Release & install (v1.1.2)](https://github.com/DreamSoul-AI/figma/releases/tag/figma-design-v1.1.2) · [Installation guide](<docs/Installation and usage.md>) (Figma repo access required) |
+| **Skill** | **Purpose** | **Docs** |
+| --- | --- | --- |
+| [recruitment-research](skills/recruitment-research/SKILL.md) | Research comparable jobs, compensation and channels with traceable evidence | [English](skills/recruitment-research/references/README.md) / [中文](skills/recruitment-research/references/README_zh.md) |
+| [recruitment-posting](skills/recruitment-posting/SKILL.md) | Draft a candidate-facing job posting in the team's current format | [English](skills/recruitment-posting/references/README.md) / [中文](skills/recruitment-posting/references/README_zh.md) |
+| [recruitment-plan](skills/recruitment-plan/SKILL.md) | Prepare channel copy, start conditions and the recruiting handoff | [English](skills/recruitment-plan/references/README.md) / [中文](skills/recruitment-plan/references/README_zh.md) |
 
 ## Tools
+
+Standalone CLI helpers and shared resource connectors referenced by skills or used directly.
 
 | **Platform** | **Tool** | **Purpose** | **Docs** |
 | --- | --- | --- | --- |
@@ -112,7 +161,7 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 
 ## Automations
 
-The [automation index](automations/README.md) maintains available definitions, configuration and validation scope in one place. Use [automation-install](skills/automation-install/SKILL.md) for first adoption. Codex defaults to local Heartbeat continuing a designated chat; select other modes explicitly. A repository definition does not mean a task is enabled in the user's environment.
+The [automation index](automations/README.md) maintains available definitions, configuration and validation scope in one place. Use [automation-install](skills/automation-install/SKILL.md) for first adoption. A repository definition does not mean a task is enabled in the user's environment.
 
 ## Maintenance and license
 
