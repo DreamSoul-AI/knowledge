@@ -19,14 +19,14 @@
 
 ## 能力总览
 
-| **层级** | **大类** | **子方向** | **数量** |
+| **层级** | **大类** | **涵盖范围** | **数量** |
 | --- | --- | --- | --- |
 | 通用与 Agent | [环境与安装](#环境与安装) | 工作区准备、Knowledge 安装更新、自动化接入 | 6 |
-| 通用与 Agent | [对话与 Agent](#对话与-agent) | 对话管理（含 `wrap-up`）、多 Agent 协作、实验与沉淀词库 | 10 |
-| 通用与 Agent | [平台与工具接入](#平台与工具接入) | 跨 Agent 桥接（Antigravity / Grok）、飞书与系统工具 | 7 |
+| 通用与 Agent | [对话与 Agent](#对话与-agent) | 对话管理（含 `conversation-wrap-up`）、多 Agent 协作、实验与沉淀词库 | 10 |
+| 通用与 Agent | [平台与工具接入](#平台与工具接入) | Antigravity、Grok、飞书与 Windows 系统接入 | 7 |
 | 业务条线 | [产品](#产品) | 产品与项目管理（进展、会议、总结留言）、设计（Figma） | 7 |
-| 业务条线 | [研发](#研发) | 研究（构思调研、文献论文库）、开发（代码仓库、环境部署） | 13 |
-| 业务条线 | [管理](#管理) | 人事招聘（后续可扩展行政、财务、商务、法务） | 3 |
+| 业务条线 | [研发](#研发) | 研究（调研、文献论文库、研究计划）、开发（代码仓库、环境部署） | 13 |
+| 业务条线 | [管理](#管理) | 人事（招聘全流程，后续可扩展行政、财务、商务、法务） | 3 |
 
 ## 通用与 Agent 能力
 
@@ -43,7 +43,7 @@
 
 ### 对话与 Agent
 
-#### 对话管理
+#### 对话
 
 | **技能** | **用途** | **说明** |
 | --- | --- | --- |
@@ -52,9 +52,9 @@
 | [对话归档 conversation-archive](skills/conversation-archive/SKILL.md) | 按受支持的适配保真保存原文 | [English](skills/conversation-archive/references/README.md) / [中文](skills/conversation-archive/references/README_zh.md) |
 | [对话恢复 conversation-resume](skills/conversation-resume/SKILL.md) | 沿实际断点继续已授权工作 | [English](skills/conversation-resume/references/README.md) / [中文](skills/conversation-resume/references/README_zh.md) |
 | [对话刷新 conversation-refresh](skills/conversation-refresh/SKILL.md) | 按变化让指定对话重读工作区规则 | [English](skills/conversation-refresh/references/README.md) / [中文](skills/conversation-refresh/references/README_zh.md) |
-| [收尾 wrap-up](skills/wrap-up/SKILL.md) | 收束当前对话一轮工作，默认先盘点能否停下，明确要求后执行尾项 | [English](skills/wrap-up/references/README.md) / [中文](skills/wrap-up/references/README_zh.md) |
+| [对话收尾 conversation-wrap-up](skills/conversation-wrap-up/SKILL.md) | 收束当前对话一轮工作，默认先盘点能否停下，明确要求后执行尾项 | [English](skills/conversation-wrap-up/references/README.md) / [中文](skills/conversation-wrap-up/references/README_zh.md) |
 
-#### Agent 协作、实验与沉淀
+#### Agent 协作与沉淀
 
 | **技能** | **用途** | **说明** |
 | --- | --- | --- |
@@ -65,19 +65,12 @@
 
 ### 平台与工具接入
 
-#### 跨 Agent 桥接
-
 | **平台** | **技能** | **用途** | **说明** |
 | --- | --- | --- | --- |
 | Antigravity | [Antigravity 安装 antigravity-setup](skills/antigravity-setup/SKILL.md) | 准备 App/CLI、Windows 入口、认证及 MCP 验收 | [English](skills/antigravity-setup/references/README.md) / [中文](skills/antigravity-setup/references/README_zh.md) |
 | Antigravity | [Antigravity CLI](skills/antigravity-cli/SKILL.md) | 派发与接续已授权 CLI 任务，核对已接入桌面桥接的交办回执 | [English](skills/antigravity-cli/references/README.md) / [中文](skills/antigravity-cli/references/README_zh.md) |
 | Grok | [Grok](skills/grok/SKILL.md) | 选择 Grok Bot 或独立 Grok Build，接续原会话并核验实际产物 | [English](skills/grok/references/README.md) / [中文](skills/grok/references/README_zh.md) |
 | Grok | [Grok Bot 接入 grok-bot-cli](skills/grok-bot-cli/SKILL.md) | 通过本机 Grok Bot CLI 或 MCP 查询 Bot、检查会话及收发消息 | [English](skills/grok-bot-cli/references/README.md) / [中文](skills/grok-bot-cli/references/README_zh.md) |
-
-#### 飞书与系统接入
-
-| **平台** | **技能** | **用途** | **说明** |
-| --- | --- | --- | --- |
 | 飞书 | [文档同步 document-sync](skills/document-sync/SKILL.md) | 同步指定文档，检查基线和冲突，目前支持飞书 | [English](skills/document-sync/references/README.md) / [中文](skills/document-sync/references/README_zh.md) |
 | 飞书 | [飞书授权复用 lark-auth-reuse](skills/lark-auth-reuse/SKILL.md) | 复用对话间已有飞书授权，诊断执行身份差异 | [English](skills/lark-auth-reuse/references/README.md) / [中文](skills/lark-auth-reuse/references/README_zh.md) |
 | Windows | [CPU 内存清理 cpu-memory-cleanup](skills/cpu-memory-cleanup/SKILL.md) | 读取 Windows 内存，按请求整理工作集 | [English](skills/cpu-memory-cleanup/references/README.md) / [中文](skills/cpu-memory-cleanup/references/README_zh.md) |
@@ -105,23 +98,18 @@
 
 ### 研发
 
-#### 研究 — 构思、调研与研究计划
+#### 研究
 
 | **技能** | **用途** | **说明** |
 | --- | --- | --- |
 | [头脑风暴 brainstorm](skills/brainstorm/SKILL.md) | 比较研究或设计方向，将所选方向收成适度设计 | [English](skills/brainstorm/references/README.md) / [中文](skills/brainstorm/references/README_zh.md) |
 | [通用调研 general-search](skills/general-search/SKILL.md) | 调研技术、工具和工程实践 | [English](skills/general-search/references/README.md) / [中文](skills/general-search/references/README_zh.md) |
-| [研究计划 research-plan](skills/research-plan/SKILL.md) | 从灵感形成研究计划与实验方案 | [English](skills/research-plan/references/README.md) / [中文](skills/research-plan/references/README_zh.md) |
-
-#### 研究 — 文献综述与论文库
-
-| **技能** | **用途** | **说明** |
-| --- | --- | --- |
 | [文献调研 literature-search](skills/literature-search/SKILL.md) | 检索筛选文献，形成综述与跨论文可复用研究资产 | [English](skills/literature-search/references/README.md) / [中文](skills/literature-search/references/README_zh.md) |
 | [论文入库 paper-intake](skills/paper-intake/SKILL.md) | 核验并收录指定论文，维护索引及多目标同步交接 | [English](skills/paper-intake/references/README.md) / [中文](skills/paper-intake/references/README_zh.md) |
 | [论文分析 paper-analysis](skills/paper-analysis/SKILL.md) | 论文精读与分析 | [English](skills/paper-analysis/references/README.md) / [中文](skills/paper-analysis/references/README_zh.md) |
+| [研究计划 research-plan](skills/research-plan/SKILL.md) | 从灵感形成研究计划与实验方案 | [English](skills/research-plan/references/README.md) / [中文](skills/research-plan/references/README_zh.md) |
 
-#### 开发 — 代码架构与仓库
+#### 开发
 
 | **技能** | **用途** | **说明** |
 | --- | --- | --- |
@@ -130,17 +118,12 @@
 | [代码设计 code-design](skills/code-design/SKILL.md) | 设计目标职责与文件布局，说明取舍和验收 | [English](skills/code-design/references/README.md) / [中文](skills/code-design/references/README_zh.md) |
 | [新建仓库 repository-setup](skills/repository-setup/SKILL.md) | 按用途选模板，完成本地初始化与首次可验证交付 | [English](skills/repository-setup/references/README.md) / [中文](skills/repository-setup/references/README_zh.md) |
 | [GitHub 汇总 github-summary](skills/github-summary/SKILL.md) | 接收固定版本经验原文，按接收方归并 | [English](skills/github-summary/references/README.md) / [中文](skills/github-summary/references/README_zh.md) |
-
-#### 开发 — 运行环境与部署
-
-| **技能** | **用途** | **说明** |
-| --- | --- | --- |
 | [Python 环境管理与排障 python-environment](skills/python-environment/SKILL.md) | 检查、准备与诊断项目环境，优先复用已有环境 | [English](skills/python-environment/references/README.md) / [中文](skills/python-environment/references/README_zh.md) |
 | [公开网站部署 public-website-deployment](skills/public-website-deployment/SKILL.md) | 发布和更新静态网站，管理域名及迁移 | [English](skills/public-website-deployment/references/README.md) / [中文](skills/public-website-deployment/references/README_zh.md) |
 
 ### 管理
 
-#### 人事招聘
+#### 人事
 
 | **技能** | **用途** | **说明** |
 | --- | --- | --- |

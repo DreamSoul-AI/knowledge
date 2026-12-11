@@ -19,14 +19,14 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 
 ## Catalog overview
 
-| **Layer** | **Category** | **Sub-groups** | **Count** |
+| **Layer** | **Category** | **Scope** | **Count** |
 | --- | --- | --- | --- |
 | General & Agent | [Setup and installation](#setup-and-installation) | Workspace bootstrap, Knowledge install/update, automation setup | 6 |
-| General & Agent | [Conversations and Agents](#conversations-and-agents) | Conversation lifecycle (`wrap-up`), multi-agent ops, learning & lexicon | 10 |
-| General & Agent | [Platform and tool integrations](#platform-and-tool-integrations) | Cross-agent bridges (Antigravity, Grok), Feishu & system utilities | 7 |
-| Business | [Product](#product) | Product & project management (meetings, summaries, progress), Design (Figma) | 7 |
-| Business | [R&D](#rd) | Research (ideation, search, literature/papers), Engineering (code, repos, runtime) | 13 |
-| Business | [Management](#management) | Recruiting (research, posting, plan); extensible to admin, finance, legal | 3 |
+| General & Agent | [Conversations and Agents](#conversations-and-agents) | Conversation lifecycle (`conversation-wrap-up`), multi-agent ops, learning & lexicon | 10 |
+| General & Agent | [Platform and tool integrations](#platform-and-tool-integrations) | Antigravity, Grok, Feishu, and Windows utilities | 7 |
+| Business | [Product](#product) | Product & project management (progress, meetings, summaries), Design (Figma) | 7 |
+| Business | [R&D](#rd) | Research (search, literature, papers, study plans) & Engineering (code, repos, runtime) | 13 |
+| Business | [Management](#management) | HR & Recruiting; extensible to admin, finance, and legal | 3 |
 
 ## General & Agent capabilities
 
@@ -43,7 +43,7 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 
 ### Conversations and Agents
 
-#### Conversation lifecycle
+#### Conversations
 
 | **Skill** | **Purpose** | **Docs** |
 | --- | --- | --- |
@@ -52,9 +52,9 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 | [conversation-archive](skills/conversation-archive/SKILL.md) | Preserve original records using the supported adapter | [English](skills/conversation-archive/references/README.md) / [中文](skills/conversation-archive/references/README_zh.md) |
 | [conversation-resume](skills/conversation-resume/SKILL.md) | Continue authorized work from its actual stopping point | [English](skills/conversation-resume/references/README.md) / [中文](skills/conversation-resume/references/README_zh.md) |
 | [conversation-refresh](skills/conversation-refresh/SKILL.md) | Read affected workspace rules in the selected chats | [English](skills/conversation-refresh/references/README.md) / [中文](skills/conversation-refresh/references/README_zh.md) |
-| [wrap-up](skills/wrap-up/SKILL.md) | Inspect closeout readiness for the current chat; execute remaining steps when requested | [English](skills/wrap-up/references/README.md) / [中文](skills/wrap-up/references/README_zh.md) |
+| [conversation-wrap-up](skills/conversation-wrap-up/SKILL.md) | Inspect closeout readiness for the current chat; execute remaining steps when requested | [English](skills/conversation-wrap-up/references/README.md) / [中文](skills/conversation-wrap-up/references/README_zh.md) |
 
-#### Agent coordination, experiments and memory
+#### Agent coordination and memory
 
 | **Skill** | **Purpose** | **Docs** |
 | --- | --- | --- |
@@ -65,19 +65,12 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 
 ### Platform and tool integrations
 
-#### Cross-agent bridges
-
 | **Platform** | **Skill** | **Purpose** | **Docs** |
 | --- | --- | --- | --- |
 | Antigravity | [antigravity-setup](skills/antigravity-setup/SKILL.md) | Prepare App/CLI, Windows entry points, authentication and MCP verification | [English](skills/antigravity-setup/references/README.md) / [中文](skills/antigravity-setup/references/README_zh.md) |
 | Antigravity | [antigravity-cli](skills/antigravity-cli/SKILL.md) | Dispatch and resume authorized CLI tasks; verify adopted desktop bridge handoffs | [English](skills/antigravity-cli/references/README.md) / [中文](skills/antigravity-cli/references/README_zh.md) |
 | Grok | [grok](skills/grok/SKILL.md) | Choose Grok Bot or the standalone Grok Build CLI; resume tasks and verify actual results | [English](skills/grok/references/README.md) / [中文](skills/grok/references/README_zh.md) |
 | Grok | [grok-bot-cli](skills/grok-bot-cli/SKILL.md) | Query bots, inspect sessions and send authorized messages via Grok Bot CLI or MCP | [English](skills/grok-bot-cli/references/README.md) / [中文](skills/grok-bot-cli/references/README_zh.md) |
-
-#### Feishu and system utilities
-
-| **Platform** | **Skill** | **Purpose** | **Docs** |
-| --- | --- | --- | --- |
 | Feishu | [document-sync](skills/document-sync/SKILL.md) | Sync selected documents with baseline and conflict checks; Feishu supported | [English](skills/document-sync/references/README.md) / [中文](skills/document-sync/references/README_zh.md) |
 | Feishu | [lark-auth-reuse](skills/lark-auth-reuse/SKILL.md) | Reuse existing Feishu authorization across chats and diagnose execution-identity differences | [English](skills/lark-auth-reuse/references/README.md) / [中文](skills/lark-auth-reuse/references/README_zh.md) |
 | Windows | [cpu-memory-cleanup](skills/cpu-memory-cleanup/SKILL.md) | Read Windows memory and perform requested working-set cleanup | [English](skills/cpu-memory-cleanup/references/README.md) / [中文](skills/cpu-memory-cleanup/references/README_zh.md) |
@@ -105,23 +98,18 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 
 ### R&D
 
-#### Research — Ideation, search and study planning
+#### Research
 
 | **Skill** | **Purpose** | **Docs** |
 | --- | --- | --- |
 | [brainstorm](skills/brainstorm/SKILL.md) | Compare research or design directions, then turn the chosen direction into a proportionate design | [English](skills/brainstorm/references/README.md) / [中文](skills/brainstorm/references/README_zh.md) |
 | [general-search](skills/general-search/SKILL.md) | Research technologies, tools and engineering practices | [English](skills/general-search/references/README.md) / [中文](skills/general-search/references/README_zh.md) |
-| [research-plan](skills/research-plan/SKILL.md) | Research ideas, study plans, and experiment protocols | [English](skills/research-plan/references/README.md) / [中文](skills/research-plan/references/README_zh.md) |
-
-#### Research — Academic literature and paper library
-
-| **Skill** | **Purpose** | **Docs** |
-| --- | --- | --- |
 | [literature-search](skills/literature-search/SKILL.md) | Search academic literature, synthesize reviews and reusable research assets | [English](skills/literature-search/references/README.md) / [中文](skills/literature-search/references/README_zh.md) |
 | [paper-intake](skills/paper-intake/SKILL.md) | Verify and file selected papers, reconcile indexes and hand off configured sync targets | [English](skills/paper-intake/references/README.md) / [中文](skills/paper-intake/references/README_zh.md) |
 | [paper-analysis](skills/paper-analysis/SKILL.md) | Critical reading of selected papers | [English](skills/paper-analysis/references/README.md) / [中文](skills/paper-analysis/references/README_zh.md) |
+| [research-plan](skills/research-plan/SKILL.md) | Research ideas, study plans, and experiment protocols | [English](skills/research-plan/references/README.md) / [中文](skills/research-plan/references/README_zh.md) |
 
-#### Engineering — Code architecture and repositories
+#### Engineering
 
 | **Skill** | **Purpose** | **Docs** |
 | --- | --- | --- |
@@ -130,17 +118,12 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 | [code-design](skills/code-design/SKILL.md) | Design target responsibilities and file layout, with tradeoffs and acceptance checks | [English](skills/code-design/references/README.md) / [中文](skills/code-design/references/README_zh.md) |
 | [repository-setup](skills/repository-setup/SKILL.md) | Set up a repository from its purpose through templates, local initialization and a verified first delivery | [English](skills/repository-setup/references/README.md) / [中文](skills/repository-setup/references/README_zh.md) |
 | [github-summary](skills/github-summary/SKILL.md) | Receive versioned Learnings and consolidate them by recipient | [English](skills/github-summary/references/README.md) / [中文](skills/github-summary/references/README_zh.md) |
-
-#### Engineering — Runtime environment and deployment
-
-| **Skill** | **Purpose** | **Docs** |
-| --- | --- | --- |
 | [python-environment](skills/python-environment/SKILL.md) | Inspect, prepare and troubleshoot Python environments | [English](skills/python-environment/references/README.md) / [中文](skills/python-environment/references/README_zh.md) |
 | [public-website-deployment](skills/public-website-deployment/SKILL.md) | Deploy and update static sites, manage domains and migrations | [English](skills/public-website-deployment/references/README.md) / [中文](skills/public-website-deployment/references/README_zh.md) |
 
 ### Management
 
-#### Recruiting
+#### HR & Recruiting
 
 | **Skill** | **Purpose** | **Docs** |
 | --- | --- | --- |

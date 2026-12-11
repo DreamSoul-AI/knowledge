@@ -1,13 +1,13 @@
-# wrap-up
+# conversation-wrap-up
 
 Close out one round of work in a conversation: report results, remaining work, whether it can pause, and where to resume. The whole project need not be finished.
 
 ## Use
 
-Install the complete `wrap-up` directory, then ask:
+Install the complete `conversation-wrap-up` directory, then ask:
 
 ```text
-Use $wrap-up to close out this round. Reuse the existing summary and report the results, remaining work, anything I need to handle, and the next starting point.
+Use $conversation-wrap-up to close out this round. Reuse the existing summary and report the results, remaining work, anything I need to handle, and the next starting point.
 ```
 
 By default, inspect and report what can finish, what cannot, why, and the suggested next action. Do not complete remaining steps or change working state merely to produce this inventory. When execution is explicitly requested, follow the agreed scope without asking again for actions already authorized in this round. An immediate stop request takes effect without delaying it for an inventory.

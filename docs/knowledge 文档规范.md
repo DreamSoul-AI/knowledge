@@ -32,7 +32,7 @@ knowledge 的收录应形成有清楚用途和职责的能力积累。先看已�
 
 英文首页使用正式英文标识，中文首页、技能标题和已有界面名称使用对应的中文用途名及英文标识。工具入口采用同样的对应方式，不另造中文目录或重复包。
 
-同一能力只保留一个正式调用名；同组能力采用一致前缀。对话能力统一使用 `conversation-management`、`conversation-review`、`conversation-archive`、`conversation-resume`、`conversation-refresh`，不按不同平台再维护同义的活跃技能。产品名用于实际支持、来源格式和工具依赖说明，不代替通用能力名称。
+同一能力只保留一个正式调用名；同组能力采用一致前缀。对话能力统一使用 `conversation-management`、`conversation-review`、`conversation-archive`、`conversation-resume`、`conversation-refresh`、`conversation-wrap-up`，不按不同平台再维护同义的活跃技能。产品名用于实际支持、来源格式和工具依赖说明，不代替通用能力名称。
 
 | **位置** | **写法示例** |
 | --- | --- |
