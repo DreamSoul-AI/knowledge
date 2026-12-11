@@ -9,7 +9,7 @@
 
 ## 目录
 1. [简介](#简介)
-2. [验证现有的Python安装](#验证现有的Python安装)
+2. [验证现有的Python安装](#验证现有的python安装)
     - [Windows](#windows)
     - [Mac](#mac)
     - [Linux](#linux)
