@@ -101,7 +101,7 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 | **Platform** | **Skill** | **Purpose** | **Docs** |
 | --- | --- | --- | --- |
 | Figma | [code-to-figma-workflow](skills/code-to-figma-workflow/SKILL.md) | Reconstruct editable Figma from code and deliver a feature inventory, specs and acceptance records | [English](skills/code-to-figma-workflow/references/README.md) / [中文](skills/code-to-figma-workflow/references/README_zh.md) |
-| Figma | [figma-design](https://github.com/DreamSoul-AI/figma/blob/main/src/figma-design/SKILL.md) | Create editable designs, define interaction strategies and verify actual prototype outcomes | [Release & install (v1.1.2)](https://github.com/DreamSoul-AI/figma/releases/tag/figma-design-v1.1.2) · [Installation guide](<docs/Installation and usage.md>) (Figma repo access required) |
+| Figma | [figma-design](https://github.com/DreamSoul-AI/figma/blob/main/src/figma-design/SKILL.md) | Create editable designs, define interaction strategies and verify actual prototype outcomes (external repo, [v1.1.2 release](https://github.com/DreamSoul-AI/figma/releases/tag/figma-design-v1.1.2), repo access required) | [English](<docs/Installation and usage.md>) / [中文](docs/安装与使用.md) |
 
 ### R&D
 
@@ -145,9 +145,9 @@ Standalone CLI helpers and shared resource connectors referenced by skills or us
 | **Platform** | **Tool** | **Purpose** | **Docs** |
 | --- | --- | --- | --- |
 | Codex / VS Code / Windows | [codex-vscode-windows-notify](tools/codex-vscode-windows-notify/) | Native Windows notifications for Codex turns in VS Code | [English](tools/codex-vscode-windows-notify/README.md) / [中文](tools/codex-vscode-windows-notify/README_zh.md) |
-| Windows | [cpu-memory-cleanup](tools/cpu-memory-cleanup/) | Reusable memory package and CLI entry; no duplicated cleanup implementation | [English](tools/cpu-memory-cleanup/README.md) / [中文](tools/cpu-memory-cleanup/README_zh.md) |
 | Grok Bot | [grok-bot-cli](tools/grok-bot-cli/) | Launch the locally installed upstream CLI | [English](tools/grok-bot-cli/README.md) / [中文](tools/grok-bot-cli/README_zh.md) |
 | Local filesystem | [shared-repository-resources](tools/shared-repository-resources/) | Reuse configurable directory resources; new examples use `shared/` storage and `.shared/` entries | [English](tools/shared-repository-resources/README.md) / [中文](tools/shared-repository-resources/README_zh.md) |
+| Windows | [cpu-memory-cleanup](tools/cpu-memory-cleanup/) | Reusable memory package and CLI entry; no duplicated cleanup implementation | [English](tools/cpu-memory-cleanup/README.md) / [中文](tools/cpu-memory-cleanup/README_zh.md) |
 
 ## Automations
 
