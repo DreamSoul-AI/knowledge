@@ -109,7 +109,7 @@
 
 | **技能** | **用途** | **说明** |
 | --- | --- | --- |
-| [头脑风暴 brainstorm](skills/brainstorm/SKILL.md) | 比较研究或设计方向，将所选方向收成适度设计 | [English](skills/brainstorm/references/README.md) / [中文](skills/brainstorm/references/README_zh.md) |
+| [头脑风暴 brainstorm](skills/brainstorm/SKILL.md) | 一起产生灵感、接力发展半成形想法，需要时再收成设计 | [English](skills/brainstorm/references/README.md) / [中文](skills/brainstorm/references/README_zh.md) |
 | [通用调研 general-search](skills/general-search/SKILL.md) | 调研技术、工具和工程实践 | [English](skills/general-search/references/README.md) / [中文](skills/general-search/references/README_zh.md) |
 | [文献调研 literature-search](skills/literature-search/SKILL.md) | 检索筛选文献，形成综述与跨论文可复用研究资产 | [English](skills/literature-search/references/README.md) / [中文](skills/literature-search/references/README_zh.md) |
 | [论文分析 paper-analysis](skills/paper-analysis/SKILL.md) | 论文精读与分析 | [English](skills/paper-analysis/references/README.md) / [中文](skills/paper-analysis/references/README_zh.md) |
