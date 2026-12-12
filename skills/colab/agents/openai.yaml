@@ -1,0 +1,3 @@
+interface:
+  display_name: "Colab 运行时调用 colab"
+  short_description: "在授权的 Google Colab 会话运行脚本与笔记本，核对产物和资源释放"
