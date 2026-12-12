@@ -2,7 +2,11 @@
 
 [简体中文](README_zh.md) · [General Search Skill](../SKILL.md)
 
-In Codex, invoke `$general-search` with the topic, the questions to answer, and any existing material. For formal research, prepare an outline first and write the report against it.
+Ask a compatible agent to install the complete [general-search directory](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/general-search), including references and scripts. In Codex, try “Use `$general-search` to compare two upload tools when a transfer is interrupted.” Give the audience, constraints and output location. Expect a separate outline first, then a report.
+
+From the skill directory run `python scripts/check_report.py "outline.md" "report.md"`. Add `--feishu` for Feishu formatting and `--json` for structured results. The [checker](../scripts/check_report.py) reads local files only. Exit 0 means no errors, although warnings may remain. Exit 1 means it found errors. Exit 2 indicates an argument or input problem. Inspect the rendered document, evidence and reasoning separately.
+
+The checker compares Markdown ATX headings by hierarchy and order, skipping fenced code and HTML comments. It flags moving main or master links for review. Feishu checks include table headers, punctuation inside bold spans, quote spacing and display equations. Review numbering, potentially empty sections and unusual markup in the original files.
 
 ## 1. Scope and principles
 
@@ -24,18 +28,18 @@ Create both a general research report and a literature review under the same top
 - **Distinguish evidence from judgment.** Identify source claims, code inspection, tests, inferences, and recommendations
 - **Keep applicable conditions.** Versions, platforms, configuration, dates, and use cases are part of the conclusion
 - **Keep uncertainty visible.** Report what was found, what remains unverified, and where sources disagree
-- **Scale the deliverables.** Make an outline before the formal report. A small topic can use a compact outline. Add indexes and attachments as needed
+- **Deliver the outline and report**. Save the outline before the search. Add indexes and attachments when useful.
 - **Enable review and reuse.** Let readers trace the evidence, understand the analysis, and identify the remaining questions
 
-Treat mandatory requirements as the minimum. Scale recommendations to the task and use conditional steps where applicable. Keep the scope, source traceability, and factual accuracy at every size.
+Every study follows the same process from outline through research, explanation, verification, reporting and review. Let the questions determine the length and the need for supporting files.
 
 If supplied material or an applicable standard cannot be read, record the actual cause, such as an invalid path, a missing tool, authentication, resource permissions, or incomplete content. State what was read and which conclusions are affected. Try known alternative entry points to the same material and continue work that can proceed independently. Keep judgments with missing critical evidence unresolved and list the material needed to complete them.
 
 ## 2. Define the question, scope, and depth
 
-### Minimum task definition
+### Task definition
 
-Record the following at the start of the outline or report. Reuse established task and project facts and flag uncertain details that affect the conclusion.
+State the following in the outline and at the start of the report. Reuse verified project facts and flag uncertainties that affect the conclusion.
 
 | Item | What to specify |
 | --- | --- |
@@ -44,7 +48,7 @@ Record the following at the start of the outline or report. Reuse established ta
 | Subjects and boundaries | Included and excluded systems, technologies, and scenarios |
 | Constraints | Relevant platforms, architecture, equipment, budget, people, or compatibility |
 | Dates | Information cutoff and, for changing sources, the actual access date |
-| Depth and deliverables | Overview, mechanism analysis, comparison, or verification, and the files required |
+| Evidence and deliverables | Evidence and comparisons for each question, locations for the outline and report, and any further checks |
 
 For example, narrow an operating system survey to the components, state, completion paths, and differences involved in reading a file on three systems. Break CI/CD research into integration checks, builds, releases, and traceability.
 
@@ -60,17 +64,15 @@ For example, narrow an operating system survey to the components, state, complet
 
 A report may combine multiple focuses while keeping one main question or organizing axis. Include timelines, rankings, code snippets, and deployment steps where they serve that question.
 
-### Scale the outline and deliverables
+### Outline and scope
 
-Determine scale from the user's purpose, breadth of questions, range of objects or approaches, and the mechanisms and evidence needed for coverage. Do not default to a small topic or ask the user to choose a size by default. For formal studies of systems, architectures, or technical approaches, establish coverage of the major categories and representative real implementations before developing the mechanisms and comparisons. Staging changes the research order, not the overall scope; an earlier small experiment does not automatically limit a later formal study. Use a lightweight treatment only for explicitly local or genuinely bounded questions. Length, heading counts, and citation counts do not establish coverage, and not every query needs a long report.
+Define coverage from the audience, questions, alternatives and evidence needed. Cover the principal categories and representative implementations in system, architecture and technology studies. Stages can change the order of work. An earlier pilot does not constrain the full study.
 
-- **Small topic.** Prepare a short outline and a report with scope, answers, limits, and References. Keep source details at the end. If explicitly asked for one short file, put the outline in that file
-- **Comprehensive topic.** Prepare a standalone outline and its corresponding report. Add a source index when material is extensive or frequently reused
-- **Long-running topic.** Add a search log, attachments, and structured records where they help ongoing updates or handover
+Save a standalone outline before the search. Write the report from it. Add an index for extensive or frequently reused sources. Long-running work can also use a search log, attachments and structured records.
 
 In the outline, give actual section titles, the questions they answer, expected evidence, and unresolved points. Plan which concepts benefit from prose, an editable Mermaid diagram, or a justified LaTeX expression. Include a separate plan for References that connects source groups, representative systems or protocols, and priority readings to specific questions.
 
-For a comprehensive topic, show the real hierarchy of headings and subheadings. Determine the starting level of body sections from the applicable document standard for the selected publishing platform, then use consecutive levels according to the content hierarchy. Brief, single-purpose sections can remain at the top level. For each substantive section, state its question, representative evidence, and relationship to adjacent sections. Organize task metadata, the heading tree, and the reference plan separately. Revise the outline when evidence changes the classification and reconcile it with the final report.
+Show the real hierarchy of headings and subheadings. Determine the starting level of body sections from the applicable document standard for the selected publishing platform, then use consecutive levels according to the content hierarchy. Brief, single-purpose sections can remain at the top level. For each substantive section, state its question, representative evidence, and relationship to adjacent sections. Organize task metadata, the heading tree, and the reference plan separately. Revise the outline when evidence changes the classification and reconcile it with the final report.
 
 ### Classification and axes
 
@@ -132,19 +134,7 @@ Give central, disputed, and implementation-sensitive sources the reading depth t
 
 Summarized can be tracked as a separate state. Record the sections or paths actually read. Full-text extraction and reading are distinct activities.
 
-In a standalone source index, give each included item a one-sentence account of its unique value for the topic. Optional roles include introduction, design rationale, implementation, interface constraint, evaluation method, counterexample, and practical experience. Mark unread candidates as pending judgment.
-
-Write standalone reading entries for material that supports central definitions, mechanisms, comparisons, or findings. A reader should be able to identify the source, understand its substance, evaluate its usefulness, and continue reading. A short primary source can have a compact entry. A supporting source can have a full reference and a short description of its role.
-
-```text
-Source and reading scope: title, location, version, actual sections or code paths
-Question: what this source answers
-Content and mechanism: key objects, states, or execution steps
-Analysis and comparison: reusable ideas, differences, and contradictions
-Evidence and limits: reported claims, inspected implementation, measurements, conditions, and counterexamples
-Value for this topic: the question or section it supports and why it matters
-Open questions: missing evidence and what to check next
-```
+Ask what each source contributes that the others cannot establish. Keep unread candidates separate from evidence. State the limits of what you actually read using the format in Section 4.
 
 Order reading by dependencies and the current question, for example concepts, mechanisms, implementation, then limitations.
 
@@ -152,7 +142,7 @@ Order reading by dependencies and the current question, for example concepts, me
 
 ### Put citations next to claims
 
-Cite important definitions, implementation details, version support, limits, figures, comparisons, and quotations near the claims they support. Use concise, recognizable source names as links in the text. End with a standalone References section that identifies the main sources by full title, publisher or author, and a direct entry. A source index can carry the detailed reading entries.
+Cite important definitions, implementation details, version support, limits, figures, comparisons and quotations near each claim. Use recognizable names as links. End with a standalone References section. Use consistent names across the report and index.
 
 Use a recognizable form such as “Python asyncio documentation” or a short name based on the publisher and topic. Differentiate sources with similar names by topic, date, or version. Keep names consistent throughout the report and index. Avoid bare citation numbers, internal record IDs, rendered numeric footnotes, and generic labels as source names.
 
@@ -170,36 +160,30 @@ When a link includes a section fragment, verify that the corresponding location 
 | Location | Original URL or relative local path, with section, page, function, or line as needed |
 | Version and date | Applicable version and publication or update date. Mark rolling updates |
 | Access date | Actual visit date, distinct from publication |
-| Support and limits | Claim supported, key conditions, and unverified details |
+| Core reading note | What was read, the distinct claim it supports and the limits of the evidence |
 
-Use the order responsible party, full title, source type, version or year, and original location. An institution or project name can stand in for an uncredited individual. Retain fields meaningful to the source type rather than requiring academic bibliographic fields for engineering sources.
+Give each source a single full entry with the responsible party, full title, material type, version or year, original location and access date. Use an institution or project if no individual author is named. Include fields appropriate to the source. Use the applicable library rules for academic papers.
 
-A short report can combine the entry and reading note in References. For many sources, maintain full metadata and reading entries in the index and list principal sources in the report. Keep detailed versions, locations, and reading records in one place.
+For a core source, add a short note under that entry or use its short name to connect it to the note. Identify the section, function or test actually read, what it alone establishes and what remains uncertain. Avoid repeating the title, metadata, link or the mechanism explained in the report. Supporting sources need no extra note. Hide the title and line numbers. A reader should still be able to say which specific judgment the source supports.
 
-A standalone index includes classification, suggested reading order, formal references, core reading entries, and outstanding checks. Give core sources individual entries with metadata, substantive content, research value, and limits. Several code files can form a reading entry for one bounded call path if their locations remain traceable. Keep source type, verification state, reading depth, and research value distinct. Academic venue rank is unnecessary for general materials. Papers placed in a paper library follow that library's applicable rules.
+If a separate index is useful, group sources by question and suggest a reading order. Point from the index to the full entry in References by short name. Track reading status, open questions and attachment paths in the index. When a call path spans files, keep the location and limits of each source traceable.
 
-Illustrative format only:
+Illustrative example with placeholders only.
 
 ```markdown
-Feature X works under condition Y. See [Publisher, Feature X limits](<original URL and section>).
+Resumption requires a valid session. See [Example Project transfer rules](<original URL and section>).
 
 ## References
-- Publisher, [Full document title](<original URL and section>), official technical documentation, vX.Y, YYYY-MM-DD
 
-### Full document title
-- Responsible party and type: publisher, official technical documentation
-- Version and dates: vX.Y, updated YYYY-MM-DD, accessed YYYY-MM-DD
-- Original and reading scope: [Full document title](<original URL and section>), Feature X limits section, targeted reading
-- Content and mechanism: inputs, state changes, and how condition Y constrains execution
-- Analysis and topic value: how related approaches handle Y and what this means for the current choice
-- Evidence and limits: actual stated conditions and evidence still missing
+- Example Project, [Upload Protocol](<versioned document URL>), API specification, vX.Y, accessed YYYY-MM-DD.
+  - Read only “Acknowledged progress”. It makes the server authoritative for the resume offset. It leaves concurrent resumes from two devices unspecified.
 ```
 
 ### Version and timeliness
 
 - Match capabilities, APIs, and system requirements to the target version. Label historical implementations
 - For migrations, repository moves, or multiple clients, check which product and version each source describes
-- Prefer permanent links pinned to a commit for source claims and record paths and symbols. Note when only a rolling branch or release link exists
+- Pin source code and repository documentation to a verified commit or release tag. Prefer commit permalinks with file paths and the relevant section or symbol. Moving branches such as main, master and HEAD, or a latest alias, cannot establish a fixed revision. For rolling pages record the URL, access date, portion read, why pinning was impossible and what dates the claim covers. Never invent a revision.
 - Distinguish publication, update, access, and report cutoff dates. Update the stated scope explicitly if using later changes
 - Recheck prices, licenses, quotas, and support windows before using them for an actual decision
 - Where versions differ, separate shared conclusions from version-specific ones
@@ -227,13 +211,16 @@ Mark quotations and translations, and preserve relevant context. Keep excerpts a
 
 ### Report structure
 
-For formal studies of objects or mechanisms, first identify the subjects, scope and easily confused terms, then give a short overview of the overall relationships and main judgments. Address common questions for each object: what it is, how it works, a representative scenario and its capability limits. Compare the objects under the same scenario, then synthesize common ground, key differences and applicable choices to answer the opening questions. Keep evidence, examples and figures beside the explanation they support, and put limits and unknowns where they affect a judgment. Merge or expand sections as the actual questions require rather than filling a fixed set of headings. A knowledge overview may simply answer the questions; add next steps when action advice is needed. Keep References as a separate entry with full entries for major sources, links to the categorized source index and core reading notes, and a separate further-reading list.
+Introduce the subjects, scope and main findings. Answer the same questions for each alternative and compare trade-offs, costs, counterexamples and conditions. Keep material limits close to the conclusions they affect. End the report with two separate sections before References.
+
+- **Limitations and unverified points**. What did you check? What remains uncertain and which decisions could change?
+- **Minimum checks before adoption**. State the conditions, action, observation, pass criterion and consequence of failure. For example, resume an interrupted upload and compare the checksum and server-confirmed offset. A mismatch rules out recommending automatic resumption. For a conceptual study, explain the boundaries and what would require a fresh check without inventing a deployment task.
 
 Make the reasoning understandable before readers open the links. Synthesize findings across sources. Start the introduction with the short conclusion readers need to judge the subject, keeping conditions and limits close by; put experimental steps, raw numbers and detailed methods in their corresponding body sections. Use tables for quick comparisons on a common basis, with phrases or short sentences in cells; move paragraph-length explanations to nearby prose or lists. Develop the explanation, evidence and necessary qualifications around the central question, and close a long section with its judgment and limits when useful.
 
 ### Explain mechanisms
 
-For existing tools, frameworks, and systems, show how the representative implementation works for the question. Identify the entry point, participating objects, where state lives, and how state is updated. Establish the mechanism before developing comparisons and recommendations. Distinguish documentation, source inspection, and tests.
+Trace each principal alternative under the same scenario and assumptions. Explain its entry point, state, execution path, failures, observable outcome and completion criteria before comparing trade-offs. If one tool stores progress on a server, identify who stores and confirms progress for the other. A support flag alone cannot establish that. Distinguish inapplicable steps, unknowns and confirmed lack of support.
 
 **Question and scenario → components → objects and state → execution or data path → failures and completion → design trade-offs → operating limits.**
 
@@ -301,7 +288,7 @@ Reuse the existing topic location and naming conventions. With bilingual topic n
 ```text
 [Topic]/
 ├─ [Topic] General Search.md
-├─ [Topic] General Search Outline.md  # outline goes in the report when a single short file is requested
+├─ [Topic] General Search Outline.md  # save first and reconcile with final headings
 ├─ Source Index.md                   # many sources
 ├─ Search Log.md                     # long or complex research or handover
 ├─ Sources/                          # source files retained for a concrete purpose
@@ -313,13 +300,13 @@ Reuse existing index or log names. Add folders, PDF copies, or CSV files when th
 ### Archive sources
 
 - Cite original online locations. Save permitted copies where evidence needs to be fixed, read offline, or protected against important changes
-- Keep recognizable attachment titles. Use institution, version, or date when useful and preserve the exact title and origin in the index
+- Keep recognizable attachment titles. Use institution, version, or date when useful and link from the index to the full entry in References
 - Keep one main copy per content version by default and link it across topics
 - Store source material apart from analysis. Label redrawn figures, translations, and excerpts
 - Record hashes for fixed evidence or verification outputs where they matter
 - Prefer relative links within the collection. Use angle brackets for Markdown destinations with spaces and recheck links when moving or renaming files
 
-Check saved files for type, readability, and agreement with the entry. Preserve the full title in the index when shortening the filename. In the source project, ordinary material paths should generally fit within 240 characters, with actual tooling checked for longer paths. Paper-library PDFs follow the applicable library rules.
+Check saved files for type, readability, and agreement with the entry. When shortening a filename, link to its full title in References. In the source project, ordinary material paths should generally fit within 240 characters, with actual tooling checked for longer paths. Paper-library PDFs follow the applicable library rules.
 
 ### Batch work on existing material
 
@@ -337,7 +324,9 @@ Record the date, reason, affected sections, and revised findings. Preserve histo
 
 ## 8. Delivery checks
 
-Verify that the report answers its core questions, explains mechanisms and conclusions, and gives traceable evidence and applicable conditions. Keep the outline, report, source index, and attachments aligned. Open the actual outline and report against the selected publishing platform’s document standard. Inspect heading hierarchy, numbering, anchors and affected navigation, keeping subheadings justified by their content. Read the main comparisons as a reader would: align comparable information in corresponding columns, use one dimension per column, and explain mechanisms in nearby prose rather than replacing needed side-by-side comparisons with long paragraphs. Check required subtopics and question and evidence notes against the report. Symbol counts and successful parsing do not establish readable content or structure. Explicitly narrow short answers may remain lightweight. Check nearby citations, full References, and core reading entries separately. Verify that the reader can understand the source content, relationships, and reason for using each core source from the report and notes.
+Open the outline and report. Use the checker above to flag structural differences. Verify the heading tree, numbering, anchors and navigation for the target platform. Read every substantive section to check the question, evidence, explanation and conclusion. Give each table column a single dimension. Explain mechanisms and exceptions nearby.
+
+Check the mechanism of every principal alternative. Open key sources and verify their revisions. Confirm that limitations and unverified points, minimum checks before adoption and References are easy to locate separately. Verify nearby citations, full entries and concise reading notes. Remove duplicate metadata and repeated explanations. Check diagrams, attachments and readability.
 
 Give the first draft enough depth to cover the main branches. Run the evidence and coverage checks in Section 3 and deliver the complete report.
 
@@ -345,12 +334,12 @@ Give the first draft enough depth to cover the main branches. Run the evidence a
 
 > Use the General Research Standard to research [topic] for [audience or purpose]. Answer [core questions] within [subjects, scenarios, versions, and constraints] as of [cutoff date]. Read the existing research first and save the deliverables to [location].
 >
-> Read the applicable project document standard before drafting the outline. Apply the same naming, heading, and layout rules from the outline onward, even when drafting in local Markdown first. Prepare the outline before the report. For a broad topic, show the actual hierarchy and state each section's question, representative evidence, and key unknowns. Use consistent categories and keep subtopics within their parent theme.
+> Read the project's document standard before drafting. Save a standalone outline with each section's question, representative evidence and key unknowns. Search, verify and write the report. Reconcile its heading tree with the outline.
 >
-> Use direct evidence suited to each claim, such as official docs, code, and standards. Explain mechanisms, differences, conditions, and costs. Distinguish source claims, inspected code, inference, and tests. Link recognizable source names near the relevant statements. In References give the responsible party, full title, and direct location. Record the core readings' contents and mechanisms, comparison, research value, limits, version, actual reading scope, and access date. For many sources, keep detailed entries in the index and main references in the report.
+> Trace each principal option from entry through state changes, execution, failure and completion under the same scenario. Compare costs and constraints using direct evidence. Separate facts, inference and tests. Cite nearby and pin code and repository documentation to a verified tag or commit. Close with separate sections for limitations and unverified points, minimum checks before adoption and References. Give full metadata once. For core sources add only the portion read, distinct support and evidence limits.
 >
 > Explain concepts in prose, and use editable Mermaid diagrams and justified LaTeX where helpful. Explain how the representations correspond, including symbols, conditions, and evidence. Before delivery, check questions, evidence gaps, heading hierarchy, citations, full references, core reading entries, and required rendering. Include logs and attachments as needed. Ranking papers, downloading PDFs, implementing a solution, and running experiments depend on the task.
 
 ## First-draft explanatory depth
 
-A formal mechanism or comparison report should let readers explain relationships, choose an entry point and recognize limits. Align core terms, relevant bilingual names, fields and diagram nodes; explain whether edges mean actions or relationships. Follow one representative scenario through inputs, state changes, observable results and completion criteria. Compare the main routes under the same assumptions and explain limits that change the choice. Place diagrams beside the relevant prose and choose layouts by the actual relationships, without inventing causality or hierarchy to force a vertical path. Split complex diagrams when useful and check the reading width for side-by-side comparisons. Expand key outline questions that remain mere index entries with direct evidence and explanation, rather than padding length or counting figures. Small, explicit queries may remain lightweight.
+A formal mechanism or comparison report should let readers explain relationships, choose an entry point and recognize limits. Align core terms, relevant bilingual names, fields and diagram nodes; explain whether edges mean actions or relationships. Follow one representative scenario through inputs, state changes, observable results and completion criteria. Compare the main routes under the same assumptions and explain limits that change the choice. Place diagrams beside the relevant prose and choose layouts by the actual relationships, without inventing causality or hierarchy to force a vertical path. Split complex diagrams when useful and check the reading width for side-by-side comparisons. Expand key outline questions that remain mere index entries with direct evidence and explanation, rather than padding length or counting figures.
