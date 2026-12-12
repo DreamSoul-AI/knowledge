@@ -54,7 +54,7 @@ Install any skill by its directory, then invoke it with a role name from the wor
 
 | **Skill** | **Purpose** | **Usage** |
 | --- | --- | --- |
-| [brainstorm](skills/brainstorm/SKILL.md) | Compare research or design directions, then turn the chosen direction into a proportionate design | [Usage](skills/brainstorm/SKILL.md) |
+| [brainstorm](skills/brainstorm/SKILL.md) | Generate fresh ideas, build on unfinished thoughts, and converge into a design when needed | [English](skills/brainstorm/references/README.md) / [中文](skills/brainstorm/references/README_zh.md) |
 | [general-search](skills/general-search/SKILL.md) | Research technologies, tools and engineering practices | [English](skills/general-search/references/README.md) / [中文](skills/general-search/references/README_zh.md) |
 | [literature-search](skills/literature-search/SKILL.md) | Search academic literature, synthesize reviews and reusable research assets | [English](skills/literature-search/references/README.md) / [中文](skills/literature-search/references/README_zh.md) |
 | [paper-intake](skills/paper-intake/SKILL.md) | Verify and file selected papers, reconcile indexes and hand off configured sync targets | [English](skills/paper-intake/references/README.md) / [中文](skills/paper-intake/references/README_zh.md) |
