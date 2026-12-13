@@ -22,7 +22,7 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 | **Group** | **Category** | **Scope** | **Count** |
 | --- | --- | --- | --- |
 | General | [Setup and installation](#setup-and-installation) | Workspace bootstrap, Knowledge install/update, automation setup | 6 |
-| General | [Conversations and Agents](#conversations-and-agents) | Conversation lifecycle (`conversation-wrap-up`), multi-agent ops, learning & lexicon | 10 |
+| General | [Conversations and Agents](#conversations-and-agents) | Conversation lifecycle (`conversation-wrap-up`), multi-agent ops, learning & lexicon | 11 |
 | General | [Platform integrations and system](#platform-integrations-and-system) | Platform integrations (Antigravity, Feishu, Google Colab, Grok) & hardware/system management | 8 |
 | Departments | [Product](#product) | Product & project management (meetings, progress, summaries), Design (Figma) | 7 |
 | Departments | [R&D](#rd) | Research (search, literature, papers, study plans) & Engineering (code, repos, runtime) | 13 |
@@ -59,6 +59,7 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 | **Skill** | **Purpose** | **Docs** |
 | --- | --- | --- |
 | [agent-experiment](skills/agent-experiment/SKILL.md) | Run bounded Agent experiments and assess observed behavior | [English](skills/agent-experiment/references/README.md) / [中文](skills/agent-experiment/references/README_zh.md) |
+| [agent-patrol](skills/agent-patrol/SKILL.md) | Review authorized ongoing work and advance the next verifiable stage | [English](skills/agent-patrol/references/README.md) / [中文](skills/agent-patrol/references/README_zh.md) |
 | [learn](skills/learn/SKILL.md) | Turn work evidence and feedback into reusable practices, retaining cases and adoption status | [English](skills/learn/references/README.md) / [中文](skills/learn/references/README_zh.md) |
 | [lexicon](skills/lexicon/SKILL.md) | Resolve ambiguous names and maintain scoped dictionaries of canonical terms | [English](skills/lexicon/references/README.md) / [中文](skills/lexicon/references/README_zh.md) |
 | [multi-agent](skills/multi-agent/SKILL.md) | Coordinate Agents and adapt roles as needed | [English](skills/multi-agent/references/README.md) / [中文](skills/multi-agent/references/README_zh.md) |
