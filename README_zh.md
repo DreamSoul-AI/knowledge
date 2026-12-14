@@ -82,7 +82,7 @@
 
 | **平台** | **技能** | **用途** | **说明** |
 | --- | --- | --- | --- |
-| Windows | [CPU 内存清理 cpu-memory-cleanup](https://github.com/DreamSoul-AI/cpu-memory-cleanup) | 产品仓独立维护完整 Skill、安装包与程序 | [安装](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README_zh.md) / [English](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README.md) / [发布](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.1) |
+| Windows | [CPU 内存清理 cpu-memory-cleanup](https://github.com/DreamSoul-AI/cpu-memory-cleanup) | 产品仓独立维护完整 Skill、安装包与程序 | [安装](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README_zh.md) / [English](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README.md) / [发布](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.2) |
 
 ## 部门技能
 
