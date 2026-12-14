@@ -91,3 +91,7 @@ Prefer ordinary wording over implementation jargon or report language. Reuse phr
 Do not publish without authorization; when sending or updating is authorized, complete that delivery. Invoking the skill does not itself authorize changes to the original conversation, work log or project tracker. Continue separately authorized archiving or material synchronization through the corresponding workflow without expanding its scope. Tracker-to-log or log-to-tracker reconciliation remains a separate workflow.
 
 Use related board context, the recipient’s required action and confirmed timing to choose priority, not the material type. Keep selection and board-allocation rationale in the author’s review notes; express the actual change and necessary action naturally in the message instead of restating internal judgments. Keep shared wording consistent and adapt only justified differences. After a correction, recheck all affected items or groups across drafts rather than only the named sentence. Protect actual comment, anchor and attachment dependencies during list edits; stable block IDs are not an unconditional requirement. Tool permissions and approvals still apply.
+
+Keep links in the sentences where resources are mentioned. For a batch with independently saved approved and prepared CLI dry runs, [verify boards, account and content before sending](board-publication-check.md#一轮核对多板待写请求).
+
+For structured summaries and board routing, see [offline preview](offline-preview.md).
