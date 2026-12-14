@@ -90,7 +90,7 @@ conversation-archive 依赖同级完整 conversation-review。同装两个技能
 | Google Colab | [Colab 运行时调用 colab](skills/colab/SKILL.md) | 在授权的 Colab 会话中执行脚本、取回产物并核对释放状态 | [English](skills/colab/references/README.md) / [中文](skills/colab/references/README_zh.md) |
 | Grok | [Grok](skills/grok/SKILL.md) | 选择 Grok Bot 或独立 Grok Build，接续原会话并核验实际产物 | [统一入口](skills/grok/SKILL.md) / [Bot 技能](skills/grok-bot-cli/SKILL.md) / [Bot 说明](skills/grok-bot-cli/references/connection.md) |
 | GitHub | [GitHub 汇总 github-summary](skills/github-summary/SKILL.md) | 接收固定版本经验原文，按接收方归并 | [English](skills/github-summary/references/README.md) / [中文](skills/github-summary/references/README_zh.md) |
-| Windows | [CPU 内存清理 cpu-memory-cleanup](https://github.com/DreamSoul-AI/cpu-memory-cleanup) | 产品仓独立维护完整 Skill、安装包与程序 | [安装](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README_zh.md) / [English](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README.md) / [发布](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/skill-v0.1.0) |
+| Windows | [CPU 内存清理 cpu-memory-cleanup](https://github.com/DreamSoul-AI/cpu-memory-cleanup) | 产品仓独立维护完整 Skill、安装包与程序 | [安装](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README_zh.md) / [English](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README.md) / [发布](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.1) |
 
 
 ### 设计
