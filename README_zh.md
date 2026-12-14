@@ -22,7 +22,7 @@
 | **分类** | **模块** | **涵盖范围** | **数量** |
 | --- | --- | --- | --- |
 | 通用技能 | [环境与安装](#环境与安装) | 工作区准备、Knowledge 安装更新、自动化接入 | 6 |
-| 通用技能 | [对话与 Agent](#对话与-agent) | 对话管理（含 `conversation-wrap-up`）、多 Agent 协作、实验与沉淀词库 | 11 |
+| 通用技能 | [对话与 Agent](#对话与-agent) | 对话管理（含 `conversation-wrap-up`）、多 Agent 协作、实验与沉淀词库 | 13 |
 | 通用技能 | [平台接入与硬件管理](#平台接入与硬件管理) | 平台接入（Antigravity / 飞书 / Google Colab / Grok）、硬件与系统管理 | 8 |
 | 部门技能 | [产品](#产品) | 产品与项目管理（会议、进展、总结留言）、设计（Figma） | 7 |
 | 部门技能 | [研发](#研发) | 研究（调研、文献论文库、研究计划）、开发（代码仓库、环境部署） | 13 |
@@ -60,8 +60,10 @@
 | --- | --- | --- |
 | [Agent 实验执行 agent-experiment](skills/agent-experiment/SKILL.md) | 实跑有界 Agent 实验，核对实际行为和结论 | [English](skills/agent-experiment/references/README.md) / [中文](skills/agent-experiment/references/README_zh.md) |
 | [Agent 巡检 agent-patrol](skills/agent-patrol/SKILL.md) | 核对已授权任务的实际状态，推进可完整验收的下一阶段 | [English](skills/agent-patrol/references/README.md) / [中文](skills/agent-patrol/references/README_zh.md) |
+| [目标制定 goal-setting](skills/goal-setting/SKILL.md) | 用实测差距制定下一项可验收的目标 | [English](skills/goal-setting/references/README.md) / [中文](skills/goal-setting/references/README_zh.md) |
 | [学习与经验提炼 learn](skills/learn/SKILL.md) | 回看过程、积累案例并提炼有依据的可复用做法 | [English](skills/learn/references/README.md) / [中文](skills/learn/references/README_zh.md) |
 | [词库 lexicon](skills/lexicon/SKILL.md) | 查用模糊词和常用写法，按项目、仓库及个人维护词库 | [English](skills/lexicon/references/README.md) / [中文](skills/lexicon/references/README_zh.md) |
+| [永生模式 lifelong](skills/lifelong/SKILL.md) | 让同一主对话用 Goals 和固定原生子代理持续接续并验收 | [English](skills/lifelong/references/README.md) / [中文](skills/lifelong/references/README_zh.md) |
 | [多 Agent 协作 multi-agent](skills/multi-agent/SKILL.md) | 组织分工、验收与接续，条件变化时按需调整角色 | [English](skills/multi-agent/references/README.md) / [中文](skills/multi-agent/references/README_zh.md) |
 
 ### 平台接入与硬件管理
@@ -111,7 +113,7 @@
 
 | **技能** | **用途** | **说明** |
 | --- | --- | --- |
-| [头脑风暴 brainstorm](skills/brainstorm/SKILL.md) | 一起产生灵感、接力发展半成形想法，需要时再收成设计 | [English](skills/brainstorm/references/README.md) / [中文](skills/brainstorm/references/README_zh.md) |
+| [头脑风暴 brainstorm](skills/brainstorm/SKILL.md) | 从经历、知识和上下文找灵感，汇集共同关系、发散、推演，再按目标聚焦 | [English](skills/brainstorm/references/README.md) / [中文](skills/brainstorm/references/README_zh.md) |
 | [通用调研 general-search](skills/general-search/SKILL.md) | 调研技术、工具和工程实践 | [English](skills/general-search/references/README.md) / [中文](skills/general-search/references/README_zh.md) |
 | [文献调研 literature-search](skills/literature-search/SKILL.md) | 检索筛选文献，形成综述与跨论文可复用研究资产 | [English](skills/literature-search/references/README.md) / [中文](skills/literature-search/references/README_zh.md) |
 | [论文分析 paper-analysis](skills/paper-analysis/SKILL.md) | 论文精读与分析 | [English](skills/paper-analysis/references/README.md) / [中文](skills/paper-analysis/references/README_zh.md) |
