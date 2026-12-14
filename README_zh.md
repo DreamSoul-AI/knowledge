@@ -58,6 +58,7 @@ conversation-archive 依赖同级完整 conversation-review。同装两个技能
 | [文献调研 literature-search](skills/literature-search/SKILL.md) | 检索筛选文献，形成综述与跨论文可复用研究资产 | [English](skills/literature-search/references/README.md) / [中文](skills/literature-search/references/README_zh.md) |
 | [论文入库 paper-intake](skills/paper-intake/SKILL.md) | 核验并收录指定论文，维护索引及多目标同步交接 | [English](skills/paper-intake/references/README.md) / [中文](skills/paper-intake/references/README_zh.md) |
 | [论文分析 paper-analysis](skills/paper-analysis/SKILL.md) | 论文精读与分析 | [English](skills/paper-analysis/references/README.md) / [中文](skills/paper-analysis/references/README_zh.md) |
+| [产品研究与洞察分析 product-trial-analysis](skills/product-trial-analysis/SKILL.md) | 从试用记录和产物中分析用户行为、产品取舍与未满足的需求 | [English](skills/product-trial-analysis/references/README.md) / [中文](skills/product-trial-analysis/references/README_zh.md) |
 | [研究计划 research-plan](skills/research-plan/SKILL.md) | 从灵感形成研究计划与实验方案 | [English](skills/research-plan/references/README.md) / [中文](skills/research-plan/references/README_zh.md) |
 
 ### 研发运行
