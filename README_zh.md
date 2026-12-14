@@ -74,6 +74,8 @@ conversation-archive 依赖同级完整 conversation-review。同装两个技能
 | [公开网站部署 public-website-deployment](skills/public-website-deployment/SKILL.md) | 发布和更新静态网站，管理域名及迁移 | [English](skills/public-website-deployment/references/README.md) / [中文](skills/public-website-deployment/references/README_zh.md) |
 | [Agent 实验执行 agent-experiment](skills/agent-experiment/SKILL.md) | 实跑有界 Agent 实验，核对实际行为和结论 | [English](skills/agent-experiment/references/README.md) / [中文](skills/agent-experiment/references/README_zh.md) |
 | [Agent 巡检 agent-patrol](skills/agent-patrol/SKILL.md) | 核对已授权任务的实际状态，推进可完整验收的下一阶段 | [English](skills/agent-patrol/references/README.md) / [中文](skills/agent-patrol/references/README_zh.md) |
+| [目标制定 goal-setting](skills/goal-setting/SKILL.md) | 按当前差距制定下一目标，用验收结果修正各层目标 | [English](skills/goal-setting/references/README.md) / [中文](skills/goal-setting/references/README_zh.md) |
+| [永生模式 lifelong](skills/lifelong/SKILL.md) | 让同一主对话跨回合接续，沿运行记录推进和验收 | [English](skills/lifelong/references/README.md) / [中文](skills/lifelong/references/README_zh.md) |
 | [多 Agent 协作 multi-agent](skills/multi-agent/SKILL.md) | 组织分工、验收与接续，条件变化时按需调整角色；Codex 试用版 | [使用说明](skills/multi-agent/SKILL.md) |
 | [工作区管理 workspace-management](skills/workspace-management/SKILL.md) | 统一选择 Workspace／Knowledge 首次准备或更新路径 | [English](skills/workspace-management/references/README.md) / [中文](skills/workspace-management/references/README_zh.md) · [工作区安装 workspace-install](skills/workspace-install/SKILL.md) |
 | [新建仓库 repository-setup](skills/repository-setup/SKILL.md) | 按用途选模板，完成本地初始化与首次可验证交付 | [用法](skills/repository-setup/SKILL.md) |
