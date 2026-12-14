@@ -23,6 +23,13 @@ their experiences, or examining research evidence. When an observation, conflict
 or connection stands out, propose an initial question, explain where it came
 from, and suggest a first check.
 
+When the observation or explanation is still open, use the optional skill
+named brainstorm to develop alternatives. Record the observation, its source and
+conditions, what the existing evidence supports, the new conjecture, and one
+comparison that would give competing explanations different predictions. Treat
+observations already used to choose the question as exploratory when planning
+an independent test.
+
 ### How research progresses
 
 ![Research flow from an initial question to an output. Thought experiments and empirical experiments both feed into analysis. A research gap can prompt a rephrased question. From the conclusion, revisit the literature, revise the question or hypothesis, or add experiments.](research-flow-en.svg)
