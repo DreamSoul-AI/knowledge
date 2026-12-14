@@ -7,7 +7,7 @@
 - [开发计划编写指南](<开发计划编写指南 Development Plan Writing Guide.md>)
 - [技能目录](../../skills/)
 - [工具目录](../../tools/)
-- [CPU 内存清理工具入口](../../tools/cpu-memory-cleanup/README.md)
+- [CPU 内存清理工具入口](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README_zh.md)
 - [定时任务总表](../../automations/README_zh.md)
 - [多仓库共享资源接入计划](<开发计划 Development Plan 多仓库共享资源接入.md>)
 - [共享资源通用调研](<通用调研 General Research 多仓库共享资源接入.md>)
