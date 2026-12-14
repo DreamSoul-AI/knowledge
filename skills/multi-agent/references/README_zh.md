@@ -21,6 +21,7 @@ $skill-installer
 ## 使用入口
 
 - 技能主指令：[SKILL.md](../SKILL.md)
+- 制定或修订目标用 goal-setting。同一主对话需要跨回合恢复时用 lifelong。分工、派发与验收仍按本技能。
 
 ## 参考文档
 

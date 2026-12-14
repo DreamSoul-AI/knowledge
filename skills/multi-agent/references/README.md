@@ -21,6 +21,7 @@ Please install the full skill package from https://github.com/DreamSoul-AI/knowl
 ## Usage
 
 - Core instructions: [SKILL.md](../SKILL.md)
+- Use goal-setting to define or revise objectives. Use lifelong when the same lead needs to resume across turns. This skill owns delegation and acceptance in either case.
 
 ## References
 
