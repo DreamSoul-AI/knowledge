@@ -14,7 +14,12 @@ training, data collection, publication, or external repository changes.
 1. Read the current plan, project rules and relevant implementation. Keep
    confirmed priorities and separate completed work, next work and proposals.
 2. Note what sparked the question. While listening, reading or examining results,
-   look for surprises, contradictions and connections worth checking.
+   look for surprises, contradictions and connections worth checking. When the
+   question or mechanism is still open, use the optional
+   skill named brainstorm to develop alternatives. Carry back the observation
+   and its source, what existing evidence already supports, competing
+   explanations, and one comparison that could change the hypothesis.
+   Keep evidence used to generate a hypothesis separate from its later test.
 3. Check relevant literature and competing explanations. Trace decisive claims
    to papers, configurations or run records. State what was searched, how far it
    was read and which gaps matter. Mark novelty unverified until the closest work
