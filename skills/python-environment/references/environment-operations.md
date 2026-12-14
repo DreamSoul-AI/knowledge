@@ -53,6 +53,26 @@ changing cwd, activation or import order. A metadata pass plus a crashing import
 means the environment is not fully healthy. A successful workaround supports only
 the tested cause and operation; it is not a verified permanent repair.
 
+## Windows Conda experiments using both PyTorch and NumPy
+
+For a Windows shared Conda environment with a demonstrated NumPy BLAS startup
+failure, use the project's selected interpreter and the
+[Torch and NumPy preflight launcher](../scripts/torch_numpy_preflight.py).
+It imports Torch before NumPy, verifies matrix multiplication and tensor
+conversion, and can check a small tensor operation on the chosen visible CUDA
+device. Use it to open an affected module in the **same Python process** from
+the project root. Other Python environments keep their ordinary entry points.
+
+```powershell
+& $python -B -X faulthandler $preflight --cuda-device 0 $module -- --example-argument
+```
+
+Use the project's actual interpreter, launcher path, entry module and
+arguments. Omit the module to run only the preflight. Omit the CUDA flag for CPU
+work. On failure the target module is never started. Keep the interpreter,
+stderr, exit code and CUDA visibility with the receipt. The launcher leaves
+Torch warnings enabled and changes no packages or global DLL paths.
+
 ## Commands that may change state
 
 - `uv run` may update the lockfile and environment before running. `--locked`
