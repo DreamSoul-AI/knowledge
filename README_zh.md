@@ -53,7 +53,7 @@ conversation-archive 依赖同级完整 conversation-review。同装两个技能
 
 | **技能** | **用途** | **说明** |
 | --- | --- | --- |
-| [头脑风暴 brainstorm](skills/brainstorm/SKILL.md) | 一起产生灵感、接力发展半成形想法，需要时再收成设计 | [English](skills/brainstorm/references/README.md) / [中文](skills/brainstorm/references/README_zh.md) |
+| [头脑风暴 brainstorm](skills/brainstorm/SKILL.md) | 从经历、知识和上下文找灵感，汇集共同关系、发散、推演，再按目标聚焦 | [English](skills/brainstorm/references/README.md) / [中文](skills/brainstorm/references/README_zh.md) |
 | [通用调研 general-search](skills/general-search/SKILL.md) | 调研技术、工具和工程实践 | [English](skills/general-search/references/README.md) / [中文](skills/general-search/references/README_zh.md) |
 | [文献调研 literature-search](skills/literature-search/SKILL.md) | 检索筛选文献，形成综述与跨论文可复用研究资产 | [English](skills/literature-search/references/README.md) / [中文](skills/literature-search/references/README_zh.md) |
 | [论文入库 paper-intake](skills/paper-intake/SKILL.md) | 核验并收录指定论文，维护索引及多目标同步交接 | [English](skills/paper-intake/references/README.md) / [中文](skills/paper-intake/references/README_zh.md) |
@@ -73,6 +73,8 @@ conversation-archive 依赖同级完整 conversation-review。同装两个技能
 | [Python 环境管理与排障 python-environment](skills/python-environment/SKILL.md) | 检查、准备与诊断项目环境，优先复用已有环境 | [English](skills/python-environment/references/README.md) / [中文](skills/python-environment/references/README_zh.md) |
 | [公开网站部署 public-website-deployment](skills/public-website-deployment/SKILL.md) | 发布和更新静态网站，管理域名及迁移 | [English](skills/public-website-deployment/references/README.md) / [中文](skills/public-website-deployment/references/README_zh.md) |
 | [Agent 实验执行 agent-experiment](skills/agent-experiment/SKILL.md) | 实跑有界 Agent 实验，核对实际行为和结论 | [English](skills/agent-experiment/references/README.md) / [中文](skills/agent-experiment/references/README_zh.md) |
+| [目标制定 goal-setting](skills/goal-setting/SKILL.md) | 用实测差距制定下一项可验收的目标 | [English](skills/goal-setting/references/README.md) / [中文](skills/goal-setting/references/README_zh.md) |
+| [永生模式 lifelong](skills/lifelong/SKILL.md) | 让同一主对话用 Goals 和固定原生子代理持续接续并验收 | [English](skills/lifelong/references/README.md) / [中文](skills/lifelong/references/README_zh.md) |
 | [Agent 巡检 agent-patrol](skills/agent-patrol/SKILL.md) | 核对已授权任务的实际状态，推进可完整验收的下一阶段 | [English](skills/agent-patrol/references/README.md) / [中文](skills/agent-patrol/references/README_zh.md) |
 | [多 Agent 协作 multi-agent](skills/multi-agent/SKILL.md) | 组织分工、验收与接续，条件变化时按需调整角色；Codex 试用版 | [使用说明](skills/multi-agent/SKILL.md) |
 | [工作区管理 workspace-management](skills/workspace-management/SKILL.md) | 统一选择 Workspace／Knowledge 首次准备或更新路径 | [English](skills/workspace-management/references/README.md) / [中文](skills/workspace-management/references/README_zh.md) · [工作区安装 workspace-install](skills/workspace-install/SKILL.md) |
