@@ -8,4 +8,6 @@
 
 安装[完整技能包](../)，保持两个子目录的相对位置。调用 `$product-usability-test` 时注明“只分析”，也可以指定本目录的 [SKILL.md](SKILL.md) 单独执行。报告表达方式由 [USER.md 的 Part 1](../product-trial-collection/USER.md#part-1) 决定。
 
+分析报告单独保存，保留原采集报告。分阶段执行时，回复“继续分析”即可沿用已交付的采集结果。完成时汇报核心判断、依据和建议。
+
 [返回总入口](../) · [中文使用说明](../references/README_zh.md) · [English guide](../references/README.md)
