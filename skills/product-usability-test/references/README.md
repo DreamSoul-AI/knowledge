@@ -2,7 +2,7 @@
 
 [中文](README_zh.md) · [Skill instructions](../SKILL.md)
 
-Install the [complete dev directory](https://github.com/DreamSoul-AI/knowledge/tree/dev/skills/product-usability-test) in your client's skills folder. Keep both subskills, references and all root files together. When upgrading, transfer only your Part 1 entries from the old root USER.md into the collection folder’s USER.md. Keep the new Part 2 intact.
+Install the [complete skill directory on main](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/product-usability-test) in your client's skills folder. Keep both subskills, references and all root files together. When upgrading, transfer only your Part 1 entries from the old root USER.md into the collection folder’s USER.md. Keep the new Part 2 intact.
 
 ## Setup
 
