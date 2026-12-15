@@ -29,6 +29,7 @@ test('local UI endpoints update separate notes and reject stale or cross-origin 
     '<text>要保留的普通文字</text>',
     '<text>01/06/2026</text>',
     '<input type="checkbox" indent="0" level="3" />检查日历',
+    '<text>月度尾部的随笔</text>',
   ].join('\n'));
   const quick = fixture('<text><b>原始正文</b></text>\n<text>原始第二行</text>');
   const notebook = createNotebook({ cloud: schedule, title: '示例日程', month: '2026-01', xmlToMarkdown });
@@ -85,5 +86,26 @@ test('local UI endpoints update separate notes and reject stale or cross-origin 
   assert.match(schedule.content, /要保留的普通文字/u);
   assert.match(schedule.content, /checked="true" \/>检查日历/u);
   assert.doesNotMatch(schedule.content, /整理书架/u);
+  assert.equal(quick.writes, 2);
+
+  const additions = { days: [
+    { date: '2026-01-08', changes: [{ title: '后一日的待办', add: true, checked: false }] },
+    { date: '2026-01-07', changes: [{ title: '明天买菜 & <清单>', add: true, checked: false }] },
+    { date: '2026-01-05', changes: [{ title: '补充一项', add: true, checked: true }] },
+  ] };
+  assert.equal((await write('/api/todos', {
+    days: [{ date: '2026-01-32', changes: additions.days[0].changes }],
+  })).status, 400);
+  const newItems = await write('/api/todos', additions);
+  assert.equal(newItems.status, 200);
+  const receipt = await newItems.json();
+  assert.equal(receipt.outcome, 'verified');
+  assert.deepEqual(receipt.days.map(day => day.date), ['2026-01-08', '2026-01-07', '2026-01-06', '2026-01-05']);
+  assert.equal(receipt.days[1].rows[0].title, '明天买菜 & <清单>');
+  assert.equal(receipt.days[3].rows[0].checked, true);
+  assert.match(schedule.content, /<text>01\/07\/2026<\/text>\n<input[^\n]+ \/>明天买菜 &amp; &lt;清单&gt;\n<text>01\/08\/2026<\/text>/u);
+  assert.ok(schedule.content.endsWith('<text>月度尾部的随笔</text>'));
+  assert.equal((await (await write('/api/todos', additions)).json()).outcome, 'already-current');
+  assert.equal(schedule.writes, 2);
   assert.equal(quick.writes, 2);
 });

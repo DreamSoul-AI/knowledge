@@ -31,6 +31,11 @@ h2 { font-size: 1.15rem; }
 #recent button[aria-pressed="true"] { background: var(--accent-light); color: var(--accent); border-color: #b7bde8; }
 #recent button[data-draft="true"]::after { content: ""; width: 6px; height: 6px; border-radius: 50%; margin-left: 5px; background: var(--accent); }
 .choose-date { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: .86rem; }
+.add-task-form { display: flex; align-items: center; gap: 8px; padding: 12px 20px; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.add-task-form label { color: var(--muted); font-size: .86rem; }
+.add-task-form input { font: inherit; min-height: 40px; border: 1px solid var(--line); border-radius: 9px; padding: 6px 9px; }
+#new-task-title { flex: 1; min-width: 130px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 button, select, textarea { font: inherit; }
 button, select {
   display: inline-flex;
@@ -87,5 +92,5 @@ textarea { width: 100%; border: 1px solid var(--line); border-radius: 9px; backg
 [hidden] { display: none !important; }
 @media (max-width: 520px) {
   main { margin-top: 24px; }
-  .day-picker, .actions, .list, .quick-composer, .quick-history { padding-left: 14px; padding-right: 14px; }
+  .day-picker, .actions, .list, .quick-composer, .quick-history, .add-task-form { padding-left: 14px; padding-right: 14px; }
 }

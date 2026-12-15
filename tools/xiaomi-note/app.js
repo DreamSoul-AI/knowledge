@@ -4,6 +4,8 @@ const element = id => document.getElementById(id);
 const draftStorageKey = 'xiaomi-todo-drafts-v1';
 const drafts = loadDrafts();
 const select = element('day');
+const newTaskDate = element('new-task-date');
+const newTaskTitle = element('new-task-title');
 const showQuick = initializeQuickView();
 let snapshot;
 let activeDate = new URLSearchParams(window.location.search).get('date');
@@ -30,6 +32,11 @@ function storeDrafts() {
 
 function currentDay() {
   return snapshot?.days.find(day => day.date === activeDate);
+}
+
+function displayedRows(day, pending) {
+  const additions = [...(pending?.values() ?? [])].filter(change => change.add);
+  return [...(day?.rows ?? []), ...additions.map(change => ({ ...change, editable: true }))];
 }
 
 function uncheckedRows() {
@@ -63,7 +70,7 @@ function status(message, problem = false) {
 
 function updateControls() {
   const pending = drafts.get(activeDate);
-  const rows = (currentDay()?.rows ?? []).filter(row => !pending?.get(row.key)?.remove);
+  const rows = displayedRows(currentDay(), pending).filter(row => !pending?.get(row.key)?.remove);
   const done = rows.filter(row => pending?.get(row.key)?.checked ?? row.checked).length;
   element('count').textContent = rows.length ? done + ' / ' + rows.length + ' 已完成' : '0 项';
   const unchecked = uncheckedRows().length;
@@ -76,8 +83,10 @@ function updateControls() {
   element('progress').value = done;
   const allChanges = [...drafts.values()].flatMap(changes => [...changes.values()]);
   const removals = allChanges.filter(change => change.remove).length;
-  const checkmarks = allChanges.length - removals;
+  const additions = allChanges.filter(change => change.add).length;
+  const checkmarks = allChanges.length - removals - additions;
   const staged = [];
+  if (additions) staged.push(additions + ' 项待新增');
   if (removals) staged.push(removals + ' 项待删除');
   if (checkmarks) staged.push(checkmarks + ' 项勾选变更');
   element('pending').textContent = drafts.size
@@ -86,6 +95,11 @@ function updateControls() {
   const conflicts = snapshot ? [...drafts].filter(([date, changes]) => {
     const day = snapshot.days.find(item => item.date === date);
     return [...changes.values()].some(change => {
+      if (change.add) {
+        const matches = day?.rows.filter(item => item.title === change.title) ?? [];
+        return day?.ambiguous || matches.length > 1 ||
+          (matches.length === 1 && matches[0].checked !== change.checked);
+      }
       const row = day?.rows.find(item => item.editable && item.key === change.key && item.title === change.title);
       return !row || (change.remove && row.checked !== change.before);
     });
@@ -97,6 +111,8 @@ function updateControls() {
       ' 的暂存与小米最新状态冲突。切到对应日期，撤销失效变更后重新选择。'
     : '';
   element('refresh').disabled = busy;
+  element('add-task').disabled = busy || requiresRefresh || !snapshot;
+  newTaskDate.disabled = newTaskTitle.disabled = busy;
   select.disabled = busy;
   for (const option of select.options) {
     const total = drafts.get(option.value)?.size;
@@ -107,13 +123,14 @@ function updateControls() {
     control.dataset.draft = drafts.has(control.dataset.date);
   }
   for (const row of element('tasks').querySelectorAll('li[data-key]')) {
-    const removed = pending?.get(row.dataset.key)?.remove === true;
+    const draft = pending?.get(row.dataset.key);
+    const removed = draft?.remove === true;
     const input = row.querySelector('input');
     const button = row.querySelector('button');
     row.classList.toggle('pending-removal', removed);
     input.disabled = busy || requiresRefresh || removed || input.dataset.editable !== 'true';
     if (button) {
-      const action = removed ? '撤销删除' : '删除';
+      const action = draft?.add ? '撤销新增' : removed ? '撤销删除' : '删除';
       button.textContent = action;
       button.setAttribute('aria-label', action + '：' + row.querySelector('label span').textContent);
       button.disabled = busy || requiresRefresh;
@@ -129,11 +146,17 @@ function render() {
   const pending = drafts.get(day.date);
   element('day-picker').hidden = false;
   element('actions').hidden = false;
+  element('add-task-form').hidden = false;
   element('date-heading').textContent = day.date;
+  const [year, month] = snapshot.month.split('-').map(Number);
+  const lastDate = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  newTaskDate.min = snapshot.month + '-01';
+  newTaskDate.max = snapshot.month + '-' + String(lastDate).padStart(2, '0');
+  newTaskDate.value = day.date;
   const dates = [...new Set([...snapshot.days.map(({ date }) => date), ...drafts.keys()])].sort().reverse();
   select.replaceChildren(...dates.map(date => new Option(date, date)));
   select.value = activeDate;
-  const buttons = snapshot.days.slice(0, 7).map(({ date }) => {
+  const buttons = dates.slice(0, 7).map(date => {
     const button = document.createElement('button');
     button.type = 'button';
     button.dataset.date = date;
@@ -144,7 +167,7 @@ function render() {
   });
   element('recent').replaceChildren(...buttons);
 
-  const items = day.rows.map(row => {
+  const items = displayedRows(day, pending).map(row => {
     const li = document.createElement('li');
     li.dataset.key = row.key;
     const label = document.createElement('label');
@@ -157,15 +180,16 @@ function render() {
     text.textContent = row.title;
     const stageCheckmark = () => {
       const changes = drafts.get(day.date) ?? new Map();
-      if (input.checked === row.checked) changes.delete(row.key);
+      if (row.add) changes.set(row.key, { ...changes.get(row.key), checked: input.checked });
+      else if (input.checked === row.checked) changes.delete(row.key);
       else changes.set(row.key, { key: row.key, title: row.title, before: row.checked, checked: input.checked });
       updateDrafts(day.date, changes);
     };
     input.addEventListener('change', stageCheckmark);
     label.append(input, text);
-    if (!row.editable) {
+    if (!row.editable || row.add) {
       const tag = document.createElement('small');
-      tag.textContent = day.ambiguous ? '日期重复' : '标题重复';
+      tag.textContent = row.add ? '待新增' : day.ambiguous ? '日期重复' : '标题重复';
       label.append(tag);
     }
     li.append(label);
@@ -174,7 +198,13 @@ function render() {
       remove.type = 'button';
       remove.className = 'remove-task';
       remove.addEventListener('click', () => {
-        if (drafts.get(day.date)?.get(row.key)?.remove) stageCheckmark();
+        if (row.add) {
+          const changes = drafts.get(day.date);
+          changes.delete(row.key);
+          updateDrafts(day.date, changes);
+          if (!currentDay() && !changes.size) selectDay(snapshot.days[0].date);
+          else render();
+        } else if (drafts.get(day.date)?.get(row.key)?.remove) stageCheckmark();
         else stageRemovals([row]);
       });
       li.append(remove);
@@ -263,6 +293,31 @@ async function synchronize(batch) {
 }
 
 select.addEventListener('change', () => selectDay(select.value));
+element('add-task-form').addEventListener('submit', event => {
+  event.preventDefault();
+  if (element('add-task').disabled) return;
+  const date = newTaskDate.value;
+  const title = newTaskTitle.value.trim();
+  if (!title) {
+    status('请填写待办标题。', true);
+    return;
+  }
+  const sameDay = snapshot.days.find(day => day.date === date);
+  const changes = drafts.get(date) ?? new Map();
+  if (sameDay?.ambiguous || sameDay?.rows.some(row => row.title === title) ||
+      [...changes.values()].some(change => change.title === title)) {
+    status('当天已有同名待办，或日期段重复。请先核对。', true);
+    return;
+  }
+  const key = 'add:' + title;
+  changes.set(key, { key, title, add: true, checked: false });
+  updateDrafts(date, changes);
+  newTaskTitle.value = '';
+  if (activeDate === date) render();
+  else selectDay(date);
+  status('已暂存新增待办。');
+  newTaskTitle.focus();
+});
 element('remove-unchecked').addEventListener('click', () => {
   if (!element('remove-unchecked').disabled) stageRemovals(uncheckedRows());
 });
@@ -277,8 +332,10 @@ element('save').addEventListener('click', () => {
   if (element('save').disabled) return;
   const batch = [...drafts].map(([date, changes]) => ({
     date,
-    changes: [...changes.values()].map(({ key, title, before, remove, checked }) =>
-      remove ? { key, title, before, remove } : { key, title, before, checked }),
+    changes: [...changes.values()].map(({ key, title, before, add, remove, checked }) => {
+      if (add) return { title, add, checked };
+      return remove ? { key, title, before, remove } : { key, title, before, checked };
+    }),
   }));
   void synchronize(batch);
 });

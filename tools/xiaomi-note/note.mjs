@@ -37,11 +37,13 @@ function parse(content, month, xmlToMarkdown) {
   // Capturing the separators preserves every existing line ending on writeback.
   const lines = content.split(/(\r\n|\n|\r)/u);
   const sections = new Map();
+  const headings = [];
   let rows;
   for (let index = 0; index < lines.length; index += 2) {
     const heading = dateLine.exec(lines[index]);
     if (heading) {
       const date = heading[3] + '-' + heading[1] + '-' + heading[2];
+      headings.push({ date, index });
       rows = date.startsWith(month + '-') ? [] : undefined;
       if (rows) {
         if (!sections.has(date)) sections.set(date, []);
@@ -53,7 +55,34 @@ function parse(content, month, xmlToMarkdown) {
     const row = parseCheckbox(lines[index], xmlToMarkdown);
     if (row) rows.push({ ...row, index });
   }
-  return { lines, sections };
+  return { lines, sections, headings };
+}
+
+function validDate(value, month) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/u.test(value) || !value.startsWith(month + '-')) return false;
+  const date = new Date(value + 'T00:00:00Z');
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+function newCheckbox({ title, checked }) {
+  const escaped = title.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  return '<input type="checkbox" indent="0" level="3"' + (checked ? ' checked="true"' : '') + ' />' + escaped;
+}
+
+function insertNewRows(latest, insertions) {
+  const { lines } = latest;
+  const eol = latest.note.content.match(/\r\n|\r|\n/u)?.[0] ?? '\n';
+  let result = '';
+  let offset = 0;
+  const ordered = insertions.sort((first, second) => first.index - second.index || first.date.localeCompare(second.date));
+  for (const { index, rows } of ordered) {
+    result += lines.slice(offset, index).join('');
+    if (result && !/[\r\n]$/u.test(result)) result += eol;
+    result += rows.join(eol);
+    if (index < lines.length) result += eol;
+    offset = index;
+  }
+  return result + lines.slice(offset).join('');
 }
 
 export function createNotebook({ cloud, month, title, xmlToMarkdown }) {
@@ -77,7 +106,7 @@ export function createNotebook({ cloud, month, title, xmlToMarkdown }) {
         })),
       };
     });
-    return { title, days, readAt: new Date().toISOString() };
+    return { title, month, days, readAt: new Date().toISOString() };
   }
 
   async function save({ days: batch } = {}) {
@@ -86,13 +115,22 @@ export function createNotebook({ cloud, month, title, xmlToMarkdown }) {
     }
     const dates = new Set();
     for (const day of batch) {
-      if (typeof day?.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/u.test(day.date) ||
+      if (!validDate(day?.date, month) ||
           dates.has(day.date) || !Array.isArray(day.changes) || !day.changes.length || day.changes.length > 100) {
         throw new PageError(400, '待办日期或变更数量不正确。');
       }
       dates.add(day.date);
       const titles = new Set();
       for (const change of day.changes) {
+        if (change?.add === true) {
+          if (typeof change.title !== 'string' || !change.title || change.title.length > 200 ||
+              change.title !== change.title.trim() || /[\u0000-\u001f]/u.test(change.title) ||
+              typeof change.checked !== 'boolean' || change.remove !== undefined || titles.has(change.title)) {
+            throw new PageError(400, '请填写不超过 200 字的单行待办，且当天标题不可重复。');
+          }
+          titles.add(change.title);
+          continue;
+        }
         const validAction = change?.remove === true
           ? change.checked === undefined
           : change?.remove === undefined && typeof change?.checked === 'boolean' && change.before !== change.checked;
@@ -105,13 +143,25 @@ export function createNotebook({ cloud, month, title, xmlToMarkdown }) {
     }
     const latest = await read();
     let changed = 0;
+    const insertions = [];
     for (const day of batch) {
-      const parts = latest.sections.get(day.date);
-      if (parts?.length !== 1) throw new PageError(409, day.date + ' 的日期段已变动，请刷新后核对。');
+      const parts = latest.sections.get(day.date) ?? [];
+      if (parts.length > 1 || (!parts.length && day.changes.some(change => !change.add))) {
+        throw new PageError(409, day.date + ' 的日期段已变动，请刷新后核对。');
+      }
+      const currentRows = parts[0] ?? [];
+      const additions = [];
       for (const change of day.changes) {
-        const matches = parts[0].filter(row => row.title === change.title);
+        const matches = currentRows.filter(row => row.title === change.title);
         const [row] = matches;
         const target = day.date + ' 的「' + change.title + '」';
+        if (change.add) {
+          if (matches.length === 1 && row.checked === change.checked) continue;
+          if (matches.length) throw new PageError(409, target + ' 已存在，请刷新后核对。');
+          additions.push(newCheckbox(change));
+          changed++;
+          continue;
+        }
         if (matches.length !== 1 || row.key !== change.key) {
           throw new PageError(409, target + ' 已改动或出现重名，请刷新后核对。');
         }
@@ -125,9 +175,23 @@ export function createNotebook({ cloud, month, title, xmlToMarkdown }) {
         }
         changed++;
       }
+      if (additions.length) {
+        const heading = latest.headings.find(item => item.date === day.date);
+        if (heading) {
+          insertions.push({ date: day.date, index: (currentRows.at(-1)?.index ?? heading.index) + 2, rows: additions });
+        } else {
+          const next = latest.headings.find(item => item.date > day.date);
+          const last = latest.headings.at(-1);
+          const lastTask = latest.sections.get(last.date)?.at(-1)?.at(-1);
+          const [year, monthOfDate, dateOfMonth] = day.date.split('-');
+          const headingText = '<text>' + monthOfDate + '/' + dateOfMonth + '/' + year + '</text>';
+          insertions.push({ date: day.date, index: next?.index ?? (lastTask?.index ?? last.index) + 2,
+            rows: [headingText, ...additions] });
+        }
+      }
     }
     if (!changed) return { ...view(latest), outcome: 'already-current' };
-    const expected = latest.lines.join('');
+    const expected = insertNewRows(latest, insertions);
     // One attempt. After a transport error, the readback is the authoritative result.
     let acknowledged = false;
     let actual;

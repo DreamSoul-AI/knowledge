@@ -16,7 +16,7 @@ Run `npm start` and keep it running while you use the page. Set `port` to change
 
 ## Sync
 
-Stage changes across dates and submit them together. You can mark or unmark checkboxes, remove selected entries, or stage removal of the unchecked entries for a day. In Quick Notes, add a timestamped entry or edit the existing text. Use Refresh to read changes from Xiaomi Cloud.
+Stage changes across dates and submit them together. Select a date and enter a title to add a task. Saving creates the date section when it is missing. You can mark or unmark checkboxes, remove selected entries, or stage removal of the unchecked entries for a day. In Quick Notes, add a timestamped entry or edit the existing text. Use Refresh to read changes from Xiaomi Cloud.
 
 The app checks current cloud content before each write and reads back the result. Drafts remain available when a conflict is detected. Phone edits made in the short interval between the cloud read and upload can still race with the upload.
 

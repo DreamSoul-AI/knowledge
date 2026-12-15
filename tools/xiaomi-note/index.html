@@ -27,6 +27,13 @@
         <nav id="recent" aria-label="最近日期"></nav>
         <label class="choose-date">全部日期 <select id="day"></select></label>
       </div>
+      <form id="add-task-form" class="add-task-form" aria-label="新增待办" hidden>
+        <label for="new-task-date">日期</label>
+        <input id="new-task-date" type="date" required>
+        <label for="new-task-title" class="visually-hidden">待办标题</label>
+        <input id="new-task-title" type="text" maxlength="200" placeholder="输入待办标题" required>
+        <button id="add-task" type="submit" disabled>新增待办</button>
+      </form>
       <div class="list">
         <div class="list-heading">
           <h2 id="date-heading">待办清单</h2>
