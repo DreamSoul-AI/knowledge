@@ -12,7 +12,7 @@
 
 | **技能** | **用途** | **说明** |
 | --- | --- | --- |
-| [收尾 wrap-up](skills/wrap-up/SKILL.md) | 默认先盘点能否收尾，明确要求后执行尾项 | [English](skills/wrap-up/references/README.md) / [中文](skills/wrap-up/references/README_zh.md) |
+| [对话收尾 conversation-wrap-up](skills/conversation-wrap-up/SKILL.md) | 执行已获准的对话收尾，核实合并并清理已完成的短期分支 | [English](skills/conversation-wrap-up/references/README.md) / [中文](skills/conversation-wrap-up/references/README_zh.md) |
 | [工作总结 work-summary](skills/work-summary/SKILL.md) | 盘点成果、依据和未收尾项 | [English](skills/work-summary/references/README.md) / [中文](skills/work-summary/references/README_zh.md) |
 | [学习与经验提炼 learn](skills/learn/SKILL.md) | 回看过程、积累案例并提炼有依据的可复用做法 | [使用说明](skills/learn/SKILL.md) |
 | [词库 lexicon](skills/lexicon/SKILL.md) | 查用模糊词和常用写法，按项目、仓库及个人维护词库 | [维护说明](skills/lexicon/references/maintenance.md) |
