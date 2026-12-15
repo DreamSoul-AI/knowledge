@@ -1,10 +1,10 @@
-# 产品试用与研究 product-usability-test
+# 产品试用 product-usability-test
 
 [English](README.md) · [技能指令](../SKILL.md)
 
 ## 安装与准备
 
-将 [dev 分支的完整目录](https://github.com/DreamSoul-AI/knowledge/tree/dev/skills/product-usability-test) 安装到客户端技能目录。保留[数据采集 Skill](../product-trial-collection/)、[数据分析 Skill](../product-trial-analysis/)、references 及根目录文件，保持相对位置。从旧版升级时，将原根目录 USER.md 中已填写的 Part 1 迁移到采集目录的 USER.md，保留新版 Part 2。
+将 [正式版完整目录](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/product-usability-test) 安装到客户端技能目录。保留[数据采集 Skill](../product-trial-collection/)、[数据分析 Skill](../product-trial-analysis/)、references 及根目录文件，保持相对位置。从旧版升级时，将原根目录 USER.md 中已填写的 Part 1 迁移到采集目录的 USER.md，保留新版 Part 2。
 
 打开安装目录里的 [USER.md](../product-trial-collection/USER.md#part-1)，只填写 Part 1，告诉 AI 你做什么、熟悉哪些领域、希望它怎样解释陌生内容。分析 Skill 会直接读取采集目录中的 Part 1，无需另填。个人填写内容留在本地。
 
