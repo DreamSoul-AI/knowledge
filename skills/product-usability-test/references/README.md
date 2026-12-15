@@ -16,8 +16,9 @@ Fill in only Part 1 of [USER.md](../product-trial-collection/USER.md#part-1) wit
 
 Invoke `$product-usability-test` with the product or materials, mode, time limit and permissions.
 
-- **Full workflow** runs [collection](../product-trial-collection/) followed by [analysis](../product-trial-analysis/) and delivers a single research report with traceable evidence.
+- **Automatic by default** runs [collection](../product-trial-collection/) followed by [analysis](../product-trial-analysis/). Updates cover the role and timing at the start, actions and obstacles after free exploration, coverage and gaps after follow-up checks, and findings and recommendations at the end. The trial report is delivered before analysis starts automatically. Both reports are retained separately.
+- **Staged execution** pauses after the trial report. Request staged execution when starting, then say “continue analysis” to reuse the collected evidence. Additional checks do not remove this pause.
 - **Collection only** uses Computer Use for free exploration, then checks remaining features and settings separately. The report includes coverage, artifacts and any gaps. Specify a free-use duration or a total time limit.
 - **Analysis only** works from existing evidence. Supply prior conclusions and new records for updates. The agent examines relevant evidence and counterexamples and marks uncertain findings.
 
-Live trials require computer control and authorized product access. Random sampling requires internet access or supplied interview material. Simulated behavior cannot establish real-world prevalence. Results appear in chat unless a destination or project convention applies.
+Live trials require computer control and authorized product access. Random sampling requires internet access or supplied interview material. Simulated behavior cannot establish real-world prevalence. Reports follow your destination or project conventions, otherwise they are saved by run. Without file access, reports are delivered separately in chat. Clients without live updates receive the stage log at the next available reply.
