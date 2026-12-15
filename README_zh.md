@@ -126,6 +126,7 @@
 | --- | --- | --- |
 | [代码分析 code-analysis](skills/code-analysis/SKILL.md) | 同版源码分别交付架构与代码结构分析 | [English](skills/code-analysis/references/README.md) / [中文](skills/code-analysis/references/README_zh.md) |
 | [代码设计 code-design](skills/code-design/SKILL.md) | 设计目标职责与文件布局，说明取舍和验收 | [English](skills/code-design/references/README.md) / [中文](skills/code-design/references/README_zh.md) |
+| [开发计划 development-plan](skills/development-plan/SKILL.md) | 把软件需求变成可接手的实施阶段、验收和接续安排 | [English](skills/development-plan/references/README.md) / [中文](skills/development-plan/references/README_zh.md) |
 | [FileScan 源码扫描 filescan](skills/filescan/SKILL.md) | 用节点表、关系表和源码位置支撑代码分析与存量改造 | [English](skills/filescan/references/README.md) / [中文](skills/filescan/references/README_zh.md) |
 | [GitHub 汇总 github-summary](skills/github-summary/SKILL.md) | 接收固定版本经验原文，按接收方归并 | [English](skills/github-summary/references/README.md) / [中文](skills/github-summary/references/README_zh.md) |
 | [公开网站部署 public-website-deployment](skills/public-website-deployment/SKILL.md) | 发布和更新静态网站，管理域名及迁移 | [English](skills/public-website-deployment/references/README.md) / [中文](skills/public-website-deployment/references/README_zh.md) |
