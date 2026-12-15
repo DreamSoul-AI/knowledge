@@ -1,23 +1,23 @@
-# 产品研究与洞察分析 product-usability-test
+# 产品试用与研究 product-usability-test
 
-本技能用于分析已有的产品试用资料，研究用户行为、产品设计取舍、使用障碍和未满足的需求，生成附有证据来源的产品研究报告。
+本技能把产品调研分为**试用数据采集**和**产品研究与洞察分析**。安装一次即可连续执行，也可以只采集或只分析已有资料。
 
-## 输入资料
+## 使用前只需填写 USER.md 的 Part 1
 
-- 产品试用报告、操作记录或试用过程中产生的文件。
-- 研究重点与报告读者。可指定读者的专业背景和表达偏好。
-- 开展产品对比时，可补充[产品背景](references/Product.template.md)。更新研究结论时，可提供历史报告和新增资料。
+| 文件 | 使用方式 |
+| --- | --- |
+| [USER.md · Part 1](USER.md) | 使用者填写工作背景、熟悉的领域和希望 AI 讲解陌生内容的方式。报告会据此解释不同领域的发现 |
+| [USER.md · Part 2](USER.md) | 已写好角色抽取规则。AI 从 [Uses This](https://usesthis.com/categories/) 抽取公开访谈，根据受访者的工作习惯和常用工具模拟工作日，无需手填 |
+| [Product.md](Product.md) | 已写好 DreamSoul 本地个人智能体的产品背景。仅在分析阶段用于产品对比，无需填写 |
 
-## 分析方法
+## 工作流程
 
-围绕研究问题检索相关记录，对比不同使用条件下的行为与结果，回查原始材料，核对反例和其他可能的解释。分析时区分自由试用与独立补测、模拟体验与真人反馈。
+**采集**　AI 通过 Computer Use 实际操作产品。使用者可限定自由试用时间。AI 记录角色的选择、困难、求助、切换工具和返回路径，再单独补测未触达的功能与设置，保留覆盖表和实际产物。
 
-## 交付结果
+**分析**　AI 对照操作记录与产物，核实反例，解释使用障碍、产品价值和设计取舍，区分实测事实、模拟判断与待验证需求。完整流程交付一份可追溯到原始材料的研究报告。
 
-综合研究报告说明产品的核心价值、使用门槛、设计取舍及其适用条件，区分可核实的事实、分析判断和待验证的问题。提供对比资料时，报告还会评估可借鉴的设计及其潜在代价。
+## 安装与调用
 
-## 安装与使用
-
-在支持 Agent Skills 的客户端中安装 [开发版完整目录](https://github.com/DreamSoul-AI/knowledge/tree/dev/skills/product-usability-test)，保留 `SKILL.md` 和 `references/`。通过 `$product-usability-test` 调用，附上试用资料或指定可访问的资料目录。分析已有资料无需安装采集技能。
+从 [dev 分支](https://github.com/DreamSoul-AI/knowledge/tree/dev/skills/product-usability-test) 安装整个目录，保留根目录文件及 references。调用 `$product-usability-test` 时指定产品、执行方式和可用时间。实际试用要求客户端支持 Computer Use 并有操作权限。仅分析时可直接提供已有资料。
 
 [中文使用说明](references/README_zh.md) · [English guide](references/README.md) · [技能指令](SKILL.md)
