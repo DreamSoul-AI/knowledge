@@ -1,25 +1,23 @@
-# 产品研究与洞察分析 product-usability-test
+# 产品试用与研究 product-usability-test
 
 [English](README.md) · [技能指令](../SKILL.md)
 
-给 Agent 已有的产品体验报告、操作记录或原始产物。它会解释产品在哪些条件下有价值、用户为什么绕开某个功能、设计选择带来哪些得失，并把证据与推断分开。适合分析已有体验资料。需要新样本时另行采集。
+## 安装与准备
 
-## 安装
+将 [dev 分支的完整目录](https://github.com/DreamSoul-AI/knowledge/tree/dev/skills/product-usability-test) 安装到客户端技能目录。保持 SKILL.md、USER.md、Product.md 与 references 的相对位置。更新前保留自己填写的 Part 1。
 
-把下列请求发给支持 Agent Skills 的助手。需要能访问 GitHub 并允许写入本地技能目录。
+打开安装目录里的 [USER.md](../USER.md)，只填写 Part 1，告诉 AI 你做什么、熟悉哪些领域、希望它怎样解释陌生内容。也可在项目中已有的 USER.md 里填写相应部分，不要覆盖原文件。个人填写内容留在本地。
 
-> 请从 https://github.com/DreamSoul-AI/knowledge 的 dev 分支安装 skills/product-usability-test 完整目录，保留 SKILL.md 和 references，核对引用文件是否齐全。
+Part 2 已配置好 [Uses This](https://usesthis.com/categories/) 角色池。AI 随机抽取职业和访谈，用有来源的工作习惯模拟角色，不预设固定任务。读报告的人与操作产品的角色可以不同。
 
-也可以把完整的 `product-usability-test` 目录放进客户端的技能目录，按客户端要求重新加载。无需额外脚本、账号配置或其他技能。
+[Product.md](../Product.md) 已提供 DreamSoul 本地个人智能体的背景。默认仅在形成独立研究结论后用于比较。可指定其他产品背景或跳过对比。
 
-## 使用
+## 调用与交付
 
-附上材料或把示例路径换成可访问的目录。
+使用 `$product-usability-test`，注明产品或资料位置、执行方式、时长和操作权限。
 
-> $product-usability-test 分析 ./体验资料 里的记录，解释产品的核心价值、使用门槛和未满足的需求。请用设计师能听懂的话写，并把最强的反例放在对应判断旁。
+- **完整流程**　先执行[采集](collection.md)，再进入[分析](analysis.md)。交付一份综合报告，保留证据入口。
+- **仅采集**　指定可访问的产品和自由使用时长。角色自由使用结束后，独立补测功能和设置，交付体验报告、覆盖表与产物。若设总时限，未完成项会标明。
+- **仅分析**　提供已有资料即可。更新研究时附上历史结论和新增记录。分析会按问题抽查证据与反例，明确哪些结论需要修改。
 
-> $product-usability-test 根据新增记录复查之前的研究，结合 ./Product.md 说明哪些结论会改变我们的设计选择。把报告写到 ./研究报告.md。
-
-对比自有产品时可复制[背景模板](Product.template.md)到自己的项目。只研究目标产品时可跳过。未指定保存位置且项目无约定时，直接在对话里交付综合报告。
-
-批量分析由 Agent 根据可用工具检索、抽查和核验。可读取的材料、写入权限与历史索引决定能否继续上次研究。模拟试用可以揭示问题，不能用来估算真实市场比例。
+实际试用依赖 Computer Use 和目标产品权限。随机抽取需要联网，离线时可以提供访谈资料。角色模拟不能代替真人反馈或用于估算市场比例。没有另行指定交付位置或项目约定时，直接在对话中交付。

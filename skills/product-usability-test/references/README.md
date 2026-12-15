@@ -2,24 +2,22 @@
 
 [中文](README_zh.md) · [Skill instructions](../SKILL.md)
 
-Turn existing trial reports, activity notes and artifacts into a product research report. Investigate when a design helps, why people work around it and which needs remain unmet. The report distinguishes evidence from interpretation. Collect new trials separately.
+Install the [complete dev directory](https://github.com/DreamSoul-AI/knowledge/tree/dev/skills/product-usability-test) in your client's skills folder. Keep SKILL.md, USER.md, Product.md and references together. Preserve your local preferences before updating.
 
-## Installation
+## Setup
 
-Ask an Agent Skills client with GitHub access and permission to write to its local skills directory:
+Fill in only Part 1 of [USER.md](../USER.md) with your work, familiar topics and preferred explanations. You may use the corresponding section of your project profile without replacing it. Keep personal details local.
 
-> Install the entire skills/product-usability-test directory from the dev branch of https://github.com/DreamSoul-AI/knowledge and verify that SKILL.md and its references are present.
+Part 2 already instructs the agent to sample an occupation and interview from [Uses This](https://usesthis.com/categories/). It simulates a working day based on documented habits without a scripted task. The reader and the simulated user can differ.
 
-Alternatively, copy the complete `product-usability-test` folder into your client’s skills directory and reload as required. No extra scripts, account setup or companion skills are required.
+[Product.md](../Product.md) already describes DreamSoul’s local personal agent. It is used for comparison only after independent findings are formed. You can provide another comparison target or skip comparison.
 
-## Usage
+## Use
 
-Attach your material or replace these paths with accessible locations.
+Invoke `$product-usability-test` with the product or materials, mode, time limit and permissions.
 
-> $product-usability-test Analyze ./trials for a design audience. Explain the main value, barriers and unmet needs. Include the strongest counterexample alongside each finding.
+- **Full workflow** runs [collection](collection.md) followed by [analysis](analysis.md) and delivers a single research report with traceable evidence.
+- **Collection only** uses Computer Use for free exploration, then checks remaining features and settings separately. The report includes coverage, artifacts and any gaps. Specify a free-use duration or a total time limit.
+- **Analysis only** works from existing evidence. Supply prior conclusions and new records for updates. The agent examines relevant evidence and counterexamples and marks uncertain findings.
 
-> $product-usability-test Revisit the previous findings using the new notes. Compare them with ./Product.md and explain which design decisions might change. Save the report as ./research.md.
-
-For a comparison, copy the optional [product context template](Product.template.md) into your project. Skip it for standalone research. The agent returns a single report in chat unless the request or project specifies a destination.
-
-For larger collections, the agent retrieves and checks relevant evidence using available tools. Incremental research depends on access to prior material, an index and write permissions. Simulated trials can reveal failure modes but cannot establish real-world prevalence.
+Live trials require computer control and authorized product access. Random sampling requires internet access or supplied interview material. Simulated behavior cannot establish real-world prevalence. Results appear in chat unless a destination or project convention applies.
