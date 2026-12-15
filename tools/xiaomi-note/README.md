@@ -1,0 +1,23 @@
+# 小米Note
+
+[中文](README_zh.md)
+
+小米Note manages monthly checklists and a separate quick-notes document from a local browser. The server listens on loopback and uses a pinned version of the third-party [micloud-cli](https://github.com/ceynri/micloud-cli). The phone receives updates through Xiaomi Cloud when Xiaomi Notes sync is enabled for the same account. [Xiaomi Notes guide](https://i.mi.com/guide/zh-CN/note/overview)
+
+## Get started
+
+Use Node.js 24 or newer. In this directory, run `npm ci`, copy [config.example.json](config.example.json) to `config.local.json`, and run `npm run micloud -- login`. An existing session cache can be reused by setting `cacheDir`. An empty value uses the upstream CLI default.
+
+Set `schedule.id`, `schedule.title`, and `schedule.month` to the existing note ID as a string, exact title, and `YYYY-MM` month. The app reads checkboxes under standalone `MM/DD/YYYY` lines. To locate an ID by title, explicitly run `npm run micloud -- --json note search "note title"`. The upstream search reads note listings and snippets and filters them locally.
+
+For quick notes, set `quickNoteId` to the string ID of a separate note titled `随手记`. You can create one in Xiaomi Notes or run `npm run micloud -- --json note create --title 随手记 --content "开始记录"`.
+
+Run `npm start` and keep it running while you use the page. Set `port` to change the local port. `XIAOMI_NOTES_CONFIG` can point to a configuration file outside the checkout. Relative cache paths are resolved next to that file. [Open the local page](http://127.0.0.1:43163/)
+
+## Sync
+
+Stage changes across dates and submit them together. You can mark or unmark checkboxes, remove selected entries, or stage removal of the unchecked entries for a day. In Quick Notes, add a timestamped entry or edit the existing text. Use Refresh to read changes from Xiaomi Cloud.
+
+The app checks current cloud content before each write and reads back the result. Drafts remain available when a conflict is detected. Phone edits made in the short interval between the cloud read and upload can still race with the upload.
+
+Run `npm test` to verify the local HTTP workflow with mock notes. Check the actual Xiaomi Notes app on the phone to verify device sync. Keep the account cache, real IDs, and note contents in your local environment. The upstream npm dependency is licensed AGPL-3.0-only. [Upstream project](https://github.com/ceynri/micloud-cli)
