@@ -1,4 +1,4 @@
-# 小米Note
+# 小米 Note xiaomi-note
 
 [English](README.md)
 

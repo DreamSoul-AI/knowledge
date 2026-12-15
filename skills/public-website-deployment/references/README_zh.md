@@ -1,4 +1,4 @@
-# 公开网站部署 Public Website Deployment
+# 公开网站部署 public-website-deployment
 
 [English](README.md) | 简体中文
 
@@ -123,7 +123,7 @@ Cloudflare 自定义子域名直接在本次请求中指定，配置格式仍为
 
 ## ESA 首次授权与使用
 
-**1. 授权。** RAM 管理员安装 `official-cli` 应用并允许发布用户访问；该用户还需目标 ESA 资源的操作权限。执行：
+**1. 授权**。 RAM 管理员安装 `official-cli` 应用并允许发布用户访问；该用户还需目标 ESA 资源的操作权限。执行：
 
 ```powershell
 aliyun configure --mode OAuth --profile my-esa-profile
@@ -132,7 +132,7 @@ aliyun sts GetCallerIdentity --profile my-esa-profile
 
 选择账号所属的中国站或国际站，完成官方网页授权及 MFA。核对 RAMUser、资源主账号 AccountId 和 Arn 中的用户名，后续复用该 profile。手动浏览器授权见 [OAuth 认证](esa-cli.md#oauth-认证)。
 
-**2. 准备目录。** 构建完整静态产物到 `dist/`，在其同级创建 `esa.jsonc`：
+**2. 准备目录**。 构建完整静态产物到 `dist/`，在其同级创建 `esa.jsonc`：
 
 ```json
 {"name":"my-demo","assets":{"directory":"./dist"}}
@@ -140,7 +140,7 @@ aliyun sts GetCallerIdentity --profile my-esa-profile
 
 更新前保存当前线上完整产物，保留已有路由和域名。首次新建需可用 ESA 计算服务；长期网址需完成站点、DNS 和 HTTPS 配置，见 [ESA 流程](esa.md)。
 
-**3. 核对项目。** 固定参数填一次，后续查询和发布复用。`--user` 填 RAM 用户名部分，`--cli` 使用绝对路径：
+**3. 核对项目**。 固定参数填一次，后续查询和发布复用。`--user` 填 RAM 用户名部分，`--cli` 使用绝对路径：
 
 ```powershell
 $esaRunner = '<Skill目录>/scripts/esa-cli.mjs'
@@ -158,7 +158,7 @@ node $esaRunner @esaArgs -- domain list
 
 后两条查询读取工作目录的 `esa.jsonc`，用于已有项目。更新前确认原项目存在且环境和域名正确；查不到目标时先处理，不转为新建。明确新建时先用 project list 检查名称未占用，跳过尚不存在项目的部署和域名查询，再按本次授权执行 deploy；生产版本成功后首次绑定子域名。
 
-**4. 发布并回读。** 以下命令会更新 production：
+**4. 发布并回读**。 以下命令会更新 production：
 
 ```powershell
 node $esaRunner @esaArgs -- deploy --name my-demo --assets ./dist --environment production --description release-001 --no-preview
@@ -169,7 +169,7 @@ node $esaRunner @esaArgs -- deployments list
 
 ## Cloudflare 首次授权与使用
 
-**1. 登录。** 在工具安装目录取得 Wrangler 绝对路径，检查 CLI 身份：
+**1. 登录**。 在工具安装目录取得 Wrangler 绝对路径，检查 CLI 身份：
 
 ```powershell
 $wranglerPath = (Resolve-Path '.artifacts/wrangler/node_modules/wrangler/bin/wrangler.js').Path
@@ -186,7 +186,7 @@ node $wranglerPath whoami --json
 
 在命令生成的官方网页完成授权，等待 CLI 返回。4.163.0 自动加入 `offline_access` 供续期，`--scopes` 只填写上面三项。
 
-**2. 选择账户和项目。** 切换到本次纯静态部署工作目录，检查其中的 Wrangler 配置、`functions/` 和 `_worker.js`，排除其他项目配置及后端入口。设置本次账户并查询：
+**2. 选择账户和项目**。 切换到本次纯静态部署工作目录，检查其中的 Wrangler 配置、`functions/` 和 `_worker.js`，排除其他项目配置及后端入口。设置本次账户并查询：
 
 ```powershell
 $previousAccountId = $env:CLOUDFLARE_ACCOUNT_ID
@@ -196,7 +196,7 @@ node $wranglerPath pages project list --json
 
 核对原项目及其实际生产分支。模板中的 `main` 按云端实际值填写；更新项目查不到时先处理。明确要求新建且名称可用时，使用 [project create 命令](cloudflare-cli.md#新建与更新)创建。
 
-**3. 发布并回读。** 以下命令会上传完整目录，生产环境使用项目的实际生产分支：
+**3. 发布并回读**。 以下命令会上传完整目录，生产环境使用项目的实际生产分支：
 
 ```powershell
 node $wranglerPath pages deploy '<完整产物目录绝对路径>' --project-name my-site --branch '<实际生产分支>'
@@ -215,7 +215,7 @@ Wrangler 接收目录，ZIP 先解压。单文件上限 25 MiB，免费站点上
 
 支持已有项目首次绑定、新项目发布成功后绑定新子域名。已有相同绑定直接验收；目标被其他项目或业务使用时停止。本流程不更换域名、不改绑项目、不跳转或停用旧入口。
 
-**ESA：配置目标 → 绑定 → DNS → HTTPS。** 使用 `esa.domain.name` 或本次指定值，复用可用站点。先确认项目已有生产版本，并核对站点、现有绑定和 DNS；已有项目只做绑定时不重新上传。复用前文 `$esaRunner`、`$esaArgs`：
+**ESA：配置目标 → 绑定 → DNS → HTTPS**。 使用 `esa.domain.name` 或本次指定值，复用可用站点。先确认项目已有生产版本，并核对站点、现有绑定和 DNS；已有项目只做绑定时不重新上传。复用前文 `$esaRunner`、`$esaArgs`：
 
 ```powershell
 $esaDomain = '<用户配置的完整子域名>'
@@ -232,7 +232,7 @@ node $esaRunner @esaArgs -- domain list
 
 项目由 `$esaArgs` 的 `--cwd` 下 `esa.jsonc` 决定。NS 接入核对自动生成的记录；CNAME 接入把平台返回的实际目标写入当前权威 DNS。复用覆盖子域名的有效证书，或按平台要求申请并验证；证书正常后检查 HTTPS 和 HTTP 跳转。完整步骤见 [ESA 域名流程](esa.md#自定义域名与-https)。
 
-**Cloudflare：发布项目 → Custom domains → CNAME → HTTPS。** 网站仍通过 Wrangler 发布；首次域名绑定在已核验账户的 Workers & Pages → 目标项目 → Custom domains → Set up a domain 中填写本次子域名。随后在权威 DNS 添加指向该项目实际 `pages.dev` 地址的 CNAME，等待域名及证书激活，再验证网站。仅写 DNS、不在 Pages 中绑定是不完整的。详见 [Cloudflare 域名流程](cloudflare.md#首次绑定自定义子域名)。
+**Cloudflare：发布项目 → Custom domains → CNAME → HTTPS**。 网站仍通过 Wrangler 发布；首次域名绑定在已核验账户的 Workers & Pages → 目标项目 → Custom domains → Set up a domain 中填写本次子域名。随后在权威 DNS 添加指向该项目实际 `pages.dev` 地址的 CNAME，等待域名及证书激活，再验证网站。仅写 DNS、不在 Pages 中绑定是不完整的。详见 [Cloudflare 域名流程](cloudflare.md#首次绑定自定义子域名)。
 
 域名可在阿里云等注册商购买。Cloudflare 子域名接入可保留原 DNS 服务商；根域名直接接入需另行处理 NS，不包含在本次子域名流程中。两端均核对记录、域名绑定、项目和证书配额；子域名数量不等于可创建的网站数量，当前限额及来源见各平台参考。绑定后交付实际 HTTPS 入口与验证结果，保留已有入口及配置。2026-11-17 已完成 ESA 新项目绑定新子域名、Cloudflare 已有项目首次绑定的线上验收；具体范围见 [验证状态](../SKILL.md#验证状态)。
 

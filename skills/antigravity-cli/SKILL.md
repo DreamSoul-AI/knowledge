@@ -3,7 +3,7 @@ name: antigravity-cli
 description: 通过本机 Google Antigravity CLI 新建或接续已授权任务并回读结果，也可沿已接入的桌面本地 Stdio MCP 桥接向 Codex 交办。适用于定向调用、会话核对与接入排查。
 ---
 
-# Antigravity CLI
+# Antigravity 调用 antigravity-cli
 
 ## 确认目标
 
