@@ -2,15 +2,15 @@
 
 [中文](README_zh.md) · [Skill instructions](../SKILL.md)
 
-Install the [complete dev directory](https://github.com/DreamSoul-AI/knowledge/tree/dev/skills/product-usability-test) in your client's skills folder. Keep both subskills, references and all root files together. Preserve your local preferences before updating.
+Install the [complete dev directory](https://github.com/DreamSoul-AI/knowledge/tree/dev/skills/product-usability-test) in your client's skills folder. Keep both subskills, references and all root files together. When upgrading, transfer only your Part 1 entries from the old root USER.md into the collection folder’s USER.md. Keep the new Part 2 intact.
 
 ## Setup
 
-Fill in only Part 1 of [USER.md](../USER.md#part-1) with your work, familiar topics and preferred explanations. You may use the corresponding section of your project profile without replacing it. Keep personal details local.
+Fill in only Part 1 of [USER.md](../product-trial-collection/USER.md#part-1) with your work, familiar topics and preferred explanations. Analysis reads Part 1 directly from the collection folder, even when run separately. Keep personal details local.
 
-[Part 2](../USER.md#part-2) already instructs the agent to sample an occupation and interview from [Uses This](https://usesthis.com/categories/). It simulates a working day based on documented habits without a scripted task. The reader and the simulated user can differ.
+[Part 2](../product-trial-collection/USER.md#part-2) already instructs the agent to sample an occupation and interview from [Uses This](https://usesthis.com/categories/). It simulates a working day based on documented habits without a scripted task. The reader and the simulated user can differ.
 
-[Product.md](../Product.md) already describes DreamSoul’s local personal agent. It is used for comparison only after independent findings are formed. You can provide another comparison target or skip comparison.
+[Product.md](../product-trial-analysis/Product.md) already describes DreamSoul’s local personal agent. It is used for comparison only after independent findings are formed. You can provide another comparison target or skip comparison.
 
 ## Use
 

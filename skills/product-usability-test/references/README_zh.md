@@ -4,13 +4,13 @@
 
 ## 安装与准备
 
-将 [dev 分支的完整目录](https://github.com/DreamSoul-AI/knowledge/tree/dev/skills/product-usability-test) 安装到客户端技能目录。保留[数据采集 Skill](../product-trial-collection/)、[数据分析 Skill](../product-trial-analysis/)、references 及根目录文件，保持相对位置。更新前保留自己填写的 Part 1。
+将 [dev 分支的完整目录](https://github.com/DreamSoul-AI/knowledge/tree/dev/skills/product-usability-test) 安装到客户端技能目录。保留[数据采集 Skill](../product-trial-collection/)、[数据分析 Skill](../product-trial-analysis/)、references 及根目录文件，保持相对位置。从旧版升级时，将原根目录 USER.md 中已填写的 Part 1 迁移到采集目录的 USER.md，保留新版 Part 2。
 
-打开安装目录里的 [USER.md](../USER.md#part-1)，只填写 Part 1，告诉 AI 你做什么、熟悉哪些领域、希望它怎样解释陌生内容。也可在项目中已有的 USER.md 里填写相应部分，不要覆盖原文件。个人填写内容留在本地。
+打开安装目录里的 [USER.md](../product-trial-collection/USER.md#part-1)，只填写 Part 1，告诉 AI 你做什么、熟悉哪些领域、希望它怎样解释陌生内容。分析 Skill 会直接读取采集目录中的 Part 1，无需另填。个人填写内容留在本地。
 
-[Part 2](../USER.md#part-2) 已配置好 [Uses This](https://usesthis.com/categories/) 角色池。AI 随机抽取职业和访谈，用有来源的工作习惯模拟角色，不预设固定任务。读报告的人与操作产品的角色可以不同。
+[Part 2](../product-trial-collection/USER.md#part-2) 已配置好 [Uses This](https://usesthis.com/categories/) 角色池。AI 随机抽取职业和访谈，用有来源的工作习惯模拟角色，不预设固定任务。读报告的人与操作产品的角色可以不同。
 
-[Product.md](../Product.md) 已提供 DreamSoul 本地个人智能体的背景。默认仅在形成独立研究结论后用于比较。可指定其他产品背景或跳过对比。
+[Product.md](../product-trial-analysis/Product.md) 已提供 DreamSoul 本地个人智能体的背景。默认仅在形成独立研究结论后用于比较。可指定其他产品背景或跳过对比。
 
 ## 调用与交付
 
