@@ -13,7 +13,7 @@ Browse general workflows by purpose. Skills tied to a specific service appear un
 
 | **Skill** | **Purpose** | **Usage** |
 | --- | --- | --- |
-| [wrap-up](skills/wrap-up/SKILL.md) | Inspect closeout readiness first; execute remaining steps when requested | [English](skills/wrap-up/references/README.md) / [中文](skills/wrap-up/references/README_zh.md) |
+| [conversation-wrap-up](skills/conversation-wrap-up/SKILL.md) | Finish authorized closeout steps, verify merges, and clean up finished branches | [English](skills/conversation-wrap-up/references/README.md) / [中文](skills/conversation-wrap-up/references/README_zh.md) |
 | [work-summary](skills/work-summary/SKILL.md) | Consolidate results, evidence and unfinished work | [English](skills/work-summary/references/README.md) / [中文](skills/work-summary/references/README_zh.md) |
 | [learn](skills/learn/SKILL.md) | Turn work evidence and feedback into reusable practices, retaining cases and adoption status | [Usage](skills/learn/SKILL.md) |
 | [lexicon](skills/lexicon/SKILL.md) | Resolve ambiguous names and maintain scoped dictionaries of canonical terms | [Maintenance](skills/lexicon/references/maintenance.md) |
