@@ -52,7 +52,7 @@
 | [对话刷新 conversation-refresh](skills/conversation-refresh/SKILL.md) | 按变化让指定对话重读工作区规则 | [English](skills/conversation-refresh/references/README.md) / [中文](skills/conversation-refresh/references/README_zh.md) |
 | [对话恢复 conversation-resume](skills/conversation-resume/SKILL.md) | 沿实际断点继续已授权工作 | [English](skills/conversation-resume/references/README.md) / [中文](skills/conversation-resume/references/README_zh.md) |
 | [对话回顾 conversation-review](skills/conversation-review/SKILL.md) | 回看已有记录、决定和纠正 | [English](skills/conversation-review/references/README.md) / [中文](skills/conversation-review/references/README_zh.md) |
-| [对话收尾 conversation-wrap-up](skills/conversation-wrap-up/SKILL.md) | 收束当前对话一轮工作，默认先盘点能否停下，明确要求后执行尾项 | [English](skills/conversation-wrap-up/references/README.md) / [中文](skills/conversation-wrap-up/references/README_zh.md) |
+| [对话收尾 conversation-wrap-up](skills/conversation-wrap-up/SKILL.md) | 执行已获准的对话收尾，核实合并并清理已完成的短期分支 | [English](skills/conversation-wrap-up/references/README.md) / [中文](skills/conversation-wrap-up/references/README_zh.md) |
 
 #### Agent 协作与沉淀
 

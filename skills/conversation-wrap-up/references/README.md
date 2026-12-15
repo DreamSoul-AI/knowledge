@@ -10,7 +10,7 @@ Install the complete `conversation-wrap-up` directory, then ask:
 Use $conversation-wrap-up to close out this round. Reuse the existing summary and report the results, remaining work, anything I need to handle, and the next starting point.
 ```
 
-By default, inspect and report what can finish, what cannot, why, and the suggested next action. Do not complete remaining steps or change working state merely to produce this inventory. When execution is explicitly requested, follow the agreed scope without asking again for actions already authorized in this round. An immediate stop request takes effect without delaying it for an inventory.
+A request to “wrap up” means finishing the remaining actions already authorized for this round. If a merge is in scope and the repository requirements are met, merge it, verify the target branch, and clean up the corresponding short-lived branches once they are unused and contain no unmerged work. When asked only whether the work can close, check its status and advise. Follow explicit instructions to keep a draft, skip the merge, or stop immediately.
 
 ## Multiple conversations
 
