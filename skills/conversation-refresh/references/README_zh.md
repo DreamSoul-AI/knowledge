@@ -1,4 +1,4 @@
-# 刷新工作区 conversation-refresh
+# 对话刷新 conversation-refresh
 
 规则、目录或项目入口更新后，可说“用 $conversation-refresh 重读当前工作区并告诉我变化”。技能会检查实际cwd，读取适用AGENTS/override、REPO、所需USER及已存在的必要记忆或资料入口，说明对本轮工作的影响和断点。
 

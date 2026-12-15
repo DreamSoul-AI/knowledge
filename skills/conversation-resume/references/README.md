@@ -2,7 +2,7 @@
 
 Reconnect interrupted work to its existing context. Inspect the current request, verified stop reason, recent relevant turns and necessary artifacts before choosing a short continuation, a changed requirement, a clarification or no resume action.
 
-# 1. Use
+## 1. Use
 
 Invoke `$conversation-resume`. When migrating an installation named `resume-interrupted-chat`, preserve personal changes before switching the complete directory, and retain only one discoverable skill entry.
 
@@ -19,11 +19,11 @@ The `completed` status describes a turn. It does not prove the whole task is don
 
 For an explicit task, project, chat or time range, use that scope. Continue the current task directly when that is the request. With no target specified, a standalone resume request discovers all unarchived chats on every accessible Codex host, following pagination to its end; pinned and recent chats only affect priority. Verify and process each candidate as it is found rather than waiting for all pages or deep reads. Recheck idle status, authority and stop reason before each send. An inaccessible host or page is a reported coverage gap, not a reason to block independent accessible hosts or pages.
 
-# 2. Distinct mechanisms
+## 2. Distinct mechanisms
 
 Messaging a desktop chat, continuing the current chat and resuming a CLI session are different operations. For CLI recovery, consult the installed CLI help and select the correct existing session. Reload applicable instructions and necessary files after compaction or an environment change, without discarding confirmed task facts. Success through one mechanism does not validate all the others.
 
-# 3. Optional snapshot filter
+## 3. Optional snapshot filter
 
 `scripts/classify.py` reads a JSON array. Each record has a `thread` with its ID and chronologically ordered `turns`, plus a caller-verified `stop_intent`: `execution_interruption`, `user_pause`, `user_stop` or `unknown`.
 
@@ -33,7 +33,7 @@ python scripts/classify.py snapshots.json
 
 The helper neither retrieves conversations nor infers intent or sends messages. Its categories are preliminary. In particular, `closed_or_waiting` is not a task-completion verdict. Newly granted authority must be assessed separately; do not falsify the original stop reason to get `resume_candidate`.
 
-# 4. Verification and limits
+## 4. Verification and limits
 
 Distinguish submission, acceptance, running, turn completion and actual task completion. Read back an uncertain delivery before retrying. For side effects, inspect what already happened rather than assuming replay is harmless. No exactly-once transaction mechanism is provided.
 
@@ -43,7 +43,7 @@ Install the complete package, including SKILL, agents, references and scripts, f
 
 For host-managed goals, distinguish user pauses, account credits, goal token budgets and ordinary idle chats. Mark unavailable fields unknown. Goal recovery requires an authorized native action and readback of that goal; a new turn after a resume message does not establish a native Resume action or a budget reset.
 
-## Codex goal-control adapter
+### Codex goal-control adapter
 
 Use only when the connected host is confirmed to own the target and exposes the required protocol; check its actual version/schema and target identity. An isolated synthetic test on App Server `0.174.0-alpha.17` observed that `thread/resume` left a goal paused. `thread/goal/set` with only the same `threadId` and `status: "active"` changed that goal; notification, independent `thread/goal/get`, and a restarted server all read active. Change only the authorized status, preserving the objective, budget and accounting; do not clear or increase tokenBudget as part of recovery.
 

@@ -30,7 +30,7 @@ The former `ai-work-message` skill is now `work-message`. Install the complete
 replacing an old installation, and keep only the new skill active. Old document
 URLs remain migration notices; they are not a second installable package.
 
-Conversation skills now use `conversation-management`, `conversation-review`, `conversation-archive`, `conversation-resume` and `conversation-refresh`. Previous names `codex-conversation-management`, `codex-conversation-review`, `codex-conversation-archive`, `resume-chat` (earlier `resume-interrupted-chat`) and `refresh-chat` are migration references only. Preserve personal changes when replacing complete packages and keep only the current names discoverable; do not install old names as additional active skills.
+Conversation skills now use `conversation-management`, `conversation-review`, `conversation-archive`, `conversation-resume`, `conversation-refresh`, and `conversation-wrap-up`. Previous names `codex-conversation-management`, `codex-conversation-review`, `codex-conversation-archive`, `resume-chat` (earlier `resume-interrupted-chat`), `refresh-chat`, and `wrap-up` are migration references only. Preserve personal changes when replacing complete packages and keep only the current names discoverable; do not install old names as additional active skills.
 
 ## Structure
 

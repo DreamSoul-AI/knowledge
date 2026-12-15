@@ -1,4 +1,4 @@
-# Scheduled work summary
+# scheduled-work-summary
 
 English | [简体中文](README_zh.md)
 

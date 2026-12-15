@@ -1,4 +1,4 @@
-# 定时词库维护
+# 定时词库维护 scheduled-lexicon
 
 [English](README.md) | 简体中文
 

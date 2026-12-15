@@ -10,7 +10,7 @@
 | 中文安装与技能指南 | [README_zh.md](../README_zh.md) |
 | 安装、依赖与旧名迁移 | [中文](安装与使用.md) · [English](<Installation and usage.md>) |
 | 技能目录 | [skills](../skills/) |
-| 对话能力与迁移 | [五项入口、平台支持及历史范围](对话技能入口.md) |
+| 对话能力与迁移 | [六项入口、平台支持及历史范围](对话技能入口.md) |
 | 工具目录 | [tools](../tools/) |
 | 开发与验证 | [开发与验证](<开发 Development/README.md>) |
 | testing-system 外部技能 | [接入说明](<开发记录 Development Record/2026-11-26 testing-system 外部技能接入.md>) · [验证记录](<运行记录 Run Record/2026-11-26 testing-system 接入验证.md>) |
@@ -46,7 +46,7 @@
 | 论文入库与总结恢复 | [调整说明](<开发记录 Development Record/2026-11-25 论文入库与总结恢复.md>) · [行为验证](<运行记录 Run Record/2026-11-25 论文入库与总结恢复验证.md>) |
 | 中断恢复更名 | [更名与迁移说明](<开发记录 Development Record/2026-11-25 中断恢复更名.md>) |
 | 工作留言通用表达 | [调整说明](<开发记录 Development Record/2026-11-25 工作留言通用表达.md>) · [有限验证](<运行记录 Run Record/2026-11-25 工作留言有限验证.md>) |
-| GitHub汇总排除 | [调整说明](<开发记录 Development Record/2026-11-24 GitHub汇总临时目录排除.md>) · [验证结果](<运行记录 Run Record/2026-11-24 GitHub汇总排除验证.md>) |
+| GitHub 汇总排除 | [调整说明](<开发记录 Development Record/2026-11-24 GitHub汇总临时目录排除.md>) · [验证结果](<运行记录 Run Record/2026-11-24 GitHub汇总排除验证.md>) |
 | 共享资源入口命名验证 | [本轮验证](<运行记录 Run Record/2026-11-23 共享资源入口命名验证.md>) |
 | 网站发布方法 | [多来源组装](../skills/public-website-deployment/references/multi-source-sites.md) · [ESA 旧域名迁移](../skills/public-website-deployment/references/esa-domain-migration.md) · [ESA 续订检查](../skills/public-website-deployment/references/esa-renewal.md) · [提炼记录](<开发记录 Development Record/2026-11-20 网站发布通用方法提炼.md>) |
 | 网站发布方法集成 | [调整说明](<开发记录 Development Record/2026-11-23 网站发布方法集成.md>) · [验证结果](<运行记录 Run Record/2026-11-23 网站发布方法集成检查.md>) |

@@ -63,7 +63,7 @@ try {
 
     const server = startPage({ notebook, quickNotes, port });
     await once(server, 'listening');
-    console.log('小米Note 已启动 http://127.0.0.1:' + port + '/');
+    console.log('小米 Note 已启动 http://127.0.0.1:' + port + '/');
   }
 } catch (error) {
   if (error.code === 'ERR_MODULE_NOT_FOUND' || error.code === 'ENOENT') {
