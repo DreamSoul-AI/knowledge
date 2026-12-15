@@ -105,8 +105,7 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 
 | **Platform** | **Skill** | **Purpose** | **Docs** |
 | --- | --- | --- | --- |
-| Figma | [code-to-figma-workflow](skills/code-to-figma-workflow/SKILL.md) | Reconstruct editable Figma from code and deliver a feature inventory, specs and acceptance records | [English](skills/code-to-figma-workflow/references/README.md) / [中文](skills/code-to-figma-workflow/references/README_zh.md) |
-| Figma | [figma-design](https://github.com/DreamSoul-AI/figma/blob/main/src/figma-design/SKILL.md) | Create editable designs, define interaction strategies and verify actual prototype outcomes (external repo, [v1.1.2 release](https://github.com/DreamSoul-AI/figma/releases/tag/figma-design-v1.1.2), repo access required) | [English](<docs/Installation and usage.md>) / [中文](docs/安装与使用.md) |
+| Figma | [figma-design](https://github.com/DreamSoul-AI/figma/blob/main/src/figma-design/SKILL.md) | Reconstruct editable designs from frontend code and verify prototype outcomes (external repo, [latest release](https://github.com/DreamSoul-AI/figma/releases/latest), repo access required) | [English](<docs/Installation and usage.md>) / [中文](docs/安装与使用.md) |
 
 ### R&D
 
