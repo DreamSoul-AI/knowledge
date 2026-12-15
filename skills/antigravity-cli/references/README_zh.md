@@ -1,4 +1,4 @@
-# Antigravity CLI
+# Antigravity 调用 antigravity-cli
 
 [English](README.md) | **中文**
 

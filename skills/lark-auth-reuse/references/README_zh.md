@@ -1,4 +1,4 @@
-# 飞书授权复用
+# 飞书授权复用 lark-auth-reuse
 
 [中文](README_zh.md) · [Skill](../SKILL.md) · [English](README.md)
 

@@ -25,7 +25,7 @@
 | 通用技能 | [对话与 Agent](#对话与-agent) | 对话管理（含 `conversation-wrap-up`）、多 Agent 协作、实验与沉淀词库 | 13 |
 | 通用技能 | [平台接入与硬件管理](#平台接入与硬件管理) | 平台接入（Antigravity / 飞书 / Google Colab / Grok）、硬件与系统管理 | 8 |
 | 部门技能 | [产品](#产品) | 产品与项目管理（会议、进展、总结留言）、设计（Figma） | 8 |
-| 部门技能 | [研发](#研发) | 研究（调研、文献论文库、研究计划）、开发（代码仓库、环境部署） | 13 |
+| 部门技能 | [研发](#研发) | 研究（调研、文献论文库、研究计划）、开发（代码仓库、环境部署） | 14 |
 | 部门技能 | [管理](#管理) | 人事（招聘全流程，后续可扩展行政、财务、商务、法务） | 3 |
 
 ## 通用技能
@@ -84,7 +84,7 @@
 
 | **平台** | **技能** | **用途** | **说明** |
 | --- | --- | --- | --- |
-| Windows | [CPU 内存清理 cpu-memory-cleanup](https://github.com/DreamSoul-AI/cpu-memory-cleanup) | 产品仓独立维护完整 Skill、安装包与程序 | [安装](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README_zh.md) / [English](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README.md) / [发布](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.2) |
+| Windows | [CPU 内存清理 cpu-memory-cleanup](https://github.com/DreamSoul-AI/cpu-memory-cleanup) | 产品仓独立维护完整技能、安装包与程序。[发布版](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.2) | [English](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README.md) / [中文](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README_zh.md) |
 
 ## 部门技能
 
@@ -134,7 +134,7 @@
 | [Python 环境管理与排障 python-environment](skills/python-environment/SKILL.md) | 检查、准备与诊断项目环境，优先复用已有环境 | [English](skills/python-environment/references/README.md) / [中文](skills/python-environment/references/README_zh.md) |
 | [新建仓库 repository-setup](skills/repository-setup/SKILL.md) | 按用途选模板，完成本地初始化与首次可验证交付 | [English](skills/repository-setup/references/README.md) / [中文](skills/repository-setup/references/README_zh.md) |
 
-外部项目测试见 [browser-test](https://github.com/DreamSoul-AI/testing-system/blob/main/skills/browser-test/SKILL.md)和[安装说明](https://github.com/DreamSoul-AI/testing-system/blob/main/skills/browser-test/INSTALL.md)，源仓库需要访问权限。
+外部项目测试见 [浏览器测试 browser-test](https://github.com/DreamSoul-AI/testing-system/blob/main/skills/browser-test/SKILL.md) 和 [安装说明](https://github.com/DreamSoul-AI/testing-system/blob/main/skills/browser-test/INSTALL.md)，源仓库需要访问权限。
 
 ### 管理
 
@@ -155,11 +155,11 @@
 | Codex / VS Code / Windows | [Codex VS Code 通知 codex-vscode-windows-notify](tools/codex-vscode-windows-notify/) | Codex VS Code 任务完成后的原生 Windows 通知 | [English](tools/codex-vscode-windows-notify/README.md) / [中文](tools/codex-vscode-windows-notify/README_zh.md) |
 | Grok Bot | [Grok Bot 命令行工具 grok-bot-cli](tools/grok-bot-cli/) | 启动本机安装的上游 CLI | [English](tools/grok-bot-cli/README.md) / [中文](tools/grok-bot-cli/README_zh.md) |
 | 本地文件系统 | [多仓库共享资源接入 shared-repository-resources](tools/shared-repository-resources/) | 按配置复用目录资源；新示例使用 `shared/` 存储、`.shared/` 仓内入口 | [English](tools/shared-repository-resources/README.md) / [中文](tools/shared-repository-resources/README_zh.md) |
-| 小米笔记 | [小米Note](tools/xiaomi-note/) | 在电脑编辑待办和随手记，通过小米云同步 | [English](tools/xiaomi-note/README.md) / [中文](tools/xiaomi-note/README_zh.md) |
+| 小米笔记 | [小米 Note xiaomi-note](tools/xiaomi-note/) | 在电脑编辑待办和随手记，通过小米云同步 | [English](tools/xiaomi-note/README.md) / [中文](tools/xiaomi-note/README_zh.md) |
 
 ## 定时任务 Automations
 
-[任务总表](automations/README_zh.md)集中维护现有定义、配置与验证范围；首次接入用 [自动化安装 automation-install](skills/automation-install/SKILL.md)。仓库定义不代表已在使用者环境启用。
+[任务总表](automations/README_zh.md) 集中维护现有定义、配置与验证范围；首次接入用 [自动化安装 automation-install](skills/automation-install/SKILL.md)。仓库定义不代表已在使用者环境启用。
 
 ## 维护与许可证
 

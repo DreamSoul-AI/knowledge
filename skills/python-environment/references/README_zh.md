@@ -1,4 +1,4 @@
-# Python 环境管理与排障 Python Environment Management
+# Python 环境管理与排障 python-environment
 
 <h4 align="center">
     <p>
@@ -9,39 +9,39 @@
 
 ## 目录
 1. [简介](#简介)
-2. [验证现有的Python安装](#验证现有的python安装)
+2. [验证现有的 Python 安装](#验证现有的-python-安装)
     - [Windows](#windows)
     - [Mac](#mac)
     - [Linux](#linux)
-3. [安装Anaconda](#安装anaconda)
-    - [下载Anaconda](#下载anaconda)
+3. [安装 Anaconda](#安装-anaconda)
+    - [下载 Anaconda](#下载-anaconda)
     - [安装](#安装)
         - [Windows](#windows-1)
         - [Mac](#mac-1)
         - [Linux](#linux-1)
-    - [验证Anaconda安装](#验证anaconda安装)
-4. [安装PyCharm](#安装pycharm)
-    - [PyCharm版本](#pycharm版本)
-    - [下载PyCharm](#下载pycharm)
+    - [验证 Anaconda 安装](#验证-anaconda-安装)
+4. [安装 PyCharm](#安装-pycharm)
+    - [PyCharm 版本](#pycharm-版本)
+    - [下载 PyCharm](#下载-pycharm)
     - [安装](#安装-1)
         - [Windows](#windows-2)
         - [Mac](#mac-2)
         - [Linux](#linux-2)
-5. [配置PyCharm与Anaconda](#配置pycharm与anaconda)
-    - [打开PyCharm](#打开pycharm)
-    - [设置Anaconda环境](#设置anaconda环境)
-    - [为Conda配置终端](#为conda配置终端)
+5. [配置 PyCharm 与 Anaconda](#配置-pycharm-与-anaconda)
+    - [打开 PyCharm](#打开-pycharm)
+    - [设置 Anaconda 环境](#设置-anaconda-环境)
+    - [为 Conda 配置终端](#为-conda-配置终端)
 6. [排除数据和输出文件夹](#排除数据和输出文件夹)
     - [标记为排除](#标记为排除)
     - [修改`.idea`文件夹](#修改idea文件夹)
 7. [使用符号链接共享数据](#使用符号链接共享数据)
-8. [使用终端与Jupyter Notebooks运行Python脚本](#使用终端与jupyter-notebooks运行python脚本)
+8. [使用终端与 Jupyter Notebooks 运行 Python 脚本](#使用终端与-jupyter-notebooks-运行-python-脚本)
     - [终端](#终端)
     - [Jupyter Notebooks](#jupyter-notebooks)
 9. [调试](#调试)
     - [使用 `print()` 和 `exit()` 进行基本调试](#使用-print-和-exit-进行基本调试)
     - [使用 `pdb` 进行高级调试](#使用-pdb-进行高级调试)
-    - [PyCharm交互式运行器](#pycharm交互式运行器)
+    - [PyCharm 交互式运行器](#pycharm-交互式运行器)
 10. [其他提示](#其他提示)
 
 ---
@@ -75,8 +75,10 @@
 
 最终交付讲清：用了哪个环境与管理工具、在哪个目录执行什么命令、实际改了什么或没有改动、运行结果怎样、还有哪些限制。待执行方案与实际修改分开，诊断未修复不能写成已经可用。需要交接时引用项目原有依赖声明和锁文件，不把共享基础环境的全部包导出当作项目要求。具体判断和交付例子见 [环境操作参考](environment-operations.md)。
 
-## 验证现有的Python安装
-在安装新软件之前，请检查现有的Python安装以避免冲突。
+<a name="验证现有的python安装"></a>
+
+## 验证现有的 Python 安装
+在安装新软件之前，请检查现有的 Python 安装以避免冲突。
 
 ### Windows
 - 打开命令提示符并输入：`python --version` 或 `py --version`。
@@ -90,11 +92,15 @@
 - 打开终端并输入：`python --version` 或 `python3 --version`。
 - 保留操作系统和包管理器依赖的 Python，优先使用项目隔离环境，不通过卸载系统 Python 排障。
 
-## 安装Anaconda
+<a name="安装anaconda"></a>
+
+## 安装 Anaconda
 仅在项目已采用 Conda 或本人选择该路线时安装 Anaconda／Conda，已有合适环境可跳过。先核对项目所需 Python 版本、平台与已有依赖，不自动下载大型发行版或升级到最新版。
 
-### 下载Anaconda
-- 访问[Anaconda下载页面](https://www.anaconda.com/products/distribution)并下载适合您操作系统的安装程序。
+<a name="下载anaconda"></a>
+
+### 下载 Anaconda
+- 访问[Anaconda 下载页面](https://www.anaconda.com/products/distribution)并下载适合您操作系统的安装程序。
 
 ### 安装
 
@@ -112,44 +118,60 @@
 - 选择适合本机系统与处理器架构的安装程序，使用实际下载的 `.sh` 文件名运行 `bash`。
 - 按照提示完成安装。
 
-### 验证Anaconda安装
+<a name="验证anaconda安装"></a>
+
+### 验证 Anaconda 安装
 - 打开一个新的终端窗口。
 - 输入 `python` 并验证输出是否包含“packaged by Anaconda, Inc.”。
 
-## 安装PyCharm
-PyCharm是一款专为Python开发设计的强大IDE。
+<a name="安装pycharm"></a>
 
-### PyCharm版本
+## 安装 PyCharm
+PyCharm 是一款专为 Python 开发设计的强大 IDE。
+
+<a name="pycharm版本"></a>
+
+### PyCharm 版本
 安装前以 [PyCharm 官方下载页](https://www.jetbrains.com/pycharm/download/) 的当前产品和许可说明为准，不将历史版本划分当作当前事实。已有合适编辑器时可以跳过本节。
 
-### 下载PyCharm
-- 访问[PyCharm下载页面](https://www.jetbrains.com/pycharm/download/)并下载适合您操作系统的版本。
+<a name="下载pycharm"></a>
+
+### 下载 PyCharm
+- 访问[PyCharm 下载页面](https://www.jetbrains.com/pycharm/download/)并下载适合您操作系统的版本。
 
 ### 安装
 
 #### Windows
 - 运行下载的安装程序并按照安装向导操作。
-- 选择“将PyCharm添加到上下文菜单（右键菜单）”选项以便于访问。
+- 选择“将 PyCharm 添加到上下文菜单（右键菜单）”选项以便于访问。
 - 可选择创建桌面快捷方式。
 
 #### Mac
-- 打开下载的 `.dmg` 文件并将PyCharm拖动到应用程序文件夹。
+- 打开下载的 `.dmg` 文件并将 PyCharm 拖动到应用程序文件夹。
 
 #### Linux
-- 解压下载的tar包并从 `bin` 子目录运行 `./pycharm.sh`。
+- 解压下载的 tar 包并从 `bin` 子目录运行 `./pycharm.sh`。
 
-## 配置PyCharm与Anaconda
+<a name="配置pycharm与anaconda"></a>
 
-### 打开PyCharm
+## 配置 PyCharm 与 Anaconda
+
+<a name="打开pycharm"></a>
+
+### 打开 PyCharm
 创建一个新项目或打开一个现有项目。
 
-### 设置Anaconda环境
-- 转到 `文件` > `设置`（或在Mac上 `PyCharm` > `偏好设置`）。
+<a name="设置anaconda环境"></a>
+
+### 设置 Anaconda 环境
+- 转到 `文件` > `设置`（或在 Mac 上 `PyCharm` > `偏好设置`）。
 - 导航到 `项目: <project_name>` > `Python解释器`。
 - 点击齿轮图标并选择 `添加`。
-- 选择 `系统环境` 或 `Conda环境` 并指定Anaconda安装路径。
+- 选择 `系统环境` 或 `Conda环境` 并指定 Anaconda 安装路径。
 
-### 为Conda配置终端
+<a name="为conda配置终端"></a>
+
+### 为 Conda 配置终端
 - 仅在项目采用 Conda 时核对终端与 IDE 指向的环境是否一致，不因缺少 `(base)` 前缀就切换默认终端。IDE 菜单随版本变化，重点是选择项目真实解释器，不是固定菜单路径。
 
 ## 排除数据和输出文件夹
@@ -161,11 +183,11 @@ PyCharm是一款专为Python开发设计的强大IDE。
 
 ### 为什么要排除这些文件夹？
 
-排除`data`和`output`目录可以帮助PyCharm避免索引不必要或大型文件。尤其是在项目加载期间，索引这些文件夹可能会导致PyCharm显著变慢，甚至挂起IDE。通过排除这些文件夹，您可以确保PyCharm跳过它们的索引，从而提高性能并减少加载时间。
+排除`data`和`output`目录可以帮助 PyCharm 避免索引不必要或大型文件。尤其是在项目加载期间，索引这些文件夹可能会导致 PyCharm 显著变慢，甚至挂起 IDE。通过排除这些文件夹，您可以确保 PyCharm 跳过它们的索引，从而提高性能并减少加载时间。
 
 ### 修改`.idea`文件夹
 
-如果您不想通过PyCharm界面手动排除文件夹，您可以修改`.idea`文件夹中的`.iml`文件，使用编程方式排除文件夹。这确保了像`data`和`output`这样的文件夹不会被索引，防止在加载过程中冻结IDE。
+如果您不想通过 PyCharm 界面手动排除文件夹，您可以修改`.idea`文件夹中的`.iml`文件，使用编程方式排除文件夹。这确保了像`data`和`output`这样的文件夹不会被索引，防止在加载过程中冻结 IDE。
 
 要排除文件夹，在`.iml`文件中找到`<content>`标签，并添加以下内容：
 
@@ -176,7 +198,7 @@ PyCharm是一款专为Python开发设计的强大IDE。
 </content>
 ```
 
-这样可以确保PyCharm跳过指定文件夹的索引，保持项目中大型文件或数据集的流畅性能。
+这样可以确保 PyCharm 跳过指定文件夹的索引，保持项目中大型文件或数据集的流畅性能。
 
 ## 使用符号链接共享数据
 
@@ -196,7 +218,9 @@ PyCharm是一款专为Python开发设计的强大IDE。
 
 这样，`data`文件夹将指向一个共享位置，允许多个项目访问相同的数据而不占用额外的磁盘空间。
 
-## 使用终端与Jupyter Notebooks运行Python脚本
+<a name="使用终端与jupyter-notebooks运行python脚本"></a>
+
+## 使用终端与 Jupyter Notebooks 运行 Python 脚本
 
 ### 终端
 - **适用于大型项目和自动化**：使用终端运行包含多个模块的项目、自动化任务和性能密集型脚本，核对项目环境与工作目录。
@@ -204,11 +228,11 @@ PyCharm是一款专为Python开发设计的强大IDE。
 ### Jupyter Notebooks
 - **适用于演示和概念验证**：适用于概念验证、数据可视化演示和创建文档良好的报告。当您需要快速原型化想法或展示概念时，请使用笔记本。
 
-通过遵循这些步骤，您将拥有一个强大且高效的Python开发环境，并已准备好进行任何数据科学或开发项目。
+通过遵循这些步骤，您将拥有一个强大且高效的 Python 开发环境，并已准备好进行任何数据科学或开发项目。
 
 ## 调试
 
-有效的调试对于开发健壮的Python应用程序至关重要。以下是三种调试Python脚本的方法：
+有效的调试对于开发健壮的 Python 应用程序至关重要。以下是三种调试 Python 脚本的方法：
 
 ### 使用 `print()` 和 `exit()` 进行基本调试
 使用 `print()` 语句输出变量值和执行流。这种方法对简单的调试任务快速有效。
@@ -226,7 +250,7 @@ exit()  # 在此处终止脚本以进行检查
 ```
 
 ### 使用 `pdb` 进行高级调试
-Python调试器（`pdb`）允许进行更精细的调试，例如设置断点和逐步执行代码。
+Python 调试器（`pdb`）允许进行更精细的调试，例如设置断点和逐步执行代码。
 
 使用 `pdb`：
 1. 在脚本中导入 `pdb`。
@@ -244,22 +268,24 @@ def add(a, b):
 add(2, 3)
 ```
 
-### PyCharm交互式运行器
-如果您不使用终端，PyCharm的交互式运行器提供了一个用户友好的调试环境，具有断点、监视和变量检查等强大功能。
+<a name="pycharm交互式运行器"></a>
 
-使用PyCharm的交互式运行器：
+### PyCharm 交互式运行器
+如果您不使用终端，PyCharm 的交互式运行器提供了一个用户友好的调试环境，具有断点、监视和变量检查等强大功能。
+
+使用 PyCharm 的交互式运行器：
 1. 通过点击行号旁边的沟槽设置断点。
 2. 右键点击您的脚本并选择“调试”以启动调试器。
 3. 使用调试控制逐步执行代码、检查变量和评估表达式。
 
-这些方法提供了从使用 `print()` 和 `exit()` 进行快速检查，到使用 `pdb` 进行详细检查，再到在PyCharm中使用全面调试环境的各种调试选项。选择最适合您调试需求的方法。
+这些方法提供了从使用 `print()` 和 `exit()` 进行快速检查，到使用 `pdb` 进行详细检查，再到在 PyCharm 中使用全面调试环境的各种调试选项。选择最适合您调试需求的方法。
 
 ## 其他提示
-- **使用终端而非PyCharm运行器**：
+- **使用终端而非 PyCharm 运行器**：
   - 终端、IDE 运行器与 Notebook 均可使用，发生差异时分别核对解释器、工作目录、环境变量和内核，不默认禁用某一种入口。
   
 - **代码导航**：
   - 按已安装编辑器及扩展的实际功能使用跳转、补全和调试，不将某个快捷键当作选择环境管理工具的依据。
 
 - **教育许可证**：
-  - 如果您是学生或教育工作者，您可以通过JetBrains网站[申请免费教育许可证](https://www.jetbrains.com/community/education/#students)，用于PyCharm专业版。
+  - 如果您是学生或教育工作者，您可以通过JetBrains网站[申请免费教育许可证](https://www.jetbrains.com/community/education/#students)，用于 PyCharm 专业版。
