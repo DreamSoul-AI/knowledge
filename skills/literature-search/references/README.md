@@ -1,12 +1,7 @@
-## Literature Search
-<h4 align="center">
-    <p>
-        <b>English</b> |
-        <a href="README_zh.md">中文</a>
-    </p>
-</h4>
+# Literature Search (literature-search)
+**English** | [中文](README_zh.md)
 
-### Table of Contents
+## Table of Contents
 
 - [From paper analysis to reusable research material](#from-paper-analysis-to-reusable-research-material)
 
