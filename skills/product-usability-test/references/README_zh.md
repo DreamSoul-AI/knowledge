@@ -1,4 +1,4 @@
-# 产品研究与洞察分析 product-trial-analysis
+# 产品研究与洞察分析 product-usability-test
 
 [English](README.md) · [技能指令](../SKILL.md)
 
@@ -8,17 +8,17 @@
 
 把下列请求发给支持 Agent Skills 的助手。需要能访问 GitHub 并允许写入本地技能目录。
 
-> 请从 https://github.com/DreamSoul-AI/knowledge 安装 skills/product-trial-analysis 完整目录，保留 SKILL.md 和 references，核对引用文件是否齐全。
+> 请从 https://github.com/DreamSoul-AI/knowledge 的 dev 分支安装 skills/product-usability-test 完整目录，保留 SKILL.md 和 references，核对引用文件是否齐全。
 
-也可以把完整的 `product-trial-analysis` 目录放进客户端的技能目录，按客户端要求重新加载。无需额外脚本、账号配置或其他技能。
+也可以把完整的 `product-usability-test` 目录放进客户端的技能目录，按客户端要求重新加载。无需额外脚本、账号配置或其他技能。
 
 ## 使用
 
 附上材料或把示例路径换成可访问的目录。
 
-> $product-trial-analysis 分析 ./体验资料 里的记录，解释产品的核心价值、使用门槛和未满足的需求。请用设计师能听懂的话写，并把最强的反例放在对应判断旁。
+> $product-usability-test 分析 ./体验资料 里的记录，解释产品的核心价值、使用门槛和未满足的需求。请用设计师能听懂的话写，并把最强的反例放在对应判断旁。
 
-> $product-trial-analysis 根据新增记录复查之前的研究，结合 ./Product.md 说明哪些结论会改变我们的设计选择。把报告写到 ./研究报告.md。
+> $product-usability-test 根据新增记录复查之前的研究，结合 ./Product.md 说明哪些结论会改变我们的设计选择。把报告写到 ./研究报告.md。
 
 对比自有产品时可复制[背景模板](Product.template.md)到自己的项目。只研究目标产品时可跳过。未指定保存位置且项目无约定时，直接在对话里交付综合报告。
 
