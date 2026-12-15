@@ -1,4 +1,4 @@
-# 产品研究与洞察分析 product-trial-analysis
+# 产品研究与洞察分析 product-usability-test
 
 本技能用于分析已有的产品试用资料，研究用户行为、产品设计取舍、使用障碍和未满足的需求，生成附有证据来源的产品研究报告。
 
@@ -18,6 +18,6 @@
 
 ## 安装与使用
 
-在支持 Agent Skills 的客户端中安装 [开发版完整目录](https://github.com/DreamSoul-AI/knowledge/tree/dev/skills/product-trial-analysis)，保留 `SKILL.md` 和 `references/`。通过 `$product-trial-analysis` 调用，附上试用资料或指定可访问的资料目录。分析已有资料无需安装采集技能。
+在支持 Agent Skills 的客户端中安装 [开发版完整目录](https://github.com/DreamSoul-AI/knowledge/tree/dev/skills/product-usability-test)，保留 `SKILL.md` 和 `references/`。通过 `$product-usability-test` 调用，附上试用资料或指定可访问的资料目录。分析已有资料无需安装采集技能。
 
 [中文使用说明](references/README_zh.md) · [English guide](references/README.md) · [技能指令](SKILL.md)
