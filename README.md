@@ -126,6 +126,7 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 | --- | --- | --- |
 | [code-analysis](skills/code-analysis/SKILL.md) | Deliver separate architecture and source-structure reports from the same code version | [English](skills/code-analysis/references/README.md) / [中文](skills/code-analysis/references/README_zh.md) |
 | [code-design](skills/code-design/SKILL.md) | Design target responsibilities and file layout, with tradeoffs and acceptance checks | [English](skills/code-design/references/README.md) / [中文](skills/code-design/references/README_zh.md) |
+| [development-plan](skills/development-plan/SKILL.md) | Plan verifiable software development stages, acceptance checks and handoffs | [English](skills/development-plan/references/README.md) / [中文](skills/development-plan/references/README_zh.md) |
 | [filescan](skills/filescan/SKILL.md) | Build or reuse source evidence tables for code analysis and changes to existing systems | [English](skills/filescan/references/README.md) / [中文](skills/filescan/references/README_zh.md) |
 | [github-summary](skills/github-summary/SKILL.md) | Receive versioned Learnings and consolidate them by recipient | [English](skills/github-summary/references/README.md) / [中文](skills/github-summary/references/README_zh.md) |
 | [public-website-deployment](skills/public-website-deployment/SKILL.md) | Deploy and update static sites, manage domains and migrations | [English](skills/public-website-deployment/references/README.md) / [中文](skills/public-website-deployment/references/README_zh.md) |
