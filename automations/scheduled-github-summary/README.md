@@ -1,4 +1,4 @@
-# Scheduled GitHub summaries scheduled-github-summary
+# scheduled-github-summary
 
 English | [中文](README_zh.md)
 

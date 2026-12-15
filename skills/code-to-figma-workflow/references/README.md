@@ -8,7 +8,7 @@ See the [workflow rules](../SKILL.md) and the [Chinese guide](README_zh.md).
 
 - Provide a repository or local source path, the target version or working tree, and the product scope.
 - Provide the target Figma file and an available editing connection. Use the project's own runtime, a supported preview, or same-version screenshots as evidence. Record any runtime states you cannot verify.
-- Supply any relevant design, naming, or component library rules. The complete skill directory can be installed using the [repository guide](../../../README.md#install-in-codex), or the agent can read its local `SKILL.md` directly.
+- Supply any relevant design, naming, or component library rules. The complete skill directory can be installed using the [repository guide](../../../docs/Installation%20and%20usage.md#install-in-codex), or the agent can read its local `SKILL.md` directly.
 
 ## Starting prompt
 

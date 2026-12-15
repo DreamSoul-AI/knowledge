@@ -1,8 +1,8 @@
-# 小米Note
+# xiaomi-note
 
 [中文](README_zh.md)
 
-小米Note manages monthly checklists and a separate quick-notes document from a local browser. The server listens on loopback and uses a pinned version of the third-party [micloud-cli](https://github.com/ceynri/micloud-cli). The phone receives updates through Xiaomi Cloud when Xiaomi Notes sync is enabled for the same account. [Xiaomi Notes guide](https://i.mi.com/guide/zh-CN/note/overview)
+This tool manages monthly checklists and a separate quick-notes document from a local browser. The server listens on loopback and uses a pinned version of the third-party [micloud-cli](https://github.com/ceynri/micloud-cli). The phone receives updates through Xiaomi Cloud when Xiaomi Notes sync is enabled for the same account. [Xiaomi Notes guide](https://i.mi.com/guide/zh-CN/note/overview)
 
 ## Get started
 

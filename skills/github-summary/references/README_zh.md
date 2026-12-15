@@ -1,4 +1,4 @@
-# GitHub 汇总
+# GitHub 汇总 github-summary
 
 分步读取指定仓库、分支和本地 Learnings，完整接收经验原文，按最终接收方整理候选，并结合适用外部规范检查仓库状态。适合 Learnings 汇总、跨仓库经验接收和已采用条目的收尾。
 
