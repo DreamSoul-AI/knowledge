@@ -2,7 +2,7 @@
 
 这套技能由 **[数据采集 Skill](product-trial-collection/)** 和 **[数据分析 Skill](product-trial-analysis/)** 组成。可以先采集再分析，也可以单独运行其中一项。
 
-**使用前只需在本地填写 [USER.md 的 Part 1](USER.md#part-1)**，写下你的工作背景、熟悉的领域和希望 AI 怎样讲解陌生内容。AI 会按你的理解习惯解释研究发现。个人信息保留在本地，不要提交到公共仓库。
+**使用前只需在本地填写 [USER.md 的 Part 1](product-trial-collection/USER.md#part-1)**，写下你的工作背景、熟悉的领域和希望 AI 怎样讲解陌生内容。采集和分析共用这份读者偏好，单独运行分析时也无需重复填写。个人信息保留在本地，不要提交到公共仓库。
 
 ## 进入子 Skill
 
@@ -13,12 +13,12 @@
 
 ## 已配置的内容
 
-- [USER.md 的 Part 2 · 试用角色](USER.md#part-2)　AI 从 Uses This 抽取公开访谈，按受访者的工作习惯模拟工作日。角色由 AI 生成，无需填写。
-- [Product.md · 产品背景](Product.md)　已写好 DreamSoul 本地个人智能体的产品背景，仅在分析阶段用于对比，无需填写。
+- [USER.md 的 Part 2 · 试用角色](product-trial-collection/USER.md#part-2)　AI 从 Uses This 抽取公开访谈，按受访者的工作习惯模拟工作日。角色由 AI 生成，无需填写。
+- [Product.md · 产品背景](product-trial-analysis/Product.md)　已写好 DreamSoul 本地个人智能体的产品背景，仅在分析阶段用于对比，无需填写。
 
 ## 安装与调用
 
-安装整个 `product-usability-test` 目录，保留两个子目录和共享文件。调用 `$product-usability-test` 时指定产品和试用时长。完整流程交付一份综合报告，保留原始证据入口。
+安装整个 `product-usability-test` 目录，保留子目录的相对位置。调用 `$product-usability-test` 时指定产品和试用时长。完整流程交付一份综合报告，保留原始证据入口。
 
 只需单独运行时，在同一调用中注明“只采集”或“只分析”。采集需要 Computer Use 和相应权限。分析可以直接使用已有资料。
 
