@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小米Note</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <nav class="view-nav" aria-label="笔记类别">
+      <a id="todos-link" href="/">待办</a>
+      <a id="quick-link" href="/?view=quick-notes">随手记</a>
+    </nav>
+    <div id="todo-view">
+    <header class="page-heading">
+      <div>
+        <h1>小米Note</h1>
+        <p id="source">正在读取月度笔记…</p>
+      </div>
+      <button id="refresh" type="button">刷新</button>
+    </header>
+
+    <section class="card" aria-label="待办清单">
+      <div class="day-picker" id="day-picker" hidden>
+        <nav id="recent" aria-label="最近日期"></nav>
+        <label class="choose-date">全部日期 <select id="day"></select></label>
+      </div>
+      <div class="list">
+        <div class="list-heading">
+          <h2 id="date-heading">待办清单</h2>
+          <div class="list-controls">
+            <span id="count"></span>
+            <button id="remove-unchecked" type="button" class="remove-task" hidden disabled>删除未勾选</button>
+          </div>
+        </div>
+        <progress id="progress" aria-label="完成进度" hidden></progress>
+        <ul id="tasks"></ul>
+      </div>
+      <div class="actions" id="actions" hidden>
+        <div>
+          <div id="pending" aria-live="polite">各日期的改动会自动暂存</div>
+          <p id="draft-conflict" hidden></p>
+        </div>
+        <div class="action-buttons">
+          <button id="undo" type="button" hidden>撤销当天暂存</button>
+          <button id="save" type="button" class="primary" disabled>提交全部到小米</button>
+        </div>
+      </div>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+
+    </div>
+
+    <section id="quick-view" hidden aria-labelledby="quick-heading">
+      <header class="page-heading">
+        <div>
+          <h1 id="quick-heading">随手记</h1>
+          <p id="quick-source">正在读取小米笔记…</p>
+        </div>
+        <button id="quick-refresh" type="button">刷新</button>
+      </header>
+      <section class="card quick-composer" aria-label="新建随手记">
+        <label for="quick-input">记一条</label>
+        <textarea id="quick-input" rows="4" maxlength="8000" placeholder="记下刚想到的事…" spellcheck="false"></textarea>
+        <div class="form-actions">
+          <span id="quick-status" role="status" aria-live="polite"></span>
+          <button id="quick-save" type="button" class="primary" disabled>保存到小米</button>
+        </div>
+      </section>
+      <section class="card quick-history" aria-labelledby="quick-history-heading">
+        <h2 id="quick-history-heading"><label for="quick-text">随手记正文</label></h2>
+        <textarea id="quick-text" class="quick-text" rows="15" spellcheck="false" readonly></textarea>
+        <div class="form-actions">
+          <span id="quick-edit-status" role="status" aria-live="polite"></span>
+          <div class="action-buttons">
+            <button id="quick-undo-edit" type="button" hidden>撤销修改</button>
+            <button id="quick-save-edit" type="button" class="primary" disabled>保存修改</button>
+          </div>
+        </div>
+        <details id="quick-latest" hidden>
+          <summary>查看小米上的最新正文</summary>
+          <pre id="quick-latest-text" class="quick-text"></pre>
+        </details>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
