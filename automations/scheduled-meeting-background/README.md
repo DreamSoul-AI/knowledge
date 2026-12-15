@@ -1,4 +1,4 @@
-# Scheduled meeting background
+# scheduled-meeting-background
 
 English | [简体中文](README_zh.md)
 

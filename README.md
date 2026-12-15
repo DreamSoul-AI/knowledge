@@ -25,7 +25,7 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 | General | [Conversations and Agents](#conversations-and-agents) | Conversation lifecycle (`conversation-wrap-up`), multi-agent ops, learning & lexicon | 13 |
 | General | [Platform integrations and system](#platform-integrations-and-system) | Platform integrations (Antigravity, Feishu, Google Colab, Grok) & hardware/system management | 8 |
 | Departments | [Product](#product) | Product & project management (meetings, progress, summaries), Design (Figma) | 8 |
-| Departments | [R&D](#rd) | Research (search, literature, papers, study plans) & Engineering (code, repos, runtime) | 13 |
+| Departments | [R&D](#rd) | Research (search, literature, papers, study plans) & Engineering (code, repos, runtime) | 14 |
 | Departments | [Management](#management) | HR & Recruiting; extensible to admin, finance, and legal | 3 |
 
 ## General skills
@@ -84,7 +84,7 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 
 | **Platform** | **Skill** | **Purpose** | **Docs** |
 | --- | --- | --- | --- |
-| Windows | [cpu-memory-cleanup](https://github.com/DreamSoul-AI/cpu-memory-cleanup) | Complete Skill, runtime and packages maintained by the product | [Install](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README.md) / [中文](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README_zh.md) / [Release](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.2) |
+| Windows | [cpu-memory-cleanup](https://github.com/DreamSoul-AI/cpu-memory-cleanup) | Complete skill, runtime and packages maintained in the product repository. [Release](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.2) | [English](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README.md) / [中文](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README_zh.md) |
 
 ## Department skills
 
@@ -155,7 +155,7 @@ Standalone CLI helpers and shared resource connectors referenced by skills or us
 | Codex / VS Code / Windows | [codex-vscode-windows-notify](tools/codex-vscode-windows-notify/) | Native Windows notifications for Codex turns in VS Code | [English](tools/codex-vscode-windows-notify/README.md) / [中文](tools/codex-vscode-windows-notify/README_zh.md) |
 | Grok Bot | [grok-bot-cli](tools/grok-bot-cli/) | Launch the locally installed upstream CLI | [English](tools/grok-bot-cli/README.md) / [中文](tools/grok-bot-cli/README_zh.md) |
 | Local filesystem | [shared-repository-resources](tools/shared-repository-resources/) | Reuse configurable directory resources; new examples use `shared/` storage and `.shared/` entries | [English](tools/shared-repository-resources/README.md) / [中文](tools/shared-repository-resources/README_zh.md) |
-| Xiaomi Notes | [小米Note](tools/xiaomi-note/) | Manage monthly checklists and quick notes with Xiaomi Cloud sync | [English](tools/xiaomi-note/README.md) / [中文](tools/xiaomi-note/README_zh.md) |
+| Xiaomi Notes | [xiaomi-note](tools/xiaomi-note/) | Manage monthly checklists and quick notes with Xiaomi Cloud sync | [English](tools/xiaomi-note/README.md) / [中文](tools/xiaomi-note/README_zh.md) |
 
 ## Automations
 

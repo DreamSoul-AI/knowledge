@@ -1,4 +1,4 @@
-# Paper Reading
+# Paper analysis (paper-analysis)
 
 <h4 align="center">
     <p>

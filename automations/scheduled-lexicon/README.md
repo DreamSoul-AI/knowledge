@@ -1,4 +1,4 @@
-# Scheduled lexicon maintenance
+# scheduled-lexicon
 
 English | [简体中文](README_zh.md)
 
