@@ -1,4 +1,4 @@
-# 产品试用与研究 product-usability-test
+# 产品试用 product-usability-test
 
 这套技能由 **[数据采集 Skill](product-trial-collection/)** 和 **[数据分析 Skill](product-trial-analysis/)** 组成。可以先采集再分析，也可以单独运行其中一项。
 
