@@ -53,6 +53,12 @@ conversation-archive requires the complete conversation-review package beside it
 
 Install any skill by its directory, then invoke it with a role name from the workspace that contains your recruiting materials. Point its project instructions or recruiting index to your current template, approved public company introduction and role documents. Cloud documents require an available connector and access. Publishing skills does not publish job postings.
 
+## Disk Cleanup
+
+Use Disk Cleanup on Windows with Python 3.10 or later. Follow the product repository’s [source installation and CLI guide](https://github.com/DreamSoul-AI/disk-cleanup/blob/2027c998501176d192e8fdcd3b35f28887a8f7fe/README.md#使用) (Chinese). For Agent use, start from its [disk-cleanup skill](https://github.com/DreamSoul-AI/disk-cleanup/blob/2027c998501176d192e8fdcd3b35f28887a8f7fe/skills/disk-cleanup/SKILL.md) (Chinese). These links point to the same public development snapshot.
+
+Use the published source to inspect disk usage and preview candidates. Confirm the affected files before authorizing cleanup. The scoped Agent CLI awaits a formal release. Check the [product release page](https://github.com/DreamSoul-AI/disk-cleanup/releases) for distribution status.
+
 ## Design
 
 The complete workflow and translation manuals are maintained in the Figma repository; knowledge provides discovery and installation links without a second maintained copy.
