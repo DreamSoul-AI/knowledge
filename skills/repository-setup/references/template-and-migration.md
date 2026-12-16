@@ -7,6 +7,7 @@
 研究性质的新项目优先采用 [RPipe](https://github.com/DreamSoul-AI/RPipe)。选用 RPipe 时，通过 [GitHub 原生模板生成](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template)建仓。项目已确认采用其他模板、或 RPipe 不适配当前交付时沿适用的已有入口。纯理论项目保留适用研究条款，资料、设计和管理项目按用途选模板。
 
 - 创建前核对模板仓全名、仓库 ID、`is_template`、当前默认分支及其提交和文件树。核对目标组织或账号、仓名、可见性和本次创建授权，确认不存在同名仓库。查询出错或状态不明时先核权限与目标，单次 404 不足以证明目标不存在。确认继承内容和工作流符合目标的执行边界。
+- 目标为私有仓时，先完成[私有仓原生生成前检查](#私有仓原生生成前检查)，再执行下列任一创建入口。
 - 从模板页面用 **Use this template**，或用 `gh repo create OWNER/NAME --template DreamSoul-AI/RPipe --private`（示例为已确认的私有仓），也可调用[原生生成 API](https://docs.github.com/en/rest/repos/repos#create-a-repository-using-a-template)。默认只生成模板当前默认分支。原生入口不接受任意旧 ref；需要旧版本时先报告实际模板版本与差异，当前模板不符合要求就停在确认版本。复制树、克隆或手工推送均不算原生生成。
 - 生成后回读目标仓库 ID、归属、可见性、默认分支及 `template_repository`，核对模板来源和实际初始提交的文件树。响应不明时按同一目标回读，出现差异先核模板生成时是否变化。已有仓库沿原对象保全和接续，不为改 README、导航或 Codex 侧栏而重建。
 
@@ -15,6 +16,12 @@
 先读目标现有文件并比较合并，保留原稿和人工内容。README交代用途与最短使用入口，AGENTS承接共用规则，REPO写实际仓库约定。个人配置、凭据、缓存和本机路径按实际位置保护并核对Git边界，不把真实个人内容随模板分发。
 
 检查采用后的模板内部相对链接，而不只检查新写README：从目标文件位置逐个核对所需文档、索引、配置和资源是否实际随仓可用。适用的外部资料改接已核实、读者可访问的入口；不适用的专有条款按用途裁剪并说明；缺少仍必需的依据则保留具体缺口。不能为消除断链编造空文档、复制受限资料，或删掉仍适用的规则。
+
+### 私有仓原生生成前检查
+
+1. 固定此次要复制的默认分支及提交。选择包含全部分支时，核对完整的复制分支及提交。逐一查看这些提交的 `.github/workflows`，结合初始事件、分支和路径条件及可复用工作流，判断哪些定义会触发。模板生成会触发 `push`，原生接口没有创建时关闭 Actions 的选项。工作流读不全或触发条件无法确定时，先留在生成前。 [GitHub push 事件](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#push)
+2. 有工作流可能触发时，回读适用于目标新仓初始生成的有效 Actions 策略。按项目已有验证策略判断。采用本地验证的私有仓，只有证实初始生成时 Actions 已被有效禁止，才可继续。若本次获准自动运行，确认当前策略允许，授权覆盖目标、此次复制的提交及全部初始触发。组织权限不足、只查到既有仓已关、或拟在生成后再关，都无法证实新仓初始状态。缺有效证据时保留本地准备，由有权维护者补核。已完整核实没有工作流匹配初始生成时，可以继续准备，后续首次推送仍独立核对适用策略。 [组织级 Actions 权限接口](https://docs.github.com/en/rest/actions/permissions#get-github-actions-permissions-for-an-organization)
+3. 紧接生成前回读模板身份、默认分支及本次拟复制的提交。发现变化时重新扫描并判定，必要时再确认本次授权。通过后才使用任一原生入口。生成后核对 Actions 实际设置和初始提交对应的工作流记录，并记录读取范围。运行列表还在更新或权限受限时，保留未核项。
 
 ## 三、本地初始化与首次交付
 
