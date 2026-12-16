@@ -2,10 +2,16 @@
 
 **English** | [中文](README_zh.md)
 
-Use this skill when the same lead conversation should continue work and verify results across turns. Provide an agreed direction or milestone, acceptance criteria, and a readable Markdown checkpoint. Finish a bounded task once accepted. For ongoing work with nothing ready, record the condition that would let it resume.
+Follow the [skill instructions](../SKILL.md) when the same lead conversation should continue work and verify results across turns. Provide an agreed direction or milestone, acceptance criteria, and a readable Markdown checkpoint. Run the workflow only when asked to start or resume. Treat a status request as read-only.
 
-- [Skill instructions](../SKILL.md) cover starting and resuming. Run the workflow only when asked to start or resume.
-- [Codex continuation and fallback](codex-continuation.md) explains how native Goals resume the lead conversation and how wait_agent and followup_task keep at least one native sub-agent involved across real handoffs.
-- [Run record](run-record.md) holds current work, the next objective, and accepted evidence. The lead updates the same record after acceptance.
+## Installation
 
-Use goal-setting to formulate or revise objectives, and multi-agent when dividing work or arranging independent verification. Reuse an existing Markdown record when it serves the same purpose.
+Install lifelong together with [goal-setting](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/goal-setting) and [multi-agent](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/multi-agent) in the same skills directory using the host's usual installation procedure. Those public entries also work when you are reading only the standalone lifelong package.
+
+## Resume with the same partner
+
+1. **Check the goal**. This mode requires native Goals and at least one fixed native sub-agent who participates across turns. The lead checks current instructions and the actual goal before reading the [run record](run-record.md). At startup, after a material revision, or when switching milestones, the lead [writes any necessary changes and reads back the goal](codex-continuation.md#目标切换). Confirm the original conversation ID, objective text, and `active` status before starting work under the new goal. Keep the goal for rework within scope. If the goal is missing, check the acceptance evidence and completion receipt.
+2. **Check the work**. Match the native sub-agent ID and task key to the artifacts. Verify any existing delivery first. If the partner is working, use `wait_agent` for that turn. Use `followup_task` with the same ID only when the partner is idle, the action has yet to be dispatched, and continuation is authorized. After dispatch, verify that work started and inspect the result. If a required capability is unavailable, save the checkpoint and explain the gap.
+3. **Check acceptance**. Use [goal-setting](../../goal-setting/references/README.md) to select or revise objectives and [multi-agent](../../multi-agent/references/README.md) for delegation and independent verification. Finish bounded work once the full deliverable passes. In [reciprocal review](continuous-run.md#交叉验收接续), the lead fixes any rejected contribution of its own and returns it to the same reviewer. Both partners must accept the same complete version.
+
+After acceptance, the lead updates current work, the next objective, and historical evidence in the same record. Reuse an existing Markdown file when suitable. For ongoing work with nothing ready, record the condition for resuming. Stop new assignments when the user pauses. Use Heartbeat or Cron only as an authorized [fallback](codex-continuation.md).
