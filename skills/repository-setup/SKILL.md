@@ -13,7 +13,7 @@ description: 从用途和交付确定新仓库的归属、可见性与适用模�
 
 ## 2. 用适合项目的模板
 
-资料、设计或管理采用 Workspace 通用模板，代码和代码研究采用研发模板。研究性质的新项目优先用 [RPipe](https://github.com/DreamSoul-AI/RPipe)，项目已确认其他模板或 RPipe 不适用时按项目选择。选用 RPipe 就通过 [GitHub 原生模板生成](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template)，用模板页、`gh repo create --template` 或原生 API。创建前核对模板 ID、默认分支文件树、目标和 Actions 影响，创建后核对 `template_repository` 和初始文件树。生成入口使用当前模板，指定旧 ref 或结果不明时按[模板采用与迁入](references/template-and-migration.md)处理。已有仓库继续使用原仓库。
+资料、设计或管理采用 Workspace 通用模板，代码和代码研究采用研发模板。研究性质的新项目优先用 [RPipe](https://github.com/DreamSoul-AI/RPipe)，项目已确认其他模板或 RPipe 不适用时按项目选择。选用 RPipe 就通过 [GitHub 原生模板生成](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template)建仓。先核对模板 ID、默认分支文件树、目标和 Actions 影响。目标为私有仓时，先完成[原生生成前检查](references/template-and-migration.md#私有仓原生生成前检查)。前置检查通过后，再通过模板页、`gh repo create --template` 或原生 API 创建。创建后核对 `template_repository` 和初始文件树。生成入口使用当前模板，指定旧 ref 或结果不明时按[模板采用与迁入](references/template-and-migration.md)处理。已有仓库继续使用原仓库。
 
 ## 3. 验证首次交付
 
