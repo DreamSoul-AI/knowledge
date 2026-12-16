@@ -18,7 +18,7 @@ Keep all bundled files. Verify the installation path instead of using an older c
 Install only; do not archive or schedule tasks yet.
 ```
 
-Alternatively extract the [complete installation ZIP](https://github.com/DreamSoul-AI/knowledge/raw/refs/heads/main/skills/conversation-archive.zip) and place both archive and review directories under that skill root. Do not copy only SKILL.md or mistake an older single-directory ZIP for the current dependency bundle. Invoke the skill in the next turn; reopen the project conversation if it has not loaded. Check the actual path and version when duplicate names exist; do not automatically uninstall global skills.
+Both complete skill directories are the maintained installation sources. Invoke the skill in the next turn. If the host has yet to discover it, reopen the project conversation. Check the actual load path and version when duplicate names exist.
 
 Archive the current conversation:
 

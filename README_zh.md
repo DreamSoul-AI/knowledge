@@ -24,7 +24,7 @@
 | 通用技能 | [环境与安装](#环境与安装) | 工作区准备、Knowledge 安装更新、自动化接入 | 6 |
 | 通用技能 | [对话与 Agent](#对话与-agent) | 对话管理（含 `conversation-wrap-up`）、多 Agent 协作、实验与沉淀词库 | 13 |
 | 通用技能 | [平台接入与硬件管理](#平台接入与硬件管理) | 平台接入（Antigravity / 飞书 / Google Colab / Grok）、硬件与系统管理 | 8 |
-| 部门技能 | [产品](#产品) | 产品与项目管理（会议、进展、总结留言）、设计（Figma） | 8 |
+| 部门技能 | [产品](#产品) | 产品与项目管理（会议、进展、总结留言）、设计（Figma） | 7 |
 | 部门技能 | [研发](#研发) | 研究（调研、文献论文库、研究计划）、开发（代码仓库、环境部署） | 14 |
 | 部门技能 | [管理](#管理) | 人事（招聘全流程，后续可扩展行政、财务、商务、法务） | 3 |
 
@@ -86,6 +86,8 @@
 | --- | --- | --- | --- |
 | Windows | [CPU 内存清理 cpu-memory-cleanup](https://github.com/DreamSoul-AI/cpu-memory-cleanup) | 产品仓独立维护完整技能、安装包与程序。[发布版](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.2) | [English](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README.md) / [中文](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README_zh.md) |
 
+本机 Cursor、Grok Build、Agent 任务管理器和 Grok Bot 的来源见[技能来源与本机变体](docs/Skill%20source%20ownership.md)。
+
 ## 部门技能
 
 ### 产品
@@ -133,7 +135,11 @@
 | [Python 环境管理与排障 python-environment](skills/python-environment/SKILL.md) | 检查、准备与诊断项目环境，优先复用已有环境 | [English](skills/python-environment/references/README.md) / [中文](skills/python-environment/references/README_zh.md) |
 | [新建仓库 repository-setup](skills/repository-setup/SKILL.md) | 按用途选模板，完成本地初始化与首次可验证交付 | [English](skills/repository-setup/references/README.md) / [中文](skills/repository-setup/references/README_zh.md) |
 
-外部项目测试见 [浏览器测试 browser-test](https://github.com/DreamSoul-AI/testing-system/blob/main/skills/browser-test/SKILL.md) 和 [安装说明](https://github.com/DreamSoul-AI/testing-system/blob/main/skills/browser-test/INSTALL.md)，源仓库需要访问权限。
+#### 外部项目测试
+
+| **平台** | **技能** | **用途** | **文档** |
+| --- | --- | --- | --- |
+| 浏览器 | [浏览器测试 browser-test](https://github.com/DreamSoul-AI/testing-system/blob/main/skills/browser-test/SKILL.md) | 核验项目在浏览器中的实际行为（外部仓库，需访问权限） | [安装与使用](https://github.com/DreamSoul-AI/testing-system/blob/main/skills/browser-test/INSTALL.md) |
 
 ### 管理
 

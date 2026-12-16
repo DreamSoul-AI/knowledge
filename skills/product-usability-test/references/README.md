@@ -2,15 +2,15 @@
 
 [中文](README_zh.md) · [Skill instructions](../SKILL.md)
 
-Install the [complete skill directory on main](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/product-usability-test) in your client's skills folder. Keep both subskills, references and all root files together. When upgrading, transfer only your Part 1 entries from the old root USER.md into the collection folder’s USER.md. Keep the new Part 2 intact.
+Install the [complete skill directory on main](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/product-usability-test) in your client's skills folder. Keep both subskills, references and all root files together. When upgrading, copy only your Part 1 entries from the old skill’s collection or root `USER.md` into the new local preferences file.
 
 ## Setup
 
-Fill in only Part 1 of [USER.md](../product-trial-collection/USER.md#part-1) with your work, familiar topics and preferred explanations. Analysis reads Part 1 directly from the collection folder, even when run separately. Keep personal details local.
+To customize reports, save a copy of the [reader preferences template](../product-trial-collection/trial-reader-preferences.template.md) as `trial-reader-preferences.local.md` in the collection folder and fill in your preferences. Both subskills use this local file.
 
-[Part 2](../product-trial-collection/USER.md#part-2) already instructs the agent to sample an occupation and interview from [Uses This](https://usesthis.com/categories/). It simulates a working day based on documented habits without a scripted task. The reader and the simulated user can differ.
+The [role-sampling guide](../product-trial-collection/role-sampling.md) instructs the agent to sample an occupation and interview from [Uses This](https://usesthis.com/categories/). It simulates a working day based on documented habits without a scripted task. The reader and the simulated user can differ.
 
-[Product.md](../product-trial-analysis/Product.md) already describes DreamSoul’s local personal agent. It is used for comparison only after independent findings are formed. You can provide another comparison target or skip comparison.
+[DreamSoul product background](../product-trial-analysis/dreamsoul-product-background.md) already describes DreamSoul’s local personal agent. It is used for comparison only after independent findings are formed. You can provide another comparison target or skip comparison.
 
 ## Use
 
