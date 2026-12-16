@@ -9,7 +9,7 @@ description: 产品试用。用 Computer Use 模拟不同角色的日常工作�
 
 ## 读者与角色
 
-先读取 [USER.md 的 Part 1](product-trial-collection/USER.md#part-1)。Part 1 由使用者填写，采集和分析共用这份读者偏好，用户本次明确指定的要求优先。空白且用户未指定偏好时，用通俗语言说明，不为此暂停。不要要求使用者填写 Part 2，不覆盖个人配置。[Part 2](product-trial-collection/USER.md#part-2) 只在新一轮采集时执行。
+先在采集目录按 [读者偏好模板](product-trial-collection/trial-reader-preferences.template.md) 定位偏好。使用本地文件 `trial-reader-preferences.local.md` 里的报告偏好，用户本次明确说明优先。未迁移时，仅在本技能的采集目录或包根目录查旧 `USER.md` 的 Part 1，优先采集目录。偏好缺失或为空时用通俗语言说明。[角色抽取](product-trial-collection/role-sampling.md) 只用于新一轮采集。
 
 ## 执行模式
 
@@ -37,7 +37,7 @@ description: 产品试用。用 Computer Use 模拟不同角色的日常工作�
 
 按用户指定位置或项目约定保存。未指定时，在可写的项目输出目录中按产品和轮次分开保存 Markdown 文件，不写入技能安装目录。重名时另存版本，不覆盖历史结果。每份写完后回读并确认链接可用再交付。没有文件写入能力时，在对话中分开交付两份完整正文，明确未落盘。若无法在中途展示全文，自动模式在最终回复中分区保留两份全文，分阶段模式先交付采集全文并等待。
 
-交接时传递读者偏好、本轮采集报告和证据位置。分析先独立判断目标产品，再按 [Product.md](product-trial-analysis/Product.md) 做对比。产品背景不用于给角色预设任务。仅要求研究目标产品时跳过对比。不要递归调用总入口。
+交接时传递读者偏好、本轮采集报告和证据位置。分析先独立判断目标产品，再按 [DreamSoul 产品背景](product-trial-analysis/dreamsoul-product-background.md) 做对比。产品背景不用于给角色预设任务。仅要求研究目标产品时跳过对比。不要递归调用总入口。
 
 ## 运行条件与授权
 

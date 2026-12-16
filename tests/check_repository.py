@@ -1,0 +1,123 @@
+"""Check bilingual index entries and tracked distribution files."""
+
+from pathlib import Path
+import re
+import subprocess
+import sys
+from urllib.parse import unquote, urlsplit
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PRODUCT = "skills/product-usability-test"
+PREFERENCES = f"{PRODUCT}/product-trial-collection/trial-reader-preferences.local.md"
+ARCHIVE = "skills/conversation-archive"
+ARCHIVE_ZIP = "skills/conversation-archive.zip"
+BRAINSTORM = "skills/brainstorm"
+BROWSER = "https://github.com/DreamSoul-AI/testing-system/blob/main/skills/browser-test/"
+README_SECTIONS = {
+    "README.md": ("Product", "R&D", "Management"),
+    "README_zh.md": ("产品", "研发", "管理"),
+}
+LINK = re.compile(r"\[[^]\n]+\]\((?:<([^>\n]+)>|([^)\s]+))\)")
+
+
+def read(root, path):
+    return (root / path).read_text(encoding="utf-8")
+
+
+def section(text, start, end):
+    match = re.search(rf"^### {start}\s*$([\s\S]*?)^### {end}\s*$", text, re.MULTILINE)
+    return match.group(1) if match else ""
+
+
+def check_index(root):
+    problems = []
+    product_targets = {}
+    for name, (product, engineering, next_section) in README_SECTIONS.items():
+        text = read(root, name)
+        product_section = section(text, product, engineering)
+        targets = sorted(
+            href
+            for row in product_section.splitlines()
+            if row.startswith("|")
+            for link in LINK.finditer(row)
+            if (href := (link.group(1) or link.group(2))).endswith("/SKILL.md")
+        )
+        product_targets[name] = targets
+        match = re.search(
+            rf"^\|[^|\n]*\|\s*\[{product}\]\(#{product.lower()}\)\s*\|[^|\n]*\|\s*(\d+)\s*\|",
+            text,
+            re.MULTILINE,
+        )
+        if not targets or not match or int(match.group(1)) != len(targets):
+            problems.append(f"{name}: Product overview count must match its {len(targets)} skill rows")
+
+        row = [line for line in text.splitlines() if BROWSER + "SKILL.md" in line]
+        if (len(row) != 1 or not row[0].startswith("|") or row[0].count("|") != 5
+                or BROWSER + "INSTALL.md" not in row[0]
+                or row[0] not in section(text, engineering, next_section).splitlines()):
+            problems.append(f"{name}: browser-test must be one R&D table row with its setup link")
+
+    if product_targets["README.md"] != product_targets["README_zh.md"]:
+        problems.append("Product skill targets differ between the two READMEs")
+    return problems
+
+
+def check_distribution(root, tracked):
+    problems = []
+    if ARCHIVE_ZIP in tracked:
+        problems.append(f"Remove the tracked generated archive at {ARCHIVE_ZIP}")
+    for name in README_SECTIONS:
+        path = f"{ARCHIVE}/references/{name}"
+        if "conversation-archive.zip" in read(root, path):
+            problems.append(f"{path}: use the maintained skill directories for installation")
+
+    brainstorm = read(root, f"{BRAINSTORM}/SKILL.md")
+    example = f"{BRAINSTORM}/references/probe-example.md"
+    if (example not in tracked or "(references/probe-example.md)" not in brainstorm
+            or re.search(r"^#{2,6} 完整示例", brainstorm, re.MULTILINE)):
+        problems.append(f"{BRAINSTORM}: link to the tracked probe example from SKILL.md")
+
+    ambiguous = {"user.md", "product.md", "trial-reader-preferences.local.md"}
+    for path in sorted(tracked):
+        if not path.startswith(f"{PRODUCT}/"):
+            continue
+        if path.rsplit("/", 1)[-1].lower() in ambiguous:
+            problems.append(f"{path}: generic or local state file must not be tracked")
+            continue
+        if not path.endswith(".md"):
+            continue
+        for link in LINK.finditer(read(root, path)):
+            target = urlsplit(link.group(1) or link.group(2))
+            if not target.scheme and not target.netloc and target.path:
+                destination = root / Path(path).parent / unquote(target.path)
+                if not destination.exists():
+                    problems.append(f"{path}: missing local link target {target.path}")
+    return problems
+
+
+def main():
+    try:
+        result = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, check=True, capture_output=True)
+        tracked = set(result.stdout.decode("utf-8").split("\0"))
+        ignored = subprocess.run(
+            ["git", "check-ignore", "--no-index", "-q", PREFERENCES], cwd=ROOT, check=False
+        )
+        if ignored.returncode not in (0, 1):
+            return 2
+        problems = check_index(ROOT) + check_distribution(ROOT, tracked)
+        if ignored.returncode != 0:
+            problems.append(f"Local preferences must be ignored: {PREFERENCES}")
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+        print(f"Repository check could not run: {exc}", file=sys.stderr)
+        return 2
+
+    if problems:
+        print("\n".join(problems), file=sys.stderr)
+        return 1
+    print("Repository self-check passed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

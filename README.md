@@ -24,7 +24,7 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 | General | [Setup and installation](#setup-and-installation) | Workspace bootstrap, Knowledge install/update, automation setup | 6 |
 | General | [Conversations and Agents](#conversations-and-agents) | Conversation lifecycle (`conversation-wrap-up`), multi-agent ops, learning & lexicon | 13 |
 | General | [Platform integrations and system](#platform-integrations-and-system) | Platform integrations (Antigravity, Feishu, Google Colab, Grok) & hardware/system management | 8 |
-| Departments | [Product](#product) | Product & project management (meetings, progress, summaries), Design (Figma) | 8 |
+| Departments | [Product](#product) | Product & project management (meetings, progress, summaries), Design (Figma) | 7 |
 | Departments | [R&D](#rd) | Research (search, literature, papers, study plans) & Engineering (code, repos, runtime) | 14 |
 | Departments | [Management](#management) | HR & Recruiting; extensible to admin, finance, and legal | 3 |
 
@@ -86,6 +86,8 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 | --- | --- | --- | --- |
 | Windows | [cpu-memory-cleanup](https://github.com/DreamSoul-AI/cpu-memory-cleanup) | Complete skill, runtime and packages maintained in the product repository. [Release](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.2) | [English](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README.md) / [中文](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README_zh.md) |
 
+See [skill ownership and local variants](docs/Skill%20source%20ownership.md) for Cursor, Grok Build, Agent Task Manager, and Grok Bot.
+
 ## Department skills
 
 ### Product
@@ -133,7 +135,11 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 | [python-environment](skills/python-environment/SKILL.md) | Inspect, prepare and troubleshoot Python environments | [English](skills/python-environment/references/README.md) / [中文](skills/python-environment/references/README_zh.md) |
 | [repository-setup](skills/repository-setup/SKILL.md) | Set up a repository from its purpose through templates, local initialization and a verified first delivery | [English](skills/repository-setup/references/README.md) / [中文](skills/repository-setup/references/README_zh.md) |
 
-For external project testing, see [browser-test](https://github.com/DreamSoul-AI/testing-system/blob/main/skills/browser-test/SKILL.md) and its [setup instructions](https://github.com/DreamSoul-AI/testing-system/blob/main/skills/browser-test/INSTALL.md). The source repository requires access.
+#### External project testing
+
+| **Platform** | **Skill** | **Purpose** | **Docs** |
+| --- | --- | --- | --- |
+| Browser | [browser-test](https://github.com/DreamSoul-AI/testing-system/blob/main/skills/browser-test/SKILL.md) | Verify browser behavior in project tests (external repository, access required) | [Installation and use](https://github.com/DreamSoul-AI/testing-system/blob/main/skills/browser-test/INSTALL.md) |
 
 ### Management
 

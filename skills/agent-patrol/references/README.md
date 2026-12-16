@@ -3,7 +3,7 @@
 Review ongoing agent work, conversations, or long-running tasks within the authorized scope. Check current state, then choose a complete stage that provides useful, verifiable progress.
 
 - Use `agent-patrol` for a review of an existing group of tasks. State the question to resolve and which actions are allowed.
-- Ongoing patrols can continue under one goal. When a scheduled fallback is needed, follow the deployment's agreed schedule and responsibilities.
+- Ongoing patrols can continue under one goal. When both Goal and Heartbeat are in use, start or stop them in the same turn and read back each state separately. If an automatic approval block needs the user's confirmation, report it in the first sentence of that turn's user-facing update.
 - Verify actual artifacts, native status, and the record for the same checkpoint.
 
 ## Installation and use
