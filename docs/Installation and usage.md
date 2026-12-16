@@ -57,7 +57,7 @@ Install any skill by its directory, then invoke it with a role name from the wor
 
 Use Disk Cleanup on Windows with Python 3.10 or later. Follow the product repository’s [source installation and CLI guide](https://github.com/DreamSoul-AI/disk-cleanup/blob/2a532f15b1ce2dc6bfdf126839500e3d85bdc7b1/README.md#使用) (Chinese). For Agent use, start from its [disk-cleanup skill](https://github.com/DreamSoul-AI/disk-cleanup/blob/2a532f15b1ce2dc6bfdf126839500e3d85bdc7b1/skills/disk-cleanup/SKILL.md) (Chinese). These links point to the same public development snapshot.
 
-The [scoped Agent CLI guide](https://github.com/DreamSoul-AI/disk-cleanup/blob/2a532f15b1ce2dc6bfdf126839500e3d85bdc7b1/README.md#agent-按名单清理) covers `scan-scope`, `preview-targets` and `apply-plan`. Inspect the preview and obtain separate authorization for the identified files before applying the plan. The CLI is available from source. A formal installation package is pending on the [product release page](https://github.com/DreamSoul-AI/disk-cleanup/releases) for distribution status.
+The [scoped Agent CLI guide](https://github.com/DreamSoul-AI/disk-cleanup/blob/2a532f15b1ce2dc6bfdf126839500e3d85bdc7b1/README.md#agent-按名单清理) covers `scan-scope`, `preview-targets` and `apply-plan`. Inspect the preview and obtain separate authorization for the identified files before applying the plan. The CLI is available from source. A formal installation package is pending. See the [product release page](https://github.com/DreamSoul-AI/disk-cleanup/releases) for availability.
 
 ## Design
 
