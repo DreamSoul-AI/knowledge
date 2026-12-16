@@ -85,7 +85,7 @@
 | **平台** | **技能** | **用途** | **说明** |
 | --- | --- | --- | --- |
 | Windows | [CPU 内存清理 cpu-memory-cleanup](https://github.com/DreamSoul-AI/cpu-memory-cleanup) | 产品仓独立维护完整技能、安装包与程序。[发布版](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.2) | [English](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README.md) / [中文](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README_zh.md) |
-| Windows | [磁盘清理 disk-cleanup](https://github.com/DreamSoul-AI/disk-cleanup/blob/2027c998501176d192e8fdcd3b35f28887a8f7fe/skills/disk-cleanup/SKILL.md) | 盘点 Windows 磁盘并预览清理候选。定向 Agent CLI 待正式发布。 | [English](<docs/Installation and usage.md#disk-cleanup>) / [中文](docs/安装与使用.md#磁盘清理-disk-cleanup) |
+| Windows | [磁盘清理 disk-cleanup](https://github.com/DreamSoul-AI/disk-cleanup/blob/2a532f15b1ce2dc6bfdf126839500e3d85bdc7b1/skills/disk-cleanup/SKILL.md) | 盘点 Windows 磁盘并预览指定清理项。定向 Agent CLI 已开放源码，正式安装包待发布。 | [English](<docs/Installation and usage.md#disk-cleanup>) / [中文](docs/安装与使用.md#磁盘清理-disk-cleanup) |
 
 本机 Cursor、Grok Build、Agent 任务管理器和 Grok Bot 的来源见[技能来源与本机变体](docs/Skill%20source%20ownership.md)。
 
@@ -161,7 +161,7 @@
 | Codex / VS Code / Windows | [Codex VS Code 通知 codex-vscode-windows-notify](tools/codex-vscode-windows-notify/) | Codex VS Code 任务完成后的原生 Windows 通知 | [English](tools/codex-vscode-windows-notify/README.md) / [中文](tools/codex-vscode-windows-notify/README_zh.md) |
 | Grok Bot | [Grok Bot 命令行工具 grok-bot-cli](tools/grok-bot-cli/) | 启动本机安装的上游 CLI | [English](tools/grok-bot-cli/README.md) / [中文](tools/grok-bot-cli/README_zh.md) |
 | 本地文件系统 | [多仓库共享资源接入 shared-repository-resources](tools/shared-repository-resources/) | 按配置复用目录资源；新示例使用 `shared/` 存储、`.shared/` 仓内入口 | [English](tools/shared-repository-resources/README.md) / [中文](tools/shared-repository-resources/README_zh.md) |
-| Windows | [磁盘清理 disk-cleanup](https://github.com/DreamSoul-AI/disk-cleanup/blob/2027c998501176d192e8fdcd3b35f28887a8f7fe/README.md#使用) | 查看磁盘占用和清理候选，可按产品说明从源码安装。 | [English](<docs/Installation and usage.md#disk-cleanup>) / [中文](docs/安装与使用.md#磁盘清理-disk-cleanup) |
+| Windows | [磁盘清理 disk-cleanup](https://github.com/DreamSoul-AI/disk-cleanup/blob/2a532f15b1ce2dc6bfdf126839500e3d85bdc7b1/README.md#使用) | 查看磁盘占用和清理候选，可按产品说明从源码安装。 | [English](<docs/Installation and usage.md#disk-cleanup>) / [中文](docs/安装与使用.md#磁盘清理-disk-cleanup) |
 | 小米笔记 | [小米 Note xiaomi-note](tools/xiaomi-note/) | 在电脑编辑待办和随手记，通过小米云同步 | [English](tools/xiaomi-note/README.md) / [中文](tools/xiaomi-note/README_zh.md) |
 
 ## 定时任务 Automations
