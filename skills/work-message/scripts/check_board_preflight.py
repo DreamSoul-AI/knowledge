@@ -6,6 +6,8 @@ import sys
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
+from check_board_publication import Board, HEADINGS
+
 
 def unique_object(pairs):
     result = {}
@@ -104,16 +106,84 @@ def compare(approved, prepared):
     return differences
 
 
+def is_existing_group_list(entry):
+    tag, _, _, children = entry
+    return (tag == "ol" and bool(children) and all(child[0] == "li" for child, _ in children)
+            and not contains_heading(entry))
+
+
+def contains_heading(entry):
+    tag, _, _, children = entry
+    return tag in HEADINGS or any(contains_heading(child) for child, _ in children)
+
+
+def read_board_structure(manifest):
+    rules = read_json(manifest)
+    if not isinstance(rules, dict) or not rules:
+        raise ValueError("Expected a mapping of boards to independently checked groups")
+    checked = {}
+    for board, rule in rules.items():
+        require_text(board, "board name")
+        if not isinstance(rule, dict) or set(rule) != {"snapshot", "heading_path"}:
+            raise ValueError(f"{board}: expected a snapshot and heading_path")
+        path = rule["heading_path"]
+        if (not isinstance(path, dict) or not path
+                or not all(tag in HEADINGS for tag in path)):
+            raise ValueError(f"{board}: expected a heading path with explicit levels")
+        path = {tag: require_text(title, f"{board}: heading") for tag, title in path.items()}
+        checked[board] = (require_text(rule["snapshot"], "snapshot path"), path)
+    return checked
+
+
+def check_existing_groups(directory, structures, prepared):
+    differences = []
+    for board, (snapshot, path) in structures.items():
+        if board not in prepared:
+            raise ValueError(f"{board}: board has no prepared request")
+        readback = Board(directory.resolve(), snapshot)
+        require_text(readback.document_id, f"{board}: snapshot document ID")
+        if type(readback.revision) is not int or readback.revision < 1:
+            raise ValueError(f"{board}: invalid snapshot revision")
+        scope = readback.scope
+        if scope["fragment"] and (
+                scope["mode"] != "section" or not scope["requested-start"]
+                or scope["requested-end"] is not None or scope["keyword"] is not None):
+            raise ValueError(f"{board}: capture the full document or the complete target section")
+        _, _, method, url, body, payload = prepared[board]
+        endpoint = f"/open-apis/docs_ai/v1/documents/{readback.document_id}"
+        parsed = urlsplit(url)
+        if (parsed.path != endpoint or parsed.query or parsed.fragment
+                or method != "PUT" or body.get("command") != "block_insert_after"):
+            differences.append({"board": board, "issue": "not an append to the verified document"})
+            continue
+        revision = body.get("revision_id")
+        if type(revision) is not int or revision != readback.revision:
+            differences.append({"board": board, "issue": "revision differs from independent snapshot"})
+            continue
+        anchors = [message.get("id") for group, message in readback.messages if group == path]
+        if not anchors:
+            differences.append({"board": board, "issue": "expected heading path has no verified entries"})
+        elif body.get("block_id") != anchors[-1]:
+            differences.append({"board": board, "issue": "anchor is not the last entry of the expected group"})
+        if any(not is_existing_group_list(entry) for entry in payload):
+            differences.append({"board": board, "issue": "existing group requires list entries without new headings"})
+    return differences
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("approved", type=Path)
     parser.add_argument("prepared", type=Path)
     parser.add_argument("--require-user-account", action="store_true", help="require independent app and user evidence")
+    parser.add_argument("--board-structure", type=Path, help="independent existing-group evidence")
     options = parser.parse_args()
     try:
         approved = read_board_requests(options.approved, options.require_user_account)
         prepared = read_board_requests(options.prepared, options.require_user_account)
         differences = compare(approved, prepared)
+        if options.board_structure is not None:
+            structures = read_board_structure(options.board_structure)
+            differences.extend(check_existing_groups(options.board_structure.parent, structures, prepared))
     except (OSError, ValueError, KeyError, TypeError, AttributeError, ET.ParseError) as error:
         print(f"Invalid request evidence: {error}", file=sys.stderr)
         return 2
