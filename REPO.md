@@ -63,3 +63,7 @@
 - 2026年11月29日适用增量：[Workspace 0539f70](https://github.com/DreamSoul-AI/workspace/tree/0539f70a3298fdbde255b9bcb5c9f61cd46cf961)。采用关联资料工作区轻读入口与主任务/临时实验分区短句；核对正式来源的其余适用变化，本仓未维护的共用规范继续沿已有入口读取，未新增规范副本或覆盖项目约定。保留原整版基线、个人配置、业务布局及既有排除。
 - 2026年11月30日适用增量：[Workspace a399b6a](https://github.com/DreamSoul-AI/workspace/tree/a399b6a1a042b2fdce26e1af98ccaa6c4b5f429d)。采用按项目及个人入口查询模糊词库、明确纠正后合并去重及保留来源记录的条款；共用规范沿已有入口读取，保留项目专有约定、原整版基线、个人配置和业务代码，不分发个人词条。
 - 2026年12月3日适用增量：[Workspace 34604a9](https://github.com/DreamSoul-AI/workspace/tree/34604a98e4a17a4781ed70f4d051176bdc9efb0f)。采用目标模式、Python 环境核对、项目／仓库／个人词库查找与纠正写回规则。共用文档与调研规范沿 Workspace 正式入口读取，保留项目专有约定及原整版采用基线。
+
+## 文档布局与适用范围
+
+研发文档沿 [现有导航](docs/README.md) 按职责定位。`docs/开发 Development/` 保留现行共享资源课题的调研、设计和开发计划入口，历史开发与运行证据分别留在 `docs/开发记录 Development Record/`、`docs/运行记录 Run Record/`。技能与工具的使用资料继续随各自目录维护；不因采用共用条款另套 Search 总目录，也不迁移技能包内容。
