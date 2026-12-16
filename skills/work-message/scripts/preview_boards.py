@@ -268,19 +268,35 @@ def generate(summary, route, titles):
     return drafts, xml, review
 
 
-def check(xml, approved, prepared):
+def check(xml, approved, prepared, structures=None):
     # A matched pair alone does not show that it describes this draft.
     differences = guard.compare(approved, prepared)
     for board in sorted(set(xml) | set(prepared)):
         if board not in xml or board not in prepared:
             differences.append({"board": board, "issue": "preview and request scopes differ"})
-        elif guard.entries(xml[board]) != prepared[board][-1]:
+            continue
+        blocks = guard.entries(xml[board])
+        if structures is not None and board in structures:
+            _, path = structures[board]
+            headings = [(block[0], block[2]) for block in blocks[:-1]]
+            if blocks[-1][0] != "ol" or headings != sorted(path.items()):
+                differences.append(
+                    {"board": board, "issue": "expected preview for exactly one verified heading path"}
+                )
+                continue
+            # Keep headings in the preview. An append to an existing group writes only items.
+            blocks = blocks[-1:]
+        if blocks != prepared[board][-1]:
             differences.append({"board": board, "issue": "preview and prepared content differ"})
     return differences
 
 
-def run(summary, routing, titles, output, approved=None, prepared=None):
+def run(summary, routing, titles, output, approved=None, prepared=None, board_structure=None):
     require((approved is None) == (prepared is None), "provide both saved manifests or neither")
+    require(
+        board_structure is None or prepared is not None,
+        "board structure requires approved and prepared saved manifests",
+    )
     drafts, xml, review = generate(*[guard.read_json(p) for p in (summary, routing, titles)])
     status = {"mode": "preview", "passed": None, "boards": len(drafts)}
     if approved is not None:
@@ -302,9 +318,15 @@ def run(summary, routing, titles, output, approved=None, prepared=None):
             len(set(previous)) == len(previous) and len(set(current)) == len(current),
             "reused board receipt",
         )
-        differences = check(
-            xml, guard.read_board_requests(approved, True), guard.read_board_requests(prepared, True)
-        )
+        old = guard.read_board_requests(approved, True)
+        new = guard.read_board_requests(prepared, True)
+        structures = None
+        if board_structure is not None:
+            structures = guard.read_board_structure(board_structure)
+        differences = check(xml, old, new, structures)
+        if structures is not None:
+            differences.extend(guard.check_existing_groups(board_structure.parent, structures, new))
+            status["board_structure"] = sorted(structures)
         status.update(mode="saved_requests", passed=not differences, differences=differences)
     output.mkdir(parents=True, exist_ok=False)
     for board, text in drafts.items():
@@ -323,6 +345,9 @@ def main():
         parser.add_argument(name, type=Path)
     parser.add_argument("--approved", type=Path)
     parser.add_argument("--prepared", type=Path)
+    parser.add_argument(
+        "--board-structure", type=Path, help="independent existing-group evidence for saved requests"
+    )
     try:
         status = run(**vars(parser.parse_args()))
     except (ValueError, KeyError, TypeError, AttributeError, OSError, ET.ParseError) as error:
