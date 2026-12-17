@@ -25,4 +25,5 @@ $skill-installer
 ## 参考文档
 
 - [连接配置与排错](connection.md)
+- [Windows 本机 Codex 队列](windows-codex-queue.md)
 - [任务交接约定](task-handoff.md)
