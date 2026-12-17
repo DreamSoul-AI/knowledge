@@ -17,6 +17,8 @@
 
 与 [lifelong](../../lifelong/references/README_zh.md) 配合时，保留固定原生子代理 ID。已有产物先验收，在途用 `wait_agent` 等待。仅当原搭档空闲且本次动作尚未投递时，才用 `followup_task` 续派。`send_message` 只传递消息。实际开工和交付需另核。
 
+在 Codex 中调用 `spawn_agent` 时必须显式传 `fork_turns: "none"`（省略时宿主默认取 `"all"` 复制整段父历史，长会话下会严重放大 Token 消耗），并按职责命名子代理（如 `executor`、`verifier`），先查 `list_agents` 再用 `followup_task` 复用同职责空闲角色，禁止按一次性微任务反复新建子代理。
+
 ## 可选安装
 
 离线复核直接使用本地文件。另需从仓库安装时，可在 Codex 中发送以下指令。仓库版本可能与手头的副本不同。
