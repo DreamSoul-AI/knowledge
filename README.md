@@ -25,7 +25,7 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 | General | [Conversations and Agents](#conversations-and-agents) | Conversation lifecycle (`conversation-wrap-up`), multi-agent ops, learning & lexicon | 13 |
 | General | [Platform integrations and system](#platform-integrations-and-system) | Platform integrations (Antigravity, Feishu, Google Colab, Grok) & hardware/system management | 10 |
 | Departments | [Product](#product) | Product & project management (meetings, progress, summaries), Design (Figma) | 7 |
-| Departments | [R&D](#rd) | Research (search, literature, papers, study plans) & Engineering (code, repos, runtime) | 14 |
+| Departments | [R&D](#rd) | Research (search, literature, papers, study plans) & Engineering (code, repos, runtime) | 15 |
 | Departments | [Management](#management) | HR & Recruiting; extensible to admin, finance, and legal | 3 |
 
 ## General skills
