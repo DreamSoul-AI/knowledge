@@ -1,37 +1,45 @@
 ---
 name: lark-auth-reuse
-description: 检查不同对话调用 lark-cli 时能否复用已有飞书授权，诊断 missing、运行身份或配置差异，并接续已授权的调用。适用于跨对话重复扫码、同机授权不可见及授权复用排查；登录和补权限沿现有 lark-shared 处理。
+description: 调用 lark-cli 遇到 token_missing、missing、未登录、unauthorized、_notice 登录提示，或准备运行 lark-cli auth login / 让用户重新扫码前必须优先触发本技能。核对当前进程真实身份（Windows HKCU/DPAPI 与沙箱差异）、profile 配置及同机已有飞书授权能否直接复用，避免跨对话重复扫码；仅确认非运行身份隔离且确需新增授权时再转交 lark-shared。
 ---
 
 # 飞书授权复用 lark-auth-reuse
 
-让当前对话尽可能沿用已有授权，先查明不可用的原因，再处理必要的失败调用。切换聊天不等于需要重新登录；工作区规则可以统一调用方式，但不能改变操作系统的凭证访问权限。
+调用 `lark-cli` 报未登录 / `token_missing` 或准备向用户索要扫码前，**先跑本技能定位能否直接复用本机已有授权**，避免因切换对话或沙箱身份差异让用户反复扫码。
 
-## 核对已有授权
+## 1. 核对当前身份与 Token 状态
 
-先定位当前环境的 `lark-shared` 技能，读取其身份与权限参考；执行命令前核对当前 CLI 用法。缺少该技能或 CLI 时说明具体依赖，不自行建立另一套认证实现。
+确认环境已有 `lark-cli` 并可读 `lark-shared` 技能后，先做只读校验：
 
 ```powershell
 lark-cli auth status --json --verify
 lark-cli whoami --as user
 ```
 
-核对服务端验证、实际用户及 token 状态。`identity=user` 但 token 为 `missing` 仍不可用。身份有效时直接复用；代表用户访问业务资源时显式使用 `--as user`，按目标业务技能和原任务授权继续。只检查授权的请求不额外读取业务资源来证明成功。
+- 服务端验证通过且用户 token 有效时，直接复用现有登录；后续代表用户访问业务资源显式加 `--as user` 并继续原任务。
+- 注意：`identity=user` 但 token 为 `missing` 仍属当前进程不可用，按下节排查。
 
-## 先解释差异，再处理失败
+## 2. 报 `missing` 时先核进程真实身份与配置
 
-遇到 `missing` 或其他对话可用、当前对话不可用时，按需读取 [诊断与验证边界](references/README_zh.md)。比较实际系统用户、CLI、应用、profile 及配置来源；环境变量相同不能代替实际进程身份，配置可读也不代表凭证可读。只保留必要的非敏感诊断字段，不打印原始配置、token 或密钥。
+`lark-cli` 用户凭据按「应用 + 用户」存储（不按对话 ID 隔离），在 Windows 上依赖当前进程用户的 **HKCU 注册表与 DPAPI**（见 `keychain_windows.go` / `token_store.go`）。**环境变量 `$env:USERNAME` 相同不代表进程真实 Windows 身份相同**（例如 `CodexSandboxOffline` 等受限沙箱进程读不到宿主用户的 DPAPI 凭据）。先采集非敏感诊断信息（严禁打印完整配置、`appSecret` 或 token）：
 
-已有用户凭据仅在另一获准运行环境可用时，沿执行工具的正常审批处理这一次必要调用，说明具体操作及读写影响。获准后重新验证实际身份；不要复制凭据、关闭隔离或让所有命令无条件提升权限。审批拒绝时保留具体阻碍，不换入口绕过。
+```powershell
+[System.Security.Principal.WindowsIdentity]::GetCurrent().Name
+lark-cli --version
+$larkReuseConfig = lark-cli config show | ConvertFrom-Json
+$larkReuseConfig | Select-Object profile,profileSource,workspace,brand,appId
+```
 
-同一环境仍失败，再分清应用配置、用户授权 scope、目标资源权限与真实过期错误。用户身份有效但某份文档被拒绝，不等于未登录；应用缺权限也不靠用户反复扫码解决。仅在确需新增同意或既有登录无法恢复时，调用 `lark-shared` 对应流程，展示本次生成的链接与二维码，待用户完成后接续；不默认全量授权、注销或切换 bot。
+- **若进程身份处于受限沙箱**，而宿主正常用户已有有效凭据：沿宿主工具的正常审批流程申请在凭据可用的正常用户环境下执行本次必要命令（说明具体读写影响），获准后复验身份并只接续尚未成功的操作（写操作结果不明先回读防重），不复制注册表/令牌，也不静默切换为 bot。
+- **若正常宿主身份仍网络异常**：顺手核查系统及第三方防火墙/安全软件拦截记录。
 
-## 接续与回报
+## 3. 分清配置差异、Scope 缺口与文档资源权限
 
-只接续原任务中尚未成功且已获准的操作。写入结果不明时先回读，避免把认证重试变成重复写入。检查完成后说清当前可否复用、已核实的原因及具体未决项；不要只让用户再扫码。
+| 观察到的现象 | 实际原因与处理方式 |
+| --- | --- |
+| `appId` 或 `profile` 与项目约定不同 | 切回当前项目采用的配置/profile 后重验，不要新扫码 |
+| 正常宿主用户且同 profile 仍 `missing` 或刷新失败 | 登录确实缺失或过期，转 `lark-shared` 重新登录 |
+| 用户身份有效，报错缺少接口 scope | 应用后台权限或用户同意 scope 不足，按需走 `lark-shared` 增量补授权（不默认申全量权限） |
+| 用户身份有效，单份文档/目录报拒绝访问 | 目标文档的资源共享权限不足，请有权限方开通文档权限（重新扫码无法解决） |
 
-多个对话需要采用时，各自使用本技能核对自己的实际环境。本对话检查成功不代表其他对话已核验。用户明确指定要联测的目标后，才沿可用对话工具发送限定请求并核对回执；没有目标授权时不主动向其他工作对话发消息。向 Workspace 交接的是调用入口与适用条件，不是凭据或未审的全局规则。
-
-已验证的依据是同机、同实际用户环境中的两个独立进程实读，以及受限进程的身份差异。未证明所有桌面聊天自动选对环境、跨设备复用或真实过期刷新。CLI 的刷新机制与本次实际刷新结果分别报告。
-
-使用说明与固定版本机制依据：[中文](references/README_zh.md) / [English](references/README.md)。
+使用说明与源码机制参考：[中文](references/README_zh.md) / [English](references/README.md)。

@@ -1,0 +1,19 @@
+# 技能来源与本机变体
+
+安装前先查当前宿主实际加载的技能目录与来源。下表给出容易混淆或已迁移的入口。公开 Knowledge 分发以[项目首页](../README_zh.md)列出的正式源为准。其他来源按其原入口更新。
+
+| 技能 | 当前来源与用途 |
+| --- | --- |
+| `grok-bot`（旧名 `grok-bot-cli` / `gorkbot`） | Knowledge 正式分发 [grok-bot 技能](../skills/grok-bot/SKILL.md)及[配套上游 CLI 启动器](../tools/grok-bot-cli/README_zh.md)。旧名 `grok-bot-cli` 与本机旧拼写 `gorkbot` 均统一迁移至 `grok-bot`。 |
+| `grok-build`（已合并 `cursor`） | Knowledge 正式分发 [grok-build 技能](../skills/grok-build/SKILL.md)，覆盖独立 Grok Build CLI（1.x 与统一版 2.x）及过渡期 `cursor-agent` 兼容入口；原独立 `cursor` 技能已合并入该技能。 |
+| `agent-task-manager` | 由 [Task Manager 产品仓](https://github.com/DreamSoul-AI/task-manager/tree/main)维护运行时与[完整技能](https://github.com/DreamSoul-AI/task-manager/tree/main/skills/agent-task-manager)。按产品仓的打包与安装说明更新本机。 |
+
+## English
+
+Check the path and source the host actually loads before installing or updating a skill.
+
+| Skill | Source and use |
+| --- | --- |
+| `grok-bot` (formerly `grok-bot-cli` / `gorkbot`) | Knowledge ships the canonical [grok-bot skill](../skills/grok-bot/SKILL.md) and [companion upstream CLI launcher](../tools/grok-bot-cli/README.md). Legacy `grok-bot-cli` and local `gorkbot` both migrate to `grok-bot`. |
+| `grok-build` (merges `cursor`) | Knowledge ships the canonical [grok-build skill](../skills/grok-build/SKILL.md) covering standalone Grok Build CLI (1.x and unified 2.x) plus transitional `cursor-agent` compatibility; the former standalone `cursor` skill is merged here. |
+| `agent-task-manager` | Install the [skill and runtime](https://github.com/DreamSoul-AI/task-manager/tree/main/skills/agent-task-manager) using the [Task Manager repository](https://github.com/DreamSoul-AI/task-manager/tree/main) instructions. |

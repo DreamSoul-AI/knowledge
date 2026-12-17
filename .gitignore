@@ -191,3 +191,6 @@ USER.md
 .shared
 Thumbs.db
 desktop.ini
+
+# Product trial reader preferences contain local user data.
+trial-reader-preferences.local.md

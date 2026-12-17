@@ -2,7 +2,7 @@
 
 [中文](README_zh.md) · [Skill](../SKILL.md) · [English](README.md)
 
-调用 `$lark-auth-reuse` 核对已有授权、实际运行身份和失败原因。需要当前环境已有 `lark-cli` 与 `lark-shared`；完整安装本技能后，它提供诊断和接续流程，不另存凭据。
+调用 `$lark-auth-reuse` 核对已有授权、实际运行身份和失败原因。遇到 `lark-cli` 报错 `token_missing`、`missing`、`未登录`、`not logged in`、`unauthorized` 或返回 `_notice` 登录提示时，在运行 `lark-cli auth login` 或让用户重新扫码前优先按本指南排查。需要当前环境已有 `lark-cli` 与 `lark-shared`。
 
 **同一台机器上的多个对话可以复用已有授权**。前提是它们调用 CLI 时使用同一实际系统用户、应用、profile 和可访问的凭证环境。换一个对话本身不要求重新扫码。工作区约定可以统一检查和调用方式，但不会改变操作系统的凭证访问权限。
 
@@ -19,7 +19,7 @@ lark-cli whoami --as user
 
 核对服务端验证结果、实际用户及 token 状态。显示 `user` 但 token 为 `missing`，不能算用户身份已可用。代表用户执行后续业务命令时显式指定 `--as user`，不要依赖自动选择身份。
 
-身份与 token 可用时，直接沿已有登录调用。CLI 负责有效 token 复用及其支持的续期，不为每个对话保存另一份令牌。某个资源可读，只说明本次身份能读取该资源，不代表其他资源或写入操作也已获准。
+身份与 token 可用时，直接沿已有登录调用；CLI 负责有效 token 复用及支持的自动续期。
 
 ## 显示 missing 时先核对环境
 
@@ -55,10 +55,4 @@ $larkReuseConfig | Select-Object profile,profileSource,workspace,brand,appId
 
 ## 机制与验证范围
 
-核对 `lark-cli` 1.0.93 官方实现可见，用户凭证按应用和用户标识定位，不按聊天 ID 分开保存。Windows 后端使用当前用户的 HKCU 和 DPAPI，因此实际 Windows 身份会影响凭证读取。见 [凭证定位](https://github.com/larksuite/cli/blob/v1.0.93/internal/auth/token_store.go) 和 [Windows 凭证存储](https://github.com/larksuite/cli/blob/v1.0.93/internal/keychain/keychain_windows.go)。其他版本应核对对应实现。
-
-本次已在同一机器的两个独立正常进程中验证相同应用、profile 和用户身份，两者均通过服务端身份核验，并读取同一既有资源。另一受限进程的实际 Windows 身份不同，无法访问相应凭证环境，报告 `missing`。全程未新登录、注销、复制凭据、修改权限或写入业务资源。
-
-官方 [用户 token 调用与刷新实现](https://github.com/larksuite/cli/blob/v1.0.93/internal/auth/uat_client.go) 支持有效 token 复用及需要时的刷新，并用账户锁协调。此次实跑开始时 token 均有效，续期机制仅作源码核对，未验证真实过期、并发刷新或长期失效恢复。
-
-以上支持同机独立进程复用，不能据此声称所有桌面聊天已自动选择正确运行环境。跨设备、其他系统用户及其他应用或 profile 的共用也未验证。使用时先核对当前实际身份，再按具体错误接续，避免不必要的重复授权。
+核对 `lark-cli` 1.0.93 官方实现可见，用户凭证按应用和用户标识定位，不按聊天 ID 分开保存。Windows 后端使用当前用户的 HKCU 和 DPAPI，因此实际 Windows 进程身份直接决定能否读取凭证；官方客户端同时通过账户锁协调有效 token 复用与刷新。见 [凭证定位](https://github.com/larksuite/cli/blob/v1.0.93/internal/auth/token_store.go)、[Windows 凭证存储](https://github.com/larksuite/cli/blob/v1.0.93/internal/keychain/keychain_windows.go) 与 [用户 token 调用与刷新实现](https://github.com/larksuite/cli/blob/v1.0.93/internal/auth/uat_client.go)。其他版本按对应源码核对；同机跨会话遇到 `missing` 时，先核对当前进程实际 Windows 身份与 profile，再按具体错误分流，避免重复扫码。

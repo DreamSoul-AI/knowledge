@@ -2,7 +2,7 @@
 
 这套技能由 **[数据采集 Skill](product-trial-collection/)** 和 **[数据分析 Skill](product-trial-analysis/)** 组成。可以先采集再分析，也可以单独运行其中一项。
 
-**使用前只需在本地填写 [USER.md 的 Part 1](product-trial-collection/USER.md#part-1)**，写下你的工作背景、熟悉的领域和希望 AI 怎样讲解陌生内容。采集和分析共用这份读者偏好，单独运行分析时也无需重复填写。个人信息保留在本地，不要提交到公共仓库。
+如需自定义报告，在采集目录把 [读者偏好模板](product-trial-collection/trial-reader-preferences.template.md) 另存为 `trial-reader-preferences.local.md` 并填写。采集和分析共用这份本地偏好。旧版用户只需从原技能目录内的 `USER.md` 复制 Part 1 已填内容。
 
 ## 进入子 Skill
 
@@ -13,8 +13,8 @@
 
 ## 已配置的内容
 
-- [USER.md 的 Part 2 · 试用角色](product-trial-collection/USER.md#part-2)　AI 从 Uses This 抽取公开访谈，按受访者的工作习惯模拟工作日。角色由 AI 生成，无需填写。
-- [Product.md · 产品背景](product-trial-analysis/Product.md)　已写好 DreamSoul 本地个人智能体的产品背景，仅在分析阶段用于对比，无需填写。
+- [试用角色抽取](product-trial-collection/role-sampling.md)　AI 从 Uses This 抽取公开访谈，按受访者的工作习惯模拟工作日。角色由 AI 生成，无需填写。
+- [DreamSoul 产品背景](product-trial-analysis/dreamsoul-product-background.md)　已写好 DreamSoul 本地个人智能体的产品背景，仅在分析阶段用于对比，无需填写。
 
 ## 执行模式与阶段汇报
 

@@ -185,7 +185,7 @@ def install(args):
     else:
         # Older pinned releases predate the shared catalog; preserve their selection behavior.
         catalog = {p.name: p for p in (knowledge / 'skills').iterdir()
-                   if p.is_dir() and (p / 'SKILL.md').is_file() and p.name not in ('code-architecture-analysis', 'ai-work-message')}
+                   if p.is_dir() and (p / 'SKILL.md').is_file() and p.name != 'code-architecture-analysis'}
     names = sorted(catalog) if args.all_skills else args.skills or ['workspace-sync', 'knowledge-update']
     if not names or len(set(names)) != len(names) or any(x not in catalog for x in names):
         raise ValueError('Select distinct skills from the pinned primary catalog')

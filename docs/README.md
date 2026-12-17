@@ -57,7 +57,7 @@
 
 仓库：[DreamSoul-AI/knowledge](https://github.com/DreamSoul-AI/knowledge)。维护工作先读 [AGENTS.md](../AGENTS.md) 的协作与资料定位要求；这些规则约束维护者，不将 DreamSoul 私有资料访问变成安装技能的前置条件。
 
-本仓库分发 Markdown 指令、YAML 元数据和随包脚本。运行条件与验证命令在各技能或工具的使用说明中维护，没有全仓统一构建或测试命令。说明、脚本、引用资源与许可证保持完整。
+本仓库分发 Markdown 指令、YAML 元数据和随包脚本。运行条件与验证命令在各技能或工具的使用说明中维护。仓库的目录与分发自检见[仓库约定](../REPO.md)。说明、脚本、引用资源与许可证保持完整。
 
 项目级执行证据从 [运行记录 Run Record](<../docs/运行记录 Run Record/>) 定位，变更说明从 [开发记录 Development Record](<../docs/开发记录 Development Record/>) 定位。通用调研 General Search、架构设计、代码结构设计、开发计划和缺陷记录尚无独立项目级当前入口，不能用各技能的使用说明冒充已完成的项目工程文档。本分发仓库当前没有独立维护的文献调研或研究计划。入口、依赖或范围变化时同步维护中英文 README。
 
@@ -65,7 +65,7 @@
 
 文档职责按 AGENTS.md 维护：通用调研只回答机制、方案、来源与当前判断，历史设计、迁移和修复经过归开发记录，实际执行及旧结果归运行记录，不保留历史摘要章。设计呈现当前选定方向及实现差距，计划维护后续工作与判据。已有内容尚未符合时逐文件迁移并登记缺口，不能只改名或把旧验证记为当前结果。
 
-通用开发使用 `main`（正式发布）和 `dev`（开发集成），已登记的个人长期分支按[仓库约定](../REPO.md)保留，不纳入任务分支清理。日常从 `dev` 建必要的短期分支，通过 PR 核验后集成，稳定后以 `dev → main` 发布 PR 合入正式版。合并完成当轮清理对应远端和不再使用的本地短期分支；清理前保存未提交改动并核对关联工作区。
+通用开发使用 `main`（正式发布）和 `dev`（开发集成），已登记的个人长期分支按[仓库约定](../REPO.md)保留，不纳入任务分支清理。日常改动经短分支 PR 集成到 `dev`。按天或按批统一通过 `dev → main` 发布 PR。合并后的分支清理条件及仓库自检命令见[仓库约定](../REPO.md)。
 
 ## 研发维护
 
@@ -82,7 +82,7 @@ See [repository conventions](../REPO.md) and the [engineering document index](..
 
 Repository: [DreamSoul-AI/knowledge](https://github.com/DreamSoul-AI/knowledge). Read [AGENTS.md](../AGENTS.md) for repository maintenance and shared-reference discovery. These rules govern maintainers; installing a skill does not require access to DreamSoul private documents.
 
-This repository distributes Markdown instructions, YAML metadata and bundled scripts. Runtime requirements and checks belong to each skill or tool guide; there is no single repository-wide build or test command. Keep guides, scripts, references and licenses together.
+This repository distributes Markdown instructions, YAML metadata and bundled scripts. Runtime requirements and checks belong to each skill or tool guide. The [repository conventions](../REPO.md) document the repository layout and distribution check. Keep guides, scripts, references and licenses together.
 
 Repository-wide execution evidence is available in [Run Record](<../docs/运行记录 Run Record/>), and change descriptions in [Development Record](<../docs/开发记录 Development Record/>). General Search, architecture, code structure, development plan and active defects do not yet have separate repository-wide entries. Track these gaps without treating per-skill user guides as completed project engineering documents. No standalone literature review or research plan is currently maintained for this distribution repository. Keep both root READMEs consistent when entries, requirements or scope change.
 
@@ -90,7 +90,7 @@ Candidate-specific work is tracked in the [shared-resource integration plan](<..
 
 Document roles follow AGENTS.md: General Search covers mechanisms, options, sources and current conclusions. Design decisions, migrations and fixes belong in Development Record; executions and past results belong in Run Record, without history-summary chapters in research documents. Designs describe the chosen direction and implementation gaps; plans describe future work and acceptance criteria. Review and migrate existing content file by file where needed; renaming alone does not complete this work.
 
-Common development uses `dev` for integration and `main` for published versions. Registered personal long-lived branches follow [repository conventions](../REPO.md) and are excluded from task-branch cleanup. Start necessary short-lived branches from `dev`, merge through a reviewed and validated PR, then release with a `dev → main` PR. Delete completed remote and unused local short-lived branches during the same closeout; preserve uncommitted work and check attached worktrees before cleanup.
+Common development uses `dev` for integration and `main` for published versions. Registered personal long-lived branches follow [repository conventions](../REPO.md) and are excluded from task-branch cleanup. Integrate daily changes through short-lived PRs into `dev`. Publish with one `dev → main` PR per day or release batch. See the [repository conventions](../REPO.md) for cleanup after merge and the repository self-check.
 
 ### Capability candidates
 
