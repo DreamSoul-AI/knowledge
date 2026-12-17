@@ -174,6 +174,46 @@ def matches_rule(message, rule):
     return True
 
 
+def entry_signature(node):
+    """Compare ordered DocxXML structure, text and links without generated block IDs."""
+    tag = "b" if node.tag == "strong" else node.tag
+    keys = {"a": ("href",), "cite": ("type", "doc-id", "token", "file-type", "title")}
+    link = tuple(node.get(key) for key in keys.get(tag, ()))
+    children = tuple((entry_signature(child), child.tail) for child in node)
+    return tag, link, node.text, children
+
+
+def check_entry(item, matches):
+    expected = ET.fromstring(item["expected_entry"])
+    if (expected.tag != "li" or len(item["expected_groups"]) != 1
+            or not matches_rule(expected, item) or expected.find(".//excerpt") is not None):
+        raise ValueError(f"Expected one complete matching list entry for {item['name']}")
+    unique = len(matches) == 1
+    actual_group = matches[0][0] if unique else None
+    actual = matches[0][1] if unique else None
+    structure_matches = bool(actual is not None and entry_signature(actual) == entry_signature(expected))
+    passed = unique and actual_group == item["expected_groups"][0] and structure_matches
+    def references(node):
+        if node is None:
+            return []
+        found = []
+        for element in node.iter():
+            if element.tag == "a":
+                found.append({"kind": "url", "target": element.get("href"), "label": normalized_text(element)})
+            elif element.tag == "cite":
+                found.append({"kind": "document", **{
+                    key: element.get(key)
+                    for key in ("type", "doc-id", "token", "file-type", "title")
+                }})
+        return found
+    return result("entry_xml", passed, item=item["name"], match_count=len(matches),
+                  expected_group=item["expected_groups"][0], actual_group=actual_group,
+                  structure_matches=structure_matches,
+                  expected_text=normalized_text(expected),
+                  actual_text=normalized_text(actual) if actual is not None else None,
+                  expected_references=references(expected), actual_references=references(actual))
+
+
 def check_board(spec, board):
     snapshot = board(spec["snapshot"])
     board(spec["board_baseline"]).require_same_scope(snapshot)
@@ -185,7 +225,7 @@ def check_board(spec, board):
         checks.append(result("numbering", bool(actual) and actual == expected,
                              group=group, expected=expected, actual=actual))
     for item in spec["items"]:
-        matches = [(group, message_ref(message)) for group, message in snapshot.messages
+        matches = [(group, message) for group, message in snapshot.messages
                    if matches_rule(message, item)]
         expected = item["expected_groups"]
         actual = [group for group, _ in matches]
@@ -194,7 +234,10 @@ def check_board(spec, board):
         actual_paths = sorted(json.dumps(group, sort_keys=True) for group in actual)
         checks.append(result(item["name"], actual_paths == expected_paths,
                              expected_groups=expected,
-                             matches=[{"group": group, "message": message} for group, message in matches]))
+                             matches=[{"group": group, "message": message_ref(message)}
+                                      for group, message in matches]))
+        if "expected_entry" in item:
+            checks.append(check_entry(item, matches))
     if not checks:
         raise ValueError(f"No board checks configured: {spec['name']}")
     return result(spec["name"], all(row["passed"] for row in checks),
