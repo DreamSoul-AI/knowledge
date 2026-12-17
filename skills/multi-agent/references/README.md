@@ -17,6 +17,8 @@ With native Goals, a sub-agent may propose a change. At startup, after a materia
 
 With [lifelong](../../lifelong/references/README.md), keep the fixed native sub-agent ID. Verify existing work first and use `wait_agent` for a turn in progress. Use `followup_task` only when the partner is idle and the action has yet to be dispatched. `send_message` only delivers a message. Verify that work actually starts and produces a result.
 
+In Codex, always pass `fork_turns: "none"` explicitly when calling `spawn_agent` (omitting it defaults to `"all"` and clones the entire parent transcript into the sub-agent). Name persistent sub-agents by reusable role (such as `executor` or `verifier`), inspect live agents with `list_agents`, and reuse idle role agents via `followup_task` instead of spawning one-off sub-agents per item.
+
 ## Optional installation
 
 Use the local files for offline verification. If you need a separate installation from the repository, send the following request in Codex. The repository version may differ from this copy.
