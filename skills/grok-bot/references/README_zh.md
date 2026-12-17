@@ -1,4 +1,4 @@
-# Grok Bot 接入 grok-bot-cli
+# Grok Bot 接入 grok-bot
 
 [English](README.md) | **中文**
 
@@ -15,7 +15,7 @@
 
 ```text
 $skill-installer
-请安装 https://github.com/DreamSoul-AI/knowledge/tree/main/skills/grok-bot-cli 的完整技能包。
+请安装 https://github.com/DreamSoul-AI/knowledge/tree/main/skills/grok-bot 的完整技能包。
 ```
 
 ## 使用入口

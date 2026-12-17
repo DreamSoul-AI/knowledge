@@ -1,0 +1,4 @@
+interface:
+  display_name: "Grok Build 接入 grok-build"
+  short_description: "通过 Grok Build CLI（含过渡期 cursor-agent）派活、接续和验收"
+  default_prompt: "使用独立 Grok Build CLI 执行这项任务，回读会话和成果并独立验收。"

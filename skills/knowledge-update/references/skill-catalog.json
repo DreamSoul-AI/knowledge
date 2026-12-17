@@ -8,6 +8,9 @@
     "resume-chat": "conversation-resume",
     "refresh-chat": "conversation-refresh",
     "ai-work-message": "work-message",
-    "workspace-update": "workspace-sync"
+    "workspace-update": "workspace-sync",
+    "grok-bot-cli": "grok-bot",
+    "gorkbot": "grok-bot",
+    "cursor": "grok-build"
   }
 }

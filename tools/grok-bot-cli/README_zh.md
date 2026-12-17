@@ -17,4 +17,4 @@ node gbot.mjs --help
 
 Windows 上使用 0.12.5 遇到 #168 类型的名单查询 404 时，可运行 `node gbot.mjs --windows-roster-fix`。复用全局安装时运行 `node gbot.mjs --package-dir <已安装包目录> --windows-roster-fix`。此模式复用教程中的临时隔离修订，只查 Bot 名单，使用原包的本机登录、账号绑定、域名检查和超时。它不改 npm 安装，也不用于发消息或配置 MCP。
 
-Agent 接入和日常操作使用 [Grok Bot CLI 技能及随包教程](../../skills/grok-bot-cli/SKILL.md)。提交或分享时保留公开入口和说明，安装目录、会话、凭据及测试目标留在本机。
+Agent 接入和日常操作使用 [Grok Bot 技能及随包教程](../../skills/grok-bot/SKILL.md)。提交或分享时保留公开入口和说明，安装目录、会话、凭据及测试目标留在本机。
