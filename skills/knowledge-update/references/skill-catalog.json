@@ -1,5 +1,5 @@
 {
-  "compatibility_entries": ["code-architecture-analysis", "ai-work-message"],
+  "compatibility_entries": ["code-architecture-analysis"],
   "renames": {
     "codex-conversation-management": "conversation-management",
     "codex-conversation-review": "conversation-review",
@@ -8,6 +8,7 @@
     "resume-chat": "conversation-resume",
     "refresh-chat": "conversation-refresh",
     "ai-work-message": "work-message",
+    "wrap-up": "conversation-wrap-up",
     "workspace-update": "workspace-sync",
     "grok-bot-cli": "grok-bot",
     "gorkbot": "grok-bot",
