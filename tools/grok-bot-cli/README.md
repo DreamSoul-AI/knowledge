@@ -17,4 +17,4 @@ For live use, sign into the desktop app as the same operating system user and ve
 
 For the roster 404 on Windows with 0.12.5, run `node gbot.mjs --windows-roster-fix`. With a global installation, place `--package-dir <installed-package-directory>` before that flag. The flag uses the tutorial's temporary isolated fix for the read-only list. It retains upstream account binding, desktop authentication, host validation, and timeouts. It leaves the installed package intact and does not send messages or configure MCP.
 
-For Agent use, see the [Grok Bot CLI skill and bundled guide](../../skills/grok-bot-cli/SKILL.md). Keep installed dependencies, sessions, credentials, and test targets on the local machine.
+For Agent use, see the [Grok Bot skill and bundled guide](../../skills/grok-bot/SKILL.md). Keep installed dependencies, sessions, credentials, and test targets on the local machine.

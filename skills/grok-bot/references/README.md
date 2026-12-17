@@ -1,4 +1,4 @@
-# Grok Bot CLI (`grok-bot-cli`)
+# Grok Bot (`grok-bot`)
 
 **English** | [中文](README_zh.md)
 
@@ -15,7 +15,7 @@ Install the full skill directory from this repository:
 
 ```text
 $skill-installer
-Please install the full skill package from https://github.com/DreamSoul-AI/knowledge/tree/main/skills/grok-bot-cli.
+Please install the full skill package from https://github.com/DreamSoul-AI/knowledge/tree/main/skills/grok-bot.
 ```
 
 ## Usage
