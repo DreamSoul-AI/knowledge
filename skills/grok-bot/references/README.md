@@ -25,4 +25,5 @@ Please install the full skill package from https://github.com/DreamSoul-AI/knowl
 ## References
 
 - [Connection setup and troubleshooting](connection.md)
+- [Windows local Codex queue (Chinese)](windows-codex-queue.md)
 - [Task handoff conventions](task-handoff.md)
