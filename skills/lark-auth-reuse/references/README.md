@@ -2,7 +2,7 @@
 
 [中文](README_zh.md) · [Skill](../SKILL.md) · [English](README.md)
 
-Use `$lark-auth-reuse` to inspect an existing authorization, the actual execution identity and a failed call. It requires the existing `lark-cli` and `lark-shared` setup; the complete skill package provides diagnosis and continuation without a separate credential store.
+Use `$lark-auth-reuse` to inspect an existing authorization, the actual execution identity and a failed call. Trigger this workflow first whenever `lark-cli` reports `token_missing`, `missing`, `not logged in`, `unauthorized`, or a `_notice` sign-in prompt—before running `lark-cli auth login` or asking the user to scan a new QR code. Requires `lark-cli` and `lark-shared`.
 
 **Multiple chats on one machine can reuse an existing authorization** when their CLI processes use the same actual operating-system user, application, profile and accessible credential environment. Changing chats does not itself require another sign-in. Workspace conventions can standardize checks and invocation, but do not change operating-system credential permissions.
 
@@ -19,7 +19,7 @@ lark-cli whoami --as user
 
 Inspect server verification, the actual user and token status. An identity of `user` with a `missing` token is not a usable user login. Explicitly pass `--as user` on subsequent commands representing that user instead of relying on automatic identity selection.
 
-When the identity and token are usable, continue with the existing login. The CLI handles valid-token reuse and supported refresh, without a separate token copy for each chat. A successful read establishes access to that resource, not to every resource or any additional write operation.
+When the identity and token are usable, continue with the existing login; the CLI handles valid-token reuse and supported refresh automatically.
 
 ## Diagnose missing before signing in again
 
@@ -55,10 +55,4 @@ Only request authorization when additional user consent is genuinely needed or a
 
 ## Mechanism and verified scope
 
-The official `lark-cli` 1.0.93 implementation locates user credentials by application and user identity, not by chat ID. Its Windows backend uses the current user's HKCU and DPAPI, so the actual Windows identity affects credential access. See [credential lookup](https://github.com/larksuite/cli/blob/v1.0.93/internal/auth/token_store.go) and [Windows credential storage](https://github.com/larksuite/cli/blob/v1.0.93/internal/keychain/keychain_windows.go). Check the corresponding implementation for other versions.
-
-Two independent normal processes on one machine used the same application, profile and user, passed server-side identity verification, and read the same existing resource. A restricted process had a different actual Windows identity and could not access the corresponding credential environment, reporting `missing`. No new login, logout, credential copying, permission change or business write was performed.
-
-The official [user-token call and refresh implementation](https://github.com/larksuite/cli/blob/v1.0.93/internal/auth/uat_client.go) reuses valid tokens and refreshes when necessary, with account locking. Tokens were valid at the start of both actual runs. Refresh was checked in source only. Real expiration, concurrent refresh and recovery from long-expired authorization were not tested.
-
-These results establish reuse by independent processes on one machine. They do not establish automatic selection of the correct environment by every desktop chat. Cross-device reuse, other operating-system users, and other applications or profiles were not tested. Check the actual current identity and follow the specific error rather than requesting unnecessary repeat authorization.
+In `lark-cli` 1.0.93, user credentials are keyed by application and user identity rather than chat ID. Its Windows backend uses the current user's HKCU and DPAPI, so the actual Windows process identity directly determines credential visibility, while account locking coordinates valid-token reuse and refresh. See [credential lookup](https://github.com/larksuite/cli/blob/v1.0.93/internal/auth/token_store.go), [Windows credential storage](https://github.com/larksuite/cli/blob/v1.0.93/internal/keychain/keychain_windows.go), and [user-token call and refresh implementation](https://github.com/larksuite/cli/blob/v1.0.93/internal/auth/uat_client.go). Check the corresponding source for other versions; when `missing` appears across local chats, verify the process's Windows identity and profile first rather than requesting unnecessary repeat sign-ins.

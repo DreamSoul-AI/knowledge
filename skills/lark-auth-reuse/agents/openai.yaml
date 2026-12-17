@@ -1,4 +1,4 @@
 interface:
   display_name: "飞书授权复用 lark-auth-reuse"
-  short_description: "核对飞书已有授权及实际运行身份，解释跨对话不可复用的原因并接续调用"
-  default_prompt: "用 $lark-auth-reuse 检查当前对话能否复用已有飞书授权，先核对身份和环境，不重复扫码。"
+  short_description: "遇到 lark-cli token_missing 或准备让用户扫码前必查：核对进程身份、DPAPI 与已有飞书授权复用"
+  default_prompt: "调用 lark-cli 遇到 token_missing 或准备登录前，先用 $lark-auth-reuse 核对当前进程 Windows 身份、profile 与本机已有飞书授权，避免重复扫码。"

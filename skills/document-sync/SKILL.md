@@ -15,7 +15,7 @@ metadata:
 - 只查差异或漏同步时，读[只读核对](references/check.md)，只给结果和候选稿，不写文档、权限或成功基线。
 - 已授权传输时，确认本地路径、云端稳定 ID、目录、方向与独立回执。用户本轮给出的方向优先，把它写入记录。
 - 配置缺方向时先确认，别把「同步」当成双向授权。目录映射须精确到父目录，子目录不继承。缺失不传播删除。
-- 首次连接飞书或认证异常时，先用现有 `lark-auth-reuse` 复用授权，再读[飞书适配](references/feishu.md)。
+- 首次连接飞书或遇到 `token_missing`、`未登录`、`_notice` 等认证异常时，必须先调用 `lark-auth-reuse` 核对运行身份并复用已有授权（不要直接让用户重新扫码），再读[飞书适配](references/feishu.md)。
 - 规则发现、路径解析、自定义配置与身份变化见[配置与规则](references/workflow.md#输入与配置)。首次配置可从[飞书样例](assets/feishu.example.yaml)开始。
 
 ## 比较两端
