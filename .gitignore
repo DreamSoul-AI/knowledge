@@ -194,3 +194,9 @@ desktop.ini
 
 # Product trial reader preferences contain local user data.
 trial-reader-preferences.local.md
+
+# Distribute only the bounded work-summary exporter and its regression tests.
+!/skills/work-summary/scripts/
+/skills/work-summary/scripts/*
+!/skills/work-summary/scripts/export_sources.py
+!/skills/work-summary/scripts/test_export_sources.py

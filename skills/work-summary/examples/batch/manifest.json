@@ -1,0 +1,25 @@
+{
+  "schema": "work-summary-sources-v1",
+  "window": {
+    "start": "2026-01-01T08:00:00+08:00",
+    "end": "2026-01-01T09:00:00+08:00",
+    "utc_offset": "+08:00",
+    "boundary": "(start,end]"
+  },
+  "message_kinds": [
+    "user",
+    "final_answer"
+  ],
+  "sources": [
+    {
+      "id": "example",
+      "session_id": "example",
+      "path": "source.jsonl",
+      "freeze": {
+        "max_bytes": 668,
+        "sha256": "769b9b1bfbd151871fe5382569118481362b3a9d8344442539ba435ae9a57c4a",
+        "through_id": "example-final-1"
+      }
+    }
+  ]
+}
