@@ -2,7 +2,7 @@
 
 [English](README.md) | 中文
 
-复用 [github-summary](../../skills/github-summary/SKILL.md) 盘点已配置仓库、分支和 Issues 收件入口，汇总提交、PR／CI、Actions 用量及可核实计费，再将经验候选移交 [learn](../../skills/learn/SKILL.md) 或已有每日经验整理。不新增另一份汇总技能。
+复用 [github-summary](../../skills/github-summary/SKILL.md) 盘点已配置仓库、分支和 Issues 收件入口，汇总提交、PR／CI、Actions 用量及可核实计费，再将经验候选移交 [learn](../../skills/learn/SKILL.md) 或已有每日经验整理。每轮随后调用 [github-maintenance](../../skills/github-maintenance/SKILL.md)，按既有授权实施修复与收尾，并将结果写回同一轮报告。明确只读时交维护预览。
 
 建议每日，可参考业务时区 08:30；周期、时刻、时区、接收方和读写授权均由使用者配置。示例默认停用，不含个人目标、凭据或路径。默认只读来源并在明确的本地位置保存报告，不改远端、删分支、关 Issue 或启停 workflow。
 

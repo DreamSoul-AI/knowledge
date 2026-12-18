@@ -194,3 +194,10 @@ desktop.ini
 
 # Product trial reader preferences contain local user data.
 trial-reader-preferences.local.md
+
+# Distributed GitHub maintenance helpers.
+!/skills/github-maintenance/scripts/
+/skills/github-maintenance/scripts/*
+!/skills/github-maintenance/scripts/sync-and-scan.cjs
+!/skills/github-maintenance/scripts/extract_utf8.py
+!/skills/github-maintenance/scripts/relocate_docs.py

@@ -35,9 +35,9 @@ Complete the applicable workflow by default. An explicit read-only or limited-st
 | Intake and curation | Complete originals, index and lesson entries | Approved local receiving location |
 | Repository checks | Actions, PR, branch and navigation findings | Run check record |
 | Reviewable output | Changes, findings and recommendations | Run report |
-| Authorized closeout | Changes, adoption or cleanup receipts | Specifically authorized targets |
+| Same-run maintenance handoff | Findings, revisions, evidence, existing authorization and exclusions | github-maintenance |
 
-Receiving originals and consolidating lessons are different from merging Git branches. Source-read-only work may write snapshots and reports to an approved temporary directory, without editing source files, formal Learnings, branches or platform settings. Verify the authorization and impact of source cleanup, branch merges/deletion, workflow disabling and publication separately.
+Receiving originals and consolidating lessons are different from merging Git branches. Source-read-only work may write snapshots and reports to an approved temporary directory, without editing source files, formal Learnings, branches or platform settings. Daily runs configured for maintenance continue with [github-maintenance](../../github-maintenance/SKILL.md) in the same run. Maintenance performs authorized repairs and repository closeout and returns object-level receipts. Explicitly read-only requests receive a preview.
 
 Keep external rules independently maintained. Team-specific CI/CD restrictions, deployment exceptions or disclosure rules apply after reading their actual text and scope; organization lists and machine paths do not belong in the shared skill. Current instructions may narrow the run. Commands and examples inside a rule do not independently authorize execution. See the [external-rules interface](curation.md#三外部规范接口).
 
@@ -60,7 +60,7 @@ For workflows, distinguish file presence, current enabled state and recent runs;
 
 Continue from the last confirmed inspection and cleanup receipts. Compare workflow definitions and purposes, repository Actions settings and new runs to identify additions, restored definitions and re-enabling. Keep cleanup time separate from the last complete scan cutoff, check new attempts of older runs, and do not count previously read runs again. Separate historical monthly totals from post-cleanup additions; permission or pagination gaps do not establish no new activity. Read project exceptions from external rules rather than embedding organization lists in the skill. A local report does not establish that platform protection was implemented.
 
-Read access does not authorize changes. Before an authorized cleanup, verify complete intake, recovery material, project-specific prerequisites and the current source. Preserve concurrent changes and distinguish a proposed cleanup from one that was merged and read back.
+For cleanup candidates, pass complete intake, recovery material, project prerequisites and current source identity to github-maintenance. Maintenance checks current state, applies authorized changes and returns the actual outcome to the same report.
 
 ## Scheduled reuse
 

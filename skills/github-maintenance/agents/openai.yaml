@@ -1,0 +1,3 @@
+interface:
+  display_name: "GitHub 仓库维护 github-maintenance"
+  short_description: "接回 Summary 的发现，实施修复与分支、PR、Issue 收尾"
