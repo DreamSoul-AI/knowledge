@@ -284,6 +284,7 @@ test('Code Mode V8 cache writes targets and aggregate without Node globals, then
   assert.ok(first.conversations.every(row => row.complete && !row.update_error && !row.persistence_error));
   assert.equal(targetPaths.length, 2, 'each target has an independently persisted JSON file');
   assert.ok(harness.files.has(aggregatePath), 'the merged context is persisted after target files');
+  assert.equal(harness.files.get(aggregatePath), JSON.stringify(first), 'returned receipt and committed aggregate are identical');
   for (const path of targetPaths) assert.doesNotThrow(() => JSON.parse(harness.files.get(path)));
   const second = await harness.coordinator.runIncrementalCodeMode(tools, {repo: 'D:/synthetic', cacheDirectory: 'D:/synthetic/cache'});
   assert.equal(first.conversations.length, 2);
@@ -325,6 +326,45 @@ test('incremental cache reports write failures separately and retains successful
   const saved = JSON.parse(harness.files.get('D:/synthetic/cache/context.json'));
   assert.equal(saved.persistence.complete, false);
   assert.equal(saved.persistence.target_write_errors[0].target_key, 'local:badwrite');
+
+  harness.setFailPath(null);
+  const recovered = await harness.coordinator.runIncrementalCodeMode(tools, {repo: 'D:/synthetic', cacheDirectory: 'D:/synthetic/cache'});
+  assert.equal(recovered.persistence_complete, true);
+  assert.equal(recovered.conversations.find(row => row.target_key === 'local:badwrite').persistence_error, undefined);
+  const recoveredTarget = JSON.parse(harness.files.get('D:/synthetic/cache/targets/local/badwrite.json'));
+  assert.equal(recoveredTarget.persistence_error, undefined, 'a recovered row must not persist its stale prior error');
+  assert.equal(harness.files.get('D:/synthetic/cache/context.json'), JSON.stringify(recovered));
+});
+
+test('aggregate write failure preserves the previously committed round', async () => {
+  const harness = codeModeCacheHarness();
+  let stamp = 1;
+  const tools = {
+    exec_command: harness.exec,
+    async mcp__codex_app__list_threads() {
+      return reply({sections: [{sectionId: 'pinned', itemKeys: ['codex:thread:local:stable']}],
+        pinnedThreads: [{id: 'stable', kind: 'codex', hostId: 'local', updatedAt: stamp, status: {type: 'idle'}}], threads: []});
+    },
+    async mcp__codex_app__read_thread({includeTurns}) {
+      const metadata = {id: 'stable', kind: 'codex', hostId: 'local', updatedAt: stamp, status: {type: 'idle'}};
+      return reply(includeTurns === false ? {thread: metadata}
+        : {thread: metadata, page: {order: 'newest_first'}, turns: [{id: 'turn-stable', items: stamp === 1
+          ? [result('old-result')] : [result('new-result'), result('old-result')]}]});
+    },
+  };
+  const aggregatePath = 'D:/synthetic/cache/context.json';
+  const first = await harness.coordinator.runIncrementalCodeMode(tools, {repo: 'D:/synthetic', cacheDirectory: 'D:/synthetic/cache'});
+  const committedRound = harness.files.get(aggregatePath);
+  assert.equal(committedRound, JSON.stringify(first));
+
+  stamp = 2;
+  harness.setFailPath(aggregatePath);
+  const failed = await harness.coordinator.runIncrementalCodeMode(tools, {repo: 'D:/synthetic', cacheDirectory: 'D:/synthetic/cache'});
+  assert.equal(failed.read_complete, true);
+  assert.equal(failed.persistence_complete, false);
+  assert.equal(failed.complete, false);
+  assert.ok(failed.persistence.aggregate_write_error);
+  assert.equal(harness.files.get(aggregatePath), committedRound, 'a failed aggregate replacement leaves the prior round intact');
 });
 
 test('empty pinned scope is an observed empty round; missing metadata is isolated without freezing valid targets', async () => {

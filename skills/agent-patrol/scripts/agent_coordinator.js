@@ -566,9 +566,11 @@ async function runIncrementalCodeMode(tools, {repo, cacheDirectory = `${repo}/.t
   const targetWriteErrors = [];
   const context = await inspectPinned(tools, {...options, previous, excludeKeys, onUpdate: async row => {
     // A target can complete and update while other targets are still being read.
+    // Clear a prior persistence error before serialization; a failed rewrite below
+    // will attach the new failure to both this row and the aggregate context.
+    delete row.persistence_error;
     try {
       await write(`${cacheDirectory}/targets/${cacheTargetPath(row.target_key)}`, row);
-      delete row.persistence_error;
     } catch (error) {
       row.persistence_error = String(error.message ?? error).slice(0, 500);
       targetWriteErrors.push({target_key: row.target_key, error: row.persistence_error});
@@ -578,18 +580,21 @@ async function runIncrementalCodeMode(tools, {repo, cacheDirectory = `${repo}/.t
   const readComplete = context.scope_complete === true && context.conversations.every(row => row.complete === true);
   let aggregateWriteError = null;
   context.read_complete = readComplete;
-  context.persistence = {complete: false, target_write_errors: targetWriteErrors, aggregate_write_error: null};
+  context.persistence = {complete: targetWriteErrors.length === 0,
+    target_write_errors: targetWriteErrors, aggregate_write_error: null};
+  context.persistence_complete = targetWriteErrors.length === 0;
+  context.complete = readComplete && context.persistence_complete;
+  context.cache_path = cache;
   try {
     await write(cache, context);
-    context.persistence.aggregate_write_error = null;
-    context.persistence.complete = targetWriteErrors.length === 0;
   } catch (error) {
     aggregateWriteError = String(error.message ?? error).slice(0, 500);
     context.persistence.aggregate_write_error = aggregateWriteError;
+    context.persistence.complete = false;
+    context.persistence_complete = false;
+    context.complete = false;
   }
-  const persistenceComplete = targetWriteErrors.length === 0 && aggregateWriteError === null;
-  return {...context, complete: readComplete && persistenceComplete, read_complete: readComplete,
-    persistence_complete: persistenceComplete, cache_path: cache};
+  return context;
 }
 
 module.exports = {localJournal, runIncrementalCodeMode, inspectPinned, inspectTargets, validateBatch, dispatchBatch, dispatchCodeMode, dispatchExplicitCodeMode};
