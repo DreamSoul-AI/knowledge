@@ -10,6 +10,7 @@ description: 对话能力的统一入口，衔接侧栏分区整理、归属管�
 | 要做的事 | 去哪里 |
 | --- | --- |
 | 整理项目、目录或侧栏，核对当前身份、用途与本轮调整对象 | 用下文和[按用途整理侧栏](references/organization.md#按用途整理侧栏) |
+| 检查对话环境、核实关联和执行已获准的清理 | `conversation-maintenance` |
 | 回顾讨论、决定和纠正 | `conversation-review`，默认在当前对话回答 |
 | 保存可追溯原文 | `conversation-archive`，复用 review 解析与已有证据 |
 | 继续已获准的中断任务 | `conversation-resume`，核对停因与剩余工作 |

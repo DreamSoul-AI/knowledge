@@ -32,6 +32,8 @@ URLs remain migration notices; they are not a second installable package.
 
 Conversation skills now use `conversation-management`, `conversation-review`, `conversation-archive`, `conversation-resume`, `conversation-refresh`, and `conversation-wrap-up`. Previous names `codex-conversation-management`, `codex-conversation-review`, `codex-conversation-archive`, `resume-chat` (earlier `resume-interrupted-chat`), `refresh-chat`, and `wrap-up` are migration references only. Preserve personal changes when replacing complete packages and keep only the current names discoverable; do not install old names as additional active skills.
 
+Use [conversation-maintenance](../skills/conversation-maintenance/SKILL.md) for inspecting conversation environments, attachment relationships and authorized cleanup. Use [conversation-management](../skills/conversation-management/SKILL.md) for organizing projects and sidebars.
+
 ## Structure
 
 - `skills/<name>/SKILL.md`: when to use the skill and how to perform the task.
