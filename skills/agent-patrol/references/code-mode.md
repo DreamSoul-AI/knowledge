@@ -1,6 +1,6 @@
 # Code Mode 用法与接口边界
 
-此包提供增量原生置顶读取、显式目标读取、批次校验与派发保护。实现使用 Node.js 内置能力，不需 npm 依赖；持久派发台账由随包 Python 标准库脚本维护。当前实际验收环境是 Windows、PowerShell、Node.js v24.20.0 和 Python 3.13.9；其他系统、较旧版本及完整跨平台 shell 适配未验证。`exec_command` 的 PowerShell 命令适配不能直接假定在任意宿主可用。
+此包提供增量原生置顶读取、显式目标读取、批次校验与派发保护。协调器在宿主的 V8 Code Mode 中运行，不能依赖 Node.js 全局对象；本地 JavaScript 测试使用 Node.js。缓存文件由 `exec_command` 调用 PowerShell/.NET 写入；持久派发台账是另一条独立路径，由随包 Python 标准库脚本维护。当前实际验收环境是 Windows、PowerShell、Node.js v24.20.0 和 Python 3.13.9；其他系统、较旧版本及完整跨平台 shell 适配未验证。`exec_command` 的 PowerShell 命令适配不能直接假定在任意宿主可用。
 
 完整安装时保留 `skills/agent-patrol/` 内的 `scripts/`、`references/`、`agents/` 与 `tests/`。把 `SKILL_DIR` 指向本机完整安装目录、`PROJECT_DIR` 指向本轮获准工作的仓库/目录；不要把缓存或派发台账写到只读技能目录。配置示例见 [config.example.json](config.example.json)。
 
@@ -100,7 +100,7 @@ const result = await coordinator.dispatchExplicitCodeMode(tools, {
 
 Sending rechecks live status, current pinned scope where applicable, source version and duplicate task marker. It writes a durable per-project journal before the send and reads the target again afterward. Unknown results remain `needs_reconcile`; do not blindly retry. `accepted_by_tool`, `delivered`, or `started` are not task completion. Inspect the original conversation and its real artifact, then independently verify the task's acceptance criteria. The journal's `reconcile` command is not exposed as an automatic retry path.
 
-The host adapter uses the Code Mode tool names `mcp__codex_app__list_threads`, `mcp__codex_app__read_thread`, `mcp__codex_app__send_message_to_thread`, and `exec_command`. Python is a separate dependency of the local dispatch journal (`agent_dispatch_state.py`), not context reading or cache persistence. Unit tests cannot prove a real send or business outcome. A prior real Code Mode read completed for 16 contexts but all 16 target cache writes failed with `Buffer is not defined`; the repaired candidate still requires a fresh real read-only two-round host check. Live dispatch through this package remains unvalidated.
+The host adapter uses the Code Mode tool names `mcp__codex_app__list_threads`, `mcp__codex_app__read_thread`, `mcp__codex_app__send_message_to_thread`, and `exec_command`. Python is a separate dependency of the local dispatch journal (`agent_dispatch_state.py`), not context reading or cache persistence. Unit tests cannot prove a real send or business outcome. At the original candidate snapshot, all 16 target cache writes failed with `Buffer is not defined`. A later real V8 check of source SHA-256 `52F5D086426C6C61401A607871D64A2CE146B759675A546F43181F4D30CBBF0D` read and persisted 16 targets in two rounds (11 reused on round two, no sends), but the disk aggregate still stored `persistence.complete=false` while the returned result was true. The current candidate fixes that receipt ordering. It needs one read-only incremental confirmation that the returned and on-disk aggregate receipts match; a new two-round business run is not required. Live dispatch through this package remains unvalidated.
 
 ## Dashboard-only compatibility boundary
 
