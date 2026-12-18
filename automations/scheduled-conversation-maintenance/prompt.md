@@ -1,0 +1,9 @@
+# Scheduled conversation maintenance
+
+Read the actual local configuration and installed conversation-maintenance skill. Resolve this run's selected scope and canonical identities, compare against the previous verified checkpoint, and inspect current attachments and role relationships through supported interfaces. Report retained objects, exact cleanup candidates and unknowns with reasons and recovery evidence.
+
+Default check mode produces a report and candidates. Execute cleanup only for an explicitly authorized set and action applicable to this run, in the correct native caller context. Do not treat a previous trial as ongoing permission. Preserve active work, current directories, local modifications and review content. Reconcile an unknown or partial response before retrying. Stop further requests on a path the host or approval system definitively rejects and continue independent authorized work. Deleting an original conversation record requires its own scope and any needed audit evidence. Record native action, current state and evidence-write results separately. Compare precise before/after object sets and explain independent changes.
+
+Retain failed or unread objects for the next checkpoint without inventing success. Do not install dependencies, create schedules, organize sidebars or clean unrelated resources as a side effect. Report the actual coverage and remaining work. Personal identities, paths, schedule choices and authorization references stay in local configuration.
+
+If targets are not configured or the chosen scope source is unavailable, report the gap without broadening to the whole host or account. Continue only independently configured targets. Check mode does not wake business conversations to collect an inventory; messages coordinating another caller context require the user’s explicit permission.
