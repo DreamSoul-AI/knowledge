@@ -16,6 +16,8 @@ For sufficiently independent sources, use bounded parallel collection as describ
 
 ## Archive location
 
+For an explicit frozen Codex source manifest, use the optional [batch export](batch-export.md) to produce per-conversation Markdown and resumable indexes. Install the complete `conversation-review` dependency as well. The tool handles bounded reading and traceability; the Agent still chooses, consolidates and independently checks the facts.
+
 Save `工作总结 <date>.md` directly under `工作总结/<author's real name>/`, without a date subfolder. Use the corresponding document title `工作总结 <date>` in Feishu. Resolve the real name from the applicable `USER.md` or explicit instructions, rather than a GitHub handle, device account or message signature. Locate the local and cloud roots separately from existing configuration. A missing cloud destination does not block the local summary. See the [archive reference](archiving.md) for root selection, continuation and relative links.
 
 ```text

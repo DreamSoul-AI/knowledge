@@ -13,3 +13,4 @@
 [技能入口](../SKILL.md) · [运行方式与防重](runtime.md) · [状态证据与断点](evidence.md) · [English](README.md)
 
 - [每轮巡检操作与覆盖自检](sweep.md)：从同一台账定范围，检查漏项与读取缺口。
+- [Code Mode 用法与接口边界](code-mode.md)：使用随包 JavaScript 模块，区分读取、发送和业务验收。

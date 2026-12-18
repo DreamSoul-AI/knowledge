@@ -1,0 +1,118 @@
+# Code Mode 用法与接口边界
+
+此包提供增量原生置顶读取、显式目标读取、批次校验与派发保护。协调器在宿主的 V8 Code Mode 中运行，不能依赖 Node.js 全局对象；本地 JavaScript 测试使用 Node.js。缓存文件由 `exec_command` 调用 PowerShell/.NET 写入；持久派发台账是另一条独立路径，由随包 Python 标准库脚本维护。当前实际验收环境是 Windows、PowerShell、Node.js v24.20.0 和 Python 3.13.9；其他系统、较旧版本及完整跨平台 shell 适配未验证。`exec_command` 的 PowerShell 命令适配不能直接假定在任意宿主可用。
+
+完整安装时保留 `skills/agent-patrol/` 内的 `scripts/`、`references/`、`agents/` 与 `tests/`。把 `SKILL_DIR` 指向本机完整安装目录、`PROJECT_DIR` 指向本轮获准工作的仓库/目录；不要把缓存或派发台账写到只读技能目录。配置示例见 [config.example.json](config.example.json)。
+
+## 加载模块并读取实时置顶
+
+下面是可复制的 Code Mode 起步示例。按实际位置替换两个路径；排除列表只放本轮明确排除的目标键。首轮会读取范围内会话，后续必须复用同一缓存目录，不能每轮重置。
+
+```javascript
+const SKILL_DIR = 'C:/path/to/skills/agent-patrol';
+const PROJECT_DIR = 'C:/path/to/authorized-project';
+const cacheDirectory = PROJECT_DIR + '/.tmp/agent-patrol/incremental';
+const psQuote = value => `'${value.replaceAll("'", "''")}'`;
+
+const loaded = await tools.exec_command({
+  cmd: `Get-Content -Raw -Encoding utf8 -LiteralPath ${psQuote(SKILL_DIR + '/scripts/agent_coordinator.js')}`,
+  workdir: PROJECT_DIR,
+  max_output_tokens: 30000,
+});
+if (loaded.exit_code !== 0) throw new Error(loaded.output);
+const moduleRecord = {exports: {}};
+new Function('module', loaded.output)(moduleRecord);
+const coordinator = moduleRecord.exports;
+
+const context = await coordinator.runIncrementalCodeMode(tools, {
+  repo: PROJECT_DIR,
+  cacheDirectory,
+  excludeKeys: [], // add only explicit per-user exclusions from local configuration
+  concurrency: 6,
+});
+// Agent reviews context.conversations and chooses useful, authorized next steps.
+// A complete read or an idle status does not itself authorize a message.
+```
+
+`runIncrementalCodeMode` calls the host's `mcp__codex_app__list_threads` and `mcp__codex_app__read_thread`, and fetches current pinned membership on every round. The cache is a continuation checkpoint, not a frozen target list: newly pinned targets join the next round; removed targets leave the active scope, while their checkpoint is retained and already running work is not cancelled. Re-pinned targets can resume the retained checkpoint. Target and assignment totals are not capped at the concurrency setting; calls drain the full supplied batch while concurrent requests remain bounded (maximum 32). Exclusions come from the caller's local configuration; do not add a personal blacklist to the shared skill. The adapter requests `limit: 50`, but that argument describes the recent-thread list: a real call with `limit: 1` returned 19 pinned keys and 19 pinned metadata rows. Determine usable scope from the pinned section's returned keys and one-to-one valid metadata, not by comparing its count with `limit`. Missing, duplicate or malformed entries are recorded as scope issues and skipped individually; other verified targets can continue. Synthetic tests process a complete 52-entry response. The real host evidence covers 19/19 returned pinned entries, not a host roster larger than 50, so the package does not claim that the host's list response is untruncated for every possible roster size. It writes context/checkpoints only under `cacheDirectory`, skips unchanged bodies only when the host supplies a matching update stamp, preserves pagination gaps, and stops on identity or version mismatch.
+
+`runIncrementalCodeMode` runs in the host's V8 Code Mode and must not assume Node globals such as `Buffer` or `require`. Cache names use bounded host/thread path components. UTF-8 JSON is encoded in pure JavaScript and written through `exec_command` using PowerShell/.NET `System.IO.File`; each target is written to a temporary file and moved into place so later rounds can replace it. Results distinguish `read_complete` from `persistence_complete`; overall `complete` is true only when both are true. The aggregate receipt is serialized in its final successful state, so the returned object and committed `context.json` agree. A target write failure is attached to that target and does not prevent other checkpoints from being saved; an aggregate write failure is returned separately and leaves the previous aggregate round in place. Local Node tests exercise the coordinator without `Buffer` or `require` and simulate host file operations, but they do not prove an actual Code Mode cache write.
+
+## Dry-run one explicit assignment
+
+Dry-run requires a target already returned by the context. It does not send a message.
+
+```javascript
+const target = context.conversations.find(row => row.selected === true);
+if (!target) throw new Error('No selected target in the current read');
+const batch = {
+  schema: 'dashboard-agent-dispatch/v1',
+  batch_id: 'preview-2026-12-19-01',
+  round_id: context.round_id,
+  selection_revision: context.selection_revision,
+  assignments: [{
+    target_key: target.target_key,
+    task_key: 'example-follow-up',
+    stage_id: 'verify-result',
+    prompt: 'Continue the already authorized task; report the actual artifact and verification.',
+  }],
+};
+const preview = await coordinator.dispatchExplicitCodeMode(tools, {
+  repo: PROJECT_DIR,
+  python: 'python',
+  scriptDirectory: SKILL_DIR + '/scripts',
+  stateDirectory: PROJECT_DIR + '/.tmp/agent-patrol/dispatch',
+  context,
+  batch,
+  mode: 'dry_run',
+  idleOnly: true,
+  confirm: true,
+});
+```
+
+The example assignment is illustrative only. Replace its target and task with a real in-scope item before previewing. The library requires the assignment to match the current selected context and performs a fresh read before any send.
+
+## Sending only with real current authorization
+
+The send path rejects a batch without explicit user authorization, its source message reference and quote, and the full approved target list. Never copy placeholder values into a live batch. Construct `authorization` only from the actual user instruction that covers this task and those exact targets:
+
+```javascript
+const authorization = {
+  user_approved: true,
+  source_message_ref: '<actual user-message link or ID>',
+  quote: '<exact relevant authorization from that message>',
+  approved_targets: [target.target_key],
+};
+const result = await coordinator.dispatchExplicitCodeMode(tools, {
+  repo: PROJECT_DIR,
+  python: 'python',
+  scriptDirectory: SKILL_DIR + '/scripts',
+  stateDirectory: PROJECT_DIR + '/.tmp/agent-patrol/dispatch',
+  context,
+  batch: {...batch, authorization},
+  mode: 'send',
+  idleOnly: true,
+  confirm: true,
+});
+// Inspect every assignment outcome. A successful tool call is only transport evidence.
+// Re-read the original target and verify its artifact before recording business completion.
+```
+
+Sending rechecks live status, current pinned scope where applicable, source version and duplicate task marker. It writes a durable per-project journal before the send and reads the target again afterward. Unknown results remain `needs_reconcile`; do not blindly retry. `accepted_by_tool`, `delivered`, or `started` are not task completion. Inspect the original conversation and its real artifact, then independently verify the task's acceptance criteria. The journal's `reconcile` command is not exposed as an automatic retry path.
+
+The host adapter uses the Code Mode tool names `mcp__codex_app__list_threads`, `mcp__codex_app__read_thread`, `mcp__codex_app__send_message_to_thread`, and `exec_command`. Python is a separate dependency of the local dispatch journal (`agent_dispatch_state.py`), not context reading or cache persistence. Unit tests cannot prove a real send or business outcome. At the original candidate snapshot, all 16 target cache writes failed with `Buffer is not defined`. A real V8 check of source SHA-256 `52F5D086426C6C61401A607871D64A2CE146B759675A546F43181F4D30CBBF0D` then read and persisted 16 targets in two rounds (11 reused on round two, no sends), but exposed a disk/return receipt mismatch. The receipt-order fix at commit `c730af4830037032ba08db6d45d438e0c128f631` passed a real read-only incremental check: all 16 target rows matched, stale errors were cleared, and `complete`, `read_complete`, `persistence_complete`, and `persistence` matched between the returned result and disk aggregate; sends and temporary files were both 0. This final check covered 16 local pinned targets (8 with known live status); remote hosts, larger rosters, and live dispatch remain outside its evidence. Live dispatch through this package remains unvalidated.
+
+## Dashboard-only compatibility boundary
+
+The legacy `dispatchCodeMode` / `runPatrol` integration also expects Dashboard `scripts/patrol_scope.py`, `patrol_coverage`, `patrol_report`, `sync`, and `serve_dashboard` components. Those Dashboard service files are not bundled here. Do not use that path as the standalone skill entry. The self-contained path is `inspectTargets` / `runIncrementalCodeMode` followed by `dispatchExplicitCodeMode` for a real explicit-target context.
+
+## Re-run package tests
+
+From this skill directory, run:
+
+```powershell
+node --test --test-reporter=tap tests/scripts/test_agent_coordinator.cjs tests/scripts/test_patrol_parallel_incremental.cjs tests/web/patrol-batch.test.cjs tests/scripts/test_coordinator_regressions.cjs
+python -B -m unittest tests.scripts.test_agent_dispatch_state tests.scripts.test_dispatch_recovery -v
+```
+
+The standalone Node suite is run in the package's local Node runtime; its Code Mode persistence case evaluates the coordinator in a separate V8 context without `Buffer` or `require` and simulates the host file tool contract. The package contains two self-contained Python test modules for the separate local dispatch journal. Dashboard's five service-dependent Python integration tests are intentionally not copied into this package and are not included in its standalone claims.
