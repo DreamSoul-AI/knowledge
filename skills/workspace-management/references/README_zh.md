@@ -11,7 +11,7 @@
 
 ## 单独安装后怎样接依赖
 
-先查看宿主实际技能目录及已有采用记录，只读取本次所需入口。依赖不存在时，使用当前宿主已有 skill-installer，从公开仓库安装缺失的完整目录。例如首次准备工作区可安装 `skills/workspace-install`，随后按它的说明补 `skills/knowledge-install`。将正式来源固定为一个提交，沿用本次目标、权限和排除项；显式试用版本照实记录。已有目录先核对，不能把新安装器对“目录已存在”的拒绝当作可覆盖的理由。
+先查看宿主实际技能目录及已有采用记录，只读取本次所需入口。依赖不存在且本轮授权包含安装时，使用宿主已有 skill-installer，从公开仓库安装缺失的完整目录。仅检查时可直接读取可访问的固定正式包，完成能做的只读检查并说明剩余缺口。例如首次准备工作区可安装 `skills/workspace-install`，随后按它的说明补 `skills/knowledge-install`。将正式来源固定为一个提交，沿用本次目标、权限和排除项；显式试用版本照实记录。已有目录先核对，不能把新安装器对“目录已存在”的拒绝当作可覆盖的理由。
 
 ```text
 python <已有skill-installer>/scripts/install-skill-from-github.py --repo DreamSoul-AI/knowledge --ref <固定正式提交> --path skills/workspace-install skills/knowledge-install --dest <实际技能目录>
