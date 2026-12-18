@@ -9,7 +9,7 @@ One routing entry for Workspace and Knowledge setup/update. It delegates executi
 | First Knowledge installation, or complete Workspace plus Knowledge setup | [knowledge-install](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/knowledge-install) |
 | Check/update already adopted skills or tools only | [knowledge-update](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/knowledge-update) |
 
-Locate the actual readable installation and adoption record for the selected dependency. If missing, use the host's existing skill-installer to acquire the complete package from a pinned formal source, then continue the original task. An independently installed router does not imply its dependencies are present. Do not stop at a missing sibling path when the public package is available.
+Locate the actual readable installation and adoption record for the selected dependency. If a dependency is missing and installation is within the current authorization, use the host's existing skill-installer to install the complete package from a pinned release. For check-only requests, read the pinned package if accessible, complete the checks that can run read-only, and report any remaining gaps. An independently installed router does not imply its dependencies are present. Do not stop at a missing sibling path when the public package is available.
 
 ```text
 python <existing-skill-installer>/scripts/install-skill-from-github.py --repo DreamSoul-AI/knowledge --ref <fixed-formal-commit> --path skills/workspace-install skills/knowledge-install --dest <actual-skills-directory>
