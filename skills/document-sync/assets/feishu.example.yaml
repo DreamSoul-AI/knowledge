@@ -3,6 +3,8 @@ platform: feishu
 direction: both
 conflict: stop
 delete: false
+# 已确认云端删除需要同步到本地时，改为 remote_to_local。
+# 每份配对原件另给实际删除证据和当前本地指纹，见 references/workflow.md。
 # 可直接填写规范路径或链接。留空项由 Agent 沿当前项目 AGENTS.md 定位，
 # 必须实际读到规范正文；显式错误路径不会自动回退。
 rules: {}
