@@ -1,0 +1,2 @@
+# Keep the synthetic frozen JSONL fixture byte-identical on Windows checkouts.
+skills/work-summary/examples/batch/source.jsonl text eol=lf
