@@ -13,3 +13,4 @@ Ask your Agent to install the complete package into its local skills directory, 
 [Skill entry](../SKILL.md) · [Runtime and deduplication](runtime.md) · [Evidence and checkpoints](evidence.md) · [简体中文](README_zh.md)
 
 - [Run a patrol sweep and check coverage](sweep.md): freeze the scope from the register and detect missing or unreadable targets.
+- [Code Mode usage and adapter boundaries](code-mode.md): use the bundled JavaScript modules and distinguish reads, sends, and business acceptance.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent 巡检 agent-patrol"
+  short_description: "持续核对任务进展，按授权推进完整阶段并验收实际结果"
+  default_prompt: "Use $agent-patrol to review the authorized scope, advance a useful complete stage, and verify the actual result."

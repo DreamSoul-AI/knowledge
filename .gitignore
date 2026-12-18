@@ -195,6 +195,13 @@ desktop.ini
 # Product trial reader preferences contain local user data.
 trial-reader-preferences.local.md
 
+# Patrol Code Mode entry modules are part of the self-contained skill package.
+!/skills/agent-patrol/scripts/
+!/skills/agent-patrol/scripts/*
+!/skills/agent-patrol/tests/
+!/skills/agent-patrol/tests/scripts/
+!/skills/agent-patrol/tests/scripts/*
+
 # Distribute only the bounded work-summary exporter and its regression tests.
 !/skills/work-summary/scripts/
 /skills/work-summary/scripts/*
