@@ -22,7 +22,7 @@
 | **分类** | **模块** | **涵盖范围** | **数量** |
 | --- | --- | --- | --- |
 | 通用技能 | [环境与安装](#环境与安装) | 工作区准备、Knowledge 安装更新、自动化接入 | 6 |
-| 通用技能 | [对话与 Agent](#对话与-agent) | 对话管理（含 `conversation-wrap-up`）、多 Agent 协作、实验与沉淀词库 | 13 |
+| 通用技能 | [对话与 Agent](#对话与-agent) | 对话管理（含 `conversation-wrap-up`）、多 Agent 协作、实验与沉淀词库 | 14 |
 | 通用技能 | [平台接入与硬件管理](#平台接入与硬件管理) | 平台接入（Antigravity / 飞书 / Google Colab / Grok）、硬件与系统管理 | 10 |
 | 部门技能 | [产品](#产品) | 产品与项目管理（会议、进展、总结留言）、设计（Figma） | 7 |
 | 部门技能 | [研发](#研发) | 研究（调研、文献论文库、研究计划）、开发（代码仓库、环境部署） | 15 |
@@ -48,6 +48,7 @@
 | **技能** | **用途** | **说明** |
 | --- | --- | --- |
 | [对话归档 conversation-archive](skills/conversation-archive/SKILL.md) | 按受支持的适配保真保存原文 | [English](skills/conversation-archive/references/README.md) / [中文](skills/conversation-archive/references/README_zh.md) |
+| [对话维护 conversation-maintenance](skills/conversation-maintenance/SKILL.md) | 检查对话环境与关联，按批准范围处理并回读 | [English](skills/conversation-maintenance/references/README.md) / [中文](skills/conversation-maintenance/references/README_zh.md) |
 | [对话管理 conversation-management](skills/conversation-management/SKILL.md) | 管理指定对话，衔接相关能力 | [English](skills/conversation-management/references/README.md) / [中文](skills/conversation-management/references/README_zh.md) |
 | [对话刷新 conversation-refresh](skills/conversation-refresh/SKILL.md) | 按变化让指定对话重读工作区规则 | [English](skills/conversation-refresh/references/README.md) / [中文](skills/conversation-refresh/references/README_zh.md) |
 | [对话恢复 conversation-resume](skills/conversation-resume/SKILL.md) | 沿实际断点继续已授权工作 | [English](skills/conversation-resume/references/README.md) / [中文](skills/conversation-resume/references/README_zh.md) |

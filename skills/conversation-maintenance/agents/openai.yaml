@@ -1,0 +1,4 @@
+interface:
+  display_name: "对话维护"
+  short_description: "检查对话环境与关联，执行明确范围的维护并核对精确结果。"
+  default_prompt: "Use $conversation-maintenance to inspect the selected conversation environment and complete maintenance within the approved scope."
