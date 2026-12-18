@@ -23,9 +23,9 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 | --- | --- | --- | --- |
 | General | [Setup and installation](#setup-and-installation) | Workspace bootstrap, Knowledge install/update, automation setup | 6 |
 | General | [Conversations and Agents](#conversations-and-agents) | Conversation lifecycle (`conversation-wrap-up`), multi-agent ops, learning & lexicon | 13 |
-| General | [Platform integrations and system](#platform-integrations-and-system) | Platform integrations (Antigravity, Feishu, Google Colab, Grok) & hardware/system management | 8 |
+| General | [Platform integrations and system](#platform-integrations-and-system) | Platform integrations (Antigravity, Feishu, Google Colab, Grok) & hardware/system management | 10 |
 | Departments | [Product](#product) | Product & project management (meetings, progress, summaries), Design (Figma) | 7 |
-| Departments | [R&D](#rd) | Research (search, literature, papers, study plans) & Engineering (code, repos, runtime) | 14 |
+| Departments | [R&D](#rd) | Research (search, literature, papers, study plans) & Engineering (code, repos, runtime) | 15 |
 | Departments | [Management](#management) | HR & Recruiting; extensible to admin, finance, and legal | 3 |
 
 ## General skills
@@ -78,15 +78,17 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 | Feishu | [lark-auth-reuse](skills/lark-auth-reuse/SKILL.md) | Reuse existing Feishu authorization across chats and diagnose execution-identity differences | [English](skills/lark-auth-reuse/references/README.md) / [中文](skills/lark-auth-reuse/references/README_zh.md) |
 | Google Colab | [colab](skills/colab/SKILL.md) | Run scripts in authorized Colab sessions, retrieve outputs and verify shutdown | [English](skills/colab/references/README.md) / [中文](skills/colab/references/README_zh.md) |
 | Grok | [grok](skills/grok/SKILL.md) | Choose Grok Bot or the standalone Grok Build CLI; resume tasks and verify actual results | [English](skills/grok/references/README.md) / [中文](skills/grok/references/README_zh.md) |
-| Grok | [grok-bot-cli](skills/grok-bot-cli/SKILL.md) | Query bots, inspect sessions and send authorized messages via Grok Bot CLI or MCP | [English](skills/grok-bot-cli/references/README.md) / [中文](skills/grok-bot-cli/references/README_zh.md) |
+| Grok | [grok-bot](skills/grok-bot/SKILL.md) | Query bots, inspect sessions and send authorized messages via Grok Bot CLI or MCP | [English](skills/grok-bot/references/README.md) / [中文](skills/grok-bot/references/README_zh.md) |
+| Grok | [grok-build](skills/grok-build/SKILL.md) | Delegate, resume, upgrade, and verify work via standalone Grok Build CLI (including merged cursor-agent compatibility) | [English](skills/grok-build/references/README.md) / [中文](skills/grok-build/references/README_zh.md) |
 
 #### Hardware and system management
 
 | **Platform** | **Skill** | **Purpose** | **Docs** |
 | --- | --- | --- | --- |
 | Windows | [cpu-memory-cleanup](https://github.com/DreamSoul-AI/cpu-memory-cleanup) | Complete skill, runtime and packages maintained in the product repository. [Release](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.2) | [English](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README.md) / [中文](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README_zh.md) |
+| Windows | [disk-cleanup](https://github.com/DreamSoul-AI/disk-cleanup/blob/2a532f15b1ce2dc6bfdf126839500e3d85bdc7b1/skills/disk-cleanup/SKILL.md) | Windows disk inventory and targeted cleanup previews. The scoped Agent CLI is available from source. Release package pending. | [English](<docs/Installation and usage.md#disk-cleanup>) / [中文](docs/安装与使用.md#磁盘清理-disk-cleanup) |
 
-See [skill ownership and local variants](docs/Skill%20source%20ownership.md) for Cursor, Grok Build, Agent Task Manager, and Grok Bot.
+See [skill ownership and local variants](docs/Skill%20source%20ownership.md) for external product-repo skills and retired legacy names.
 
 ## Department skills
 
@@ -160,6 +162,7 @@ Standalone CLI helpers and shared resource connectors referenced by skills or us
 | Codex / VS Code / Windows | [codex-vscode-windows-notify](tools/codex-vscode-windows-notify/) | Native Windows notifications for Codex turns in VS Code | [English](tools/codex-vscode-windows-notify/README.md) / [中文](tools/codex-vscode-windows-notify/README_zh.md) |
 | Grok Bot | [grok-bot-cli](tools/grok-bot-cli/) | Launch the locally installed upstream CLI | [English](tools/grok-bot-cli/README.md) / [中文](tools/grok-bot-cli/README_zh.md) |
 | Local filesystem | [shared-repository-resources](tools/shared-repository-resources/) | Reuse configurable directory resources; new examples use `shared/` storage and `.shared/` entries | [English](tools/shared-repository-resources/README.md) / [中文](tools/shared-repository-resources/README_zh.md) |
+| Windows | [disk-cleanup](https://github.com/DreamSoul-AI/disk-cleanup/blob/2a532f15b1ce2dc6bfdf126839500e3d85bdc7b1/README.md#使用) | Inspect disk usage and review cleanup candidates. Source setup is available. | [English](<docs/Installation and usage.md#disk-cleanup>) / [中文](docs/安装与使用.md#磁盘清理-disk-cleanup) |
 | Xiaomi Notes | [xiaomi-note](tools/xiaomi-note/) | Manage monthly checklists and quick notes with Xiaomi Cloud sync | [English](tools/xiaomi-note/README.md) / [中文](tools/xiaomi-note/README_zh.md) |
 
 ## Automations

@@ -10,7 +10,7 @@ Install the complete `conversation-wrap-up` directory, then ask:
 Use $conversation-wrap-up to close out this round. Reuse the existing summary and report the results, remaining work, anything I need to handle, and the next starting point.
 ```
 
-A request to “wrap up” means finishing the remaining actions already authorized for this round. If a merge is in scope and the repository requirements are met, merge it, verify the target branch, and clean up the corresponding short-lived branches once they are unused and contain no unmerged work. When asked only whether the work can close, check its status and advise. Follow explicit instructions to keep a draft, skip the merge, or stop immediately.
+A request to “wrap up” means finishing the remaining actions already authorized for this round. If a native Goal is active on the thread, pause or complete it via `update_goal` and read it back before sending the final reply. If a merge is in scope and the repository requirements are met, merge it, verify the target branch, and clean up unused short-lived branches and isolated worktrees; in Codex desktop sessions, also inspect `list_attachments` and call `remove_attachment` to detach closed `pull_request` and retired `worktree` entries (`delete_thread` permanently deletes local child-thread transcripts, so invoke it bottom-up on verified child IDs only when UI cleanup is requested and raw audit transcripts are no longer needed). When asked only whether the work can close, check its status and advise. Follow explicit instructions to keep a draft, skip the merge, or stop immediately.
 
 ## Multiple conversations
 

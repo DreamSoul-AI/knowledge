@@ -32,6 +32,27 @@ def is_line(value):
     return isinstance(value, str) and bool(value.strip()) and value.splitlines() == [value]
 
 
+def bulletin_children(children, label):
+    """Normalize version 1 bullets, optionally with one nested level."""
+    require(isinstance(children, list), f"{label}: expected a list of bullets")
+    bullets = []
+    for entry in children:
+        if is_line(entry):
+            bullets.append((entry, []))
+            continue
+        require(
+            isinstance(entry, dict)
+            and set(entry) == {"text", "children"}
+            and is_line(entry["text"])
+            and isinstance(entry["children"], list)
+            and bool(entry["children"])
+            and all(is_line(line) for line in entry["children"]),
+            f"{label}: nested bullets need a single-line parent and nonempty single-line children",
+        )
+        bullets.append((entry["text"], entry["children"]))
+    return bullets
+
+
 def valid_key(value):
     return isinstance(value, str) and KEY.fullmatch(value) is not None
 
@@ -51,11 +72,8 @@ def item_index(summary):
         require(valid_key(k) and k not in catalog, f"invalid or repeated item ID {k}")
         require(entry["state"] in STATES, f"{k}: invalid state")
         require(entry["visibility"] in {"shareable", "internal"}, f"{k}: invalid visibility")
-        children = entry.get("children", [])
-        require(
-            is_line(entry["text"]) and isinstance(children, list) and all(is_line(s) for s in children),
-            f"{k}: expected single-line entries",
-        )
+        require(is_line(entry["text"]), f"{k}: expected single-line entries")
+        bulletin_children(entry.get("children", []), k)
         require(
             isinstance(entry["sources"], list)
             and entry["sources"]
@@ -108,14 +126,15 @@ def render_board(board, catalog, title):
                 if isinstance(pick, dict)
                 else item.get("children", [])
             )
-            require(
-                is_line(text) and isinstance(children, list) and all(is_line(s) for s in children),
-                f"{board_id}: invalid preview text for {k}",
-            )
+            require(is_line(text), f"{board_id}: invalid preview text for {k}")
+            bullets = bulletin_children(children, f"{board_id}/{k}")
             marker = f"{number}. "
             lines.append(marker + text)
-            lines.extend(" " * len(marker) + f"- {child}" for child in children)
-            uses[k] = {"group": group, "children": len(children)}
+            for parent, descendants in bullets:
+                indent = " " * len(marker)
+                lines.append(f"{indent}- {parent}")
+                lines.extend(f"{indent}  - {child}" for child in descendants)
+            uses[k] = {"group": group, "children": sum(1 + len(descendants) for _, descendants in bullets)}
             review.append(
                 {
                     "item": k,
@@ -228,12 +247,16 @@ def body(markdown, titles):
         if [row[0] for row in rows] != list(range(first, first + len(rows))):
             raise ValueError("Ordered list numbers must be consecutive within each section")
         result.append("<ol>")
-        for number, line, children in rows:
-            child_list = (
-                "<ul>" + "".join(f"<li>{rich(x, titles)}</li>" for x in children) + "</ul>"
-                if children
-                else ""
-            )
+        for number, line, bullets in rows:
+            nested = []
+            for parent, children in bullets:
+                child_list = ""
+                if children:
+                    child_list = "<ul>" + "".join(
+                        f"<li>{rich(child, titles)}</li>" for child in children
+                    ) + "</ul>"
+                nested.append(f"<li>{rich(parent, titles)}{child_list}</li>")
+            child_list = "<ul>" + "".join(nested) + "</ul>" if nested else ""
             result.append(f'<li seq="{number}">{rich(line, titles)}{child_list}</li>')
         result.append("</ol>")
         rows.clear()
@@ -249,10 +272,18 @@ def body(markdown, titles):
                 raise ValueError("Ordered list marker must be a positive integer of up to nine digits")
             rows.append((int(entry[1]), entry[2], []))
         elif subitem := re.match(r"^( +)- (.*)$", line):
-            # Old drafts used three spaces for every item, including two-digit markers.
-            if not rows or len(subitem[1]) not in (3, len(str(rows[-1][0])) + 2):
-                raise ValueError("Indented bullet must belong to the preceding ordered item")
-            rows[-1][2].append(subitem[2])
+            require(bool(rows), "Indented bullet must belong to the preceding ordered item")
+            number, _, bullets = rows[-1]
+            indent, text = len(subitem[1]), subitem[2]
+            require(is_line(text), "Expected nonempty bullet text")
+            first_level = len(str(number)) + 2
+            # Existing flat drafts used three spaces even for two-digit markers.
+            if indent in (3, first_level):
+                bullets.append((text, []))
+            elif bullets and indent == first_level + 2:
+                bullets[-1][1].append(text)
+            else:
+                raise ValueError("Indented bullet must be at the first level or follow a first-level bullet")
         elif line.strip():
             raise ValueError("unsupported line in board preview")
     flush()
