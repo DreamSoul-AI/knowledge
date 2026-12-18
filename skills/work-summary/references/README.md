@@ -26,7 +26,7 @@ Use the explicitly assigned work date for the filename; otherwise apply the user
 
 ## Handoff to work-message
 
-Before delivery, check the summary against the sources actually obtained. Preserve independently completed deliverables even when their project is unfinished. If the user identifies one omission, check comparable items while organizing the report by the task rather than the order of examples.
+Before delivery, check the summary against the sources actually obtained. Preserve independently completed deliverables even when their project is unfinished. If the user identifies one omission, check comparable items while organizing the report by the task rather than the order of examples. For a large, completeness-sensitive review, first note the key facts independently of the draft, then classify the actual summary as covered, reasonably compressed, missing, or conflicting/uncertain. Source counts, hashes and links do not prove semantic coverage; a separate checklist is usually unnecessary.
 
 ```text
 Use $work-summary to prepare the complete summary, then use $work-message to calibrate what to share and prepare every selected board's text. Do not send it yet.
