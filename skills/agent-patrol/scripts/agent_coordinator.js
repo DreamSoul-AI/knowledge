@@ -1,0 +1,530 @@
+/* Run through Code Mode. Reads a verified context batch and can dry-run or dispatch messages. */
+"use strict";
+
+const ID = /^[a-zA-Z0-9_-]{1,128}$/;
+const KEY = /^[a-zA-Z0-9_.:/-]{1,200}$/;
+const HOST_ID = /^[A-Za-z0-9_.-]+(?::[A-Za-z0-9_.-]+)*$/;
+const MAX_CONCURRENCY = 32;
+const MAX_PROMPT_CHARS = 8000;
+const MARKER = (taskKey, stageId) => `[dashboard-task:${taskKey}|stage:${stageId}]`;
+
+function splitTargetKey(targetKey) {
+  if (typeof targetKey !== "string") return null;
+  const separator = targetKey.lastIndexOf(":");
+  if (separator < 1) return null;
+  const hostId = targetKey.slice(0, separator), threadId = targetKey.slice(separator + 1);
+  return HOST_ID.test(hostId) && ID.test(threadId) ? {hostId, threadId} : null;
+}
+
+function cacheTargetName(targetKey) {
+  return Buffer.from(targetKey, "utf8").toString("hex");
+}
+
+function parse(result) {
+  if (result?.isError) throw new Error("Codex conversation read failed");
+  const item = result?.content?.find((entry) => entry.type === "text");
+  if (!item) throw new Error("Codex conversation read returned no JSON");
+  return JSON.parse(item.text);
+}
+
+function keyFor(thread) {
+  return thread?.kind === "codex" && HOST_ID.test(thread.hostId ?? "") && ID.test(thread.id ?? "")
+    ? `${thread.hostId}:${thread.id}` : null;
+}
+
+function itemText(item) {
+  if (item?.type === "userMessage")
+    return (item.content ?? []).filter((entry) => entry.type === "text").map((entry) => entry.text).join(" ");
+  if (item?.type === "agentMessage" && ["commentary", "final_answer"].includes(item.phase)) return item.text ?? "";
+  return "";
+}
+
+async function mapParallel(rows, work, concurrency = 6) {
+  if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > MAX_CONCURRENCY)
+    throw new Error("并发数必须在1至32之间");
+  const output = new Array(rows.length);
+  let next = 0;
+  await Promise.all(Array.from({length: Math.min(concurrency, rows.length)}, async () => {
+    while (next < rows.length) {
+      const index = next++;
+      output[index] = await work(rows[index], index);
+    }
+  }));
+  return output;
+}
+
+function chronologicalTurns(data) {
+  const turns = [...(data.turns ?? [])];
+  return data.page?.order === "oldest_first" ? turns : turns.reverse();
+}
+
+function publicItem(item) {
+  return {id: item.id, type: item.type, phase: item.phase, text: itemText(item)};
+}
+
+async function readTarget(tools, target, previous, {pageLimit = 32} = {}) {
+  const args = {hostId: target.hostId, threadId: target.threadId, includeOutputs: false,
+    itemLimit: 100, maxOutputCharsPerItem: 4000};
+  const metadata = previous ? parse(await tools.mcp__codex_app__read_thread({...args, includeTurns: false})) : null;
+  if (metadata && keyFor(metadata.thread) !== target.target_key) throw new Error("读取身份不匹配");
+  const live = metadata?.thread;
+  if (previous?.complete && !previous.checkpoint?.pending && Number.isFinite(live?.updatedAt) &&
+      live.updatedAt === previous.updated_at) {
+    const state = live.status?.type;
+    return {...previous, selected: true, status: ["active", "idle"].includes(state) ? state : "unknown",
+      host_state: state, result: "unchanged", reused: true};
+  }
+  const prior = previous?.checkpoint?.anchor ?? null;
+  const pending = previous?.checkpoint?.pending;
+  let scan = pending && (pending.queue?.length || pending.turnCursor) && pending.stamp === live?.updatedAt ? JSON.parse(JSON.stringify(pending)) : null;
+  let head, stamp, queue, turnCursor, entries;
+  let requests = 0;
+  let unversionedPages = scan?.unversionedPages === true;
+  let thread = live;
+  if (scan) {
+    ({head, stamp, queue, turnCursor, entries} = scan);
+  } else {
+    const data = parse(await tools.mcp__codex_app__read_thread({...args, includeTurns: true, turnLimit: previous ? 1 : 3}));
+    requests++;
+    if (keyFor(data.thread) !== target.target_key) throw new Error("读取身份不匹配");
+    thread = data.thread;
+    stamp = thread.updatedAt;
+    queue = chronologicalTurns(data).reverse().map(t => ({id: t.id,
+      items: (t.items ?? []).map(publicItem), nextItemCursor: t.nextItemCursor ?? null}));
+    turnCursor = data.page?.nextCursor ?? null;
+    entries = [];
+    head = null;
+  }
+  let found = false;
+  let complete = false;
+  const seen = new Set();
+  while (queue.length || (prior && turnCursor)) {
+    if (!queue.length) {
+      if (requests >= pageLimit) break;
+      const token = `turn:${turnCursor}`;
+      if (seen.has(token)) throw new Error("重复回合游标");
+      seen.add(token);
+      const data = parse(await tools.mcp__codex_app__read_thread({...args, cursor: turnCursor, turnLimit: 1}));
+      requests++;
+      if (keyFor(data.thread) !== target.target_key) throw new Error("补页身份不匹配");
+      if (data.thread.updatedAt !== stamp) throw new Error("补页期间来源版本变化");
+      queue = chronologicalTurns(data).reverse().map(t => ({id: t.id,
+        items: (t.items ?? []).map(publicItem), nextItemCursor: t.nextItemCursor ?? null}));
+      turnCursor = data.page?.nextCursor ?? null;
+      continue;
+    }
+    const current = queue[0];
+    if (current.items !== null) {
+      for (const item of [...current.items].reverse()) {
+        if (!head && item.id) head = {turn: current.id, item: item.id};
+        if (prior && prior.turn === current.id && prior.item === item.id) { found = true; break; }
+        if (item.text?.trim()) entries.push({type: item.type === "userMessage" ? "user" :
+          item.phase === "final_answer" ? "result" : "progress", turn_id: current.id,
+          item_id: item.id, text: item.text});
+      }
+      current.items = null;
+    }
+    if (found) break;
+    if (current.nextItemCursor) {
+      if (requests >= pageLimit) break;
+      const token = `item:${current.nextItemCursor}`;
+      if (seen.has(token)) throw new Error("重复消息游标");
+      seen.add(token);
+      const data = parse(await tools.mcp__codex_app__read_thread({...args, itemCursor: current.nextItemCursor}));
+      requests++;
+      if (data.threadId !== target.threadId || data.turnId !== current.id) throw new Error("补页身份不匹配");
+      if (data.thread && (keyFor(data.thread) !== target.target_key || data.thread.updatedAt !== stamp))
+        throw new Error("消息补页期间来源版本变化");
+      unversionedPages ||= !data.thread;
+      current.items = (data.items ?? []).map(publicItem);
+      current.nextItemCursor = data.nextItemCursor ?? null;
+    } else queue.shift();
+  }
+  complete = Boolean(head) && (prior ? found : queue.length === 0);
+  if (complete && unversionedPages) {
+    const verified = parse(await tools.mcp__codex_app__read_thread({...args, includeTurns: false}));
+    if (keyFor(verified.thread) !== target.target_key || verified.thread.updatedAt !== stamp)
+      throw new Error("消息补页后来源版本变化，请重新读取");
+    thread = verified.thread;
+  }
+  const state = thread?.status?.type;
+  const chronological = entries.slice(0, 8).reverse();
+  const lastUser = entries.find(x => x.type === "user") ?? previous?.last_user_msg ?? null;
+  const lastAssistant = entries.find(x => x.type !== "user") ?? previous?.last_assistant_msg ?? null;
+  const checkpoint = complete ? {anchor: head} : {...(previous?.checkpoint ?? {}),
+    ...(queue.length || turnCursor ? {pending: {head, stamp, queue, turnCursor, entries, unversionedPages}} : {pending: null})};
+  return {target_key: target.target_key, title: thread?.title, selected: true,
+    status: ["active", "idle"].includes(state) ? state : "unknown", host_state: state,
+    updated_at: complete ? stamp : previous?.updated_at ?? null, latest_turn_id: head?.turn ?? null, latest_item_id: head?.item ?? null,
+    snippets: complete ? chronological : [], last_user_msg: lastUser, last_assistant_msg: lastAssistant,
+    checkpoint, complete, result: complete ? "changed" : "gap", reused: false,
+    reason: complete ? null : "尚未连续读到原断点，保留游标待续读"};
+}
+
+async function inspectTargets(tools, targets, options = {}) {
+  if (!Array.isArray(targets) || targets.length < 1)
+    throw new Error("显式读取目标数量无效");
+  const unique = new Set();
+  const normalized = targets.map((target) => {
+    if (!HOST_ID.test(target?.hostId ?? "") || !ID.test(target?.threadId ?? ""))
+      throw new Error("目标必须提供有效的 hostId 与 threadId");
+    const target_key = `${target.hostId}:${target.threadId}`;
+    if (unique.has(target_key)) throw new Error("读取目标重复");
+    unique.add(target_key);
+    return {...target, target_key};
+  });
+  const previous = new Map((options.previous?.conversations ?? []).map(row => [row.target_key, row]));
+  const conversations = await mapParallel(normalized, async (target) => {
+    let row;
+    try {
+      row = await readTarget(tools, target, previous.get(target.target_key), options);
+    } catch (error) {
+      row = {...previous.get(target.target_key), target_key: target.target_key, selected: true, status: "unknown", complete: false,
+        reason: `读取失败：${String(error.message ?? error).slice(0, 220)}`};
+    }
+    if (options.onUpdate) {
+      try { await options.onUpdate(row); } catch (error) { row.update_error = String(error.message ?? error); }
+    }
+    return row;
+  }, options.concurrency ?? 6);
+  return {schema: "dashboard-agent-context/v1", source: "explicit-targets",
+    round_id: `explicit-${new Date().toISOString()}`, checked_at: new Date().toISOString(),
+    selection_revision: 0, scope_revision: 0, selected_count: conversations.length,
+    status_covered: conversations.filter((row) => row.status !== "unknown").length, conversations};
+}
+
+function validateBatch(context, batch, mode = "dry_run") {
+  if (!context || context.schema !== "dashboard-agent-context/v1" || !Array.isArray(context.conversations))
+    throw new Error("缺少有效的 Dashboard 当轮 JSON 上下文");
+  if (!batch || batch.schema !== "dashboard-agent-dispatch/v1" || batch.round_id !== context.round_id ||
+      batch.selection_revision !== context.selection_revision)
+    throw new Error("派发批次和读取轮次/勾选修订不匹配");
+  if (!ID.test(batch.batch_id ?? "") || !Array.isArray(batch.assignments) ||
+      batch.assignments.length < 1)
+    throw new Error("派发批次 ID 或任务数量无效");
+  if (!["dry_run", "send"].includes(mode)) throw new Error("派发模式必须是 dry_run 或 send");
+  const available = new Map(context.conversations.filter((row) => row.selected === true)
+    .map((row) => [row.target_key, row]));
+  const targets = new Set();
+  const stages = new Set();
+  const assignments = batch.assignments.map((row) => {
+    const parsedTarget = splitTargetKey(row.target_key);
+    if (!parsedTarget || !available.has(row.target_key))
+      throw new Error("目标必须来自本轮已勾选的 Codex 会话");
+    if (targets.has(row.target_key)) throw new Error("每个目标一轮只发送一条合并后的任务消息");
+    targets.add(row.target_key);
+    if (!KEY.test(row.task_key ?? "") || !ID.test(row.stage_id ?? "") || !KEY.test(row.task_key + "/" + row.stage_id))
+      throw new Error("任务键或阶段 ID 无效");
+    const identity = `${row.target_key}/${row.task_key}/${row.stage_id}`;
+    if (stages.has(identity)) throw new Error("批次内有重复的任务阶段");
+    stages.add(identity);
+    if (typeof row.prompt !== "string" || !row.prompt.trim() || row.prompt.length > MAX_PROMPT_CHARS)
+      throw new Error("任务消息为空或超过长度上限");
+    const snapshot = available.get(row.target_key);
+    if (!["active", "idle"].includes(snapshot.status))
+      throw new Error("未知或不可读状态的 Agent 不能进入派发批次");
+    return {...row, marker: MARKER(row.task_key, row.stage_id), snapshot_status: snapshot.status,
+      snapshot_incomplete: snapshot.complete === false || ["gap", "unknown", "deferred", "skipped"].includes(snapshot.result),
+      hostId: parsedTarget.hostId, threadId: parsedTarget.threadId};
+  });
+  if (mode === "send") {
+    const approval = batch.authorization;
+    if (approval?.user_approved !== true || typeof approval.source_message_ref !== "string" ||
+        approval.source_message_ref.trim().length < 8 || approval.source_message_ref.length > 240 ||
+        typeof approval.quote !== "string" || approval.quote.trim().length < 8 ||
+        !Array.isArray(approval.approved_targets) || assignments.some((row) => !approval.approved_targets.includes(row.target_key)))
+      throw new Error("发送模式需要当前用户的明确授权、原消息定位和完整目标清单");
+  }
+  return assignments;
+}
+
+async function dispatchBatch(tools, context, batch, options = {}) {
+  const {mode = "dry_run", journal = null, onUpdate, idleOnly = false, confirm = true} = options;
+  const assignments = validateBatch(context, batch, mode);
+  let pinnedNow;
+  if (context.scope_source === "live-pinned") {
+    const data = parse(await tools.mcp__codex_app__list_threads({mode: "recent", limit: 50}));
+    const keys = data.sections?.find(section => section.sectionId === "pinned")?.itemKeys;
+    if (!Array.isArray(keys)) throw new Error("派发前未取得实时置顶范围");
+    if (!Array.isArray(keys) || !Array.isArray(data.pinnedThreads)) throw new Error("派发前未取得实时置顶元数据");
+    const roster = new Map();
+    const duplicateMetadata = new Set();
+    for (const row of data.pinnedThreads) {
+      const key = keyFor(row);
+      if (!key) continue;
+      if (roster.has(key)) duplicateMetadata.add(key);
+      else roster.set(key, row);
+    }
+    const currentCounts = new Map();
+    for (const itemKey of keys) {
+      if (typeof itemKey !== "string" || !itemKey.startsWith("codex:thread:")) continue;
+      const key = itemKey.slice("codex:thread:".length);
+      currentCounts.set(key, (currentCounts.get(key) ?? 0) + 1);
+    }
+    pinnedNow = new Map([...currentCounts].map(([key, count]) => [key,
+      count > 1 ? "duplicate-key" : duplicateMetadata.has(key) ? "duplicate-metadata" : roster.has(key) ? "verified" : "missing-metadata"]));
+  }
+  // Serialize shared journal transactions only; network I/O and independent projections keep moving.
+  let journalTail = Promise.resolve();
+  const journalCall = (method, items) => {
+    const current = journalTail.then(() => journal[method](items));
+    journalTail = current.catch(() => {});
+    return current;
+  };
+  const outcomes = await mapParallel(assignments, async (row) => {
+    const base = {target_key: row.target_key, task_key: row.task_key, stage_id: row.stage_id, marker: row.marker};
+    let outcome;
+    let claimed = false;
+    const message = row.prompt + "\n\n---\n任务标记：" + row.marker;
+    try {
+      if (row.snapshot_incomplete) throw new Error("目标正文尚未连续补读完成");
+      if (pinnedNow && !pinnedNow.has(row.target_key)) throw new Error("该对话已移出实时置顶范围");
+      if (pinnedNow?.get(row.target_key) !== undefined && pinnedNow.get(row.target_key) !== "verified")
+        throw new Error("该置顶目标的实时身份/元数据有缺项或重复");
+      const data = parse(await tools.mcp__codex_app__read_thread({
+        hostId: row.hostId, threadId: row.threadId, includeTurns: true, includeOutputs: false,
+        turnLimit: 3, itemLimit: 100, maxOutputCharsPerItem: 1000,
+      }));
+      if (keyFor(data.thread) !== row.target_key) throw new Error("实时读取的会话身份不匹配");
+      const state = data.thread.status?.type;
+      const inspected = context.conversations.find(entry => entry.target_key === row.target_key);
+      if (!["active", "idle"].includes(state) || (idleOnly && state !== "idle")) {
+        outcome = {...base, status: "blocked", live_status: state, reason: "目标仍在运行或状态不可派发"};
+      } else if (inspected?.updated_at != null && data.thread.updatedAt !== inspected.updated_at) {
+        outcome = {...base, status: "stale_context", live_status: state, reason: "目标有新消息，请补读后重新决策"};
+      } else if ((data.turns ?? []).flatMap(t => t.items ?? []).some(item => itemText(item).includes(row.marker))) {
+        outcome = {...base, status: "duplicate", live_status: state, reason: "同任务阶段已送达"};
+      } else if (mode === "dry_run") {
+        outcome = {...base, status: "ready", live_status: state, message};
+      } else {
+        if (journal) {
+          const result = await journalCall("claim", [base]);
+          claimed = result.items?.find(item => item.marker === row.marker)?.claimed === true;
+          if (result.cleanup_error) base.cleanup_errors = [result.cleanup_error];
+          if (!claimed) outcome = {...base, status: "duplicate", reason: "该任务阶段已有本机记录"};
+        }
+        if (!outcome) {
+          let response;
+          try {
+            response = await tools.mcp__codex_app__send_message_to_thread({
+              hostId: row.hostId, threadId: row.threadId, prompt: message,
+            });
+            const detail = (response?.content ?? []).filter(x => x.type === "text").map(x => x.text).join(" ");
+            outcome = {...base, live_status: state,
+              status: response?.isError ? "needs_reconcile" : "accepted_by_tool", detail: detail.slice(0, 500)};
+            if (!response?.isError) {
+              outcome.delivery_status = "unconfirmed";
+              try { outcome.receipt = parse(response); } catch {}
+              if (confirm) {
+                try {
+                  const after = parse(await tools.mcp__codex_app__read_thread({
+                    hostId: row.hostId, threadId: row.threadId, includeOutputs: false,
+                    turnLimit: 1, itemLimit: 100, maxOutputCharsPerItem: 1500,
+                  }));
+                  if (keyFor(after.thread) !== row.target_key) throw new Error("接手回读身份不匹配");
+                  const turn = (after.turns ?? []).find(t => ID.test(outcome.receipt?.turnId ?? "") && t.id === outcome.receipt.turnId) ??
+                    (after.turns ?? []).find(t => (t.items ?? []).some(item => itemText(item).includes(row.marker)));
+                  if (turn) {
+                    outcome.delivery_status = (turn.items ?? []).some(item => item.type === "agentMessage" ||
+                      ["commandExecution", "mcpToolCall", "fileChange"].includes(item.type)) ? "started" : "delivered";
+                    outcome.observed_turn_id = turn.id;
+                    outcome.observed_turn_status = turn.status ?? null;
+                  }
+                } catch (error) { outcome.readback_error = String(error.message ?? error); }
+              }
+            }
+          } catch (error) {
+            outcome = {...base, status: "needs_reconcile", detail: String(error.message ?? error).slice(0, 500)};
+          }
+          if (journal && claimed) {
+            try {
+              const finished = await journalCall("finish", [{marker: row.marker, status: outcome.status, detail: JSON.stringify(outcome)}]);
+              if (finished?.cleanup_error) outcome.cleanup_errors = [...(outcome.cleanup_errors ?? []), finished.cleanup_error];
+            }
+            catch (error) { outcome.journal_error = String(error.message ?? error); outcome.status = "needs_reconcile"; }
+          }
+        }
+      }
+    } catch (error) {
+      outcome = {...base, status: "blocked", reason: String(error.message ?? error),
+        ...(error.cleanup_error ? {cleanup_errors: [error.cleanup_error]} : {})};
+    }
+    if (onUpdate) {
+      try { await onUpdate(outcome); } catch (error) { outcome.update_error = String(error.message ?? error); }
+    }
+    return outcome;
+  }, options.concurrency ?? 6);
+  return {mode, round_id: context.round_id, batch_id: batch.batch_id, assignments: outcomes,
+    retry_policy: "发送结果不明先回读原对话；不得自动重发"};
+}
+
+// Pinned is the current roster, not a historic Dashboard selection.
+async function inspectPinned(tools, {excludeKeys = [], ...options} = {}) {
+  const data = parse(await tools.mcp__codex_app__list_threads({mode: "recent", limit: 50}));
+  const section = data.sections?.find(row => row.sectionId === "pinned");
+  if (!section || !Array.isArray(section.itemKeys) || !Array.isArray(data.pinnedThreads))
+    throw new Error("实时置顶范围或元数据未取得");
+  const blocked = new Set(excludeKeys);
+  const issues = [];
+  const listedKeys = [];
+  const seen = new Set();
+  const duplicateKeys = new Set();
+  for (const itemKey of section.itemKeys) {
+    if (typeof itemKey !== "string" || !itemKey.startsWith("codex:thread:")) continue;
+    const key = itemKey.slice("codex:thread:".length);
+    if (!splitTargetKey(key)) { issues.push({item_key: itemKey, reason: "invalid-thread-key"}); continue; }
+    if (seen.has(key)) { duplicateKeys.add(key); issues.push({target_key: key, reason: "duplicate-thread-key"}); continue; }
+    seen.add(key);
+    listedKeys.push(key);
+  }
+  const roster = new Map();
+  const duplicateMetadata = new Set();
+  for (const row of data.pinnedThreads) {
+    const key = keyFor(row);
+    if (!key) continue;
+    if (roster.has(key)) duplicateMetadata.add(key);
+    else roster.set(key, row);
+  }
+  const targets = [];
+  const excluded = [];
+  for (const key of listedKeys) {
+    if (blocked.has(key)) { excluded.push(key); continue; }
+    if (duplicateKeys.has(key)) continue;
+    const row = roster.get(key);
+    if (!row || duplicateMetadata.has(key)) {
+      issues.push({target_key: key, reason: !row ? "missing-metadata" : "duplicate-metadata"});
+      continue;
+    }
+    targets.push({hostId: row.hostId, threadId: row.id});
+  }
+  const previousRows = new Map([
+    ...(options.previous?.conversations ?? []),
+    ...Object.values(options.previous?.retained_checkpoints ?? {}),
+  ].map(row => [row.target_key, row]));
+  const placeholders = [];
+  for (const issue of issues) {
+    if (!issue.target_key || !["missing-metadata", "duplicate-metadata", "duplicate-thread-key"].includes(issue.reason)) continue;
+    const previous = previousRows.get(issue.target_key);
+    if (previous) placeholders.push({...previous, selected: true, status: "unknown", host_state: issue.reason,
+      updated_at: null, snippets: [], complete: false, result: "unknown",
+      reason: "当前置顶项的元数据不完整或重复；保留原断点，待下轮复核"});
+  }
+  const activeListed = new Set(listedKeys);
+  const retained_checkpoints = Object.fromEntries([...previousRows]
+    .filter(([key]) => !activeListed.has(key) || blocked.has(key))
+    .map(([key, row]) => [key, {...row, selected: false,
+      retained_reason: blocked.has(key) ? "caller-excluded" : "not-currently-pinned"}]));
+  const prior = {conversations: [...previousRows.values()]};
+  const context = targets.length
+    ? await inspectTargets(tools, targets, {...options, previous: prior})
+    : {schema: "dashboard-agent-context/v1", source: "explicit-targets",
+      round_id: "explicit-" + new Date().toISOString(), checked_at: new Date().toISOString(),
+      selection_revision: 0, scope_revision: 0, conversations: []};
+  const conversations = [...context.conversations, ...placeholders];
+  return {...context, conversations, selected_count: conversations.length,
+    status_covered: conversations.filter(row => row.status !== "unknown").length,
+    retained_checkpoints, scope_source: "live-pinned", scope_complete: issues.length === 0,
+    scope_issues: issues, excluded_keys: excluded};
+}
+
+async function dispatchCodeMode(tools, {
+  repo, scope, ledger, python,
+  scriptDirectory = `${repo}/scripts`,
+  stateDirectory = `${repo}/.tmp/agent-coordinator`,
+  context, batch, mode = "dry_run", ...options
+}) {
+  if (!context?.receipt) throw new Error("缺少上一轮 JSON 上下文的已读回执");
+  const quote = (value) => `'${value.replaceAll("'", "''")}'`;
+  const loaded = await tools.exec_command({cmd: `Get-Content -Raw -Encoding utf8 -LiteralPath ${quote(`${scriptDirectory}/patrol_batch.js`)}`,
+    workdir: repo, max_output_tokens: 30000});
+  if (loaded.exit_code !== 0) throw new Error(loaded.output);
+  const moduleRecord = {exports: {}};
+  new Function("module", loaded.output)(moduleRecord);
+  const verified = await moduleRecord.exports.runCodeMode(tools, {repo, scope, ledger, python, receipt: context.receipt});
+  if (verified.current !== true || verified.receipt?.round_id !== context.round_id ||
+      verified.receipt?.selection_revision !== context.selection_revision)
+    throw new Error("读取范围或当轮回执已变化，停止派发；请重新采集 JSON 上下文");
+  if (mode === "dry_run") return dispatchBatch(tools, context, batch, {mode, ...options});
+  return dispatchBatch(tools, context, batch, {mode, ...options,
+    journal: mode === "send" ? await localJournal(tools, {repo, python, scriptDirectory, stateDirectory}) : null});
+}
+
+async function localJournal(tools, {
+  repo, python,
+  scriptDirectory = `${repo}/scripts`,
+  stateDirectory = `${repo}/.tmp/agent-coordinator`,
+}) {
+  const store = `${stateDirectory}/dispatch.json`;
+  const directory = stateDirectory;
+  const quote = (value) => `'${value.replaceAll("'", "''")}'`;
+  const created = await tools.exec_command({cmd: `New-Item -ItemType Directory -Force -Path ${quote(directory)} | Out-Null`,
+    workdir: repo, max_output_tokens: 1000});
+  if (created.exit_code !== 0) throw new Error(created.output);
+  const journalCall = async (action, data) => {
+    const request = `${directory}/request-${Date.now()}-${Math.random().toString(36).slice(2)}.json`;
+    await tools.apply_patch(`*** Begin Patch\n*** Add File: ${request}\n+${JSON.stringify(data)}\n*** End Patch`);
+    let result, primaryError;
+    try {
+      const response = await tools.exec_command({
+        cmd: `& ${quote(python)} -B -X utf8 ${quote(`${scriptDirectory}/agent_dispatch_state.py`)} --store ${quote(store)} ${action} --input ${quote(request)}`,
+        workdir: repo, max_output_tokens: 2000,
+      });
+      if (response.exit_code !== 0) throw new Error(response.output.trim());
+      result = JSON.parse(response.output);
+    } catch (error) { primaryError = error; }
+    try {
+      const cleanup = await tools.apply_patch(`*** Begin Patch\n*** Delete File: ${request}\n*** End Patch`);
+      if (cleanup?.isError) throw new Error("request cleanup tool error");
+    } catch (error) {
+      const cleanup_error = {action, request, message: String(error.message ?? error)};
+      if (primaryError) primaryError.cleanup_error = cleanup_error;
+      else result.cleanup_error = cleanup_error;
+    }
+    if (primaryError) throw primaryError;
+    return result;
+  };
+  return {
+    claim: (items) => journalCall("claim", {items}),
+    finish: (items) => journalCall("finish", {items}),
+  };
+}
+
+async function dispatchExplicitCodeMode(tools, {
+  repo, python,
+  scriptDirectory = `${repo}/scripts`,
+  stateDirectory = `${repo}/.tmp/agent-coordinator`,
+  context, batch, mode = "dry_run", ...options
+}) {
+  if (context?.source !== "explicit-targets") throw new Error("缺少由 inspectTargets 生成的显式目标上下文");
+  return dispatchBatch(tools, context, batch, {mode, ...options,
+    journal: mode === "send" ? await localJournal(tools, {repo, python, scriptDirectory, stateDirectory}) : null});
+}
+
+// All target projections use independent files; only this caller merges the shared context once.
+async function runIncrementalCodeMode(tools, {repo, cacheDirectory = `${repo}/.tmp/agent-coordinator/incremental`,
+  excludeKeys = [], reset = false, ...options}) {
+  const quote = value => `'${value.replaceAll("'", "''")}'`;
+  const cache = `${cacheDirectory}/context.json`;
+  let previous;
+  if (!reset) {
+    const result = await tools.exec_command({
+      cmd: `if (Test-Path -LiteralPath ${quote(cache)}) { Get-Content -Raw -Encoding utf8 -LiteralPath ${quote(cache)} } else { 'null' }`,
+      workdir: repo, max_output_tokens: 120000,
+    });
+    if (result.exit_code !== 0) throw new Error(result.output);
+    previous = JSON.parse(result.output.trim().replace(/^\uFEFF/, ""));
+  }
+  const write = async (path, data) => {
+    const result = await tools.apply_patch(`*** Begin Patch\n*** Add File: ${path}\n+${JSON.stringify(data)}\n*** End Patch`);
+    if (result?.isError) throw new Error("缓存写入失败：" + path);
+  };
+  const context = await inspectPinned(tools, {...options, previous, excludeKeys, onUpdate: async row => {
+    // A target can complete and update while other targets are still being read.
+    await write(`${cacheDirectory}/targets/${cacheTargetName(row.target_key)}.json`, row);
+    if (options.onUpdate) await options.onUpdate(row);
+  }});
+  await write(cache, context);
+  return {...context, cache_path: cache};
+}
+
+module.exports = {localJournal, runIncrementalCodeMode, inspectPinned, inspectTargets, validateBatch, dispatchBatch, dispatchCodeMode, dispatchExplicitCodeMode};
