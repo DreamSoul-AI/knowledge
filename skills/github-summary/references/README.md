@@ -32,7 +32,7 @@ Complete the applicable workflow by default. An explicit read-only or limited-st
 | --- | --- | --- |
 | Scope and rules | Sources, recipients and applicable requirements | Run scope record |
 | Fixed-version discovery | Branch and source inventory | Run source record |
-| Intake and curation | Complete originals, index and lesson entries | Approved local receiving location |
+| Intake and curation | Complete originals, index and candidate lessons | Approved local receiving location |
 | Repository checks | Actions, PR, branch and navigation findings | Run check record |
 | Reviewable output | Changes, findings and recommendations | Run report |
 | Same-run maintenance handoff | Findings, revisions, evidence, existing authorization and exclusions | github-maintenance |
