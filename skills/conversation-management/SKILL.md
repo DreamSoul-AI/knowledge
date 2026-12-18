@@ -1,6 +1,6 @@
 ---
 name: conversation-management
-description: 对话能力的统一入口，衔接归属管理、回顾、归档、恢复和规则刷新，保留指定范围与委派回报。项目、侧栏和投递操作按当前宿主实际工具执行。
+description: 对话能力的统一入口，衔接侧栏分区整理、归属管理、回顾、归档、恢复和规则刷新，保留指定范围与委派回报。操作按当前宿主实际工具执行。
 ---
 
 # 对话管理 conversation-management
@@ -9,7 +9,7 @@ description: 对话能力的统一入口，衔接归属管理、回顾、归档�
 
 | 要做的事 | 去哪里 |
 | --- | --- |
-| 整理项目、目录或侧栏 | 用下文和[归属与侧栏](references/organization.md) |
+| 整理项目、目录或侧栏，包括按用途分区与选择主入口 | 用下文和[按用途整理侧栏](references/organization.md#按用途整理侧栏) |
 | 回顾讨论、决定和纠正 | `conversation-review`，默认在当前对话回答 |
 | 保存可追溯原文 | `conversation-archive`，复用 review 解析与已有证据 |
 | 继续已获准的中断任务 | `conversation-resume`，核对停因与剩余工作 |
