@@ -1,5 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
 const {inspectTargets, inspectPinned, dispatchBatch, runIncrementalCodeMode} = require('../../scripts/agent_coordinator.js');
 const {runPatrol, changes} = require('../../scripts/patrol_batch.js');
 
@@ -212,27 +214,53 @@ test('each cached round rediscovers current pinned membership, additions, remova
   assert.equal(bodyReads.get('personal-exclusion'), 1, 'removing a caller exclusion restores its retained checkpoint');
 });
 
-test('remote host cache filenames are filesystem-safe, collision-free and reused next round', async () => {
+function codeModeCacheHarness() {
+  const files = new Map();
+  const temporary = new Map();
+  let failPath = null;
+  const exec = async ({cmd}) => {
+    const read = cmd.match(/Get-Content -Raw -Encoding utf8 -LiteralPath '((?:''|[^'])+)'/);
+    if (read) return {exit_code: 0, output: files.get(read[1].replaceAll("''", "'")) ?? 'null'};
+    const write = cmd.match(/\$p='((?:''|[^'])+)'.*?WriteAllBytes\(\$p,\[Convert\]::FromBase64String\('([A-Za-z0-9+/=]*)'\)\)/);
+    if (write) {
+      const path = write[1].replaceAll("''", "'");
+      if (failPath === path) return {exit_code: 1, output: 'synthetic cache write failure'};
+      temporary.set(path, Buffer.from(write[2], 'base64').toString('utf8'));
+      return {exit_code: 0, output: ''};
+    }
+    const append = cmd.match(/\$p='((?:''|[^'])+)'.*?FromBase64String\('([A-Za-z0-9+/=]*)'\)/);
+    if (append) {
+      const path = append[1].replaceAll("''", "'");
+      temporary.set(path, (temporary.get(path) ?? '') + Buffer.from(append[2], 'base64').toString('utf8'));
+      return {exit_code: 0, output: ''};
+    }
+    const move = cmd.match(/Move-Item -Force -LiteralPath '((?:''|[^'])+)' -Destination '((?:''|[^'])+)'/);
+    if (move) {
+      const from = move[1].replaceAll("''", "'"), to = move[2].replaceAll("''", "'");
+      if (failPath === to) return {exit_code: 1, output: 'synthetic cache write failure'};
+      if (!temporary.has(from)) return {exit_code: 1, output: 'temporary file missing'};
+      files.set(to, temporary.get(from)); temporary.delete(from);
+      return {exit_code: 0, output: ''};
+    }
+    throw new Error(`unexpected Code Mode exec command: ${cmd.slice(0, 160)}`);
+  };
+  const source = fs.readFileSync(require.resolve('../../scripts/agent_coordinator.js'), 'utf8');
+  const sandbox = {module: {exports: {}}, console};
+  vm.runInNewContext(source, sandbox, {timeout: 1000});
+  assert.equal(vm.runInNewContext('typeof Buffer + "/" + typeof require', sandbox), 'undefined/undefined');
+  return {coordinator: sandbox.module.exports, files, setFailPath: value => { failPath = value; }, exec};
+}
+
+test('Code Mode V8 cache writes targets and aggregate without Node globals, then reuses them', async () => {
   const identities = [
     {hostId: 'remote:machine', threadId: 'thread_1'},
     {hostId: 'remote_machine', threadId: 'thread_1'},
   ];
   const keyForTarget = row => `${row.hostId}:${row.threadId}`;
-  const cacheFiles = new Map();
-  const targetPaths = [];
-  let cachedContext = null, bodyReads = 0, metadataReads = 0;
+  const harness = codeModeCacheHarness();
+  let bodyReads = 0, metadataReads = 0;
   const tools = {
-    async exec_command() { return {exit_code: 0, output: JSON.stringify(cachedContext)}; },
-    async apply_patch(patch) {
-      const path = patch.match(/^\*\*\* Add File: (.+)$/m)?.[1];
-      const dataLine = patch.split(/\r?\n/).find(line => line.startsWith('+') && !line.startsWith('+++'));
-      assert.ok(path && dataLine);
-      const value = JSON.parse(dataLine.slice(1));
-      cacheFiles.set(path, value);
-      if (path.includes('/targets/')) targetPaths.push(path);
-      if (path.endsWith('/context.json')) cachedContext = value;
-      return {isError: false};
-    },
+    exec_command: harness.exec,
     async mcp__codex_app__list_threads() {
       return reply({sections: [{sectionId: 'pinned', itemKeys: identities.map(row => `codex:thread:${keyForTarget(row)}`)}],
         pinnedThreads: identities.map(row => ({id: row.threadId, kind: 'codex', hostId: row.hostId,
@@ -244,18 +272,59 @@ test('remote host cache filenames are filesystem-safe, collision-free and reused
       else bodyReads++;
       const metadata = {id: threadId, kind: 'codex', hostId, updatedAt: 1, status: {type: 'idle'}};
       return reply(includeTurns === false ? {thread: metadata}
-        : {thread: metadata, page: {order: 'newest_first'}, turns: [{id: 'turn-1', items: [result('reply-1')]}]});
+        : {thread: metadata, page: {order: 'newest_first'}, turns: [{id: 'turn-1', items: [result('reply-1', '工作总结已完成 😀')]}]});
     },
   };
-  const first = await runIncrementalCodeMode(tools, {repo: 'D:/synthetic', cacheDirectory: 'D:/synthetic/cache'});
-  const second = await runIncrementalCodeMode(tools, {repo: 'D:/synthetic', cacheDirectory: 'D:/synthetic/cache'});
+  const first = await harness.coordinator.runIncrementalCodeMode(tools, {repo: 'D:/synthetic', cacheDirectory: 'D:/synthetic/cache'});
+  const targetPaths = [...harness.files.keys()].filter(path => path.includes('/targets/'));
+  const aggregatePath = 'D:/synthetic/cache/context.json';
+  assert.equal(first.read_complete, true);
+  assert.equal(first.persistence_complete, true);
+  assert.equal(first.complete, true);
+  assert.ok(first.conversations.every(row => row.complete && !row.update_error && !row.persistence_error));
+  assert.equal(targetPaths.length, 2, 'each target has an independently persisted JSON file');
+  assert.ok(harness.files.has(aggregatePath), 'the merged context is persisted after target files');
+  for (const path of targetPaths) assert.doesNotThrow(() => JSON.parse(harness.files.get(path)));
+  const second = await harness.coordinator.runIncrementalCodeMode(tools, {repo: 'D:/synthetic', cacheDirectory: 'D:/synthetic/cache'});
   assert.equal(first.conversations.length, 2);
   assert.equal(second.conversations.length, 2);
+  assert.equal(second.persistence_complete, true);
   assert.equal(bodyReads, 2, 'unchanged second round should reuse body evidence');
   assert.equal(metadataReads, 2, 'second round still confirms each identity and update stamp');
-  const filenames = targetPaths.map(path => path.slice(path.lastIndexOf('/') + 1));
-  assert.equal(new Set(filenames).size, 2, 'colon and underscore host variants must not collide');
-  assert.ok(filenames.every(name => /^[0-9a-f]+\.json$/.test(name)), 'Windows cache file names must contain no colon');
+  assert.ok(targetPaths.includes('D:/synthetic/cache/targets/remote~machine/thread_1.json'));
+  assert.ok(targetPaths.includes('D:/synthetic/cache/targets/remote_machine/thread_1.json'));
+  assert.equal(new Set(targetPaths).size, 2, 'colon and underscore host variants must not collide');
+  assert.ok(targetPaths.every(path => path.split('/').every(part => part.length < 255)));
+  assert.ok(JSON.stringify(JSON.parse(harness.files.get(aggregatePath))).includes('工作总结已完成 😀'), 'UTF-8 text survives the isolated host write/read');
+});
+
+test('incremental cache reports write failures separately and retains successful targets', async () => {
+  const harness = codeModeCacheHarness();
+  const identities = [{hostId: 'local', threadId: 'good'}, {hostId: 'local', threadId: 'badwrite'}];
+  const tools = {
+    exec_command: harness.exec,
+    async mcp__codex_app__list_threads() {
+      return reply({sections: [{sectionId: 'pinned', itemKeys: identities.map(row => `codex:thread:${row.hostId}:${row.threadId}`)}],
+        pinnedThreads: identities.map(row => ({id: row.threadId, kind: 'codex', hostId: row.hostId,
+          updatedAt: 1, status: {type: 'idle'}})), threads: []});
+    },
+    async mcp__codex_app__read_thread({hostId, threadId, includeTurns}) {
+      const metadata = {id: threadId, kind: 'codex', hostId, updatedAt: 1, status: {type: 'idle'}};
+      return reply(includeTurns === false ? {thread: metadata}
+        : {thread: metadata, page: {order: 'newest_first'}, turns: [{id: 'turn', items: [result(threadId)]}]});
+    },
+  };
+  harness.setFailPath('D:/synthetic/cache/targets/local/badwrite.json');
+  const run = await harness.coordinator.runIncrementalCodeMode(tools, {repo: 'D:/synthetic', cacheDirectory: 'D:/synthetic/cache'});
+  assert.equal(run.read_complete, true, 'the source contexts were all read completely');
+  assert.equal(run.persistence_complete, false, 'a complete read is not a complete persisted run');
+  assert.equal(run.complete, false);
+  assert.equal(run.conversations.find(row => row.target_key === 'local:badwrite').persistence_error != null, true);
+  assert.ok(harness.files.has('D:/synthetic/cache/targets/local/good.json'), 'a sibling target persists despite the other write failure');
+  assert.ok(harness.files.has('D:/synthetic/cache/context.json'), 'the aggregate records the per-target persistence failure');
+  const saved = JSON.parse(harness.files.get('D:/synthetic/cache/context.json'));
+  assert.equal(saved.persistence.complete, false);
+  assert.equal(saved.persistence.target_write_errors[0].target_key, 'local:badwrite');
 });
 
 test('empty pinned scope is an observed empty round; missing metadata is isolated without freezing valid targets', async () => {
@@ -522,15 +591,17 @@ test('incremental Code Mode reads one cache and writes each completed target bef
   let released = false, loads = 0;
   const writes = [];
   const tools = {
-    async exec_command() { loads++; return {exit_code: 0, output: 'null'}; },
-    async apply_patch(patch) {
-      writes.push(patch);
-      if (patch.includes('/targets/')) {
-        assert.equal(released, false);
-        assert.ok(!writes.some((value) => value.includes('/context.json')));
-        fastWritten.resolve();
+    async exec_command({cmd}) {
+      if (cmd.includes('Get-Content')) { loads++; return {exit_code: 0, output: 'null'}; }
+      if (cmd.startsWith('Move-Item')) {
+        writes.push(cmd);
+        if (cmd.includes('/targets/')) {
+          assert.equal(released, false);
+          assert.ok(!writes.some((value) => value.includes('/context.json')));
+          fastWritten.resolve();
+        }
       }
-      return {};
+      return {exit_code: 0, output: ''};
     },
     async mcp__codex_app__list_threads() { return reply({sections: [{sectionId: 'pinned',
       itemKeys: ['codex:thread:local:slow', 'codex:thread:local:fast']}],

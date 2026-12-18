@@ -3,7 +3,7 @@
 
 const ID = /^[a-zA-Z0-9_-]{1,128}$/;
 const KEY = /^[a-zA-Z0-9_.:/-]{1,200}$/;
-const HOST_ID = /^[A-Za-z0-9_.-]+(?::[A-Za-z0-9_.-]+)*$/;
+const HOST_ID = /^(?=.{1,128}$)[A-Za-z0-9_][A-Za-z0-9_.-]*(?::[A-Za-z0-9_][A-Za-z0-9_.-]*)*$/;
 const MAX_CONCURRENCY = 32;
 const MAX_PROMPT_CHARS = 8000;
 const MARKER = (taskKey, stageId) => `[dashboard-task:${taskKey}|stage:${stageId}]`;
@@ -16,8 +16,39 @@ function splitTargetKey(targetKey) {
   return HOST_ID.test(hostId) && ID.test(threadId) ? {hostId, threadId} : null;
 }
 
-function cacheTargetName(targetKey) {
-  return Buffer.from(targetKey, "utf8").toString("hex");
+function cacheTargetPath(targetKey) {
+  const identity = splitTargetKey(targetKey);
+  if (!identity) throw new Error("缓存目标身份无效");
+  // Host namespaces may use colons. `~` is excluded by HOST_ID, so this is
+  // injective; the thread ID remains a separate, bounded filename component.
+  return `${identity.hostId.replaceAll(":", "~")}/${identity.threadId}.json`;
+}
+
+function utf8Base64(text) {
+  const bytes = [];
+  for (let i = 0; i < text.length; i++) {
+    let code = text.charCodeAt(i);
+    if (code >= 0xd800 && code <= 0xdbff) {
+      const next = text.charCodeAt(i + 1);
+      if (next >= 0xdc00 && next <= 0xdfff) {
+        code = 0x10000 + ((code - 0xd800) << 10) + (next - 0xdc00);
+        i++;
+      } else code = 0xfffd;
+    } else if (code >= 0xdc00 && code <= 0xdfff) code = 0xfffd;
+    if (code < 0x80) bytes.push(code);
+    else if (code < 0x800) bytes.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f));
+    else if (code < 0x10000) bytes.push(0xe0 | (code >> 12), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f));
+    else bytes.push(0xf0 | (code >> 18), 0x80 | ((code >> 12) & 0x3f), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f));
+  }
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  let output = "";
+  for (let i = 0; i < bytes.length; i += 3) {
+    const a = bytes[i], hasB = i + 1 < bytes.length, hasC = i + 2 < bytes.length;
+    const b = hasB ? bytes[i + 1] : 0, c = hasC ? bytes[i + 2] : 0;
+    output += alphabet[a >> 2] + alphabet[((a & 3) << 4) | (b >> 4)] +
+      (hasB ? alphabet[((b & 15) << 2) | (c >> 6)] : "=") + (hasC ? alphabet[c & 63] : "=");
+  }
+  return output;
 }
 
 function parse(result) {
@@ -515,16 +546,50 @@ async function runIncrementalCodeMode(tools, {repo, cacheDirectory = `${repo}/.t
     previous = JSON.parse(result.output.trim().replace(/^\uFEFF/, ""));
   }
   const write = async (path, data) => {
-    const result = await tools.apply_patch(`*** Begin Patch\n*** Add File: ${path}\n+${JSON.stringify(data)}\n*** End Patch`);
-    if (result?.isError) throw new Error("缓存写入失败：" + path);
+    const temporary = `${path}.${Date.now()}-${Math.random().toString(36).slice(2)}.tmp`;
+    const encoded = utf8Base64(JSON.stringify(data));
+    const chunkSize = 12000;
+    for (let offset = 0; offset < encoded.length; offset += chunkSize) {
+      const chunk = encoded.slice(offset, offset + chunkSize);
+      const cmd = offset === 0
+        ? `$p=${quote(temporary)}; New-Item -ItemType Directory -Force -Path (Split-Path -Parent $p) | Out-Null; [IO.File]::WriteAllBytes($p,[Convert]::FromBase64String('${chunk}'))`
+        : `$p=${quote(temporary)}; $s=[IO.File]::Open($p,[IO.FileMode]::Append,[IO.FileAccess]::Write,[IO.FileShare]::None); try { $b=[Convert]::FromBase64String('${chunk}'); $s.Write($b,0,$b.Length) } finally { $s.Dispose() }`;
+      const result = await tools.exec_command({cmd, workdir: repo, max_output_tokens: 1000});
+      if (result.exit_code !== 0) throw new Error(`缓存临时写入失败：${path}：${result.output}`);
+    }
+    const moved = await tools.exec_command({
+      cmd: `Move-Item -Force -LiteralPath ${quote(temporary)} -Destination ${quote(path)}`,
+      workdir: repo, max_output_tokens: 1000,
+    });
+    if (moved.exit_code !== 0) throw new Error(`缓存替换失败：${path}：${moved.output}`);
   };
+  const targetWriteErrors = [];
   const context = await inspectPinned(tools, {...options, previous, excludeKeys, onUpdate: async row => {
     // A target can complete and update while other targets are still being read.
-    await write(`${cacheDirectory}/targets/${cacheTargetName(row.target_key)}.json`, row);
+    try {
+      await write(`${cacheDirectory}/targets/${cacheTargetPath(row.target_key)}`, row);
+      delete row.persistence_error;
+    } catch (error) {
+      row.persistence_error = String(error.message ?? error).slice(0, 500);
+      targetWriteErrors.push({target_key: row.target_key, error: row.persistence_error});
+    }
     if (options.onUpdate) await options.onUpdate(row);
   }});
-  await write(cache, context);
-  return {...context, cache_path: cache};
+  const readComplete = context.scope_complete === true && context.conversations.every(row => row.complete === true);
+  let aggregateWriteError = null;
+  context.read_complete = readComplete;
+  context.persistence = {complete: false, target_write_errors: targetWriteErrors, aggregate_write_error: null};
+  try {
+    await write(cache, context);
+    context.persistence.aggregate_write_error = null;
+    context.persistence.complete = targetWriteErrors.length === 0;
+  } catch (error) {
+    aggregateWriteError = String(error.message ?? error).slice(0, 500);
+    context.persistence.aggregate_write_error = aggregateWriteError;
+  }
+  const persistenceComplete = targetWriteErrors.length === 0 && aggregateWriteError === null;
+  return {...context, complete: readComplete && persistenceComplete, read_complete: readComplete,
+    persistence_complete: persistenceComplete, cache_path: cache};
 }
 
 module.exports = {localJournal, runIncrementalCodeMode, inspectPinned, inspectTargets, validateBatch, dispatchBatch, dispatchCodeMode, dispatchExplicitCodeMode};
