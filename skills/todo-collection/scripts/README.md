@@ -1,0 +1,14 @@
+# 待办候选对账
+
+`reconcile.py`是离线、只读来源的结构化对账器；输入为已由调用者获取且核对身份/授权/分页完整性的JSON，不登录、不查询真实平台、不发送或创建任务。Python 3.9+标准库。
+
+```text
+python -B -X utf8 scripts/reconcile.py synthetic-input.json --output synthetic-result.json
+python -B -X utf8 -m unittest discover -s tests -v
+```
+
+输入模式及来源身份、组分和cursor见[输入合同](../references/input-contract.md)。输出candidates仅表示待人工/AI处理的建议，executable恒false，existing任务仅附证据，已完成不重派。跨来源只有经核实同一matter_id/obligation_id才合并；不凭相似标题自动去重。
+
+每页整页验证后才推进cursor；错误页保留缺口、不越过，已完成页保留。终页可为空且不推进。重跑按同一个candidate_id幂等合并；每轮重新核当前Hub状态，因此新完成可抑制旧候选。若来源之间完成状态冲突，标记review由调用者核证，不把观看录像当二面决定，不把已答问题当沟通流程已交。
+
+`--output`为用户指定独立本地路径，原子替换结果；不能等于输入。先核该路径是否属于本任务并获得覆盖授权，脚本不自动写真实日志/中心。仅在结果已保存并核对后接纳next_state；响应不明先回读，不能盲目推进。checkpoint包含脱敏结构化标题、来源标识和剩余事项，仍须按原资料权限保存，禁止提交私人内容。
