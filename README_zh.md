@@ -24,7 +24,7 @@
 | 通用技能 | [环境与安装](#环境与安装) | 工作区准备、Knowledge 安装更新、自动化接入 | 6 |
 | 通用技能 | [对话与 Agent](#对话与-agent) | 对话管理（含 `conversation-wrap-up`）、多 Agent 协作、实验与沉淀词库 | 15 |
 | 通用技能 | [平台接入与硬件管理](#平台接入与硬件管理) | 平台接入（Antigravity / 飞书 / Google Colab / Grok）、硬件与系统管理 | 10 |
-| 部门技能 | [产品](#产品) | 产品与项目管理（会议、进展、总结留言）、设计（Figma） | 7 |
+| 部门技能 | [产品](#产品) | 产品与项目管理（会议、进展、总结留言）、设计（Figma） | 8 |
 | 部门技能 | [研发](#研发) | 研究（调研、文献论文库、研究计划）、开发（代码仓库、环境部署） | 16 |
 | 部门技能 | [管理](#管理) | 人事（招聘全流程，后续可扩展行政、财务、商务、法务） | 3 |
 
@@ -106,6 +106,7 @@
 | [项目进展同步 project-progress-sync](skills/project-progress-sync/SKILL.md) | 核对日志和任务差异，按授权双向同步进展 | [English](skills/project-progress-sync/references/README.md) / [中文](skills/project-progress-sync/references/README_zh.md) |
 | [工作留言 work-message](skills/work-message/SKILL.md) | 按各留言板成文，按授权交付 | [English](skills/work-message/references/README.md) / [中文](skills/work-message/references/README_zh.md) |
 | [工作总结 work-summary](skills/work-summary/SKILL.md) | 盘点成果、依据和未收尾项 | [English](skills/work-summary/references/README.md) / [中文](skills/work-summary/references/README_zh.md) |
+| [个人日志 personal-log](skills/personal-log/SKILL.md) | 按用户配置和授权原位维护日志，保留手改并核对接续 | [English](skills/personal-log/references/README.md) / [中文](skills/personal-log/references/README_zh.md) |
 
 #### 设计
 

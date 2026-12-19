@@ -214,3 +214,10 @@ trial-reader-preferences.local.md
 !/skills/github-maintenance/scripts/sync-and-scan.cjs
 !/skills/github-maintenance/scripts/extract_utf8.py
 !/skills/github-maintenance/scripts/relocate_docs.py
+
+# Distributed read-only personal-log adapter
+!/skills/personal-log/scripts/
+/skills/personal-log/scripts/*
+!/skills/personal-log/scripts/plan-alignment.py
+
+!/skills/personal-log/scripts/README.md
