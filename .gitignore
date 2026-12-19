@@ -1,216 +1,216 @@
-# Byte-compiled / optimized / DLL files
-__pycache__/
-*.py[cod]
-*$py.class
-
-# C extensions
-*.so
-
-# Distribution / packaging
-.Python
-env/
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-
-# PyInstaller
-#  Usually these files are written by a python script from a template
-#  before PyInstaller builds the exe, so as to inject date/other infos into it.
-*.manifest
-*.spec
-
-# Installer logs
-pip-log.txt
-pip-delete-this-directory.txt
-
-# Unit test / coverage reports
-htmlcov/
-.tox/
-.coverage
-.coverage.*
-.cache
-nosetests.xml
-coverage.xml
-*.cover
-.hypothesis/
-
-# Translations
-*.mo
-*.pot
-
-# Django stuff:
-*.log
-local_settings.py
-
-# Flask stuff:
-instance/
-.webassets-cache
-
-# Scrapy stuff:
-.scrapy
-
-# Sphinx documentation
-docs/_build/
-
-# PyBuilder
-target/
-
-# Jupyter Notebook
-.ipynb_checkpoints
-
-# pyenv
-.python-version
-
-# celery beat schedule file
-celerybeat-schedule
-
-# SageMath parsed files
-*.sage.py
-
-# dotenv
-.env
-
-# virtualenv
-.venv
-venv/
-ENV/
-
-# Spyder project settings
-.spyderproject
-.spyproject
-
-# Rope project settings
-.ropeproject
-
-# mkdocs documentation
-/site
-
-# mypy
-.mypy_cache/
-
-# Word temporary
-~$*.doc*
-
-# Excel temporary
-~$*.xls*
-
-# Excel Backup File
-*.xlk
-
-# PowerPoint temporary
-~$*.ppt*
-
-# data
-data
-
-#output
-output/
-tmp/
-res/
-
-.idea/
-.vscode/
-.DS_Store
-scripts/
-!skills/conversation-archive/scripts/
-!skills/conversation-archive/scripts/*.py
-
-!skills/conversation-review/scripts/
-!skills/conversation-review/scripts/*.py
-
-!skills/document-sync/scripts/
-!skills/document-sync/scripts/*.py
-
-!skills/github-summary/scripts/
-!skills/github-summary/scripts/*.py
-
-!skills/knowledge-update/scripts/
-!skills/knowledge-update/scripts/*.py
-
-!skills/multi-agent/scripts/
-!skills/multi-agent/scripts/prepare_protocol.py
-
-!skills/conversation-resume/scripts/
-!skills/conversation-resume/scripts/classify.py
-
-# Keep the static-publishing OAuth runner and its tests in the distribution.
-!skills/public-website-deployment/scripts/
-!skills/public-website-deployment/scripts/esa-cli.mjs
-!skills/public-website-deployment/scripts/esa-cli.test.mjs
-
-/USER.md
-/.shared/
-/.tmp/
-
-!/skills/code-architecture-analysis/scripts/
-/skills/code-architecture-analysis/scripts/*
-!/skills/code-architecture-analysis/scripts/python_ast.py
-
-!/skills/code-analysis/scripts/
-/skills/code-analysis/scripts/*
-!/skills/code-analysis/scripts/python_ast.py
-
-# Distribute only the work-message snapshot checker.
-!skills/work-message/scripts/
-skills/work-message/scripts/*
-!skills/work-message/scripts/check_board_publication.py
-
-# Distribute the first-adoption orchestrator; update algorithms remain in knowledge-update.
-!skills/knowledge-install/scripts/
-skills/knowledge-install/scripts/*
-!skills/knowledge-install/scripts/install.py
-
-# Distribute only the automation installation planner.
-!skills/automation-install/scripts/
-skills/automation-install/scripts/*
-!skills/automation-install/scripts/plan_install.py
-
-# Distribute the bounded cloud-to-local discovery and receipt queue.
-!/skills/workspace-sync/scripts/
-/skills/workspace-sync/scripts/*
-!/skills/workspace-sync/scripts/feishu_pull_queue.py
-
-!/skills/workspace-sync/scripts/reconcile_existing_docx.py
-
-# Workspace local configuration and system metadata.
-USER.md
-.tmp/
-.local/
-.shared
-Thumbs.db
-desktop.ini
-
-# Product trial reader preferences contain local user data.
-trial-reader-preferences.local.md
-
-# Distributed GitHub maintenance helpers.
-!/skills/github-maintenance/scripts/
-/skills/github-maintenance/scripts/*
-!/skills/github-maintenance/scripts/sync-and-scan.cjs
-!/skills/github-maintenance/scripts/extract_utf8.py
-!/skills/github-maintenance/scripts/relocate_docs.py
-
-# Patrol Code Mode entry modules are part of the self-contained skill package.
-!/skills/agent-patrol/scripts/
-!/skills/agent-patrol/scripts/*
-!/skills/agent-patrol/tests/
-!/skills/agent-patrol/tests/scripts/
-!/skills/agent-patrol/tests/scripts/*
-
-# Distribute only the bounded work-summary exporter and its regression tests.
-!/skills/work-summary/scripts/
-/skills/work-summary/scripts/*
-!/skills/work-summary/scripts/export_sources.py
-!/skills/work-summary/scripts/test_export_sources.py
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# PyInstaller
+#  Usually these files are written by a python script from a template
+#  before PyInstaller builds the exe, so as to inject date/other infos into it.
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+*.log
+local_settings.py
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# celery beat schedule file
+celerybeat-schedule
+
+# SageMath parsed files
+*.sage.py
+
+# dotenv
+.env
+
+# virtualenv
+.venv
+venv/
+ENV/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+
+# Word temporary
+~$*.doc*
+
+# Excel temporary
+~$*.xls*
+
+# Excel Backup File
+*.xlk
+
+# PowerPoint temporary
+~$*.ppt*
+
+# data
+data
+
+#output
+output/
+tmp/
+res/
+
+.idea/
+.vscode/
+.DS_Store
+scripts/
+!skills/conversation-archive/scripts/
+!skills/conversation-archive/scripts/*.py
+
+!skills/conversation-review/scripts/
+!skills/conversation-review/scripts/*.py
+
+!skills/document-sync/scripts/
+!skills/document-sync/scripts/*.py
+
+!skills/github-summary/scripts/
+!skills/github-summary/scripts/*.py
+
+!skills/knowledge-update/scripts/
+!skills/knowledge-update/scripts/*.py
+
+!skills/multi-agent/scripts/
+!skills/multi-agent/scripts/prepare_protocol.py
+
+!skills/conversation-resume/scripts/
+!skills/conversation-resume/scripts/classify.py
+
+# Keep the static-publishing OAuth runner and its tests in the distribution.
+!skills/public-website-deployment/scripts/
+!skills/public-website-deployment/scripts/esa-cli.mjs
+!skills/public-website-deployment/scripts/esa-cli.test.mjs
+
+/USER.md
+/.shared/
+/.tmp/
+
+!/skills/code-architecture-analysis/scripts/
+/skills/code-architecture-analysis/scripts/*
+!/skills/code-architecture-analysis/scripts/python_ast.py
+
+!/skills/code-analysis/scripts/
+/skills/code-analysis/scripts/*
+!/skills/code-analysis/scripts/python_ast.py
+
+# Distribute only the work-message snapshot checker.
+!skills/work-message/scripts/
+skills/work-message/scripts/*
+!skills/work-message/scripts/check_board_publication.py
+
+# Distribute the first-adoption orchestrator; update algorithms remain in knowledge-update.
+!skills/knowledge-install/scripts/
+skills/knowledge-install/scripts/*
+!skills/knowledge-install/scripts/install.py
+
+# Distribute only the automation installation planner.
+!skills/automation-install/scripts/
+skills/automation-install/scripts/*
+!skills/automation-install/scripts/plan_install.py
+
+# Distribute the bounded cloud-to-local discovery and receipt queue.
+!/skills/workspace-sync/scripts/
+/skills/workspace-sync/scripts/*
+!/skills/workspace-sync/scripts/feishu_pull_queue.py
+
+!/skills/workspace-sync/scripts/reconcile_existing_docx.py
+
+# Workspace local configuration and system metadata.
+USER.md
+.tmp/
+.local/
+.shared
+Thumbs.db
+desktop.ini
+
+# Product trial reader preferences contain local user data.
+trial-reader-preferences.local.md
+
+# Patrol Code Mode entry modules are part of the self-contained skill package.
+!/skills/agent-patrol/scripts/
+!/skills/agent-patrol/scripts/*
+!/skills/agent-patrol/tests/
+!/skills/agent-patrol/tests/scripts/
+!/skills/agent-patrol/tests/scripts/*
+
+# Distribute only the bounded work-summary exporter and its regression tests.
+!/skills/work-summary/scripts/
+/skills/work-summary/scripts/*
+!/skills/work-summary/scripts/export_sources.py
+!/skills/work-summary/scripts/test_export_sources.py
+
+# Distributed GitHub maintenance helpers.
+!/skills/github-maintenance/scripts/
+/skills/github-maintenance/scripts/*
+!/skills/github-maintenance/scripts/sync-and-scan.cjs
+!/skills/github-maintenance/scripts/extract_utf8.py
+!/skills/github-maintenance/scripts/relocate_docs.py
