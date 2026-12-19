@@ -79,6 +79,41 @@ class AdoptionTests(unittest.TestCase):
         self.assertEqual(self.snapshot(self.user), before)
         self.assertFalse(self.state.exists())
 
+    def test_mapped_source_updates_flat_install_from_old_flat_baseline(self):
+        self.seed('stable-name')
+        moved = self.new / 'skills/work/stable-name'
+        moved.parent.mkdir(parents=True)
+        shutil.move(self.new / 'skills/stable-name', moved)
+        manifest = self.new / 'skills/knowledge-update/references/skill-catalog.json'
+        rules = json.loads(manifest.read_text())
+        rules['paths'] = {'stable-name': 'skills/work/stable-name'}
+        manifest.write_text(json.dumps(rules))
+        result = self.run_update()
+        self.assertEqual(result['status'], 'complete')
+        self.assertIn('version two', (self.user / 'stable-name/SKILL.md').read_text())
+        self.assertFalse((self.user / 'work').exists())
+
+    def test_reject_mapped_escape_and_missing_leaf(self):
+        manifest = self.new / 'skills/knowledge-update/references/skill-catalog.json'
+        rules = json.loads(manifest.read_text())
+        for value in ('skills/../stable-name', 'skills/work/stable-name'):
+            with self.subTest(value=value):
+                rules['paths'] = {'stable-name': value}
+                manifest.write_text(json.dumps(rules))
+                with self.assertRaises(ValueError):
+                    self.run_update(False)
+
+    def test_reject_duplicate_root_and_mapped_identity(self):
+        nested = self.new / 'skills/work/stable-name'
+        nested.parent.mkdir(parents=True)
+        shutil.copytree(self.new / 'skills/stable-name', nested)
+        manifest = self.new / 'skills/knowledge-update/references/skill-catalog.json'
+        rules = json.loads(manifest.read_text())
+        rules['paths'] = {'stable-name': 'skills/work/stable-name'}
+        manifest.write_text(json.dumps(rules))
+        with self.assertRaisesRegex(ValueError, 'Duplicate root'):
+            self.run_update(False)
+
     def test_all_adds_complete_packages_migrates_custom_and_rerun_is_noop(self):
         old = self.seed('old-name'); self.seed('stable-name')
         with (old / 'SKILL.md').open('a', encoding='utf-8') as f: f.write('\nPersonal note preserved.\n')

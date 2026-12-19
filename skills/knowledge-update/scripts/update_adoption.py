@@ -178,7 +178,7 @@ def reconcile(source, revision, record, state_dir, work_dir, apply=False, base_s
         for name in sorted(wanted):
             item = {'skill': name}
             report['items'].append(item)
-            incoming = source / 'skills' / name
+            incoming = catalogue.package_path(source, name, rules)
             if not (incoming / 'SKILL.md').is_file():
                 item.update(status='missing-source'); continue
             updater.inventory(incoming)
@@ -186,7 +186,7 @@ def reconcile(source, revision, record, state_dir, work_dir, apply=False, base_s
                 item.update(status='conflict', reason='Source directory/name mismatch'); continue
             # Only retired mappings are removed; published compatibility entries stay.
             old_names = [old for old, new in rules['renames'].items() if new == name
-                         and not (source / 'skills' / old / 'SKILL.md').is_file() and (root / old).exists()]
+                         and not (catalogue.package_path(source, old, rules) / 'SKILL.md').is_file() and (root / old).exists()]
             target = root / name
             old_packages = [(root / old, updater.inventory(root / old)) for old in old_names]
             current_hash = updater.inventory(target) if target.exists() else None
@@ -204,8 +204,8 @@ def reconcile(source, revision, record, state_dir, work_dir, apply=False, base_s
                 raise ValueError('Invalid saved baseline path')
             base = state_dir / 'baselines' / saved_base
             base = base if (base / 'SKILL.md').is_file() else None
-            if base is None and base_source and (base_source / 'skills' / name / 'SKILL.md').is_file():
-                base = base_source / 'skills' / name
+            if base is None and base_source and (catalogue.package_path(base_source, name) / 'SKILL.md').is_file():
+                base = catalogue.package_path(base_source, name)
             prepared = None
             with tempfile.TemporaryDirectory(prefix='adoption-', dir=work_dir) as temp:
                 staging = Path(temp)
@@ -224,8 +224,8 @@ def reconcile(source, revision, record, state_dir, work_dir, apply=False, base_s
                             raise ValueError('Invalid saved legacy baseline path')
                         candidate_base = state_dir / 'baselines' / path
                         if (candidate_base / 'SKILL.md').is_file(): old_base = candidate_base
-                    if old_base is None and base_source and (base_source / 'skills' / old.name / 'SKILL.md').is_file():
-                        old_base = base_source / 'skills' / old.name
+                    if old_base is None and base_source and (catalogue.package_path(base_source, old.name) / 'SKILL.md').is_file():
+                        old_base = catalogue.package_path(base_source, old.name)
                     if identity(old) != old.name:
                         item.update(status='conflict', reason='Legacy directory/name mismatch'); break
                     migrated = staging / ('migrated-' + old.name)
