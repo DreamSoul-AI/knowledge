@@ -20,12 +20,26 @@ def primary_catalog(source, rules=None):
     root = Path(source) / 'skills'
     names = {p.name for p in root.iterdir() if p.is_dir() and (p / 'SKILL.md').is_file()}
     names.update(rules.get('paths', {}))
+    mirrors = rules.get('legacy_mirrors', [])
+    if (not isinstance(mirrors, list) or any(not isinstance(name, str) for name in mirrors)
+            or len(mirrors) != len(set(mirrors)) or not set(mirrors) <= set(rules.get('paths', {}))):
+        raise ValueError('Invalid legacy mirrors')
     for name in rules.get('paths', {}):
         path = package_path(source, name, rules)
         if not (path / 'SKILL.md').is_file():
             raise ValueError('Catalog skill path has no package: ' + name)
         if path != root / name and (root / name / 'SKILL.md').is_file():
-            raise ValueError('Duplicate root and mapped skill identity: ' + name)
+            if name not in mirrors:
+                raise ValueError('Duplicate root and mapped skill identity: ' + name)
+            def files(directory):
+                return {p.relative_to(directory).as_posix(): p.read_bytes()
+                        for p in directory.rglob('*') if p.is_file()
+                        and '__pycache__' not in p.relative_to(directory).parts
+                        and p.suffix != '.pyc'}
+            if files(root / name) != files(path):
+                raise ValueError('Legacy mirror differs from mapped skill: ' + name)
+        elif name in mirrors:
+            raise ValueError('Legacy mirror missing: ' + name)
     return {name: path for name in sorted(names) if name not in excluded
             for path in [package_path(source, name, rules)] if (path / 'SKILL.md').is_file()}
 

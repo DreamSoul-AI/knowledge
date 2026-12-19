@@ -15,6 +15,12 @@ SPEC.loader.exec_module(api)
 REV = 'b' * 40
 
 class AdoptionTests(unittest.TestCase):
+    def test_published_legacy_mirrors_match_canonical_packages(self):
+        rules = api.catalogue.manifest(REPO)
+        catalog = api.catalogue.primary_catalog(REPO, rules)
+        for name in rules.get('legacy_mirrors', []):
+            self.assertEqual(catalog[name], REPO / rules['paths'][name])
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
@@ -112,6 +118,21 @@ class AdoptionTests(unittest.TestCase):
         rules['paths'] = {'stable-name': 'skills/work/stable-name'}
         manifest.write_text(json.dumps(rules))
         with self.assertRaisesRegex(ValueError, 'Duplicate root'):
+            self.run_update(False)
+
+    def test_explicit_legacy_mirror_is_deduplicated_and_must_match(self):
+        nested = self.new / 'skills/work/stable-name'
+        nested.parent.mkdir(parents=True)
+        shutil.copytree(self.new / 'skills/stable-name', nested)
+        manifest = self.new / 'skills/knowledge-update/references/skill-catalog.json'
+        rules = json.loads(manifest.read_text())
+        rules['paths'] = {'stable-name': 'skills/work/stable-name'}
+        rules['legacy_mirrors'] = ['stable-name']
+        manifest.write_text(json.dumps(rules))
+        result = self.run_update(False)
+        self.assertEqual(sum(i['skill'] == 'stable-name' for i in result['layers'][0]['items']), 1)
+        (self.new / 'skills/stable-name/references/data.txt').write_text('diverged')
+        with self.assertRaisesRegex(ValueError, 'Legacy mirror differs'):
             self.run_update(False)
 
     def test_all_adds_complete_packages_migrates_custom_and_rerun_is_noop(self):
