@@ -22,7 +22,7 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 | **Group** | **Category** | **Scope** | **Count** |
 | --- | --- | --- | --- |
 | General | [Setup and installation](#setup-and-installation) | Workspace bootstrap, Knowledge install/update, automation setup | 6 |
-| General | [Conversations and Agents](#conversations-and-agents) | Conversation lifecycle (`conversation-wrap-up`), multi-agent ops, learning & lexicon | 14 |
+| General | [Conversations and Agents](#conversations-and-agents) | Conversation lifecycle (`conversation-wrap-up`), multi-agent ops, learning & lexicon | 15 |
 | General | [Platform integrations and system](#platform-integrations-and-system) | Platform integrations (Antigravity, Feishu, Google Colab, Grok) & hardware/system management | 10 |
 | Departments | [Product](#product) | Product & project management (meetings, progress, summaries), Design (Figma) | 7 |
 | Departments | [R&D](#rd) | Research (search, literature, papers, study plans) & Engineering (code, repos, runtime) | 16 |
@@ -59,6 +59,7 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 
 | **Skill** | **Purpose** | **Docs** |
 | --- | --- | --- |
+| [alignment](skills/alignment/SKILL.md) | Align goals and consequential decisions, then verify the resulting work | [English](skills/alignment/references/README.md) / [中文](skills/alignment/references/README_zh.md) |
 | [agent-experiment](skills/agent-experiment/SKILL.md) | Run bounded Agent experiments and assess observed behavior | [English](skills/agent-experiment/references/README.md) / [中文](skills/agent-experiment/references/README_zh.md) |
 | [agent-patrol](skills/agent-patrol/SKILL.md) | Review authorized ongoing work and advance the next verifiable stage | [English](skills/agent-patrol/references/README.md) / [中文](skills/agent-patrol/references/README_zh.md) |
 | [goal-setting](skills/goal-setting/SKILL.md) | Define the next verifiable objective from observed gaps | [English](skills/goal-setting/references/README.md) / [中文](skills/goal-setting/references/README_zh.md) |
