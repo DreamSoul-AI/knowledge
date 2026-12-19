@@ -1,0 +1,4 @@
+interface:
+  display_name: "个人日志 personal-log"
+  short_description: "按用户配置核对进展，保留手改，按授权原位更新、接续与归档"
+  default_prompt: "用 $personal-log 按指定范围维护我的日志。先核身份、日志、时区、标记含义及授权，缺配置只预览受影响部分。保留手改，按需转日和归档。"
