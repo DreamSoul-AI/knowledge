@@ -104,6 +104,7 @@
 | [会议总结 meeting-minutes](skills/meeting-minutes/SKILL.md) | 结合原始材料、补充材料和规范整理会议 | [English](skills/meeting-minutes/references/README.md) / [中文](skills/meeting-minutes/references/README_zh.md) |
 | [产品试用 product-usability-test](skills/product-usability-test/SKILL.md) | 模拟角色试用产品，独立补测功能与设置，分析用户行为和产品取舍 | [English](skills/product-usability-test/references/README.md) / [中文](skills/product-usability-test/references/README_zh.md) |
 | [项目进展同步 project-progress-sync](skills/work/project-progress-sync/SKILL.md) | 核对日志和任务差异，按授权双向同步进展 | [English](skills/work/project-progress-sync/references/README.md) / [中文](skills/work/project-progress-sync/references/README_zh.md) |
+| [待办收集 todo-collection](skills/todo-collection/SKILL.md) | 核对授权来源，生成可追溯、去重的待办候选 | — |
 | [工作留言 work-message](skills/work/work-message/SKILL.md) | 按各留言板成文，按授权交付 | [English](skills/work/work-message/references/README.md) / [中文](skills/work/work-message/references/README_zh.md) |
 | [工作总结 work-summary](skills/work/work-summary/SKILL.md) | 盘点成果、依据和未收尾项 | [English](skills/work/work-summary/references/README.md) / [中文](skills/work/work-summary/references/README_zh.md) |
 | [个人日志 personal-log](skills/personal-log/SKILL.md) | 按用户配置和授权原位维护日志，保留手改并核对接续 | [English](skills/personal-log/references/README.md) / [中文](skills/personal-log/references/README_zh.md) |
