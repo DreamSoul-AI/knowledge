@@ -2,7 +2,7 @@
 
 English | [中文](README_zh.md)
 
-Reuse [github-summary](../../skills/github-summary/SKILL.md) for configured repositories, branches and Issue inboxes. Summarize commits, PR/CI changes, Actions usage and verifiable charges, then hand experience candidates to [learn](../../skills/learn/SKILL.md) or the existing scheduled-learning writer. This is a shared task definition, not another summary skill.
+Reuse [github-summary](../../skills/github-summary/SKILL.md) for configured repositories, branches and Issue inboxes. Summarize commits, PR/CI changes, Actions usage and verifiable charges, then hand experience candidates to [learn](../../skills/learn/SKILL.md) or the existing scheduled-learning writer. Then call [github-maintenance](../../skills/github-maintenance/SKILL.md) in the same run to perform authorized repairs and closeout and return receipts to the report. Explicitly read-only runs produce a maintenance preview.
 
 Daily is recommended, with 08:30 as an optional example in the operator's business timezone. Configure cadence, timing, timezone, recipients and read/write authority per deployment. The example is disabled and contains no personal destinations, credentials or paths. Source inspection and local reports are the default; remote changes, branch deletion, Issue closure and workflow changes are not implicit.
 

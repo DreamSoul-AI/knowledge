@@ -207,3 +207,10 @@ trial-reader-preferences.local.md
 /skills/work-summary/scripts/*
 !/skills/work-summary/scripts/export_sources.py
 !/skills/work-summary/scripts/test_export_sources.py
+
+# Distributed GitHub maintenance helpers.
+!/skills/github-maintenance/scripts/
+/skills/github-maintenance/scripts/*
+!/skills/github-maintenance/scripts/sync-and-scan.cjs
+!/skills/github-maintenance/scripts/extract_utf8.py
+!/skills/github-maintenance/scripts/relocate_docs.py
