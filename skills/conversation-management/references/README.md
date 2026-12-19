@@ -6,7 +6,7 @@ Unified entry point for managing conversations across organization, review, arch
 
 ## When to Use
 
-- Organizing conversation projects, pinned sections, or sidebar groups
+- Organizing conversation projects, pinned sections, or sidebar groups by purpose, current host identity, and the selected change scope. Equal titles or working-directory strings do not make independent conversations duplicates; moving one selected remote entry does not select every entry on that host.
 - Coordinating review, archive, resume, or rule refresh across threads
 
 ## Installation

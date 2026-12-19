@@ -1,0 +1,25 @@
+# This example does not create or enable a task.
+name: scheduled-conversation-maintenance
+project_root: null
+deployment:
+  enabled: false
+  display_name: 每日对话维护
+  conversation: null
+  section: null
+  schedule:
+    frequency: null
+    time_local: null
+    timezone: null
+scope:
+  source: null
+  # Each target is an object with source, hostId and threadId.
+  targets: []
+execution:
+  mode: check
+  approved_cleanup: []
+  authority_reference: null
+  read_message_bodies: false
+output:
+  directory: null
+state:
+  path: null

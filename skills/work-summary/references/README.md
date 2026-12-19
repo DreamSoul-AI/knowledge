@@ -16,6 +16,8 @@ For sufficiently independent sources, use bounded parallel collection as describ
 
 ## Archive location
 
+For an explicit frozen Codex source manifest, use the optional [batch export](batch-export.md) to produce per-conversation Markdown and resumable indexes. Install the complete `conversation-review` dependency as well. The tool handles bounded reading and traceability; the Agent still chooses, consolidates and independently checks the facts.
+
 Save `工作总结 <date>.md` directly under `工作总结/<author's real name>/`, without a date subfolder. Use the corresponding document title `工作总结 <date>` in Feishu. Resolve the real name from the applicable `USER.md` or explicit instructions, rather than a GitHub handle, device account or message signature. Locate the local and cloud roots separately from existing configuration. A missing cloud destination does not block the local summary. See the [archive reference](archiving.md) for root selection, continuation and relative links.
 
 ```text
@@ -26,7 +28,7 @@ Use the explicitly assigned work date for the filename; otherwise apply the user
 
 ## Handoff to work-message
 
-Before delivery, check the summary against the sources actually obtained. Preserve independently completed deliverables even when their project is unfinished. If the user identifies one omission, check comparable items while organizing the report by the task rather than the order of examples.
+Before delivery, check the summary against the sources actually obtained. Preserve independently completed deliverables even when their project is unfinished. If the user identifies one omission, check comparable items while organizing the report by the task rather than the order of examples. For a large, completeness-sensitive review, first note the key facts independently of the draft, then classify the actual summary as covered, reasonably compressed, missing, or conflicting/uncertain. Source counts, hashes and links do not prove semantic coverage; a separate checklist is usually unnecessary.
 
 ```text
 Use $work-summary to prepare the complete summary, then use $work-message to calibrate what to share and prepare every selected board's text. Do not send it yet.

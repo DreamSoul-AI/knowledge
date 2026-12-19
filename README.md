@@ -22,7 +22,7 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 | **Group** | **Category** | **Scope** | **Count** |
 | --- | --- | --- | --- |
 | General | [Setup and installation](#setup-and-installation) | Workspace bootstrap, Knowledge install/update, automation setup | 6 |
-| General | [Conversations and Agents](#conversations-and-agents) | Conversation lifecycle (`conversation-wrap-up`), multi-agent ops, learning & lexicon | 13 |
+| General | [Conversations and Agents](#conversations-and-agents) | Conversation lifecycle (`conversation-wrap-up`), multi-agent ops, learning & lexicon | 14 |
 | General | [Platform integrations and system](#platform-integrations-and-system) | Platform integrations (Antigravity, Feishu, Google Colab, Grok) & hardware/system management | 10 |
 | Departments | [Product](#product) | Product & project management (meetings, progress, summaries), Design (Figma) | 7 |
 | Departments | [R&D](#rd) | Research (search, literature, papers, study plans) & Engineering (code, repos, runtime) | 16 |
@@ -48,6 +48,7 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 | **Skill** | **Purpose** | **Docs** |
 | --- | --- | --- |
 | [conversation-archive](skills/conversation-archive/SKILL.md) | Preserve original records using the supported adapter | [English](skills/conversation-archive/references/README.md) / [中文](skills/conversation-archive/references/README_zh.md) |
+| [conversation-maintenance](skills/conversation-maintenance/SKILL.md) | Inspect conversation environments and verify authorized maintenance | [English](skills/conversation-maintenance/references/README.md) / [中文](skills/conversation-maintenance/references/README_zh.md) |
 | [conversation-management](skills/conversation-management/SKILL.md) | Manage selected chats and route related work | [English](skills/conversation-management/references/README.md) / [中文](skills/conversation-management/references/README_zh.md) |
 | [conversation-refresh](skills/conversation-refresh/SKILL.md) | Read affected workspace rules in the selected chats | [English](skills/conversation-refresh/references/README.md) / [中文](skills/conversation-refresh/references/README_zh.md) |
 | [conversation-resume](skills/conversation-resume/SKILL.md) | Continue authorized work from its actual stopping point | [English](skills/conversation-resume/references/README.md) / [中文](skills/conversation-resume/references/README_zh.md) |
