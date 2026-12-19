@@ -219,3 +219,5 @@ trial-reader-preferences.local.md
 !/skills/personal-log/scripts/
 /skills/personal-log/scripts/*
 !/skills/personal-log/scripts/plan-alignment.py
+
+!/skills/personal-log/scripts/README.md

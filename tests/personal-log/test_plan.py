@@ -23,5 +23,5 @@ class Tests(unittest.TestCase):
   root=P.parents[1]
   for p in root.rglob('*'):
    if p.is_file() and '__pycache__' not in p.parts:
-    text=p.read_text(encoding='utf8');self.assertNotIn('diaoenmao',text);self.assertNotIn('刁恩茂',text);self.assertNotIn('tree/diaoenmao',text)
+    text=p.read_text(encoding='utf8');self.assertNotIn('diaoenmao',text);self.assertNotIn('刁恩茂',text);self.assertNotIn('tree/diaoenmao',text);self.assertNotIn('按北京时间',text)
 if __name__=='__main__':unittest.main()
