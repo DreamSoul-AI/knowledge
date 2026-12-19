@@ -1,0 +1,100 @@
+{
+  "accepted": {
+    "images": [
+      {
+        "name": "旧图保持原留言",
+        "before": "a-before.json",
+        "after": "a-after.json"
+      }
+    ],
+    "boards": [
+      {
+        "name": "synthetic-board-a",
+        "board_baseline": "a-before.json",
+        "snapshot": "a-after.json",
+        "numbered_groups": [
+          {
+            "h2": "2026年3月4日",
+            "h3": "接收组",
+            "h4": "合成作者"
+          }
+        ],
+        "items": [
+          {
+            "name": "共同指南",
+            "citation": {
+              "token": "synthetic-guide"
+            },
+            "expected_groups": [
+              {
+                "h2": "2026年3月4日",
+                "h3": "接收组",
+                "h4": "合成作者"
+              }
+            ]
+          },
+          {
+            "name": "限定事项",
+            "contains": "本组事项",
+            "expected_groups": [
+              {
+                "h2": "2026年3月4日",
+                "h3": "接收组",
+                "h4": "合成作者"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "synthetic-board-b",
+        "board_baseline": "b-before.json",
+        "snapshot": "b-after.json",
+        "numbered_groups": [
+          {
+            "h2": "2026年3月4日",
+            "h3": "接收组",
+            "h4": "合成作者"
+          }
+        ],
+        "items": [
+          {
+            "name": "共同指南",
+            "citation": {
+              "token": "synthetic-guide"
+            },
+            "expected_groups": [
+              {
+                "h2": "2026年3月4日",
+                "h3": "接收组",
+                "h4": "合成作者"
+              }
+            ]
+          },
+          {
+            "name": "限定事项",
+            "contains": "本组事项",
+            "expected_groups": []
+          }
+        ]
+      }
+    ],
+    "comments": [
+      {
+        "name": "原评论保持原锚点",
+        "before": {
+          "snapshot": "a-before.json",
+          "pages": [
+            "comments-before.json"
+          ]
+        },
+        "after": {
+          "snapshot": "a-after.json",
+          "pages": [
+            "comments-after.json"
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,5 +1,6 @@
 {
   "compatibility_entries": ["code-architecture-analysis"],
+  "legacy_mirrors": ["general-search", "document-sync", "project-progress-sync", "work-message", "work-summary"],
   "paths": {
     "general-search": "skills/work/general-search",
     "document-sync": "skills/work/document-sync",
