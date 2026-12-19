@@ -1,0 +1,4 @@
+interface:
+  display_name: "Todo collection"
+  short_description: "Reconcile authorized sources into traceable, non-executable outstanding obligations"
+  default_prompt: "Use $todo-collection to compare only my authorized sources and current task center. Preserve source evidence and gaps; do not create or execute tasks without authorization."
