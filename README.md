@@ -76,7 +76,7 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 | --- | --- | --- | --- |
 | Antigravity | [antigravity-cli](skills/antigravity-cli/SKILL.md) | Dispatch and resume authorized CLI tasks; verify adopted desktop bridge handoffs | [English](skills/antigravity-cli/references/README.md) / [中文](skills/antigravity-cli/references/README_zh.md) |
 | Antigravity | [antigravity-setup](skills/antigravity-setup/SKILL.md) | Prepare App/CLI, Windows entry points, authentication and MCP verification | [English](skills/antigravity-setup/references/README.md) / [中文](skills/antigravity-setup/references/README_zh.md) |
-| Feishu | [document-sync](skills/document-sync/SKILL.md) | Sync selected documents with baseline and conflict checks; Feishu supported | [English](skills/document-sync/references/README.md) / [中文](skills/document-sync/references/README_zh.md) |
+| Feishu | [document-sync](skills/work/document-sync/SKILL.md) | Sync selected documents with baseline and conflict checks; Feishu supported | [English](skills/work/document-sync/references/README.md) / [中文](skills/work/document-sync/references/README_zh.md) |
 | Feishu | [lark-auth-reuse](skills/lark-auth-reuse/SKILL.md) | Reuse existing Feishu authorization across chats and diagnose execution-identity differences | [English](skills/lark-auth-reuse/references/README.md) / [中文](skills/lark-auth-reuse/references/README_zh.md) |
 | Google Colab | [colab](skills/colab/SKILL.md) | Run scripts in authorized Colab sessions, retrieve outputs and verify shutdown | [English](skills/colab/references/README.md) / [中文](skills/colab/references/README_zh.md) |
 | Grok | [grok](skills/grok/SKILL.md) | Choose Grok Bot or the standalone Grok Build CLI; resume tasks and verify actual results | [English](skills/grok/references/README.md) / [中文](skills/grok/references/README_zh.md) |
@@ -103,9 +103,9 @@ See [skill ownership and local variants](docs/Skill%20source%20ownership.md) for
 | [calendar-meeting-archive](skills/calendar-meeting-archive/SKILL.md) | Reuse existing results and archive calendar meetings by ownership | [English](skills/calendar-meeting-archive/references/README.md) / [中文](skills/calendar-meeting-archive/references/README_zh.md) |
 | [meeting-minutes](skills/meeting-minutes/SKILL.md) | Summarize meetings using supplied material and rules | [English](skills/meeting-minutes/references/README.md) / [中文](skills/meeting-minutes/references/README_zh.md) |
 | [product-usability-test](skills/product-usability-test/SKILL.md) | Run role-based product trials, check feature coverage and analyze usability evidence | [English](skills/product-usability-test/references/README.md) / [中文](skills/product-usability-test/references/README_zh.md) |
-| [project-progress-sync](skills/project-progress-sync/SKILL.md) | Reconcile logs and tasks, then synchronize authorized progress changes | [English](skills/project-progress-sync/references/README.md) / [中文](skills/project-progress-sync/references/README_zh.md) |
-| [work-message](skills/work-message/SKILL.md) | Prepare board-specific work messages and deliver as authorized | [English](skills/work-message/references/README.md) / [中文](skills/work-message/references/README_zh.md) |
-| [work-summary](skills/work-summary/SKILL.md) | Consolidate results, evidence and unfinished work | [English](skills/work-summary/references/README.md) / [中文](skills/work-summary/references/README_zh.md) |
+| [project-progress-sync](skills/work/project-progress-sync/SKILL.md) | Reconcile logs and tasks, then synchronize authorized progress changes | [English](skills/work/project-progress-sync/references/README.md) / [中文](skills/work/project-progress-sync/references/README_zh.md) |
+| [work-message](skills/work/work-message/SKILL.md) | Prepare board-specific work messages and deliver as authorized | [English](skills/work/work-message/references/README.md) / [中文](skills/work/work-message/references/README_zh.md) |
+| [work-summary](skills/work/work-summary/SKILL.md) | Consolidate results, evidence and unfinished work | [English](skills/work/work-summary/references/README.md) / [中文](skills/work/work-summary/references/README_zh.md) |
 | [personal-log](skills/personal-log/SKILL.md) | Maintain an authorized log using user-confirmed configuration, preserving manual edits | [English](skills/personal-log/references/README.md) / [中文](skills/personal-log/references/README_zh.md) |
 
 #### Design
@@ -121,7 +121,7 @@ See [skill ownership and local variants](docs/Skill%20source%20ownership.md) for
 | **Skill** | **Purpose** | **Docs** |
 | --- | --- | --- |
 | [brainstorm](skills/brainstorm/SKILL.md) | Find new ideas from experience and evidence, infer common patterns, expand possibilities, and focus by the goal | [English](skills/brainstorm/references/README.md) / [中文](skills/brainstorm/references/README_zh.md) |
-| [general-search](skills/general-search/SKILL.md) | Research technologies, tools and engineering practices | [English](skills/general-search/references/README.md) / [中文](skills/general-search/references/README_zh.md) |
+| [general-search](skills/work/general-search/SKILL.md) | Research technologies, tools and engineering practices | [English](skills/work/general-search/references/README.md) / [中文](skills/work/general-search/references/README_zh.md) |
 | [literature-search](skills/literature-search/SKILL.md) | Search academic literature, synthesize reviews and reusable research assets | [English](skills/literature-search/references/README.md) / [中文](skills/literature-search/references/README_zh.md) |
 | [paper-analysis](skills/paper-analysis/SKILL.md) | Critical reading of selected papers | [English](skills/paper-analysis/references/README.md) / [中文](skills/paper-analysis/references/README_zh.md) |
 | [paper-intake](skills/paper-intake/SKILL.md) | Verify and file selected papers, reconcile indexes and hand off configured sync targets | [English](skills/paper-intake/references/README.md) / [中文](skills/paper-intake/references/README_zh.md) |

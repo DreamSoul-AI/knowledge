@@ -17,6 +17,17 @@ SAFE_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}\Z")
 SHA256 = re.compile(r"[a-f0-9]{64}\Z")
 
 
+def default_review_skill():
+    # Installed skills remain flat; source checkouts may group work-summary.
+    script = Path(__file__).resolve()
+    flat = script.parents[2] / "conversation-review"
+    if (flat / "scripts/records.py").is_file():
+        return flat
+    if script.parents[2].name == "work" and script.parents[3].name == "skills":
+        return script.parents[3] / "conversation-review"
+    return flat
+
+
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -360,7 +371,7 @@ def main():
     cli.add_argument("--manifest", required=True, type=Path)
     cli.add_argument("--output", required=True, type=Path)
     cli.add_argument("--review-skill", type=Path,
-                     default=Path(__file__).resolve().parents[2] / "conversation-review")
+                     default=default_review_skill())
     cli.add_argument("--no-resume", action="store_true")
     args = cli.parse_args()
     try:

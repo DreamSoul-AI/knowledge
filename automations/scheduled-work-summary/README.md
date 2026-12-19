@@ -8,4 +8,4 @@ Weekly is recommended; daily is available for daily reporting. Saturday at 00:00
 
 Fill the operator's [configuration](config.example.yaml) and run the [prompt](prompt.md). Configure scheduling with the native scheduler. In Codex, the default is a local Heartbeat. Immediately preview a specific scheduled time with read-only or isolated output and keep the receipt. Preview one fixed daily window and one fixed weekly window. Verify attribution against the source and check that rerunning the same window reuses the existing draft.
 
-Related skill [work-summary](../../skills/work-summary/SKILL.md).
+Related skill [work-summary](../../skills/work/work-summary/SKILL.md).

@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / 'skills/document-sync/scripts/sync_state.py'
+SCRIPT = ROOT / 'skills/work/document-sync/scripts/sync_state.py'
 SPEC = importlib.util.spec_from_file_location('sync_state', SCRIPT)
 SYNC = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(SYNC)

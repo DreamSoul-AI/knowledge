@@ -1,5 +1,12 @@
 {
   "compatibility_entries": ["code-architecture-analysis"],
+  "paths": {
+    "general-search": "skills/work/general-search",
+    "document-sync": "skills/work/document-sync",
+    "project-progress-sync": "skills/work/project-progress-sync",
+    "work-message": "skills/work/work-message",
+    "work-summary": "skills/work/work-summary"
+  },
   "renames": {
     "codex-conversation-management": "conversation-management",
     "codex-conversation-review": "conversation-review",

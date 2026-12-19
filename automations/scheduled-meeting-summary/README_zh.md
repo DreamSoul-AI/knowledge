@@ -21,7 +21,7 @@
 
 1. [日历会议归档 Calendar Meeting Archive](../../skills/calendar-meeting-archive/SKILL.md) 统筹来源、责任、已有稿、分类、增量进度和接续
 2. [会议总结 Meeting Minutes](../../skills/meeting-minutes/SKILL.md) 在确需整理时接收原始材料、补充材料、适用规范和现有稿
-3. [文档同步 Document Sync](../../skills/document-sync/SKILL.md) 接收明确的成果清单和逐份目标，执行获授权的上传
+3. [文档同步 Document Sync](../../skills/work/document-sync/SKILL.md) 接收明确的成果清单和逐份目标，执行获授权的上传
 
 三个技能的安装目录和版本由实际项目提供。日历、会议材料、飞书文档的读取和写入还需要对应工具与实际用户权限。运行条件沿用对应技能的说明。
 
