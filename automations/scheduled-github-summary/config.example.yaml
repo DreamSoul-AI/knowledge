@@ -15,6 +15,7 @@ scope:
 rules: [] # Existing external project/company rules; no policy copied into the shared definition.
 skills:
   github_summary: null
+  github_maintenance: null # Same-run execution or preview after summary.
   learn: null
 window:
   from: last_successful_coverage
