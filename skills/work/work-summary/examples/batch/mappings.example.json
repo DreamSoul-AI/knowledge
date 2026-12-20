@@ -1,0 +1,19 @@
+{
+  "schema": "verified-session-mappings-v1",
+  "mappings": [
+    {
+      "kind": "alias",
+      "source_id": "desktop-alias",
+      "session_id": "canonical-session",
+      "evidence_ref": "independent-host-check#canonical-session"
+    },
+    {
+      "kind": "child",
+      "source_id": "child-session",
+      "session_id": "child-session",
+      "parent_id": "parent-session",
+      "include_inherited_public": true,
+      "evidence_ref": "independent-lineage-check#child-session"
+    }
+  ]
+}

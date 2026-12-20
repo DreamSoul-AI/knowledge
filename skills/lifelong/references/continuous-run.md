@@ -6,7 +6,7 @@
 
 ## 交叉验收接续
 
-按 [multi-agent 的交叉验收](../../multi-agent/references/continuous.md#交叉验收)分工。主对话保管目标和运行记录，同时承担一份实际交付。向同一搭档交代共同目标、各自工作、双方都要验的结果和检查点。在 `mode: lifelong` 的任务中可用 `review: mutual` 标记该分工，口头指定同样有效。
+按 [multi-agent 的交叉验收](../../multi-agent/references/continuous.md#交叉验收4-步闭环)分工。主对话保管目标和运行记录，同时承担一份实际交付。向同一搭档交代共同目标、各自工作、双方都要验的结果和检查点。在 `mode: lifelong` 的任务中可用 `review: mutual` 标记该分工，口头指定同样有效。
 
 | 读到的进度 | 主对话接下来做什么 |
 | --- | --- |

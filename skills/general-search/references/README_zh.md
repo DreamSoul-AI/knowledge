@@ -2,7 +2,7 @@
 
 [English](README.md) · [General Search Skill](../SKILL.md)
 
-使用支持技能的 Agent 安装 [general-search 完整目录](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/general-search)，保留 references 和 scripts。在 Codex 中可直接说「用 `$general-search` 比较两套上传工具，重点看网络中断后能否安全续传」。说明读者、条件和交付位置。先交可打开的大纲，随后交对应报告。
+使用支持技能的 Agent 安装 [general-search 完整目录](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/work/general-search)，保留 references 和 scripts。在 Codex 中可直接说「用 `$general-search` 比较两套上传工具，重点看网络中断后能否安全续传」。说明读者、条件和交付位置。先交可打开的大纲，随后交对应报告。
 
 检查时从技能根目录运行 `python scripts/check_report.py "大纲.md" "正文.md"`。按飞书规范交付时加 `--feishu`，需要机器可读结果时加 `--json`。[检查脚本](../scripts/check_report.py)只读本地文件，返回 0 表示没有错误，仍可能有提示。1 表示检出问题，2 表示参数或输入异常。脚本不检查线上显示、来源内容或论证深度。
 

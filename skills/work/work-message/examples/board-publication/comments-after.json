@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "data": {
+    "file_token": "synthetic-board-a",
+    "has_more": false,
+    "count": 1,
+    "items": [
+      {
+        "comment_id": "comment-one",
+        "is_solved": false,
+        "extra": {
+          "content_anchor_id": "a1"
+        },
+        "relation": {
+          "relation": "{\"position\": {\"positionInfo\": {\"blockID\": \"a1\"}}}",
+          "content_deleted": false
+        }
+      }
+    ]
+  }
+}

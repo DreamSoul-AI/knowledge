@@ -26,7 +26,7 @@ After installation, ask Codex to use the skill, for example:
 “Use paper-analysis to analyze this paper.”
 
 The former `ai-work-message` skill is now `work-message`. Install the complete
-[work-message directory](../skills/work-message/). Preserve personal changes before
+[work-message directory](../skills/work/work-message/). Preserve personal changes before
 replacing an old installation, and keep only the new skill active. Old document
 URLs remain migration notices; they are not a second installable package.
 

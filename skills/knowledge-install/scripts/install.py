@@ -248,7 +248,8 @@ def install(args):
         result['knowledge'].append({'skill': name, 'status': status})
     if args.apply and missing:
         command = [sys.executable, '-B', str(installer), '--repo', args.knowledge_repo,
-                   '--ref', pins['knowledge']['commit'], '--path', *[str(Path('skills') / x) for x in missing], '--dest', str(skills)]
+                   '--ref', pins['knowledge']['commit'], '--path',
+                   *[catalog[x].relative_to(knowledge).as_posix() for x in missing], '--dest', str(skills)]
         env = {**os.environ, 'PYTHONDONTWRITEBYTECODE': '1', 'PYTHONUTF8': '1', 'TEMP': str(work), 'TMP': str(work)}
         p = subprocess.run(command, capture_output=True, timeout=300, env=env)
         (work / 'installer.stdout').write_bytes(p.stdout)

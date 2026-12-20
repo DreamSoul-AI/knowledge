@@ -9,7 +9,7 @@
 从仓库根运行随包的合成示例：
 
 ```sh
-python -B -X utf8 skills/work-summary/scripts/export_sources.py --manifest skills/work-summary/examples/batch/manifest.json --output /path/to/local-export
+python -B -X utf8 skills/work/work-summary/scripts/export_sources.py --manifest skills/work/work-summary/examples/batch/manifest.json --output /path/to/local-export
 ```
 
 安装目录不相邻时加 `--review-skill /path/to/conversation-review`。路径含空格时按当前 shell 引号规则引用。输出目录仅用于本轮取材，保留在项目临时目录，不把真实来源、摘录或个人路径放进技能包。

@@ -57,7 +57,7 @@ Docx 正文交 document-sync，传 `download`、原件身份、实际路径和�
 
 范围内已跟踪原件本轮缺失时，先核覆盖、权限和移动，保留本地资料及配对，不传播删除或自动重建。记录发现覆盖、排除、已下载／复用、待核、失败和下次入口；覆盖完整与正文全部落盘分别报告。私有 Git 仍只纳原允许清单，不因下载成功自动加入。
 
-[工作区路径对照](workspace-paths.md)处理位置变化；[文档同步](../../document-sync/SKILL.md)处理逐对正文；[配置示例](config.example.yaml)只提供停用字段，不代表已启用生产任务。
+[工作区路径对照](workspace-paths.md)处理位置变化；[文档同步](https://github.com/DreamSoul-AI/knowledge/blob/main/skills/work/document-sync/SKILL.md)处理逐对正文；[配置示例](config.example.yaml)只提供停用字段，不代表已启用生产任务。
 
 
 ## 五、持续核对已有正文配对
@@ -82,4 +82,4 @@ python reconcile_existing_docx.py <本轮请求.json>
 
 ### 已配置的删除同步
 
-部署已明确选择 `delete: remote_to_local` 时，原件按稳定对象 ID 确认删除后，沿 document-sync 的[删除同步](../../document-sync/references/workflow.md#删除同步)核对映射、当前本地指纹和恢复依据，再删除对应现行本地文件并回读。读取失败和目录分页缺项各自保留原因，改名或移动沿现有对象映射更新位置。写回对象级删除回执，配对登记 tombstone，下一轮遇到同一删除状态复用结果。没有选择删除同步的部署沿原配置处理缺失侧。
+部署已明确选择 `delete: remote_to_local` 时，原件按稳定对象 ID 确认删除后，沿 document-sync 的[删除同步](https://github.com/DreamSoul-AI/knowledge/blob/main/skills/work/document-sync/references/workflow.md#删除同步)核对映射、当前本地指纹和恢复依据，再删除对应现行本地文件并回读。读取失败和目录分页缺项各自保留原因，改名或移动沿现有对象映射更新位置。写回对象级删除回执，配对登记 tombstone，下一轮遇到同一删除状态复用结果。没有选择删除同步的部署沿原配置处理缺失侧。

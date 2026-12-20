@@ -4,6 +4,8 @@
 
 Query bots, inspect sessions, and send or receive user-authorized messages through the local Grok Bot CLI or configured MCP connection.
 
+For standalone Build CLI tasks and session resumption, use `grok-build`.
+
 ## When to Use
 
 - Installing or diagnosing local Grok Bot CLI / MCP connectivity

@@ -11,7 +11,7 @@ Choose how agents divide, verify, and continue work. Options include a lead coor
 
 ## Delegate and verify
 
-Start with the [skill instructions](../SKILL.md). The lead verifies independent branches together. When both partners contribute to one delivery, use [reciprocal review](continuous.md#交叉验收). Each partner delivers an artifact and checks the other’s work against original inputs. If a check fails, return the version, counterexample, and expected result. The author fixes the issue and sends the revision to the same reviewer. Both partners must accept the same complete version.
+Start with the [skill instructions](../SKILL.md). The lead verifies independent branches together. When both partners contribute to one delivery, use [reciprocal review](continuous.md#交叉验收4-步闭环). Each partner delivers an artifact and checks the other’s work against original inputs. If a check fails, return the version, counterexample, and expected result. The author fixes the issue and sends the revision to the same reviewer. Both partners must accept the same complete version.
 
 With native Goals, a sub-agent may propose a change. At startup, after a material change to the outcome or criteria, or when switching milestones, the lead [updates the goal as needed](../../goal-setting/references/native-goals.md). Before delegating under the new goal, read back the original conversation ID, objective text, and `active` status. Keep the original goal, owner, and task key for rework within scope.
 

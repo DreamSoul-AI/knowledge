@@ -2,6 +2,8 @@
 
 **English** | [中文](README_zh.md)
 
+This historical compatibility package remains available for existing installations. For new work choose `grok-bot` for Bot sessions or `grok-build` for standalone Build tasks.
+
 Unified entry point for Grok Bot and standalone Grok Build CLI—routing between Bot session reads/messages and isolated Grok Build task execution and verification.
 
 ## When to Use

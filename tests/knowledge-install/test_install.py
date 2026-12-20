@@ -87,6 +87,22 @@ class FirstInstallTests(unittest.TestCase):
         self.assertTrue(all(x['status'] == 'installed' for x in result['knowledge']))
         self.assertFalse((self.root / 'workspace').exists())
 
+    def test_installer_uses_mapped_source_path_but_flat_destination(self):
+        scripts = self.source / 'skills/knowledge-update/scripts'
+        shutil.copy2(REPO / 'skills/knowledge-update/scripts/catalog.py', scripts / 'catalog.py')
+        manifest = self.source / 'skills/knowledge-update/references/skill-catalog.json'
+        manifest.parent.mkdir()
+        manifest.write_text(json.dumps({'compatibility_entries': [], 'renames': {},
+                                        'paths': {'workspace-sync': 'skills/workspace/workspace-sync'}}))
+        nested = self.source / 'skills/workspace/workspace-sync'
+        nested.parent.mkdir()
+        shutil.move(self.source / 'skills/workspace-sync', nested)
+        with patch.object(entry, 'fetch', side_effect=self.fetch), patch.object(entry.subprocess, 'run', side_effect=self.external_install):
+            result = entry.install(self.args(apply=True, knowledge_only=True, skills=['workspace-sync']))
+        self.assertEqual(result['knowledge'][0]['status'], 'installed')
+        self.assertTrue((self.root / 'skills/workspace-sync/SKILL.md').is_file())
+        self.assertFalse((self.root / 'skills/workspace').exists())
+
     def test_knowledge_only_preview_does_not_attempt_workspace_or_write_targets(self):
         with patch.object(entry, 'fetch', side_effect=self.fetch) as fetch:
             result = entry.install(self.args(knowledge_only=True, workspace=None))
