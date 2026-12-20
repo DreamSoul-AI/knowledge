@@ -180,7 +180,7 @@
 
 | 平台 | 技能 | 用途 | 说明 |
 | --- | --- | --- | --- |
-| 浏览器 | [浏览器测试 browser-test](https://github.com/DreamSoul-AI/testing-system/blob/main/skills/browser-test/SKILL.md) | 核验项目在浏览器中的实际行为（外部仓库，需访问权限） | [安装与使用](https://github.com/DreamSoul-AI/testing-system/blob/main/skills/browser-test/INSTALL.md) |
+| 项目 | [项目测试 browser-test](https://github.com/DreamSoul-AI/testing-system/blob/main/skills/browser-test/SKILL.md) | 组织 Web、接口、命令行及离线项目的测试计划、执行取证和报告（外部仓库，需访问权限） | [安装与使用](https://github.com/DreamSoul-AI/testing-system/blob/main/skills/browser-test/INSTALL.md) |
 
 ### 管理
 
