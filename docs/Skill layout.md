@@ -1,8 +1,8 @@
 # Skill source layout
 
-The homepage follows the source categories. Each link selects a complete leaf
-package with a `SKILL.md` entrypoint. Category directories contain navigation and
-are not installed as skills.
+The bilingual homepages link to complete canonical leaf packages. Source
+categories provide navigation; installation uses stable IDs in a flat host
+skills directory.
 
 ```text
 skills/
@@ -12,45 +12,62 @@ skills/
     experiment/     agent-experiment
     coordination/   agent-hub, agent-patrol, multi-agent
     rsi/            learning: learn, lexicon
-  work/             logs, todo collection, summaries, messages, synchronization,
-                    general research and work closeout
-  workspace/        workspace setup, management and synchronization
+  conversation/     seven independent conversation skills
+  work/
+    records/        personal-log, work-summary
+    tasks/          todo-collection, project-progress-sync, work-wrap-up
+    information/    general-search, document-sync
+    communication/  work-message
+  development/
+    code/           code-analysis, code-design, development-plan, filescan
+    environment/    python-environment
+    repository/     repository-setup, github-maintenance, github-summary
+    deployment/     public-website-deployment
+  product/          product-usability-test, product-search, product-analysis
+  hr/recruitment/   recruitment-research, recruitment-posting, recruitment-plan
+  meeting/          meeting-archive, meeting-minutes
+  workspace/        workspace-install, workspace-management, workspace-sync
   knowledge/        knowledge-install, knowledge-update
   automation/       automation-install
-  meeting/          calendar-meeting-archive, meeting-minutes
-  research/         literature search, paper analysis/intake and research plans
+  research/         literature-search, paper-analysis, paper-intake, research-plan
   google/           Colab and Antigravity
-  lark/             authorization reuse
+  lark/             lark-auth-reuse
 ```
 
-The authoritative package paths and registered compatibility mirrors are in
-[skill-catalog.json](../skills/knowledge/knowledge-update/references/skill-catalog.json).
-Other established entries retain their existing source paths. This change does
-not rename packages or move their internal reference documents into a new skill.
-There are 35 registered root mirrors. The learning category includes experience
-learning and lexicon, using the established `agent/rsi/` source directory.
-Conversation, Grok, product trials and
-most engineering and recruiting packages keep their root source paths. Their
-homepage labels are browsing categories, not a claim that these remaining source
-directories have already moved.
+Testing and Figma Design remain in their own repositories. The homepage links
+their installation instructions. Grok Bot and Build retain established root
+package paths; the historical Grok router remains registered compatibility.
 
-The homepage uses Development for development and project-testing capabilities,
-and System for hardware and operating-system tools. Existing `skills/engineering/`
-source paths and stable skill IDs remain as recorded in the catalog.
+## Install complete packages
 
-The root historical paths remain complete compatibility copies. The catalog
-checks every file against its classified package before resolving the stable ID.
-An ID is installed once, under the same flat host directory name. The two
-installer and updater bootstrap paths remain available to older clients.
+The [catalog](../skills/knowledge/knowledge-update/references/skill-catalog.json)
+maps stable IDs to source paths. For example, `skills/work/information/general-search/`
+installs as `<host skills>/general-search/`. Each leaf includes its instructions,
+metadata, guides, scripts, templates and resources. Category folders are navigation.
 
-When changing a classified package, update its registered root mirror in the same
-change and run the catalog and installer checks. Cross-package documentation links
-in newly classified packages point to a fixed earlier source version so the same
-bytes work from the source tree and from a flat installation. Package-local
-references remain relative.
+The installer expands declared required packages: product-usability-test needs
+product-search and product-analysis; conversation-archive needs conversation-review.
+An independent product stage can be installed on its own. Runtime handoffs locate
+installed skills by stable ID and pass explicit input, output and preference paths.
 
-Personal logs, todo collection and overall work closeout are grouped with daily
-work. Product trials remain under Product, Figma is indexed under Design, and
-general research belongs to Work. Meeting archive names retain their existing
-IDs. The [repository documentation convention](knowledge%20文档规范.md) describes
-how to keep the bilingual homepage aligned with this layout.
+## Update paths and names together
+
+Root copies in `legacy_mirrors` are complete byte-equivalent compatibility copies.
+Update them with their canonical package. The catalog checks all files and installs
+each identity once, preserving existing bootstrap and source consumers.
+
+Official renames map calendar-meeting-archive to meeting-archive,
+product-trial-collection to product-search, and product-trial-analysis to
+product-analysis. Historical commits retain their original layouts.
+`historical_paths` locates previous embedded stages without rewriting old sources.
+
+For an adopted old product workflow, the updater reconciles its embedded stages
+into independent packages before updating the parent. It preserves cleanly
+mergeable local preferences and additional files. Child conflicts or explicit
+legacy holds retain the original parent and stages; a parent conflict also
+retains the original embedded paths. Backups stay outside the discovery root.
+
+See [adoption and migration](../skills/knowledge/knowledge-update/references/adoption.md)
+for preview, writable layers, caller review and recovery. Successful reruns do not
+rewrite unchanged packages or state. Installation, host discovery and model
+invocation are verified separately.

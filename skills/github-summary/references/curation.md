@@ -80,7 +80,7 @@ GitHub 汇总的成果是一份可接续的经验接收结果。读者能够知�
 
 # 四、清理和完成项收尾
 
-Summary 保存来源原文、接收证明和清理资格的只读检查结果。将恢复依据、当前版本、采用状态、依赖和既有授权交给 [github-maintenance](../../github-maintenance/SKILL.md)，由维护方按[来源收尾要求](../../github-maintenance/references/source-closeout.md)实施并回传结果。经验筛选和正式采用仍交 learn 或已确认的接收方。
+Summary 保存来源原文、接收证明和清理资格的只读检查结果。将恢复依据、当前版本、采用状态、依赖和既有授权交给 [github-maintenance](https://github.com/DreamSoul-AI/knowledge/blob/e22c3c42192e57edec429138a44a2390c5e1c8df/skills/github-maintenance/SKILL.md)，由维护方按[来源收尾要求](https://github.com/DreamSoul-AI/knowledge/blob/e22c3c42192e57edec429138a44a2390c5e1c8df/skills/github-maintenance/references/source-closeout.md)实施并回传结果。经验筛选和正式采用仍交 learn 或已确认的接收方。
 
 # 五、接续和结果
 

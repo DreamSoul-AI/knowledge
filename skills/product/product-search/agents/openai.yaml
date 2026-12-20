@@ -1,0 +1,4 @@
+interface:
+  display_name: "产品试用采集 product-search"
+  short_description: "Collect real product trial evidence with Computer Use"
+  default_prompt: "Use $product-search to try the authorized product as a sampled role, check remaining features and settings, and deliver the evidence-backed trial report."

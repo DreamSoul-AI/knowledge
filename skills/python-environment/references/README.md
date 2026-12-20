@@ -249,7 +249,7 @@ These methods offer a range of options for debugging, from quick checks with `pr
 ## Additional Tips
 - **Using Terminal Instead of PyCharm Runner**:
   - Terminal, IDE runner and Notebook are all valid entry points. Diagnose their interpreter, working directory, environment variables and kernel separately instead of disabling one by default.
-  
+
 - **Code Navigation**:
   - Use navigation, completion and debugging supported by the chosen editor and extensions; a shortcut is not a reason to change environment managers.
 

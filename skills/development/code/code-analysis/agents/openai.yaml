@@ -1,0 +1,4 @@
+interface:
+  display_name: "代码分析 code-analysis"
+  short_description: "分析架构与文件结构，连接AST候选、源码和运行证据"
+  default_prompt: "用 $code-analysis 分析这个项目，分别交付代码架构分析和代码结构分析，核对同一版本的源码与证据。"

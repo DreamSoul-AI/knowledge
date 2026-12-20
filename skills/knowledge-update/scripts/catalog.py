@@ -10,7 +10,46 @@ def manifest(source):
     for name in [*value['compatibility_entries'], *value['renames'], *value['renames'].values()]:
         if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', name):
             raise ValueError('Invalid catalog skill identity: ' + name)
+    for old, path in value.get('historical_paths', {}).items():
+        if old not in value['renames'] or not re.fullmatch(r'skills/(?:[a-z0-9]+(?:-[a-z0-9]+)*/)*' + re.escape(old), path):
+            raise ValueError('Invalid historical skill path')
+    for item in value.get('bundled_migrations', []):
+        if (set(item) != {'parent', 'path', 'legacy', 'skill'}
+                or item['path'] != item['legacy']
+                or value['renames'].get(item['legacy']) != item['skill']
+                or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', item['parent'])):
+            raise ValueError('Invalid bundled migration')
+    installation_order(value.get('skill_dependencies', {}), value)
     return value
+
+
+def installation_order(names, rules):
+    """Expand required packages, with dependencies before their callers."""
+    dependencies = rules.get('skill_dependencies', {})
+    done, pending, ordered = set(), set(), []
+    def visit(name):
+        if not isinstance(name, str) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', name):
+            raise ValueError('Invalid dependency identity')
+        if name in pending: raise ValueError('Skill dependency cycle')
+        if name in done: return
+        pending.add(name)
+        for child in dependencies.get(name, []): visit(child)
+        pending.remove(name); done.add(name); ordered.append(name)
+    for name in sorted(names): visit(name)
+    return ordered
+
+
+def previous_package(source, name, current_rules):
+    """Resolve using the old source's map, then its declared historical bundle."""
+    path = package_path(source, name)
+    if (path / 'SKILL.md').is_file(): return path
+    historical = current_rules.get('historical_paths', {}).get(name)
+    if historical:
+        candidate = Path(source) / historical
+        if not candidate.resolve().is_relative_to((Path(source) / 'skills').resolve()):
+            raise ValueError('Historical path escapes source')
+        return candidate
+    return path
 
 
 def primary_catalog(source, rules=None):

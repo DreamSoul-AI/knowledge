@@ -10,7 +10,7 @@ deployment:
     timezone: null
   result_destination: current_task_chat
 skills:
-  calendar-meeting-archive: "<已安装的技能目录>/calendar-meeting-archive/SKILL.md"
+  meeting-archive: "<已安装的技能目录>/meeting-archive/SKILL.md"
   meeting-minutes: "<已安装的技能目录>/meeting-minutes/SKILL.md"
   document-sync: "<已安装的技能目录>/document-sync/SKILL.md"
 identity:

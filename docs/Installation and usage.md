@@ -6,10 +6,10 @@ Source packages may be nested under categories. Copy the complete leaf path link
 
 ## Install in Codex
 
-For Workspace or Knowledge setup/update, start with [workspace-management](../skills/workspace-management/references/README.md). First Workspace preparation uses workspace-install; the existing direct entry skills remain available. Before the router is installed, send:
+For Workspace or Knowledge setup/update, start with [workspace-management](../skills/workspace/workspace-management/references/README.md). First Workspace preparation uses workspace-install; the existing direct entry skills remain available. Before the router is installed, send:
 
 ```text
-Use the existing skill-installer to install https://github.com/DreamSoul-AI/knowledge/tree/main/skills/workspace-management, then choose the setup/update route for my Workspace and Knowledge targets and fetch only missing dependencies. Continue public first installation if private Workspace access is unavailable.
+Use the existing skill-installer to install https://github.com/DreamSoul-AI/knowledge/tree/main/skills/workspace/workspace-management, then choose the setup/update route for my Workspace and Knowledge targets and fetch only missing dependencies. Continue public first installation if private Workspace access is unavailable.
 ```
 
 Send this message to Codex to install one skill:
@@ -17,10 +17,10 @@ Send this message to Codex to install one skill:
 ```text
 $skill-installer
 Install the skill at:
-https://github.com/DreamSoul-AI/knowledge/tree/main/skills/paper-analysis
+https://github.com/DreamSoul-AI/knowledge/tree/main/skills/research/paper-analysis
 ```
 
-Replace paper-analysis with the directory name of a skill hosted in this repository.
+Use the complete source path linked from the homepage, including its categories.
 To install manually for a project, copy the entire skill directory into
 `<project>/.agents/skills/`. Keep SKILL.md and all bundled directories, including scripts/, together.
 
@@ -28,19 +28,19 @@ After installation, ask Codex to use the skill, for example:
 “Use paper-analysis to analyze this paper.”
 
 The former `ai-work-message` skill is now `work-message`. Install the complete
-[work-message directory](../skills/work/work-message/). Preserve personal changes before
+[work-message directory](../skills/work/communication/work-message/). Preserve personal changes before
 replacing an old installation, and keep only the new skill active. Old document
 URLs remain migration notices; they are not a second installable package.
 
 Conversation skills now use `conversation-management`, `conversation-review`, `conversation-archive`, `conversation-resume`, `conversation-refresh`, and `conversation-wrap-up`. Previous names `codex-conversation-management`, `codex-conversation-review`, `codex-conversation-archive`, `resume-chat` (earlier `resume-interrupted-chat`), `refresh-chat`, and `wrap-up` are migration references only. Preserve personal changes when replacing complete packages and keep only the current names discoverable; do not install old names as additional active skills.
 
-Use [conversation-maintenance](../skills/conversation-maintenance/SKILL.md) for inspecting conversation environments, attachment relationships and authorized cleanup. Use [conversation-management](../skills/conversation-management/SKILL.md) for organizing projects and sidebars.
+Use [conversation-maintenance](../skills/conversation/conversation-maintenance/SKILL.md) for inspecting conversation environments, attachment relationships and authorized cleanup. Use [conversation-management](../skills/conversation/conversation-management/SKILL.md) for organizing projects and sidebars.
 
 ## Structure
 
-- `skills/<name>/SKILL.md`: when to use the skill and how to perform the task.
-- `skills/<name>/agents/openai.yaml`: Codex interface metadata.
-- `skills/<name>/references/`: English and Chinese guides, read when relevant.
+- `skills/<category>/.../<name>/SKILL.md`: when to use the skill and how to perform the task.
+- `skills/<category>/.../<name>/agents/openai.yaml`: Codex interface metadata.
+- `skills/<category>/.../<name>/references/`: English and Chinese guides, read when relevant.
 - `tools/<name>/`: standalone tools with their own scripts and guides.
 - `automations/<name>/`: task prompts, example configuration and bilingual guides.
 
@@ -51,7 +51,7 @@ further reading unless explicitly declared as required dependencies. For example
 
 Use the available records and tools for the current platform. The bundled raw-record reader and verified immutable archive currently target Codex JSONL. Codex project/sidebar changes and remote resume or refresh require the relevant native chat tools; a generic skill name does not imply those operations are supported on every platform. Supplied public Markdown or text can be reviewed within its actual coverage without claiming access to a Codex original.
 
-conversation-archive requires the complete conversation-review package beside it. Install both paths or extract both directories from the archive ZIP. conversation-review can also be used independently.
+conversation-archive requires the complete conversation-review package beside it. Install both complete paths; knowledge-install includes the declared dependency automatically. conversation-review can also be used independently.
 
 ## Recruiting
 

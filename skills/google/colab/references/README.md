@@ -10,7 +10,7 @@ Ask your agent to install the complete directory, preserving local changes:
 
 ```text
 $skill-installer
-Install the full skill from https://github.com/DreamSoul-AI/knowledge/tree/main/skills/colab.
+Install the full skill from https://github.com/DreamSoul-AI/knowledge/tree/main/skills/google/colab.
 ```
 
 Alternatively copy the entire `skills/colab` folder into the agent's skill directory. The [Google Colab CLI](https://github.com/googlecolab/google-colab-cli) is an external dependency. Use `colab --version` and `colab run --help` in Linux, macOS or your existing WSL2 distribution. If missing and installation is permitted, run `uv tool install google-colab-cli` in that environment. The command examples follow the [0.8.1 interface](https://pypi.org/project/google-colab-cli/0.8.1/). Check your installed version.
