@@ -1,6 +1,7 @@
 """Check bilingual index entries and tracked distribution files."""
 
 from pathlib import Path
+import json
 import re
 import subprocess
 import sys
@@ -101,6 +102,19 @@ def check_distribution(root, tracked):
     return problems
 
 
+def check_mirror_distribution(root, tracked):
+    rules = json.loads(read(root, 'skills/knowledge-update/references/skill-catalog.json'))
+    problems = []
+    for name in rules.get('legacy_mirrors', []):
+        legacy, canonical = 'skills/' + name + '/', rules['paths'][name] + '/'
+        old = {p[len(legacy):] for p in tracked if p.startswith(legacy)}
+        new = {p[len(canonical):] for p in tracked if p.startswith(canonical)}
+        if old != new:
+            problems.append(f'{name}: distributed mirror file lists differ: '
+                            f'missing={sorted(old-new)}, extra={sorted(new-old)}')
+    return problems
+
+
 def main():
     try:
         result = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, check=True, capture_output=True)
@@ -110,7 +124,8 @@ def main():
         )
         if ignored.returncode not in (0, 1):
             return 2
-        problems = check_index(ROOT) + check_distribution(ROOT, tracked)
+        problems = (check_index(ROOT) + check_distribution(ROOT, tracked)
+                    + check_mirror_distribution(ROOT, tracked))
         if ignored.returncode != 0:
             problems.append(f"Local preferences must be ignored: {PREFERENCES}")
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
