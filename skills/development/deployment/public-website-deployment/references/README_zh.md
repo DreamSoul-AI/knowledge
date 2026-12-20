@@ -265,7 +265,7 @@ node $esaRunner @esaArgs -- domain list
 
 新模板默认 china；已有 ask、both、overseas 和 ESA console／github 值继续保留。需要改默认 ESA 时设置 `default.target=china`、`china.provider=esa`，配置格式仍为 2。
 
-独立安装或打包时保留随包 MIT LICENSE。检查文件清单，排除 CONFIG.md、USER.md、凭据、日志、截图、私人备份和平台 CLI 安装包；`.gitignore` 保护新文件，打包和已跟踪文件另行核对。
+独立安装或打包时保留随包 Apache-2.0 LICENSE 与 NOTICE。检查文件清单，排除 CONFIG.md、USER.md、凭据、日志、截图、私人备份和平台 CLI 安装包；`.gitignore` 保护新文件，打包和已跟踪文件另行核对。
 
 2026-11-17 已用 1.2.0、ESA CLI 1.0.14 和 Wrangler 4.163.0 完成两个已有项目的同站发布、原网址更新及访客验收；随后完成 ESA CLI 新建项目绑定新子域名、Cloudflare 已有项目首次绑定及双端 DNS、证书和访问验收。ESA 资源版本问题通过版本参数修正，部分连接超时经重试完成核验。
 

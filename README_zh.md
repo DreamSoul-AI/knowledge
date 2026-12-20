@@ -223,12 +223,8 @@
 
 ## 维护
 
-修改技能、工具或目录索引前，先读 [AGENTS.md](AGENTS.md)、[仓库约定](REPO.md)和[文档规范](<docs/knowledge 文档规范.md>)。同步核对双语首页、安装路径、包内依赖与已登记的兼容副本，完整分发技能主文、界面元数据、脚本及必要资源。源码分类与稳定技能 ID 的对应关系见[源码布局](<docs/Skill layout.md>)。
-
-从仓库根运行 `python -B -X utf8 tests/check_repository.py` 检查索引与分发内容，再按改动运行对应技能或工具的专项检查。变更说明归入[开发记录 Development Record](<docs/开发记录 Development Record/>)，实际验证依据归入[运行记录 Run Record](<docs/运行记录 Run Record/>)；[文档导航](docs/README.md)连接现行指南与相关开发、验证记录。
-
-日常从 `dev` 建短期分支，验证后通过 PR 集成。发布时核对整个批次，再通过 `dev → main` PR 交付；收尾先检查本地改动和在用工作树，再清理已完成的任务分支。按仓库约定保留已登记的长期分支，个人配置及凭据留在本地。这些维护要求供贡献者采用，各技能的使用条件由随包说明维护。
+[仓库约定](REPO.md) · [文档导航](docs/README.md)。
 
 ## 许可证
 
-本仓库采用 [MIT 许可证](LICENSE)，版权声明为 © 2024 ColAI。使用、修改和再分发时保留版权及许可声明，完整授权条件和无担保声明以许可证正文为准。外部维护的技能与工具，请查看各自来源仓库的许可证和访问要求。
+[Apache-2.0](LICENSE) · © 2026 DreamSoul。

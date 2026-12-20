@@ -223,12 +223,8 @@ The [automation index](automations/README.md) maintains available definitions, c
 
 ## Maintenance
 
-Before changing a skill, tool or index, read [AGENTS.md](AGENTS.md), the [repository conventions](REPO.md) and the [documentation standard](<docs/knowledge 文档规范.md>). Keep the bilingual homepages, installation paths, package dependencies and registered compatibility copies aligned. Distribute complete skill instructions, metadata, scripts and required resources; the [source layout](<docs/Skill layout.md>) explains how category paths map to stable skill IDs.
-
-Run `python -B -X utf8 tests/check_repository.py` from the repository root for index and distribution checks, then run the affected skill or tool's own checks. Save change notes in [Development Record](<docs/开发记录 Development Record/>) and actual validation evidence in [Run Record](<docs/运行记录 Run Record/>). The [documentation index](docs/README.md) connects current guides with their development and validation records.
-
-Start short-lived branches from `dev` and integrate through validated PRs. Publish a verified batch with a `dev → main` PR, then clean up completed task branches after checking local changes and active worktrees. Preserve registered long-lived branches and keep personal configuration and credentials local. These maintenance rules apply to contributors; each skill's guide states its own usage requirements.
+[Repository conventions](REPO.md) · [Documentation](docs/README.md).
 
 ## License
 
-This repository is distributed under the [MIT License](LICENSE), with copyright © 2024 ColAI. Reuse and redistribution must retain the copyright and permission notice. Read the license for the full permissions and warranty disclaimer; consult each external skill or tool's source repository for its licensing and access information.
+[Apache-2.0](LICENSE) · © 2026 DreamSoul.
