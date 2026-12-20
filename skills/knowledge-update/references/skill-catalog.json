@@ -1,12 +1,28 @@
 {
-  "compatibility_entries": ["code-architecture-analysis"],
-  "legacy_mirrors": ["general-search", "document-sync", "project-progress-sync", "work-message", "work-summary"],
+  "compatibility_entries": [
+    "code-architecture-analysis"
+  ],
+  "legacy_mirrors": [
+    "general-search",
+    "document-sync",
+    "project-progress-sync",
+    "work-message",
+    "work-summary",
+    "literature-search",
+    "paper-analysis",
+    "paper-intake",
+    "research-plan"
+  ],
   "paths": {
     "general-search": "skills/work/general-search",
     "document-sync": "skills/work/document-sync",
     "project-progress-sync": "skills/work/project-progress-sync",
     "work-message": "skills/work/work-message",
-    "work-summary": "skills/work/work-summary"
+    "work-summary": "skills/work/work-summary",
+    "literature-search": "skills/research/literature-search",
+    "paper-analysis": "skills/research/paper-analysis",
+    "paper-intake": "skills/research/paper-intake",
+    "research-plan": "skills/research/research-plan"
   },
   "renames": {
     "codex-conversation-management": "conversation-management",

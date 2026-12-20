@@ -123,10 +123,10 @@ See [skill ownership and local variants](docs/Skill%20source%20ownership.md) for
 | --- | --- | --- |
 | [brainstorm](skills/brainstorm/SKILL.md) | Find new ideas from experience and evidence, infer common patterns, expand possibilities, and focus by the goal | [English](skills/brainstorm/references/README.md) / [中文](skills/brainstorm/references/README_zh.md) |
 | [general-search](skills/work/general-search/SKILL.md) | Research technologies, tools and engineering practices | [English](skills/work/general-search/references/README.md) / [中文](skills/work/general-search/references/README_zh.md) |
-| [literature-search](skills/literature-search/SKILL.md) | Search academic literature, synthesize reviews and reusable research assets | [English](skills/literature-search/references/README.md) / [中文](skills/literature-search/references/README_zh.md) |
-| [paper-analysis](skills/paper-analysis/SKILL.md) | Critical reading of selected papers | [English](skills/paper-analysis/references/README.md) / [中文](skills/paper-analysis/references/README_zh.md) |
-| [paper-intake](skills/paper-intake/SKILL.md) | Verify and file selected papers, reconcile indexes and hand off configured sync targets | [English](skills/paper-intake/references/README.md) / [中文](skills/paper-intake/references/README_zh.md) |
-| [research-plan](skills/research-plan/SKILL.md) | Research ideas, study plans, and experiment protocols | [English](skills/research-plan/references/README.md) / [中文](skills/research-plan/references/README_zh.md) |
+| [literature-search](skills/research/literature-search/SKILL.md) | Search academic literature, synthesize reviews and reusable research assets | [English](skills/research/literature-search/references/README.md) / [中文](skills/research/literature-search/references/README_zh.md) |
+| [paper-analysis](skills/research/paper-analysis/SKILL.md) | Critical reading of selected papers | [English](skills/research/paper-analysis/references/README.md) / [中文](skills/research/paper-analysis/references/README_zh.md) |
+| [paper-intake](skills/research/paper-intake/SKILL.md) | Verify and file selected papers, reconcile indexes and hand off configured sync targets | [English](skills/research/paper-intake/references/README.md) / [中文](skills/research/paper-intake/references/README_zh.md) |
+| [research-plan](skills/research/research-plan/SKILL.md) | Research ideas, study plans, and experiment protocols | [English](skills/research/research-plan/references/README.md) / [中文](skills/research/research-plan/references/README_zh.md) |
 
 #### Engineering
 
