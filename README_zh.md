@@ -84,11 +84,12 @@
 | [Agent 巡检 agent-patrol](skills/agent/coordination/agent-patrol/SKILL.md) | 核对已授权任务的实际状态，推进可完整验收的下一阶段 | [English](skills/agent/coordination/agent-patrol/references/README.md) / [中文](skills/agent/coordination/agent-patrol/references/README_zh.md) |
 | [多 Agent 协作 multi-agent](skills/agent/coordination/multi-agent/SKILL.md) | 组织分工、验收与接续，条件变化时按需调整角色 | [English](skills/agent/coordination/multi-agent/references/README.md) / [中文](skills/agent/coordination/multi-agent/references/README_zh.md) |
 
-#### 经验学习
+#### 学习
 
 | 技能 | 用途 | 说明 |
 | --- | --- | --- |
 | [学习与经验提炼 learn](skills/agent/rsi/learn/SKILL.md) | 回看过程、积累案例并提炼有依据的可复用做法 | [English](skills/agent/rsi/learn/references/README.md) / [中文](skills/agent/rsi/learn/references/README_zh.md) |
+| [词库 lexicon](skills/agent/rsi/lexicon/SKILL.md) | 查用模糊词和常用写法，按项目、仓库及个人维护词库 | [English](skills/agent/rsi/lexicon/references/README.md) / [中文](skills/agent/rsi/lexicon/references/README_zh.md) |
 
 ### Work
 
@@ -109,12 +110,6 @@
 | --- | --- | --- |
 | [日历会议归档 calendar-meeting-archive](skills/meeting/calendar-meeting-archive/SKILL.md) | 按负责人归档会议，优先复用已有成果 | [English](skills/meeting/calendar-meeting-archive/references/README.md) / [中文](skills/meeting/calendar-meeting-archive/references/README_zh.md) |
 | [会议总结 meeting-minutes](skills/meeting/meeting-minutes/SKILL.md) | 结合原始材料、补充材料和规范整理会议 | [English](skills/meeting/meeting-minutes/references/README.md) / [中文](skills/meeting/meeting-minutes/references/README_zh.md) |
-
-### Lexicon
-
-| 技能 | 用途 | 说明 |
-| --- | --- | --- |
-| [词库 lexicon](skills/lexicon/SKILL.md) | 查用模糊词和常用写法，按项目、仓库及个人维护词库 | [English](skills/lexicon/references/README.md) / [中文](skills/lexicon/references/README_zh.md) |
 
 ### Google
 
@@ -152,7 +147,7 @@
 | --- | --- | --- |
 | [产品试用 product-usability-test](skills/product-usability-test/SKILL.md) | 模拟角色试用产品，独立补测功能与设置，分析用户行为和产品取舍 | [English](skills/product-usability-test/references/README.md) / [中文](skills/product-usability-test/references/README_zh.md) |
 
-### Design
+### 设计
 
 | 平台 | 技能 | 用途 | 说明 |
 | --- | --- | --- | --- |
@@ -185,7 +180,7 @@
 
 | 平台 | 技能 | 用途 | 说明 |
 | --- | --- | --- | --- |
-| 浏览器 | [浏览器测试 browser-test](https://github.com/DreamSoul-AI/testing-system/blob/main/skills/browser-test/SKILL.md) | 核验项目在浏览器中的实际行为（外部仓库，需访问权限） | [安装与使用](https://github.com/DreamSoul-AI/testing-system/blob/main/skills/browser-test/INSTALL.md) |
+| 项目 | [项目测试 browser-test](https://github.com/DreamSoul-AI/testing-system/blob/main/skills/browser-test/SKILL.md) | 组织 Web、接口、命令行及离线项目的测试计划、执行取证和报告（外部仓库，需访问权限） | [安装与使用](https://github.com/DreamSoul-AI/testing-system/blob/main/skills/browser-test/INSTALL.md) |
 
 ### 管理
 
@@ -210,6 +205,18 @@
 ## 定时任务 Automations
 
 [任务总表](automations/README_zh.md) 集中维护现有定义、配置与验证范围；首次接入用 [自动化安装 automation-install](skills/automation/automation-install/SKILL.md)。仓库定义不代表已在使用者环境启用。
+
+| 任务 | 用途 | 说明 |
+| --- | --- | --- |
+| [定时对话维护 scheduled-conversation-maintenance](automations/scheduled-conversation-maintenance/prompt.md) | 检查选定范围的对话关联及环境状态 | [English](automations/scheduled-conversation-maintenance/README.md) / [中文](automations/scheduled-conversation-maintenance/README_zh.md) |
+| [定时电子邮件总结 scheduled-email-summary](automations/scheduled-email-summary/prompt.md) | 整理需处理、待跟进及重要知会的邮件 | [English](automations/scheduled-email-summary/README.md) / [中文](automations/scheduled-email-summary/README_zh.md) |
+| [定时 GitHub 汇总 scheduled-github-summary](automations/scheduled-github-summary/prompt.md) | 汇总仓库变化、PR 与检查，并接续已授权维护 | [English](automations/scheduled-github-summary/README.md) / [中文](automations/scheduled-github-summary/README_zh.md) |
+| [定时经验整理 scheduled-learning](automations/scheduled-learning/prompt.md) | 按配置来源增量整理经验，查重归类并保留依据 | [English](automations/scheduled-learning/README.md) / [中文](automations/scheduled-learning/README_zh.md) |
+| [定时词库维护 scheduled-lexicon](automations/scheduled-lexicon/prompt.md) | 增量维护项目、仓库及个人词库 | [English](automations/scheduled-lexicon/README.md) / [中文](automations/scheduled-lexicon/README_zh.md) |
+| [定时会议背景 scheduled-meeting-background](automations/scheduled-meeting-background/prompt.md) | 准备指定作者的当期会议背景 | [English](automations/scheduled-meeting-background/README.md) / [中文](automations/scheduled-meeting-background/README_zh.md) |
+| [定时会议总结 scheduled-meeting-summary](automations/scheduled-meeting-summary/prompt.md) | 整理已结束会议的记录和总结，复用已有成果 | [English](automations/scheduled-meeting-summary/README.md) / [中文](automations/scheduled-meeting-summary/README_zh.md) |
+| [定时工作总结 scheduled-work-summary](automations/scheduled-work-summary/prompt.md) | 从配置材料形成指定周期的工作总结草稿 | [English](automations/scheduled-work-summary/README.md) / [中文](automations/scheduled-work-summary/README_zh.md) |
+| [定时工作区同步 scheduled-workspace-sync](automations/scheduled-workspace-sync/prompt.md) | 更新配置范围内已采用的工作区规则与技能工具 | [English](automations/scheduled-workspace-sync/README.md) / [中文](automations/scheduled-workspace-sync/README_zh.md) |
 
 ## 维护与许可证
 

@@ -11,7 +11,7 @@ skills/
     execution/      lifelong
     experiment/     agent-experiment
     coordination/   agent-hub, agent-patrol, multi-agent
-    rsi/            learn
+    rsi/            learning: learn, lexicon
   work/             logs, todo collection, summaries, messages, synchronization,
                     general research and work closeout
   workspace/        workspace setup, management and synchronization
@@ -27,8 +27,9 @@ The authoritative package paths and registered compatibility mirrors are in
 [skill-catalog.json](../skills/knowledge/knowledge-update/references/skill-catalog.json).
 Other established entries retain their existing source paths. This change does
 not rename packages or move their internal reference documents into a new skill.
-This revision adds 15 classified packages and their registered root mirrors,
-bringing the mirror total to 34. Conversation, Grok, Lexicon, product trials and
+There are 35 registered root mirrors. The learning category includes experience
+learning and lexicon, using the established `agent/rsi/` source directory.
+Conversation, Grok, product trials and
 most engineering and recruiting packages keep their root source paths. Their
 homepage labels are browsing categories, not a claim that these remaining source
 directories have already moved.

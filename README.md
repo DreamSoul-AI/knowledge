@@ -84,11 +84,12 @@ See [the source layout](skills/README.md) for category paths and installation. C
 | [agent-patrol](skills/agent/coordination/agent-patrol/SKILL.md) | Review authorized ongoing work and advance the next verifiable stage | [English](skills/agent/coordination/agent-patrol/references/README.md) / [中文](skills/agent/coordination/agent-patrol/references/README_zh.md) |
 | [multi-agent](skills/agent/coordination/multi-agent/SKILL.md) | Coordinate Agents and adapt roles as needed | [English](skills/agent/coordination/multi-agent/references/README.md) / [中文](skills/agent/coordination/multi-agent/references/README_zh.md) |
 
-#### Experience learning
+#### Learning
 
 | Skill | Purpose | Docs |
 | --- | --- | --- |
 | [learn](skills/agent/rsi/learn/SKILL.md) | Turn work evidence and feedback into reusable practices, retaining cases and adoption status | [English](skills/agent/rsi/learn/references/README.md) / [中文](skills/agent/rsi/learn/references/README_zh.md) |
+| [lexicon](skills/agent/rsi/lexicon/SKILL.md) | Resolve ambiguous names and maintain scoped dictionaries of canonical terms | [English](skills/agent/rsi/lexicon/references/README.md) / [中文](skills/agent/rsi/lexicon/references/README_zh.md) |
 
 ### Work
 
@@ -109,12 +110,6 @@ See [the source layout](skills/README.md) for category paths and installation. C
 | --- | --- | --- |
 | [calendar-meeting-archive](skills/meeting/calendar-meeting-archive/SKILL.md) | Reuse existing results and archive calendar meetings by ownership | [English](skills/meeting/calendar-meeting-archive/references/README.md) / [中文](skills/meeting/calendar-meeting-archive/references/README_zh.md) |
 | [meeting-minutes](skills/meeting/meeting-minutes/SKILL.md) | Summarize meetings using supplied material and rules | [English](skills/meeting/meeting-minutes/references/README.md) / [中文](skills/meeting/meeting-minutes/references/README_zh.md) |
-
-### Lexicon
-
-| Skill | Purpose | Docs |
-| --- | --- | --- |
-| [lexicon](skills/lexicon/SKILL.md) | Resolve ambiguous names and maintain scoped dictionaries of canonical terms | [English](skills/lexicon/references/README.md) / [中文](skills/lexicon/references/README_zh.md) |
 
 ### Google
 
@@ -185,7 +180,7 @@ See [skill ownership and local variants](docs/Skill%20source%20ownership.md) for
 
 | Platform | Skill | Purpose | Docs |
 | --- | --- | --- | --- |
-| Browser | [browser-test](https://github.com/DreamSoul-AI/testing-system/blob/main/skills/browser-test/SKILL.md) | Verify browser behavior in project tests (external repository, access required) | [Installation and use](https://github.com/DreamSoul-AI/testing-system/blob/main/skills/browser-test/INSTALL.md) |
+| Project | [browser-test](https://github.com/DreamSoul-AI/testing-system/blob/main/skills/browser-test/SKILL.md) | Plan and run project tests across Web, APIs, CLI and offline workflows, with evidence and reports (external repository, access required) | [Installation and use](https://github.com/DreamSoul-AI/testing-system/blob/main/skills/browser-test/INSTALL.md) |
 
 ### Management
 
@@ -210,6 +205,18 @@ Standalone CLI helpers and shared resource connectors referenced by skills or us
 ## Automations
 
 The [automation index](automations/README.md) maintains available definitions, configuration and validation scope in one place. Use [automation-install](skills/automation/automation-install/SKILL.md) for first adoption. A repository definition does not mean a task is enabled in the user's environment.
+
+| Automation | Purpose | Docs |
+| --- | --- | --- |
+| [scheduled-conversation-maintenance](automations/scheduled-conversation-maintenance/prompt.md) | Check conversation associations and environment state within the selected scope | [English](automations/scheduled-conversation-maintenance/README.md) / [中文](automations/scheduled-conversation-maintenance/README_zh.md) |
+| [scheduled-email-summary](automations/scheduled-email-summary/prompt.md) | Summarize mail requiring action, follow-up and awareness | [English](automations/scheduled-email-summary/README.md) / [中文](automations/scheduled-email-summary/README_zh.md) |
+| [scheduled-github-summary](automations/scheduled-github-summary/prompt.md) | Review repository changes, PRs and checks, then continue authorized maintenance | [English](automations/scheduled-github-summary/README.md) / [中文](automations/scheduled-github-summary/README_zh.md) |
+| [scheduled-learning](automations/scheduled-learning/prompt.md) | Curate reusable lessons from configured sources and retain their evidence | [English](automations/scheduled-learning/README.md) / [中文](automations/scheduled-learning/README_zh.md) |
+| [scheduled-lexicon](automations/scheduled-lexicon/prompt.md) | Maintain project, repository and personal glossaries | [English](automations/scheduled-lexicon/README.md) / [中文](automations/scheduled-lexicon/README_zh.md) |
+| [scheduled-meeting-background](automations/scheduled-meeting-background/prompt.md) | Prepare the configured author’s background section for a meeting | [English](automations/scheduled-meeting-background/README.md) / [中文](automations/scheduled-meeting-background/README_zh.md) |
+| [scheduled-meeting-summary](automations/scheduled-meeting-summary/prompt.md) | Organize completed meeting records and summaries, reusing existing results | [English](automations/scheduled-meeting-summary/README.md) / [中文](automations/scheduled-meeting-summary/README_zh.md) |
+| [scheduled-work-summary](automations/scheduled-work-summary/prompt.md) | Draft work summaries for a configured reporting period | [English](automations/scheduled-work-summary/README.md) / [中文](automations/scheduled-work-summary/README_zh.md) |
+| [scheduled-workspace-sync](automations/scheduled-workspace-sync/prompt.md) | Update adopted workspace rules and capabilities within the configured scope | [English](automations/scheduled-workspace-sync/README.md) / [中文](automations/scheduled-workspace-sync/README_zh.md) |
 
 ## Maintenance and license
 
