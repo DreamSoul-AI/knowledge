@@ -24,7 +24,7 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 | General | [Setup and installation](#setup-and-installation) | Workspace bootstrap, Knowledge install/update, automation setup | 6 |
 | General | [Conversations and Agents](#conversations-and-agents) | Conversation lifecycle (`conversation-wrap-up`), multi-agent ops, learning & lexicon | 15 |
 | General | [Platform integrations and system](#platform-integrations-and-system) | Platform integrations (Antigravity, Feishu, Google Colab, Grok) & hardware/system management | 10 |
-| Departments | [Product](#product) | Product & project management (meetings, progress, summaries), Design (Figma) | 8 |
+| Departments | [Product](#product) | Product & project management (meetings, progress, summaries), Design (Figma) | 9 |
 | Departments | [R&D](#rd) | Research (search, literature, papers, study plans) & Engineering (code, repos, runtime) | 16 |
 | Departments | [Management](#management) | HR & Recruiting; extensible to admin, finance, and legal | 3 |
 
@@ -107,6 +107,7 @@ See [skill ownership and local variants](docs/Skill%20source%20ownership.md) for
 | [todo-collection](skills/todo-collection/SKILL.md) | Reconcile authorized sources into traceable, deduplicated task candidates | — |
 | [work-message](skills/work/work-message/SKILL.md) | Prepare board-specific work messages and deliver as authorized | [English](skills/work/work-message/references/README.md) / [中文](skills/work/work-message/references/README_zh.md) |
 | [work-summary](skills/work/work-summary/SKILL.md) | Consolidate results, evidence and unfinished work | [English](skills/work/work-summary/references/README.md) / [中文](skills/work/work-summary/references/README_zh.md) |
+| [work-wrap-up](skills/work-wrap-up/SKILL.md) | Complete authorized closeout and preserve blocked handoffs | [English](skills/work-wrap-up/references/README.md) / [中文](skills/work-wrap-up/references/README_zh.md) |
 | [personal-log](skills/personal-log/SKILL.md) | Maintain an authorized log using user-confirmed configuration, preserving manual edits | [English](skills/personal-log/references/README.md) / [中文](skills/personal-log/references/README_zh.md) |
 
 #### Design
