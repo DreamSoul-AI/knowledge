@@ -60,10 +60,10 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 | **Skill** | **Purpose** | **Docs** |
 | --- | --- | --- |
 | [alignment](skills/alignment/SKILL.md) | Align goals and consequential decisions, then verify the resulting work | [English](skills/alignment/references/README.md) / [中文](skills/alignment/references/README_zh.md) |
-| [agent-experiment](skills/agent-experiment/SKILL.md) | Run bounded Agent experiments and assess observed behavior | [English](skills/agent-experiment/references/README.md) / [中文](skills/agent-experiment/references/README_zh.md) |
+| [agent-experiment](skills/agent/experiment/agent-experiment/SKILL.md) | Run bounded Agent experiments and assess observed behavior | [English](skills/agent/experiment/agent-experiment/references/README.md) / [中文](skills/agent/experiment/agent-experiment/references/README_zh.md) |
 | [agent-patrol](skills/agent-patrol/SKILL.md) | Review authorized ongoing work and advance the next verifiable stage | [English](skills/agent-patrol/references/README.md) / [中文](skills/agent-patrol/references/README_zh.md) |
 | [goal-setting](skills/goal-setting/SKILL.md) | Define the next verifiable objective from observed gaps | [English](skills/goal-setting/references/README.md) / [中文](skills/goal-setting/references/README_zh.md) |
-| [learn](skills/learn/SKILL.md) | Turn work evidence and feedback into reusable practices, retaining cases and adoption status | [English](skills/learn/references/README.md) / [中文](skills/learn/references/README_zh.md) |
+| [learn](skills/agent/rsi/learn/SKILL.md) | Turn work evidence and feedback into reusable practices, retaining cases and adoption status | [English](skills/agent/rsi/learn/references/README.md) / [中文](skills/agent/rsi/learn/references/README_zh.md) |
 | [lexicon](skills/lexicon/SKILL.md) | Resolve ambiguous names and maintain scoped dictionaries of canonical terms | [English](skills/lexicon/references/README.md) / [中文](skills/lexicon/references/README_zh.md) |
 | [lifelong](skills/lifelong/SKILL.md) | Continue and verify work across turns with native Goals and a fixed native sub-agent | [English](skills/lifelong/references/README.md) / [中文](skills/lifelong/references/README_zh.md) |
 | [multi-agent](skills/multi-agent/SKILL.md) | Coordinate Agents and adapt roles as needed | [English](skills/multi-agent/references/README.md) / [中文](skills/multi-agent/references/README_zh.md) |

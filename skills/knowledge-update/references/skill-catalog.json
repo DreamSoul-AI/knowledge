@@ -16,7 +16,9 @@
     "antigravity-cli",
     "antigravity-setup",
     "lark-auth-reuse",
-    "repository-setup"
+    "repository-setup",
+    "agent-experiment",
+    "learn"
   ],
   "paths": {
     "general-search": "skills/work/general-search",
@@ -32,7 +34,9 @@
     "antigravity-cli": "skills/google/antigravity-cli",
     "antigravity-setup": "skills/google/antigravity-setup",
     "lark-auth-reuse": "skills/lark/lark-auth-reuse",
-    "repository-setup": "skills/engineering/repository-setup"
+    "repository-setup": "skills/engineering/repository-setup",
+    "agent-experiment": "skills/agent/experiment/agent-experiment",
+    "learn": "skills/agent/rsi/learn"
   },
   "renames": {
     "codex-conversation-management": "conversation-management",
