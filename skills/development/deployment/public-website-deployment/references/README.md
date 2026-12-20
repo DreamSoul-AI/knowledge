@@ -265,7 +265,7 @@ Back up the installation to a private location outside skill discovery directori
 
 The new template defaults to china. Existing ask, both, overseas and ESA console/github values remain intact. To make ESA the default, set `default.target=china` and `china.provider=esa`; the configuration format remains 2.
 
-Keep the bundled MIT LICENSE in standalone installations and packages. Check the manifest and exclude CONFIG.md, USER.md, credentials, logs, screenshots, private backups and provider CLI packages. `.gitignore` protects new files; check packaging and already tracked files separately.
+Keep the bundled Apache-2.0 LICENSE and NOTICE in standalone installations and packages. Check the manifest and exclude CONFIG.md, USER.md, credentials, logs, screenshots, private backups and provider CLI packages. `.gitignore` protects new files; check packaging and already tracked files separately.
 
 On 2026-11-17, Skill 1.2.0, ESA CLI 1.0.14 and Wrangler 4.163.0 deployed the same site to two existing projects and verified updates at their original URLs and visitor access. Subsequent tests created an ESA project through the CLI, bound a new subdomain, added the first custom domain to the existing Cloudflare project, and verified DNS, certificates and access on both providers. Versioned references resolved the ESA resource-version issue; some connections passed after targeted retries.
 
