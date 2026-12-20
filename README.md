@@ -180,7 +180,7 @@ See [skill ownership and local variants](docs/Skill%20source%20ownership.md) for
 
 | Platform | Skill | Purpose | Docs |
 | --- | --- | --- | --- |
-| Project | [browser-test](https://github.com/DreamSoul-AI/testing-system/blob/main/skills/browser-test/SKILL.md) | Plan and run project tests across Web, APIs, CLI and offline workflows, with evidence and reports (external repository, access required) | [Installation and use](https://github.com/DreamSoul-AI/testing-system/blob/main/skills/browser-test/INSTALL.md) |
+| Project | [testing](https://github.com/DreamSoul-AI/testing/blob/main/skills/testing/SKILL.md) | Plan and run project tests across Web, APIs, CLI and offline workflows, with evidence and reports (external repository, access required) | [Installation and use](https://github.com/DreamSoul-AI/testing/blob/main/skills/testing/INSTALL.md) |
 
 ### Management
 
