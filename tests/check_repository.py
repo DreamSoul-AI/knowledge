@@ -44,13 +44,18 @@ def check_index(root):
             if (href := (link.group(1) or link.group(2))).endswith("/SKILL.md")
         )
         product_targets[name] = targets
-        match = re.search(
-            rf"^\|[^|\n]*\|\s*\[{product}\]\(#{product.lower()}\)\s*\|[^|\n]*\|\s*(\d+)\s*\|",
-            text,
-            re.MULTILINE,
-        )
-        if not targets or not match or int(match.group(1)) != len(targets):
-            problems.append(f"{name}: Product overview count must match its {len(targets)} skill rows")
+        # Homepage classification follows the canonical catalog, not an old
+        # department subtotal. Every active stable ID appears once in each language.
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('index_catalog', root / 'skills/knowledge-update/scripts/catalog.py')
+        api = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(api)
+        expected = {p.relative_to(root).as_posix() + '/SKILL.md' for p in api.primary_catalog(root).values()}
+        actual = [link.group(1) or link.group(2) for line in text.splitlines() if line.startswith('|')
+                  for link in LINK.finditer(line) if (link.group(1) or link.group(2)).startswith('skills/')
+                  and (link.group(1) or link.group(2)).endswith('/SKILL.md')]
+        if set(actual) != expected or len(actual) != len(expected):
+            problems.append(f'{name}: skill table must contain every canonical ID exactly once')
 
         row = [line for line in text.splitlines() if BROWSER + "SKILL.md" in line]
         if (len(row) != 1 or not row[0].startswith("|") or row[0].count("|") != 5

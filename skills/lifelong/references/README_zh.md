@@ -12,6 +12,6 @@
 
 1. **查目标**。本模式需要原生 Goals 和至少一名持续参与的固定原生子代理。主对话先查最新指令和实际目标，再读[运行记录](run-record.md)。首次设定、实质修订或更换里程碑时，主对话按[目标切换](codex-continuation.md#目标切换)写入必要变更，回读确认原对话、目标正文和 `active` 状态后再按新目标开工。原范围内返工沿用原目标。查询不到目标时，先查验收依据和完成回执。
 2. **查工作**。用原生子代理 ID、工作键和产物核对进度。已交付就先验收，在途用 `wait_agent` 等原回合。确认原搭档空闲、本次动作尚未投递且获准继续时，才用 `followup_task` 续派给同一 ID。投递后再查实际开工和产物。原生能力不可用时保留断点，说明缺口。
-3. **查验收**。用 [goal-setting](../../goal-setting/references/README_zh.md) 选择或修订下一目标，用 [multi-agent](../../multi-agent/references/README_zh.md) 分工和独立复验。有限任务整体验收通过后收束。采用[交叉验收](continuous-run.md#交叉验收接续)时，主对话收到退回也要亲自修正并交原搭档复验，双方都确认同一版整体通过才可签收。
+3. **查验收**。用 [goal-setting](https://github.com/DreamSoul-AI/knowledge/blob/420c2edc480d938364b2526659710ef7398b89c8/skills/goal-setting/references/README_zh.md) 选择或修订下一目标，用 [multi-agent](https://github.com/DreamSoul-AI/knowledge/blob/420c2edc480d938364b2526659710ef7398b89c8/skills/multi-agent/references/README_zh.md) 分工和独立复验。有限任务整体验收通过后收束。采用[交叉验收](continuous-run.md#交叉验收接续)时，主对话收到退回也要亲自修正并交原搭档复验，双方都确认同一版整体通过才可签收。
 
 验收后由主对话更新同一份记录，写清当前工作、下一目标和历史证据。已有合适的 Markdown 就复用。长期工作暂无可执行事项时，记下恢复条件。用户暂停时停止新派工。Heartbeat 和 Cron 仅按既有授权用于[接续与兜底](codex-continuation.md)。

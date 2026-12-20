@@ -1,0 +1,18 @@
+{
+  "runtime": {
+    "node": "Node.js v24.20.0 validated; other versions require verification",
+    "python": "python",
+    "shell": "Windows PowerShell-compatible exec_command"
+  },
+  "paths": {
+    "cacheDirectory": "<project>/.tmp/agent-patrol/incremental",
+    "stateDirectory": "<project>/.tmp/agent-patrol/dispatch",
+    "scriptDirectory": "<installed-skill>/scripts"
+  },
+  "defaults": {
+    "concurrency": 6,
+    "idleOnly": true,
+    "confirmAfterSend": true,
+    "excludeKeys": []
+  }
+}
