@@ -11,7 +11,12 @@
     "literature-search",
     "paper-analysis",
     "paper-intake",
-    "research-plan"
+    "research-plan",
+    "colab",
+    "antigravity-cli",
+    "antigravity-setup",
+    "lark-auth-reuse",
+    "repository-setup"
   ],
   "paths": {
     "general-search": "skills/work/general-search",
@@ -22,7 +27,12 @@
     "literature-search": "skills/research/literature-search",
     "paper-analysis": "skills/research/paper-analysis",
     "paper-intake": "skills/research/paper-intake",
-    "research-plan": "skills/research/research-plan"
+    "research-plan": "skills/research/research-plan",
+    "colab": "skills/google/colab",
+    "antigravity-cli": "skills/google/antigravity-cli",
+    "antigravity-setup": "skills/google/antigravity-setup",
+    "lark-auth-reuse": "skills/lark/lark-auth-reuse",
+    "repository-setup": "skills/engineering/repository-setup"
   },
   "renames": {
     "codex-conversation-management": "conversation-management",

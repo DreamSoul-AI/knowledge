@@ -74,11 +74,11 @@
 
 | **平台** | **技能** | **用途** | **说明** |
 | --- | --- | --- | --- |
-| Antigravity | [Antigravity 调用 antigravity-cli](skills/antigravity-cli/SKILL.md) | 派发与接续已授权 CLI 任务，核对已接入桌面桥接的交办回执 | [English](skills/antigravity-cli/references/README.md) / [中文](skills/antigravity-cli/references/README_zh.md) |
-| Antigravity | [Antigravity 安装 antigravity-setup](skills/antigravity-setup/SKILL.md) | 准备 App/CLI、Windows 入口、认证及 MCP 验收 | [English](skills/antigravity-setup/references/README.md) / [中文](skills/antigravity-setup/references/README_zh.md) |
+| Antigravity | [Antigravity 调用 antigravity-cli](skills/google/antigravity-cli/SKILL.md) | 派发与接续已授权 CLI 任务，核对已接入桌面桥接的交办回执 | [English](skills/google/antigravity-cli/references/README.md) / [中文](skills/google/antigravity-cli/references/README_zh.md) |
+| Antigravity | [Antigravity 安装 antigravity-setup](skills/google/antigravity-setup/SKILL.md) | 准备 App/CLI、Windows 入口、认证及 MCP 验收 | [English](skills/google/antigravity-setup/references/README.md) / [中文](skills/google/antigravity-setup/references/README_zh.md) |
 | 飞书 | [文档同步 document-sync](skills/work/document-sync/SKILL.md) | 同步指定文档，检查基线和冲突，目前支持飞书 | [English](skills/work/document-sync/references/README.md) / [中文](skills/work/document-sync/references/README_zh.md) |
-| 飞书 | [飞书授权复用 lark-auth-reuse](skills/lark-auth-reuse/SKILL.md) | 复用对话间已有飞书授权，诊断执行身份差异 | [English](skills/lark-auth-reuse/references/README.md) / [中文](skills/lark-auth-reuse/references/README_zh.md) |
-| Google Colab | [Colab 运行时调用 colab](skills/colab/SKILL.md) | 在授权的 Colab 会话中执行脚本、取回产物并核对释放状态 | [English](skills/colab/references/README.md) / [中文](skills/colab/references/README_zh.md) |
+| 飞书 | [飞书授权复用 lark-auth-reuse](skills/lark/lark-auth-reuse/SKILL.md) | 复用对话间已有飞书授权，诊断执行身份差异 | [English](skills/lark/lark-auth-reuse/references/README.md) / [中文](skills/lark/lark-auth-reuse/references/README_zh.md) |
+| Google Colab | [Colab 运行时调用 colab](skills/google/colab/SKILL.md) | 在授权的 Colab 会话中执行脚本、取回产物并核对释放状态 | [English](skills/google/colab/references/README.md) / [中文](skills/google/colab/references/README_zh.md) |
 | Grok | [Grok 接入 grok](skills/grok/SKILL.md) | 选择 Grok Bot 或独立 Grok Build，接续原会话并核验实际产物 | [English](skills/grok/references/README.md) / [中文](skills/grok/references/README_zh.md) |
 | Grok | [Grok Bot 接入 grok-bot](skills/grok-bot/SKILL.md) | 通过本机 Grok Bot CLI 或 MCP 查询 Bot、检查会话及收发消息 | [English](skills/grok-bot/references/README.md) / [中文](skills/grok-bot/references/README_zh.md) |
 | Grok | [Grok Build 接入 grok-build](skills/grok-build/SKILL.md) | 通过独立 Grok Build CLI（含合并的 cursor-agent 兼容入口）派活、接续、升降级并验收 | [English](skills/grok-build/references/README.md) / [中文](skills/grok-build/references/README_zh.md) |
@@ -141,7 +141,7 @@
 | [GitHub 仓库维护 github-maintenance](skills/github-maintenance/SKILL.md) | 接回汇总，实施代码与配置修复及仓库收尾 | [English](skills/github-maintenance/references/README.md) / [中文](skills/github-maintenance/references/README_zh.md) |
 | [公开网站部署 public-website-deployment](skills/public-website-deployment/SKILL.md) | 发布和更新静态网站，管理域名及迁移 | [English](skills/public-website-deployment/references/README.md) / [中文](skills/public-website-deployment/references/README_zh.md) |
 | [Python 环境管理与排障 python-environment](skills/python-environment/SKILL.md) | 检查、准备与诊断项目环境，优先复用已有环境 | [English](skills/python-environment/references/README.md) / [中文](skills/python-environment/references/README_zh.md) |
-| [新建仓库 repository-setup](skills/repository-setup/SKILL.md) | 按用途选模板，完成本地初始化与首次可验证交付 | [English](skills/repository-setup/references/README.md) / [中文](skills/repository-setup/references/README_zh.md) |
+| [新建仓库 repository-setup](skills/engineering/repository-setup/SKILL.md) | 按用途选模板，完成本地初始化与首次可验证交付 | [English](skills/engineering/repository-setup/references/README.md) / [中文](skills/engineering/repository-setup/references/README_zh.md) |
 
 #### 外部项目测试
 

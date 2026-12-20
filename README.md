@@ -74,11 +74,11 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 
 | **Platform** | **Skill** | **Purpose** | **Docs** |
 | --- | --- | --- | --- |
-| Antigravity | [antigravity-cli](skills/antigravity-cli/SKILL.md) | Dispatch and resume authorized CLI tasks; verify adopted desktop bridge handoffs | [English](skills/antigravity-cli/references/README.md) / [中文](skills/antigravity-cli/references/README_zh.md) |
-| Antigravity | [antigravity-setup](skills/antigravity-setup/SKILL.md) | Prepare App/CLI, Windows entry points, authentication and MCP verification | [English](skills/antigravity-setup/references/README.md) / [中文](skills/antigravity-setup/references/README_zh.md) |
+| Antigravity | [antigravity-cli](skills/google/antigravity-cli/SKILL.md) | Dispatch and resume authorized CLI tasks; verify adopted desktop bridge handoffs | [English](skills/google/antigravity-cli/references/README.md) / [中文](skills/google/antigravity-cli/references/README_zh.md) |
+| Antigravity | [antigravity-setup](skills/google/antigravity-setup/SKILL.md) | Prepare App/CLI, Windows entry points, authentication and MCP verification | [English](skills/google/antigravity-setup/references/README.md) / [中文](skills/google/antigravity-setup/references/README_zh.md) |
 | Feishu | [document-sync](skills/work/document-sync/SKILL.md) | Sync selected documents with baseline and conflict checks; Feishu supported | [English](skills/work/document-sync/references/README.md) / [中文](skills/work/document-sync/references/README_zh.md) |
-| Feishu | [lark-auth-reuse](skills/lark-auth-reuse/SKILL.md) | Reuse existing Feishu authorization across chats and diagnose execution-identity differences | [English](skills/lark-auth-reuse/references/README.md) / [中文](skills/lark-auth-reuse/references/README_zh.md) |
-| Google Colab | [colab](skills/colab/SKILL.md) | Run scripts in authorized Colab sessions, retrieve outputs and verify shutdown | [English](skills/colab/references/README.md) / [中文](skills/colab/references/README_zh.md) |
+| Feishu | [lark-auth-reuse](skills/lark/lark-auth-reuse/SKILL.md) | Reuse existing Feishu authorization across chats and diagnose execution-identity differences | [English](skills/lark/lark-auth-reuse/references/README.md) / [中文](skills/lark/lark-auth-reuse/references/README_zh.md) |
+| Google Colab | [colab](skills/google/colab/SKILL.md) | Run scripts in authorized Colab sessions, retrieve outputs and verify shutdown | [English](skills/google/colab/references/README.md) / [中文](skills/google/colab/references/README_zh.md) |
 | Grok | [grok](skills/grok/SKILL.md) | Choose Grok Bot or the standalone Grok Build CLI; resume tasks and verify actual results | [English](skills/grok/references/README.md) / [中文](skills/grok/references/README_zh.md) |
 | Grok | [grok-bot](skills/grok-bot/SKILL.md) | Query bots, inspect sessions and send authorized messages via Grok Bot CLI or MCP | [English](skills/grok-bot/references/README.md) / [中文](skills/grok-bot/references/README_zh.md) |
 | Grok | [grok-build](skills/grok-build/SKILL.md) | Delegate, resume, upgrade, and verify work via standalone Grok Build CLI (including merged cursor-agent compatibility) | [English](skills/grok-build/references/README.md) / [中文](skills/grok-build/references/README_zh.md) |
@@ -141,7 +141,7 @@ See [skill ownership and local variants](docs/Skill%20source%20ownership.md) for
 | [GitHub maintenance](skills/github-maintenance/SKILL.md) | Act on summaries, repair code and configuration, and close out repository work | [English](skills/github-maintenance/references/README.md) / [中文](skills/github-maintenance/references/README_zh.md) |
 | [public-website-deployment](skills/public-website-deployment/SKILL.md) | Deploy and update static sites, manage domains and migrations | [English](skills/public-website-deployment/references/README.md) / [中文](skills/public-website-deployment/references/README_zh.md) |
 | [python-environment](skills/python-environment/SKILL.md) | Inspect, prepare and troubleshoot Python environments | [English](skills/python-environment/references/README.md) / [中文](skills/python-environment/references/README_zh.md) |
-| [repository-setup](skills/repository-setup/SKILL.md) | Set up a repository from its purpose through templates, local initialization and a verified first delivery | [English](skills/repository-setup/references/README.md) / [中文](skills/repository-setup/references/README_zh.md) |
+| [repository-setup](skills/engineering/repository-setup/SKILL.md) | Set up a repository from its purpose through templates, local initialization and a verified first delivery | [English](skills/engineering/repository-setup/references/README.md) / [中文](skills/engineering/repository-setup/references/README_zh.md) |
 
 #### External project testing
 

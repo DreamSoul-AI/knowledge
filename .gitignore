@@ -173,6 +173,10 @@ skills/knowledge-install/scripts/*
 !skills/knowledge-install/scripts/install.py
 
 # Distribute only the automation installation planner.
+!/skills/google/colab/scripts/
+/skills/google/colab/scripts/*
+!/skills/google/colab/scripts/colab_cli.py
+
 !skills/automation-install/scripts/
 skills/automation-install/scripts/*
 !skills/automation-install/scripts/plan_install.py
