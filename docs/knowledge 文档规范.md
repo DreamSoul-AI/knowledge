@@ -45,7 +45,7 @@ knowledge 的收录应形成有清楚用途和职责的能力积累。先看已�
 
 目录、`SKILL.md` 的 `name`、`$skill-name` 调用方式和链接指向共同标识同一能力。整理显示名称时保留这些稳定入口；正式改名才连同迁移和兼容处理。修改已有 `interface.display_name` 时保留其他默认提示词、策略和依赖字段，没有元数据文件的技能不为补名字建立空壳。
 
-正文中的 GitHub、Grok Bot CLI、Python、Figma、Codex 等产品或技术名保留原有写法，不全文替换成小写连字符。外部维护的 [figma-design](https://github.com/DreamSoul-AI/figma/blob/main/src/figma-design/SKILL.md)和[browser-test](https://github.com/DreamSoul-AI/testing-system/blob/main/skills/browser-test/SKILL.md)沿用上游标识，本仓可以补中文用途说明。历史记录保留当时名称和版本，旧链接迁移提示不当作另一个正式技能。
+正文中的 GitHub、Grok Bot CLI、Python、Figma、Codex 等产品或技术名保留原有写法，不全文替换成小写连字符。外部维护的 [figma-design](https://github.com/DreamSoul-AI/figma/blob/main/src/figma-design/SKILL.md) 和 [testing](https://github.com/DreamSoul-AI/testing/blob/main/skills/testing/SKILL.md) 沿用上游标识，本仓可以补中文用途说明。历史记录保留当时名称和版本，旧链接迁移提示不当作另一个正式技能。
 
 定时任务按用途命名，频率由部署配置选择，不把频率当作能力边界。已有入口需要改名时，按明确范围核对引用和兼容，不仅依据这条原则自动改目录、任务名称或调度。
 
