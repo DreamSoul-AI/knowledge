@@ -35,8 +35,8 @@
 | **技能** | **用途** | **说明** |
 | --- | --- | --- |
 | [自动化安装 automation-install](skills/automation-install/SKILL.md) | 核对并接入已有定时定义，按采用者配置部署 | [English](skills/automation-install/references/README.md) / [中文](skills/automation-install/references/README_zh.md) |
-| [Knowledge 安装 knowledge-install](skills/knowledge-install/SKILL.md) | 首装公开能力，按权限接续 Workspace 准备 | [English](skills/knowledge-install/references/README.md) / [中文](skills/knowledge-install/references/README_zh.md) |
-| [能力更新 knowledge-update](skills/knowledge-update/SKILL.md) | 更新已采用的技能与工具，保留本地定制 | [English](skills/knowledge-update/references/README.md) / [中文](skills/knowledge-update/references/README_zh.md) |
+| [Knowledge 安装 knowledge-install](skills/knowledge/knowledge-install/SKILL.md) | 首装公开能力，按权限接续 Workspace 准备 | [English](skills/knowledge/knowledge-install/references/README.md) / [中文](skills/knowledge/knowledge-install/references/README_zh.md) |
+| [能力更新 knowledge-update](skills/knowledge/knowledge-update/SKILL.md) | 更新已采用的技能与工具，保留本地定制 | [English](skills/knowledge/knowledge-update/references/README.md) / [中文](skills/knowledge/knowledge-update/references/README_zh.md) |
 | [工作区安装 workspace-install](skills/workspace-install/SKILL.md) | 首次准备 Workspace，复用现有统一安装流程 | [English](skills/workspace-install/references/README.md) / [中文](skills/workspace-install/references/README_zh.md) |
 | [工作区管理 workspace-management](skills/workspace-management/SKILL.md) | 选择工作区和 Knowledge 的安装或更新路径 | [English](skills/workspace-management/references/README.md) / [中文](skills/workspace-management/references/README_zh.md) |
 | [工作区同步 workspace-sync](skills/workspace-sync/SKILL.md) | 合并工作区规则，接续能力更新及已配置的资料同步 | [English](skills/workspace-sync/references/README.md) / [中文](skills/workspace-sync/references/README_zh.md) |

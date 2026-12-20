@@ -35,8 +35,8 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 | **Skill** | **Purpose** | **Docs** |
 | --- | --- | --- |
 | [automation-install](skills/automation-install/SKILL.md) | Inspect existing schedules and deploy selected automation definitions | [English](skills/automation-install/references/README.md) / [中文](skills/automation-install/references/README_zh.md) |
-| [knowledge-install](skills/knowledge-install/SKILL.md) | Install public capabilities and prepare Workspace when access permits | [English](skills/knowledge-install/references/README.md) / [中文](skills/knowledge-install/references/README_zh.md) |
-| [knowledge-update](skills/knowledge-update/SKILL.md) | Update adopted skills and tools while preserving local changes | [English](skills/knowledge-update/references/README.md) / [中文](skills/knowledge-update/references/README_zh.md) |
+| [knowledge-install](skills/knowledge/knowledge-install/SKILL.md) | Install public capabilities and prepare Workspace when access permits | [English](skills/knowledge/knowledge-install/references/README.md) / [中文](skills/knowledge/knowledge-install/references/README_zh.md) |
+| [knowledge-update](skills/knowledge/knowledge-update/SKILL.md) | Update adopted skills and tools while preserving local changes | [English](skills/knowledge/knowledge-update/references/README.md) / [中文](skills/knowledge/knowledge-update/references/README_zh.md) |
 | [workspace-install](skills/workspace-install/SKILL.md) | Prepare Workspace for the first time through the existing installer | [English](skills/workspace-install/references/README.md) / [中文](skills/workspace-install/references/README_zh.md) |
 | [workspace-management](skills/workspace-management/SKILL.md) | Choose the Workspace and Knowledge setup or update route | [English](skills/workspace-management/references/README.md) / [中文](skills/workspace-management/references/README_zh.md) |
 | [workspace-sync](skills/workspace-sync/SKILL.md) | Merge workspace rules and hand off adopted-capability updates and configured document sync | [English](skills/workspace-sync/references/README.md) / [中文](skills/workspace-sync/references/README_zh.md) |

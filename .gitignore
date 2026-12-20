@@ -225,3 +225,13 @@ trial-reader-preferences.local.md
 !/skills/personal-log/scripts/plan-alignment.py
 
 !/skills/personal-log/scripts/README.md
+
+# Preserve the distributed bootstrap and updater scripts in their grouped mirrors.
+!/skills/knowledge/knowledge-install/scripts/
+/skills/knowledge/knowledge-install/scripts/*
+!/skills/knowledge/knowledge-install/scripts/install.py
+!/skills/knowledge/knowledge-update/scripts/
+/skills/knowledge/knowledge-update/scripts/*
+!/skills/knowledge/knowledge-update/scripts/catalog.py
+!/skills/knowledge/knowledge-update/scripts/update_adoption.py
+!/skills/knowledge/knowledge-update/scripts/update_package.py

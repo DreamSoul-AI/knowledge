@@ -18,7 +18,9 @@
     "lark-auth-reuse",
     "repository-setup",
     "agent-experiment",
-    "learn"
+    "learn",
+    "knowledge-install",
+    "knowledge-update"
   ],
   "paths": {
     "general-search": "skills/work/general-search",
@@ -36,7 +38,9 @@
     "lark-auth-reuse": "skills/lark/lark-auth-reuse",
     "repository-setup": "skills/engineering/repository-setup",
     "agent-experiment": "skills/agent/experiment/agent-experiment",
-    "learn": "skills/agent/rsi/learn"
+    "learn": "skills/agent/rsi/learn",
+    "knowledge-install": "skills/knowledge/knowledge-install",
+    "knowledge-update": "skills/knowledge/knowledge-update"
   },
   "renames": {
     "codex-conversation-management": "conversation-management",

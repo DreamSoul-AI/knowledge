@@ -1,0 +1,59 @@
+{
+  "compatibility_entries": [
+    "code-architecture-analysis"
+  ],
+  "legacy_mirrors": [
+    "general-search",
+    "document-sync",
+    "project-progress-sync",
+    "work-message",
+    "work-summary",
+    "literature-search",
+    "paper-analysis",
+    "paper-intake",
+    "research-plan",
+    "colab",
+    "antigravity-cli",
+    "antigravity-setup",
+    "lark-auth-reuse",
+    "repository-setup",
+    "agent-experiment",
+    "learn",
+    "knowledge-install",
+    "knowledge-update"
+  ],
+  "paths": {
+    "general-search": "skills/work/general-search",
+    "document-sync": "skills/work/document-sync",
+    "project-progress-sync": "skills/work/project-progress-sync",
+    "work-message": "skills/work/work-message",
+    "work-summary": "skills/work/work-summary",
+    "literature-search": "skills/research/literature-search",
+    "paper-analysis": "skills/research/paper-analysis",
+    "paper-intake": "skills/research/paper-intake",
+    "research-plan": "skills/research/research-plan",
+    "colab": "skills/google/colab",
+    "antigravity-cli": "skills/google/antigravity-cli",
+    "antigravity-setup": "skills/google/antigravity-setup",
+    "lark-auth-reuse": "skills/lark/lark-auth-reuse",
+    "repository-setup": "skills/engineering/repository-setup",
+    "agent-experiment": "skills/agent/experiment/agent-experiment",
+    "learn": "skills/agent/rsi/learn",
+    "knowledge-install": "skills/knowledge/knowledge-install",
+    "knowledge-update": "skills/knowledge/knowledge-update"
+  },
+  "renames": {
+    "codex-conversation-management": "conversation-management",
+    "codex-conversation-review": "conversation-review",
+    "codex-conversation-archive": "conversation-archive",
+    "resume-interrupted-chat": "conversation-resume",
+    "resume-chat": "conversation-resume",
+    "refresh-chat": "conversation-refresh",
+    "ai-work-message": "work-message",
+    "wrap-up": "conversation-wrap-up",
+    "workspace-update": "workspace-sync",
+    "grok-bot-cli": "grok-bot",
+    "gorkbot": "grok-bot",
+    "cursor": "grok-build"
+  }
+}
