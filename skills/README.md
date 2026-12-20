@@ -1,32 +1,30 @@
 # Agent skills
 
-Browse the categories below and install the complete leaf package containing
-SKILL.md, agents/ and references/. Category folders are navigation, not skills.
-Installed packages retain their stable IDs in a flat host skills directory.
+Browse a source category, then install the complete leaf containing SKILL.md,
+metadata, guides and required resources. Installed skills use stable IDs in a
+flat host directory.
 
 | Source category | Entry |
 | --- | --- |
 | Agent planning, execution, experiment, coordination and learning | [agent](agent/README.md) |
-| Daily work, logs, summaries, messages, synchronization and general research | [work](work/README.md) |
+| Conversation management, review, archive, resume, refresh and closeout | [conversation](conversation/README.md) |
+| Records, tasks, information and communication | [work](work/README.md) |
+| Code, environment, repository and deployment | [development](development/README.md) |
+| Product trials, exploration and analysis | [product](product/README.md) |
+| Recruiting | [hr](hr/README.md) |
+| Meeting archive and minutes | [meeting](meeting/README.md) |
 | Workspace setup and synchronization | [workspace](workspace/README.md) |
 | Knowledge installation and updates | [knowledge](knowledge/README.md) |
 | Automation installation | [automation](automation/README.md) |
-| Meetings and calendar archives | [meeting](meeting/README.md) |
 | Literature and research planning | [research](research/README.md) |
 | Google integrations | [google](google/README.md) |
 | Lark authorization | [lark](lark/README.md) |
 
-Some established packages still use their historical root source directories.
-Find [Conversation](../README.md#conversation), [Grok](../README.md#grok),
-[Product](../README.md#product),
-[Design](../README.md#design), [Development](../README.md#development) and
-[Management](../README.md#management) on the homepage. Their classification labels
-provide navigation and do not imply an unrecorded source migration.
+Grok executors retain established root source paths. Find them and the external
+[Design](../README.md#design) and [System](../README.md#system) skills on the homepage.
 
-The package map in [skill-catalog.json](knowledge/knowledge-update/references/skill-catalog.json)
-records canonical paths and complete legacy mirrors. Root-level historical
-packages remain compatibility copies where registered. The catalog checks their
-contents against the classified source and installs each stable ID once.
-
-Install the complete leaf directory linked from the homepage.
-See the [repository installation guide](../docs/Installation%20and%20usage.md#install-in-codex).
+The [catalog](knowledge/knowledge-update/references/skill-catalog.json) records
+canonical paths, required packages, complete legacy mirrors and official renames.
+Compatibility copies are validated and deduplicated. See the
+[source layout](../docs/Skill%20layout.md) and
+[installation guide](../docs/Installation%20and%20usage.md#install-in-codex).

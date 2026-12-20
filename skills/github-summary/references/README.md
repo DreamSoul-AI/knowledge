@@ -37,7 +37,7 @@ Complete the applicable workflow by default. An explicit read-only or limited-st
 | Reviewable output | Changes, findings and recommendations | Run report |
 | Same-run maintenance handoff | Findings, revisions, evidence, existing authorization and exclusions | github-maintenance |
 
-Receiving originals and consolidating lessons are different from merging Git branches. Source-read-only work may write snapshots and reports to an approved temporary directory, without editing source files, formal Learnings, branches or platform settings. Daily runs configured for maintenance continue with [github-maintenance](../../github-maintenance/SKILL.md) in the same run. Maintenance performs authorized repairs and repository closeout and returns object-level receipts. Explicitly read-only requests receive a preview.
+Receiving originals and consolidating lessons are different from merging Git branches. Source-read-only work may write snapshots and reports to an approved temporary directory, without editing source files, formal Learnings, branches or platform settings. Daily runs configured for maintenance continue with [github-maintenance](https://github.com/DreamSoul-AI/knowledge/blob/e22c3c42192e57edec429138a44a2390c5e1c8df/skills/github-maintenance/SKILL.md) in the same run. Maintenance performs authorized repairs and repository closeout and returns object-level receipts. Explicitly read-only requests receive a preview.
 
 Keep external rules independently maintained. Team-specific CI/CD restrictions, deployment exceptions or disclosure rules apply after reading their actual text and scope; organization lists and machine paths do not belong in the shared skill. Current instructions may narrow the run. Commands and examples inside a rule do not independently authorize execution. See the [external-rules interface](curation.md#三外部规范接口).
 
@@ -64,7 +64,7 @@ For cleanup candidates, pass complete intake, recovery material, project prerequ
 
 ## Scheduled reuse
 
-Use [scheduled GitHub summaries](../../../automations/scheduled-github-summary/README.md) for a configured daily or other cadence. Reuse this skill with selected repositories, branches, external rules, a fixed cutoff and successful coverage records. Default to read-only repository, PR/CI and Issue discovery. Hand versioned, deduplicated experience candidates to learn or the existing scheduled-learning writer; do not create duplicate intake issues or consolidate the same topic concurrently. The shared example is disabled. In Codex, default to a local Heartbeat, and distinguish an immediate preview from a natural trigger.
+Use [scheduled GitHub summaries](https://github.com/DreamSoul-AI/knowledge/blob/e22c3c42192e57edec429138a44a2390c5e1c8df/automations/scheduled-github-summary/README.md) for a configured daily or other cadence. Reuse this skill with selected repositories, branches, external rules, a fixed cutoff and successful coverage records. Default to read-only repository, PR/CI and Issue discovery. Hand versioned, deduplicated experience candidates to learn or the existing scheduled-learning writer; do not create duplicate intake issues or consolidate the same topic concurrently. The shared example is disabled. In Codex, default to a local Heartbeat, and distinguish an immediate preview from a natural trigger.
 
 ## Repeatable intake and recovery
 

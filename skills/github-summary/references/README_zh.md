@@ -37,7 +37,7 @@ $skill-installer
 | 展示结果 | 给出变化、发现和处理建议 | 本轮报告 |
 | 同轮交接维护 | 交出发现、来源、版本、已有授权和排除项 | github-maintenance |
 
-保存快照和归并经验不等于 Git 分支合并。只读来源时可以写获准的临时接收目录，但不改源文件、正式 Learnings、分支或平台设置。已配置维护的日常运行在汇总后同轮调用 [github-maintenance](../../github-maintenance/SKILL.md)，修复、分支与 Issue 收尾由维护方接续，结果回到本轮报告。明确只读时交预览。
+保存快照和归并经验不等于 Git 分支合并。只读来源时可以写获准的临时接收目录，但不改源文件、正式 Learnings、分支或平台设置。已配置维护的日常运行在汇总后同轮调用 [github-maintenance](https://github.com/DreamSoul-AI/knowledge/blob/e22c3c42192e57edec429138a44a2390c5e1c8df/skills/github-maintenance/SKILL.md)，修复、分支与 Issue 收尾由维护方接续，结果回到本轮报告。明确只读时交预览。
 
 外部规范保持独立维护。例如团队对私有仓库的 CI/CD、部署例外或来源公开范围有要求，提供对应正文后按适用仓库判读，不把团队名单和机器路径塞进技能。当前要求可以收窄本轮动作；规范中的命令或示例不自动授权执行。具体规则见[外部规范接口](curation.md#三外部规范接口)。
 
@@ -64,7 +64,7 @@ $skill-installer
 
 ## 定时复用
 
-每日盘点可沿[定时 GitHub 汇总](../../../automations/scheduled-github-summary/README_zh.md)部署，同一技能按已配置仓库、分支、外部规则、截止与成功记录接续。默认只读仓库状态、PR／CI 及 Issues；经验按来源去重后移交 learn 或既有定时经验整理，不重复建单或归并。配置示例停用，实际 Codex 部署默认本机 Heartbeat；手动预演与自然触发分别留证。
+每日盘点可沿[定时 GitHub 汇总](https://github.com/DreamSoul-AI/knowledge/blob/e22c3c42192e57edec429138a44a2390c5e1c8df/automations/scheduled-github-summary/README_zh.md)部署，同一技能按已配置仓库、分支、外部规则、截止与成功记录接续。默认只读仓库状态、PR／CI 及 Issues；经验按来源去重后移交 learn 或既有定时经验整理，不重复建单或归并。配置示例停用，实际 Codex 部署默认本机 Heartbeat；手动预演与自然触发分别留证。
 
 ## 可复跑的接收与恢复
 

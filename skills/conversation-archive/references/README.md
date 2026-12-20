@@ -6,7 +6,7 @@ Archive one explicitly selected local Codex JSONL session into Markdown. User te
 
 ## Install and use
 
-Depends on the complete [conversation-review](../../conversation-review/SKILL.md) directory. Place both complete skill directories under the same skill root, or pass `--review-skill <actual-review-directory>` to archive. Review owns original-record preparation and the narrative review; archive owns lossless persistence and verification.
+Depends on the complete [conversation-review](https://github.com/DreamSoul-AI/knowledge/blob/e22c3c42192e57edec429138a44a2390c5e1c8df/skills/conversation-review/SKILL.md) directory. Place both complete skill directories under the same skill root, or pass `--review-skill <actual-review-directory>` to archive. Review owns original-record preparation and the narrative review; archive owns lossless persistence and verification.
 
 Requires Python 3.8+ and permission to read the selected source, run Python and write the archive. Ask Codex to install the complete skill:
 

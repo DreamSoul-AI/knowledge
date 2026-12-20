@@ -87,6 +87,14 @@ class FirstInstallTests(unittest.TestCase):
         self.assertTrue(all(x['status'] == 'installed' for x in result['knowledge']))
         self.assertFalse((self.root / 'workspace').exists())
 
+    def test_existing_old_catalog_without_dependency_api_remains_installable(self):
+        helper=self.source/'skills/knowledge-update/scripts/catalog.py'
+        helper.write_text("from pathlib import Path\ndef primary_catalog(source):\n    return {p.name:p for p in (Path(source)/'skills').iterdir() if (p/'SKILL.md').is_file()}\n",encoding='utf-8')
+        with patch.object(entry,'fetch',side_effect=self.fetch), patch.object(entry.subprocess,'run',side_effect=self.external_install):
+            result=entry.install(self.args(knowledge_only=True,apply=True))
+        self.assertEqual(result['status'],'complete')
+        self.assertEqual({p.name for p in (self.root/'skills').iterdir()},{'workspace-sync','knowledge-update'})
+
     def test_installer_uses_mapped_source_path_but_flat_destination(self):
         scripts = self.source / 'skills/knowledge-update/scripts'
         shutil.copy2(REPO / 'skills/knowledge-update/scripts/catalog.py', scripts / 'catalog.py')

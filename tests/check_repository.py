@@ -9,8 +9,8 @@ from urllib.parse import unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PRODUCT = "skills/product-usability-test"
-PREFERENCES = f"{PRODUCT}/product-trial-collection/trial-reader-preferences.local.md"
+PRODUCT = "skills/product"
+PREFERENCES = f"{PRODUCT}/product-search/trial-reader-preferences.local.md"
 ARCHIVE = "skills/conversation-archive"
 ARCHIVE_ZIP = "skills/conversation-archive.zip"
 BRAINSTORM = "skills/brainstorm"
@@ -117,6 +117,12 @@ def check_distribution(root, tracked):
 def check_mirror_distribution(root, tracked):
     rules = json.loads(read(root, 'skills/knowledge-update/references/skill-catalog.json'))
     problems = []
+    records = subprocess.check_output(['git', 'ls-files', '-s', '-z'], cwd=root).decode('utf-8').split('\0')
+    staged = {}
+    for record in filter(None, records):
+        metadata, path = record.split('\t', 1)
+        mode, blob, stage = metadata.split()
+        if stage == '0': staged[path] = (mode, blob)
     for name in rules.get('legacy_mirrors', []):
         legacy, canonical = 'skills/' + name + '/', rules['paths'][name] + '/'
         old = {p[len(legacy):] for p in tracked if p.startswith(legacy)}
@@ -124,6 +130,27 @@ def check_mirror_distribution(root, tracked):
         if old != new:
             problems.append(f'{name}: distributed mirror file lists differ: '
                             f'missing={sorted(old-new)}, extra={sorted(new-old)}')
+        elif any(staged[legacy+p] != staged[canonical+p] for p in old):
+            problems.append(f'{name}: staged mirror bytes or modes differ (including stored line endings)')
+    return problems
+
+
+def check_canonical_packages(root, tracked):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('distribution_catalog', root / 'skills/knowledge-update/scripts/catalog.py')
+    api = importlib.util.module_from_spec(spec); spec.loader.exec_module(api)
+    problems = []
+    for name, package in api.primary_catalog(root).items():
+        relative = package.relative_to(root).as_posix()
+        text = (package / 'SKILL.md').read_text(encoding='utf-8-sig')
+        if not re.search(r'^name:\s*[\"\']?' + re.escape(name) + r'[\"\']?\s*$', text, re.M):
+            problems.append(f'{relative}: skill identity differs from catalog')
+        for guide in ('references/README.md', 'references/README_zh.md'):
+            if relative + '/' + guide not in tracked:
+                problems.append(f'{relative}: missing distributed bilingual guide {guide}')
+        for nested in package.rglob('SKILL.md'):
+            if nested != package / 'SKILL.md':
+                problems.append(f'{relative}: independently installable skill remains nested: {nested.relative_to(package)}')
     return problems
 
 
@@ -161,7 +188,7 @@ def main():
         if ignored.returncode not in (0, 1):
             return 2
         problems = (check_index(ROOT) + check_automations_index(ROOT) + check_distribution(ROOT, tracked)
-                    + check_mirror_distribution(ROOT, tracked))
+                    + check_mirror_distribution(ROOT, tracked) + check_canonical_packages(ROOT, tracked))
         if ignored.returncode != 0:
             problems.append(f"Local preferences must be ignored: {PREFERENCES}")
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:

@@ -1,24 +1,38 @@
-# product-usability-test
+# Product usability trial product-usability-test
 
 [中文](README_zh.md) · [Skill instructions](../SKILL.md)
 
-Install the [complete skill directory on main](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/product-usability-test) in your client's skills folder. Keep both subskills, references and all root files together. When upgrading, copy only your Part 1 entries from the old skill’s collection or root `USER.md` into the new local preferences file.
+Coordinate two independent skills: [product-search](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/product/product-search) collects actual trial evidence, and [product-analysis](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/product/product-analysis) develops evidence-backed findings. Keep the trial and analysis reports separately. Use automatic, staged, collection-only, analysis-only or continuation mode.
 
-## Setup
+## Install
 
-To customize reports, save a copy of the [reader preferences template](../product-trial-collection/trial-reader-preferences.template.md) as `trial-reader-preferences.local.md` in the collection folder and fill in your preferences. Both subskills use this local file.
+Install the [complete directory](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/product/product-usability-test) with your existing skill installer, or use its existing script and your actual host destination:
 
-The [role-sampling guide](../product-trial-collection/role-sampling.md) instructs the agent to sample an occupation and interview from [Uses This](https://usesthis.com/categories/). It simulates a working day based on documented habits without a scripted task. The reader and the simulated user can differ.
+```text
+python <existing-skill-installer>/scripts/install-skill-from-github.py --repo DreamSoul-AI/knowledge --path skills/product/product-usability-test --dest <actual-host-skills-directory>
+```
 
-[DreamSoul product background](../product-trial-analysis/dreamsoul-product-background.md) already describes DreamSoul’s local personal agent. It is used for comparison only after independent findings are formed. You can provide another comparison target or skip comparison.
+Keep SKILL, metadata, references and root resources together, then verify host discovery/reload. This coordinator does not contain the other two packages. Select complete installed packages by stable ID through the host registration or an explicitly provided package location; read their actual SKILL.md. Source links are installation/navigation references, not runtime paths.
 
-## Use
+## Modes and delivery
 
-Invoke `$product-usability-test` with the product or materials, mode, time limit and permissions.
+Invoke `$product-usability-test` with the product or existing materials, mode, time limit, permissions and output destination.
 
-- **Automatic by default** runs [collection](../product-trial-collection/) followed by [analysis](../product-trial-analysis/). Updates cover the role and timing at the start, actions and obstacles after free exploration, coverage and gaps after follow-up checks, and findings and recommendations at the end. The trial report is delivered before analysis starts automatically. Both reports are retained separately.
-- **Staged execution** pauses after the trial report. Request staged execution when starting, then say “continue analysis” to reuse the collected evidence. Additional checks do not remove this pause.
-- **Collection only** uses Computer Use for free exploration, then checks remaining features and settings separately. The report includes coverage, artifacts and any gaps. Specify a free-use duration or a total time limit.
-- **Analysis only** works from existing evidence. Supply prior conclusions and new records for updates. The agent examines relevant evidence and counterexamples and marks uncertain findings.
+- **Automatic by default:** needs `product-search` and `product-analysis`. Collect evidence, independently check remaining features and settings, save and deliver the trial report, then continue directly to analysis. Retain both reports.
+- **Staged:** first uses `product-search`. Ask for staged execution or review after collection. Stop after the trial report and wait for an explicit “continue analysis”. Additional checks do not cancel this pause. Continuation uses `product-analysis` and the confirmed existing evidence without sampling or trial repetition.
+- **Collection only:** uses `product-search`. Specify a free-use duration or total time limit; deliver the trial report, coverage, artifacts and gaps.
+- **Analysis only / continue analysis:** uses `product-analysis`. Supply existing records and prior findings for updates. Missing evidence is identified without starting another trial.
 
-Live trials require computer control and authorized product access. Random sampling requires internet access or supplied interview material. Simulated behavior cannot establish real-world prevalence. Reports follow your destination or project conventions, otherwise they are saved by run. Without file access, reports are delivered separately in chat. Clients without live updates receive the stage log at the next available reply.
+If a selected package is missing, install it only within existing authorization, or state the dependency and affected stage. Preserve finished evidence. Do not substitute a copied instruction file for a complete package.
+
+Updates cover role/source/timing before the trial, actions and obstacles after free exploration, coverage and gaps after follow-up checks, and findings at analysis completion. Deliver the trial report before automatic analysis. Clients without live messages receive the ordered stage log at the next available reply; staged execution still stops after collection.
+
+## Preparation and boundaries
+
+The local [role-sampling guide](../role-sampling.md) uses [Uses This](https://usesthis.com/categories/) interviews without a scripted task. The reader and simulated product user can differ. The supplied [DreamSoul product background](../dreamsoul-product-background.md) is optional comparison context after independent target-product findings; supply another comparison target or skip comparison.
+
+Save the [blank preference template](../trial-reader-preferences.template.md) as `trial-reader-preferences.local.md` in this package root if needed. Current explicit preferences take priority; pass actual file paths or confirmed content between stages. Without preferences, use plain language. Follow [preference and legacy handoff rules](reader-preferences.md): preserve local changes and originals, migrate only filled report preferences from Part 1 of a known old USER.md, and never copy identity or accounts. Within a confirmed old package, the old collection directory takes precedence. Filled local preferences remain private.
+
+Live trials require Computer Use and authorized product access. Random sampling needs network access or supplied interview/role material. Missing computer control is a blocker, not evidence of a real trial. Simulated behavior cannot establish real-user prevalence. Extra payment, sending, deletion and permission changes require applicable authorization; automatic mode does not expand it. No automatic publication.
+
+Save reports at your specified location, project output or separate run directory, never in the installed skill. Keep versions and evidence links. Without file access, deliver complete reports separately in chat. See [report saving and handoff](report-handoff.md).

@@ -25,7 +25,7 @@ Use the local files for offline verification. If you need a separate installatio
 
 ```text
 $skill-installer
-Please install the full skill package from https://github.com/DreamSoul-AI/knowledge/tree/main/skills/multi-agent.
+Please install the full skill package from https://github.com/DreamSoul-AI/knowledge/tree/main/skills/agent/coordination/multi-agent.
 ```
 
 ## References

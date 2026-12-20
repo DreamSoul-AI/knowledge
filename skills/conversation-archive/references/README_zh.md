@@ -6,7 +6,7 @@
 
 ## 安装与首次使用
 
-依赖完整的 [conversation-review](../../conversation-review/SKILL.md)：先将 review 与 archive 两个完整目录放到同一技能根，再使用下面的归档命令。非同级位置传 `--review-skill <实际review目录>`。review 负责原始记录和回顾，archive 负责保真保存与校验。
+依赖完整的 [conversation-review](https://github.com/DreamSoul-AI/knowledge/blob/e22c3c42192e57edec429138a44a2390c5e1c8df/skills/conversation-review/SKILL.md)：先将 review 与 archive 两个完整目录放到同一技能根，再使用下面的归档命令。非同级位置传 `--review-skill <实际review目录>`。review 负责原始记录和回顾，archive 负责保真保存与校验。
 
 需要 Python 3.8+，以及读取目标原始记录、运行 Python 和写入归档目录的权限。先向 Codex 发送安装请求，把项目路径替换为实际值：
 

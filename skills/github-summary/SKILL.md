@@ -44,7 +44,7 @@ description: 读取并汇总指定 GitHub 仓库、分支、Issue、PR 和 CI �
 
 - 开头交代收到什么、重要变化和谁要处理。给经验去向与采用状态，细节留在证据或链接。
 - 按实际范围说明 PR、合并分支、提交和 Actions。统计期间、操作期间和计费口径分别标明。
-- 每轮将范围、读取版本与时间、发现、来源接收证明、既有授权、排除项和未读缺口交给 [github-maintenance](../github-maintenance/SKILL.md)。日常已配置维护的运行同轮接续执行，不在汇总后结束。明确仅查信息时交预览清单。
+- 每轮将范围、读取版本与时间、发现、来源接收证明、既有授权、排除项和未读缺口交给 [github-maintenance](https://github.com/DreamSoul-AI/knowledge/blob/e22c3c42192e57edec429138a44a2390c5e1c8df/skills/github-maintenance/SKILL.md)。日常已配置维护的运行同轮接续执行，不在汇总后结束。明确仅查信息时交预览清单。
 - 维护方回传已修、已合、已清理和受阻的逐项回执，Summary 可将这些真实结果链接回同一轮报告。源清理资格的只读核对保留，实际修复、删除、关闭、合并与发布由 Maintenance 负责。
 
 ## 使用入口

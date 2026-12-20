@@ -46,13 +46,13 @@
 
 | 技能 | 用途 | 说明 |
 | --- | --- | --- |
-| [对话归档 conversation-archive](skills/conversation-archive/SKILL.md) | 按受支持的适配保真保存原文 | [English](skills/conversation-archive/references/README.md) / [中文](skills/conversation-archive/references/README_zh.md) |
-| [对话维护 conversation-maintenance](skills/conversation-maintenance/SKILL.md) | 检查对话环境与关联，按批准范围处理并回读 | [English](skills/conversation-maintenance/references/README.md) / [中文](skills/conversation-maintenance/references/README_zh.md) |
-| [对话管理 conversation-management](skills/conversation-management/SKILL.md) | 管理指定对话，衔接相关能力 | [English](skills/conversation-management/references/README.md) / [中文](skills/conversation-management/references/README_zh.md) |
-| [对话刷新 conversation-refresh](skills/conversation-refresh/SKILL.md) | 按变化让指定对话重读工作区规则 | [English](skills/conversation-refresh/references/README.md) / [中文](skills/conversation-refresh/references/README_zh.md) |
-| [对话恢复 conversation-resume](skills/conversation-resume/SKILL.md) | 沿实际断点继续已授权工作 | [English](skills/conversation-resume/references/README.md) / [中文](skills/conversation-resume/references/README_zh.md) |
-| [对话回顾 conversation-review](skills/conversation-review/SKILL.md) | 回看已有记录、决定和纠正 | [English](skills/conversation-review/references/README.md) / [中文](skills/conversation-review/references/README_zh.md) |
-| [对话收尾 conversation-wrap-up](skills/conversation-wrap-up/SKILL.md) | 执行已获准的对话收尾，核实合并并清理已完成的短期分支 | [English](skills/conversation-wrap-up/references/README.md) / [中文](skills/conversation-wrap-up/references/README_zh.md) |
+| [对话归档 conversation-archive](skills/conversation/conversation-archive/SKILL.md) | 按受支持的适配保真保存原文 | [English](skills/conversation/conversation-archive/references/README.md) / [中文](skills/conversation/conversation-archive/references/README_zh.md) |
+| [对话维护 conversation-maintenance](skills/conversation/conversation-maintenance/SKILL.md) | 检查对话环境与关联，按批准范围处理并回读 | [English](skills/conversation/conversation-maintenance/references/README.md) / [中文](skills/conversation/conversation-maintenance/references/README_zh.md) |
+| [对话管理 conversation-management](skills/conversation/conversation-management/SKILL.md) | 管理指定对话，衔接相关能力 | [English](skills/conversation/conversation-management/references/README.md) / [中文](skills/conversation/conversation-management/references/README_zh.md) |
+| [对话刷新 conversation-refresh](skills/conversation/conversation-refresh/SKILL.md) | 按变化让指定对话重读工作区规则 | [English](skills/conversation/conversation-refresh/references/README.md) / [中文](skills/conversation/conversation-refresh/references/README_zh.md) |
+| [对话恢复 conversation-resume](skills/conversation/conversation-resume/SKILL.md) | 沿实际断点继续已授权工作 | [English](skills/conversation/conversation-resume/references/README.md) / [中文](skills/conversation/conversation-resume/references/README_zh.md) |
+| [对话回顾 conversation-review](skills/conversation/conversation-review/SKILL.md) | 回看已有记录、决定和纠正 | [English](skills/conversation/conversation-review/references/README.md) / [中文](skills/conversation/conversation-review/references/README_zh.md) |
+| [对话收尾 conversation-wrap-up](skills/conversation/conversation-wrap-up/SKILL.md) | 执行已获准的对话收尾，核实合并并清理已完成的短期分支 | [English](skills/conversation/conversation-wrap-up/references/README.md) / [中文](skills/conversation/conversation-wrap-up/references/README_zh.md) |
 
 ### Agent
 
@@ -93,22 +93,24 @@
 
 ### Work
 
+按[记录](skills/work/records/README.md)、[任务](skills/work/tasks/README.md)、[资料](skills/work/information/README.md)与[沟通](skills/work/communication/README.md)组织完整技能。
+
 | 技能 | 用途 | 说明 |
 | --- | --- | --- |
-| [文档同步 document-sync](skills/work/document-sync/SKILL.md) | 同步指定文档，检查基线和冲突，目前支持飞书 | [English](skills/work/document-sync/references/README.md) / [中文](skills/work/document-sync/references/README_zh.md) |
-| [通用调研 general-search](skills/work/general-search/SKILL.md) | 调研技术、工具和工程实践 | [English](skills/work/general-search/references/README.md) / [中文](skills/work/general-search/references/README_zh.md) |
-| [个人日志 personal-log](skills/work/personal-log/SKILL.md) | 按用户配置和授权原位维护日志，保留手改并核对接续 | [English](skills/work/personal-log/references/README.md) / [中文](skills/work/personal-log/references/README_zh.md) |
-| [项目进展同步 project-progress-sync](skills/work/project-progress-sync/SKILL.md) | 核对日志和任务差异，按授权双向同步进展 | [English](skills/work/project-progress-sync/references/README.md) / [中文](skills/work/project-progress-sync/references/README_zh.md) |
-| [待办收集 todo-collection](skills/work/todo-collection/SKILL.md) | 核对授权来源，生成可追溯、去重的待办候选 | — |
-| [工作留言 work-message](skills/work/work-message/SKILL.md) | 按各留言板成文，按授权交付 | [English](skills/work/work-message/references/README.md) / [中文](skills/work/work-message/references/README_zh.md) |
-| [工作总结 work-summary](skills/work/work-summary/SKILL.md) | 盘点成果、依据和未收尾项 | [English](skills/work/work-summary/references/README.md) / [中文](skills/work/work-summary/references/README_zh.md) |
-| [整体收工 work-wrap-up](skills/work/work-wrap-up/SKILL.md) | 完成已授权收尾并保留受阻接续 | [English](skills/work/work-wrap-up/references/README.md) / [中文](skills/work/work-wrap-up/references/README_zh.md) |
+| [文档同步 document-sync](skills/work/information/document-sync/SKILL.md) | 同步指定文档，检查基线和冲突，目前支持飞书 | [English](skills/work/information/document-sync/references/README.md) / [中文](skills/work/information/document-sync/references/README_zh.md) |
+| [通用调研 general-search](skills/work/information/general-search/SKILL.md) | 调研技术、工具和工程实践 | [English](skills/work/information/general-search/references/README.md) / [中文](skills/work/information/general-search/references/README_zh.md) |
+| [个人日志 personal-log](skills/work/records/personal-log/SKILL.md) | 按用户配置和授权原位维护日志，保留手改并核对接续 | [English](skills/work/records/personal-log/references/README.md) / [中文](skills/work/records/personal-log/references/README_zh.md) |
+| [项目进展同步 project-progress-sync](skills/work/tasks/project-progress-sync/SKILL.md) | 核对日志和任务差异，按授权双向同步进展 | [English](skills/work/tasks/project-progress-sync/references/README.md) / [中文](skills/work/tasks/project-progress-sync/references/README_zh.md) |
+| [待办收集 todo-collection](skills/work/tasks/todo-collection/SKILL.md) | 核对授权来源，生成可追溯、去重的待办候选 | [English](skills/work/tasks/todo-collection/references/README.md) / [中文](skills/work/tasks/todo-collection/references/README_zh.md) |
+| [工作留言 work-message](skills/work/communication/work-message/SKILL.md) | 按各留言板成文，按授权交付 | [English](skills/work/communication/work-message/references/README.md) / [中文](skills/work/communication/work-message/references/README_zh.md) |
+| [工作总结 work-summary](skills/work/records/work-summary/SKILL.md) | 盘点成果、依据和未收尾项 | [English](skills/work/records/work-summary/references/README.md) / [中文](skills/work/records/work-summary/references/README_zh.md) |
+| [整体收工 work-wrap-up](skills/work/tasks/work-wrap-up/SKILL.md) | 完成已授权收尾并保留受阻接续 | [English](skills/work/tasks/work-wrap-up/references/README.md) / [中文](skills/work/tasks/work-wrap-up/references/README_zh.md) |
 
 ### Meeting
 
 | 技能 | 用途 | 说明 |
 | --- | --- | --- |
-| [日历会议归档 calendar-meeting-archive](skills/meeting/calendar-meeting-archive/SKILL.md) | 按负责人归档会议，优先复用已有成果 | [English](skills/meeting/calendar-meeting-archive/references/README.md) / [中文](skills/meeting/calendar-meeting-archive/references/README_zh.md) |
+| [会议归档 meeting-archive](skills/meeting/meeting-archive/SKILL.md) | 按负责人归档会议，优先复用已有成果 | [English](skills/meeting/meeting-archive/references/README.md) / [中文](skills/meeting/meeting-archive/references/README_zh.md) |
 | [会议总结 meeting-minutes](skills/meeting/meeting-minutes/SKILL.md) | 结合原始材料、补充材料和规范整理会议 | [English](skills/meeting/meeting-minutes/references/README.md) / [中文](skills/meeting/meeting-minutes/references/README_zh.md) |
 
 ### Google
@@ -145,7 +147,9 @@
 
 | 技能 | 用途 | 说明 |
 | --- | --- | --- |
-| [产品试用 product-usability-test](skills/product-usability-test/SKILL.md) | 模拟角色试用产品，独立补测功能与设置，分析用户行为和产品取舍 | [English](skills/product-usability-test/references/README.md) / [中文](skills/product-usability-test/references/README_zh.md) |
+| [产品试用 product-usability-test](skills/product/product-usability-test/SKILL.md) | 模拟角色试用产品，独立补测功能与设置，分析用户行为和产品取舍 | [English](skills/product/product-usability-test/references/README.md) / [中文](skills/product/product-usability-test/references/README_zh.md) |
+| [产品探索 product-search](skills/product/product-search/SKILL.md) | 实际探索产品、采集角色试用记录与独立补测证据 | [English](skills/product/product-search/references/README.md) / [中文](skills/product/product-search/references/README_zh.md) |
+| [产品分析 product-analysis](skills/product/product-analysis/SKILL.md) | 分析已有试用材料、产品机制与设计取舍，形成有依据的研究结论 | [English](skills/product/product-analysis/references/README.md) / [中文](skills/product/product-analysis/references/README_zh.md) |
 
 ### 设计
 
@@ -166,26 +170,28 @@
 
 #### 开发
 
+按[代码](skills/development/code/README.md)、[环境](skills/development/environment/README.md)、[仓库](skills/development/repository/README.md)与[部署](skills/development/deployment/README.md)组织源码；测试使用下表的独立 testing 仓库。
+
 | 技能 | 用途 | 说明 |
 | --- | --- | --- |
-| [代码分析 code-analysis](skills/code-analysis/SKILL.md) | 同版源码分别交付架构与代码结构分析 | [English](skills/code-analysis/references/README.md) / [中文](skills/code-analysis/references/README_zh.md) |
-| [代码设计 code-design](skills/code-design/SKILL.md) | 设计目标职责与文件布局，说明取舍和验收 | [English](skills/code-design/references/README.md) / [中文](skills/code-design/references/README_zh.md) |
-| [开发计划 development-plan](skills/development-plan/SKILL.md) | 把软件需求变成可接手的实施阶段、验收和接续安排 | [English](skills/development-plan/references/README.md) / [中文](skills/development-plan/references/README_zh.md) |
-| [FileScan 源码扫描 filescan](skills/filescan/SKILL.md) | 用节点表、关系表和源码位置支撑代码分析与存量改造 | [English](skills/filescan/references/README.md) / [中文](skills/filescan/references/README_zh.md) |
-| [GitHub 仓库维护 github-maintenance](skills/github-maintenance/SKILL.md) | 接回汇总，实施代码与配置修复及仓库收尾 | [English](skills/github-maintenance/references/README.md) / [中文](skills/github-maintenance/references/README_zh.md) |
-| [GitHub 汇总 github-summary](skills/github-summary/SKILL.md) | 接收固定版本经验原文，按接收方归并 | [English](skills/github-summary/references/README.md) / [中文](skills/github-summary/references/README_zh.md) |
-| [公开网站部署 public-website-deployment](skills/public-website-deployment/SKILL.md) | 发布和更新静态网站，管理域名及迁移 | [English](skills/public-website-deployment/references/README.md) / [中文](skills/public-website-deployment/references/README_zh.md) |
-| [Python 环境管理与排障 python-environment](skills/python-environment/SKILL.md) | 检查、准备与诊断项目环境，优先复用已有环境 | [English](skills/python-environment/references/README.md) / [中文](skills/python-environment/references/README_zh.md) |
-| [新建仓库 repository-setup](skills/engineering/repository-setup/SKILL.md) | 按用途选模板，完成本地初始化与首次可验证交付 | [English](skills/engineering/repository-setup/references/README.md) / [中文](skills/engineering/repository-setup/references/README_zh.md) |
+| [代码分析 code-analysis](skills/development/code/code-analysis/SKILL.md) | 同版源码分别交付架构与代码结构分析 | [English](skills/development/code/code-analysis/references/README.md) / [中文](skills/development/code/code-analysis/references/README_zh.md) |
+| [代码设计 code-design](skills/development/code/code-design/SKILL.md) | 设计目标职责与文件布局，说明取舍和验收 | [English](skills/development/code/code-design/references/README.md) / [中文](skills/development/code/code-design/references/README_zh.md) |
+| [开发计划 development-plan](skills/development/code/development-plan/SKILL.md) | 把软件需求变成可接手的实施阶段、验收和接续安排 | [English](skills/development/code/development-plan/references/README.md) / [中文](skills/development/code/development-plan/references/README_zh.md) |
+| [FileScan 源码扫描 filescan](skills/development/code/filescan/SKILL.md) | 用节点表、关系表和源码位置支撑代码分析与存量改造 | [English](skills/development/code/filescan/references/README.md) / [中文](skills/development/code/filescan/references/README_zh.md) |
+| [GitHub 仓库维护 github-maintenance](skills/development/repository/github-maintenance/SKILL.md) | 接回汇总，实施代码与配置修复及仓库收尾 | [English](skills/development/repository/github-maintenance/references/README.md) / [中文](skills/development/repository/github-maintenance/references/README_zh.md) |
+| [GitHub 汇总 github-summary](skills/development/repository/github-summary/SKILL.md) | 接收固定版本经验原文，按接收方归并 | [English](skills/development/repository/github-summary/references/README.md) / [中文](skills/development/repository/github-summary/references/README_zh.md) |
+| [公开网站部署 public-website-deployment](skills/development/deployment/public-website-deployment/SKILL.md) | 发布和更新静态网站，管理域名及迁移 | [English](skills/development/deployment/public-website-deployment/references/README.md) / [中文](skills/development/deployment/public-website-deployment/references/README_zh.md) |
+| [Python 环境管理与排障 python-environment](skills/development/environment/python-environment/SKILL.md) | 检查、准备与诊断项目环境，优先复用已有环境 | [English](skills/development/environment/python-environment/references/README.md) / [中文](skills/development/environment/python-environment/references/README_zh.md) |
+| [新建仓库 repository-setup](skills/development/repository/repository-setup/SKILL.md) | 按用途选模板，完成本地初始化与首次可验证交付 | [English](skills/development/repository/repository-setup/references/README.md) / [中文](skills/development/repository/repository-setup/references/README_zh.md) |
 | [测试 testing](https://github.com/DreamSoul-AI/testing/blob/main/skills/testing/SKILL.md) | 组织 Web、接口、命令行及离线项目的测试计划、执行取证和报告（外部仓库，需访问权限） | [安装与使用](https://github.com/DreamSoul-AI/testing/blob/main/skills/testing/INSTALL.md) |
 
 ### 管理
 
 | 技能 | 用途 | 说明 |
 | --- | --- | --- |
-| [招聘计划 recruitment-plan](skills/recruitment-plan/SKILL.md) | 准备渠道文案、启动条件和招聘交接 | [English](skills/recruitment-plan/references/README.md) / [中文](skills/recruitment-plan/references/README_zh.md) |
-| [招聘启事 recruitment-posting](skills/recruitment-posting/SKILL.md) | 沿用团队现用版式，拟定候选人可读的岗位启事 | [English](skills/recruitment-posting/references/README.md) / [中文](skills/recruitment-posting/references/README_zh.md) |
-| [招聘调研 recruitment-research](skills/recruitment-research/SKILL.md) | 查证可比岗位、公开薪酬和招聘渠道，保留来源 | [English](skills/recruitment-research/references/README.md) / [中文](skills/recruitment-research/references/README_zh.md) |
+| [招聘计划 recruitment-plan](skills/hr/recruitment/recruitment-plan/SKILL.md) | 准备渠道文案、启动条件和招聘交接 | [English](skills/hr/recruitment/recruitment-plan/references/README.md) / [中文](skills/hr/recruitment/recruitment-plan/references/README_zh.md) |
+| [招聘启事 recruitment-posting](skills/hr/recruitment/recruitment-posting/SKILL.md) | 沿用团队现用版式，拟定候选人可读的岗位启事 | [English](skills/hr/recruitment/recruitment-posting/references/README.md) / [中文](skills/hr/recruitment/recruitment-posting/references/README_zh.md) |
+| [招聘调研 recruitment-research](skills/hr/recruitment/recruitment-research/SKILL.md) | 查证可比岗位、公开薪酬和招聘渠道，保留来源 | [English](skills/hr/recruitment/recruitment-research/references/README.md) / [中文](skills/hr/recruitment/recruitment-research/references/README_zh.md) |
 
 ## 工具 Tools
 

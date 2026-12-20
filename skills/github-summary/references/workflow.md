@@ -35,7 +35,7 @@
 
 ## 5. 同轮交接维护（步骤 6）
 
-- 将同一轮的范围、固定版本、读取时间、问题及证据、已有授权、排除项和覆盖缺口交给 [github-maintenance](../../github-maintenance/SKILL.md)。已配置维护的日常运行继续完成授权范围内的工作，逐项结果回填同轮报告。维护复用本轮来源，仅在写入前补核变化对象。
+- 将同一轮的范围、固定版本、读取时间、问题及证据、已有授权、排除项和覆盖缺口交给 [github-maintenance](https://github.com/DreamSoul-AI/knowledge/blob/e22c3c42192e57edec429138a44a2390c5e1c8df/skills/github-maintenance/SKILL.md)。已配置维护的日常运行继续完成授权范围内的工作，逐项结果回填同轮报告。维护复用本轮来源，仅在写入前补核变化对象。
 - `check-cleanup` 继续提供只读资格证据。来源清理和接收方完成项的实际操作由维护方按[原接收前提](curation.md#四清理和完成项收尾)执行。原本只读的任务给维护预览，未读或有冲突的对象保留具体缺口，独立可做项继续。
 
 使用说明：[中文](README_zh.md) · [English](README.md)

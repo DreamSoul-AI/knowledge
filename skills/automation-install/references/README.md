@@ -15,7 +15,7 @@ Install the full skill directory from this repository:
 
 ```text
 $skill-installer
-Please install the full skill package from https://github.com/DreamSoul-AI/knowledge/tree/main/skills/automation-install.
+Please install the full skill package from https://github.com/DreamSoul-AI/knowledge/tree/main/skills/automation/automation-install.
 ```
 
 ## Usage

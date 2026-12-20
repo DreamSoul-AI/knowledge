@@ -46,13 +46,13 @@ See [the source layout](skills/README.md) for category paths and installation. C
 
 | Skill | Purpose | Docs |
 | --- | --- | --- |
-| [conversation-archive](skills/conversation-archive/SKILL.md) | Preserve original records using the supported adapter | [English](skills/conversation-archive/references/README.md) / [中文](skills/conversation-archive/references/README_zh.md) |
-| [conversation-maintenance](skills/conversation-maintenance/SKILL.md) | Inspect conversation environments and verify authorized maintenance | [English](skills/conversation-maintenance/references/README.md) / [中文](skills/conversation-maintenance/references/README_zh.md) |
-| [conversation-management](skills/conversation-management/SKILL.md) | Manage selected chats and route related work | [English](skills/conversation-management/references/README.md) / [中文](skills/conversation-management/references/README_zh.md) |
-| [conversation-refresh](skills/conversation-refresh/SKILL.md) | Read affected workspace rules in the selected chats | [English](skills/conversation-refresh/references/README.md) / [中文](skills/conversation-refresh/references/README_zh.md) |
-| [conversation-resume](skills/conversation-resume/SKILL.md) | Continue authorized work from its actual stopping point | [English](skills/conversation-resume/references/README.md) / [中文](skills/conversation-resume/references/README_zh.md) |
-| [conversation-review](skills/conversation-review/SKILL.md) | Review available records, decisions and corrections | [English](skills/conversation-review/references/README.md) / [中文](skills/conversation-review/references/README_zh.md) |
-| [conversation-wrap-up](skills/conversation-wrap-up/SKILL.md) | Finish authorized closeout steps, verify merges, and clean up finished branches | [English](skills/conversation-wrap-up/references/README.md) / [中文](skills/conversation-wrap-up/references/README_zh.md) |
+| [conversation-archive](skills/conversation/conversation-archive/SKILL.md) | Preserve original records using the supported adapter | [English](skills/conversation/conversation-archive/references/README.md) / [中文](skills/conversation/conversation-archive/references/README_zh.md) |
+| [conversation-maintenance](skills/conversation/conversation-maintenance/SKILL.md) | Inspect conversation environments and verify authorized maintenance | [English](skills/conversation/conversation-maintenance/references/README.md) / [中文](skills/conversation/conversation-maintenance/references/README_zh.md) |
+| [conversation-management](skills/conversation/conversation-management/SKILL.md) | Manage selected chats and route related work | [English](skills/conversation/conversation-management/references/README.md) / [中文](skills/conversation/conversation-management/references/README_zh.md) |
+| [conversation-refresh](skills/conversation/conversation-refresh/SKILL.md) | Read affected workspace rules in the selected chats | [English](skills/conversation/conversation-refresh/references/README.md) / [中文](skills/conversation/conversation-refresh/references/README_zh.md) |
+| [conversation-resume](skills/conversation/conversation-resume/SKILL.md) | Continue authorized work from its actual stopping point | [English](skills/conversation/conversation-resume/references/README.md) / [中文](skills/conversation/conversation-resume/references/README_zh.md) |
+| [conversation-review](skills/conversation/conversation-review/SKILL.md) | Review available records, decisions and corrections | [English](skills/conversation/conversation-review/references/README.md) / [中文](skills/conversation/conversation-review/references/README_zh.md) |
+| [conversation-wrap-up](skills/conversation/conversation-wrap-up/SKILL.md) | Finish authorized closeout steps, verify merges, and clean up finished branches | [English](skills/conversation/conversation-wrap-up/references/README.md) / [中文](skills/conversation/conversation-wrap-up/references/README_zh.md) |
 
 ### Agent
 
@@ -93,22 +93,24 @@ See [the source layout](skills/README.md) for category paths and installation. C
 
 ### Work
 
+Browse complete packages by [records](skills/work/records/README.md), [tasks](skills/work/tasks/README.md), [information](skills/work/information/README.md) and [communication](skills/work/communication/README.md).
+
 | Skill | Purpose | Docs |
 | --- | --- | --- |
-| [document-sync](skills/work/document-sync/SKILL.md) | Sync selected documents with baseline and conflict checks; Feishu supported | [English](skills/work/document-sync/references/README.md) / [中文](skills/work/document-sync/references/README_zh.md) |
-| [general-search](skills/work/general-search/SKILL.md) | Research technologies, tools and engineering practices | [English](skills/work/general-search/references/README.md) / [中文](skills/work/general-search/references/README_zh.md) |
-| [personal-log](skills/work/personal-log/SKILL.md) | Maintain an authorized log using user-confirmed configuration, preserving manual edits | [English](skills/work/personal-log/references/README.md) / [中文](skills/work/personal-log/references/README_zh.md) |
-| [project-progress-sync](skills/work/project-progress-sync/SKILL.md) | Reconcile logs and tasks, then synchronize authorized progress changes | [English](skills/work/project-progress-sync/references/README.md) / [中文](skills/work/project-progress-sync/references/README_zh.md) |
-| [todo-collection](skills/work/todo-collection/SKILL.md) | Reconcile authorized sources into traceable, deduplicated task candidates | — |
-| [work-message](skills/work/work-message/SKILL.md) | Prepare board-specific work messages and deliver as authorized | [English](skills/work/work-message/references/README.md) / [中文](skills/work/work-message/references/README_zh.md) |
-| [work-summary](skills/work/work-summary/SKILL.md) | Consolidate results, evidence and unfinished work | [English](skills/work/work-summary/references/README.md) / [中文](skills/work/work-summary/references/README_zh.md) |
-| [work-wrap-up](skills/work/work-wrap-up/SKILL.md) | Complete authorized closeout and preserve blocked handoffs | [English](skills/work/work-wrap-up/references/README.md) / [中文](skills/work/work-wrap-up/references/README_zh.md) |
+| [document-sync](skills/work/information/document-sync/SKILL.md) | Sync selected documents with baseline and conflict checks; Feishu supported | [English](skills/work/information/document-sync/references/README.md) / [中文](skills/work/information/document-sync/references/README_zh.md) |
+| [general-search](skills/work/information/general-search/SKILL.md) | Research technologies, tools and engineering practices | [English](skills/work/information/general-search/references/README.md) / [中文](skills/work/information/general-search/references/README_zh.md) |
+| [personal-log](skills/work/records/personal-log/SKILL.md) | Maintain an authorized log using user-confirmed configuration, preserving manual edits | [English](skills/work/records/personal-log/references/README.md) / [中文](skills/work/records/personal-log/references/README_zh.md) |
+| [project-progress-sync](skills/work/tasks/project-progress-sync/SKILL.md) | Reconcile logs and tasks, then synchronize authorized progress changes | [English](skills/work/tasks/project-progress-sync/references/README.md) / [中文](skills/work/tasks/project-progress-sync/references/README_zh.md) |
+| [todo-collection](skills/work/tasks/todo-collection/SKILL.md) | Reconcile authorized sources into traceable, deduplicated task candidates | [English](skills/work/tasks/todo-collection/references/README.md) / [中文](skills/work/tasks/todo-collection/references/README_zh.md) |
+| [work-message](skills/work/communication/work-message/SKILL.md) | Prepare board-specific work messages and deliver as authorized | [English](skills/work/communication/work-message/references/README.md) / [中文](skills/work/communication/work-message/references/README_zh.md) |
+| [work-summary](skills/work/records/work-summary/SKILL.md) | Consolidate results, evidence and unfinished work | [English](skills/work/records/work-summary/references/README.md) / [中文](skills/work/records/work-summary/references/README_zh.md) |
+| [work-wrap-up](skills/work/tasks/work-wrap-up/SKILL.md) | Complete authorized closeout and preserve blocked handoffs | [English](skills/work/tasks/work-wrap-up/references/README.md) / [中文](skills/work/tasks/work-wrap-up/references/README_zh.md) |
 
 ### Meeting
 
 | Skill | Purpose | Docs |
 | --- | --- | --- |
-| [calendar-meeting-archive](skills/meeting/calendar-meeting-archive/SKILL.md) | Reuse existing results and archive calendar meetings by ownership | [English](skills/meeting/calendar-meeting-archive/references/README.md) / [中文](skills/meeting/calendar-meeting-archive/references/README_zh.md) |
+| [meeting-archive](skills/meeting/meeting-archive/SKILL.md) | Reuse existing results and archive calendar meetings by ownership | [English](skills/meeting/meeting-archive/references/README.md) / [中文](skills/meeting/meeting-archive/references/README_zh.md) |
 | [meeting-minutes](skills/meeting/meeting-minutes/SKILL.md) | Summarize meetings using supplied material and rules | [English](skills/meeting/meeting-minutes/references/README.md) / [中文](skills/meeting/meeting-minutes/references/README_zh.md) |
 
 ### Google
@@ -145,7 +147,9 @@ See [skill ownership and local variants](docs/Skill%20source%20ownership.md) for
 
 | Skill | Purpose | Docs |
 | --- | --- | --- |
-| [product-usability-test](skills/product-usability-test/SKILL.md) | Run role-based product trials, check feature coverage and analyze usability evidence | [English](skills/product-usability-test/references/README.md) / [中文](skills/product-usability-test/references/README_zh.md) |
+| [product-usability-test](skills/product/product-usability-test/SKILL.md) | Run role-based product trials, check feature coverage and analyze usability evidence | [English](skills/product/product-usability-test/references/README.md) / [中文](skills/product/product-usability-test/references/README_zh.md) |
+| [product-search](skills/product/product-search/SKILL.md) | Explore products through real trials and capture role-based observations and independent feature checks | [English](skills/product/product-search/references/README.md) / [中文](skills/product/product-search/references/README_zh.md) |
+| [product-analysis](skills/product/product-analysis/SKILL.md) | Analyze existing trial evidence, product mechanisms and design tradeoffs | [English](skills/product/product-analysis/references/README.md) / [中文](skills/product/product-analysis/references/README_zh.md) |
 
 ### Design
 
@@ -166,26 +170,28 @@ See [skill ownership and local variants](docs/Skill%20source%20ownership.md) for
 
 #### Development
 
+Source packages are grouped by [code](skills/development/code/README.md), [environment](skills/development/environment/README.md), [repository](skills/development/repository/README.md) and [deployment](skills/development/deployment/README.md); testing is maintained in the external repository linked below.
+
 | Skill | Purpose | Docs |
 | --- | --- | --- |
-| [code-analysis](skills/code-analysis/SKILL.md) | Deliver separate architecture and source-structure reports from the same code version | [English](skills/code-analysis/references/README.md) / [中文](skills/code-analysis/references/README_zh.md) |
-| [code-design](skills/code-design/SKILL.md) | Design target responsibilities and file layout, with tradeoffs and acceptance checks | [English](skills/code-design/references/README.md) / [中文](skills/code-design/references/README_zh.md) |
-| [development-plan](skills/development-plan/SKILL.md) | Plan verifiable software development stages, acceptance checks and handoffs | [English](skills/development-plan/references/README.md) / [中文](skills/development-plan/references/README_zh.md) |
-| [filescan](skills/filescan/SKILL.md) | Build or reuse source evidence tables for code analysis and changes to existing systems | [English](skills/filescan/references/README.md) / [中文](skills/filescan/references/README_zh.md) |
-| [GitHub maintenance](skills/github-maintenance/SKILL.md) | Act on summaries, repair code and configuration, and close out repository work | [English](skills/github-maintenance/references/README.md) / [中文](skills/github-maintenance/references/README_zh.md) |
-| [github-summary](skills/github-summary/SKILL.md) | Receive versioned Learnings and consolidate them by recipient | [English](skills/github-summary/references/README.md) / [中文](skills/github-summary/references/README_zh.md) |
-| [public-website-deployment](skills/public-website-deployment/SKILL.md) | Deploy and update static sites, manage domains and migrations | [English](skills/public-website-deployment/references/README.md) / [中文](skills/public-website-deployment/references/README_zh.md) |
-| [python-environment](skills/python-environment/SKILL.md) | Inspect, prepare and troubleshoot Python environments | [English](skills/python-environment/references/README.md) / [中文](skills/python-environment/references/README_zh.md) |
-| [repository-setup](skills/engineering/repository-setup/SKILL.md) | Set up a repository from its purpose through templates, local initialization and a verified first delivery | [English](skills/engineering/repository-setup/references/README.md) / [中文](skills/engineering/repository-setup/references/README_zh.md) |
+| [code-analysis](skills/development/code/code-analysis/SKILL.md) | Deliver separate architecture and source-structure reports from the same code version | [English](skills/development/code/code-analysis/references/README.md) / [中文](skills/development/code/code-analysis/references/README_zh.md) |
+| [code-design](skills/development/code/code-design/SKILL.md) | Design target responsibilities and file layout, with tradeoffs and acceptance checks | [English](skills/development/code/code-design/references/README.md) / [中文](skills/development/code/code-design/references/README_zh.md) |
+| [development-plan](skills/development/code/development-plan/SKILL.md) | Plan verifiable software development stages, acceptance checks and handoffs | [English](skills/development/code/development-plan/references/README.md) / [中文](skills/development/code/development-plan/references/README_zh.md) |
+| [filescan](skills/development/code/filescan/SKILL.md) | Build or reuse source evidence tables for code analysis and changes to existing systems | [English](skills/development/code/filescan/references/README.md) / [中文](skills/development/code/filescan/references/README_zh.md) |
+| [GitHub maintenance](skills/development/repository/github-maintenance/SKILL.md) | Act on summaries, repair code and configuration, and close out repository work | [English](skills/development/repository/github-maintenance/references/README.md) / [中文](skills/development/repository/github-maintenance/references/README_zh.md) |
+| [github-summary](skills/development/repository/github-summary/SKILL.md) | Receive versioned Learnings and consolidate them by recipient | [English](skills/development/repository/github-summary/references/README.md) / [中文](skills/development/repository/github-summary/references/README_zh.md) |
+| [public-website-deployment](skills/development/deployment/public-website-deployment/SKILL.md) | Deploy and update static sites, manage domains and migrations | [English](skills/development/deployment/public-website-deployment/references/README.md) / [中文](skills/development/deployment/public-website-deployment/references/README_zh.md) |
+| [python-environment](skills/development/environment/python-environment/SKILL.md) | Inspect, prepare and troubleshoot Python environments | [English](skills/development/environment/python-environment/references/README.md) / [中文](skills/development/environment/python-environment/references/README_zh.md) |
+| [repository-setup](skills/development/repository/repository-setup/SKILL.md) | Set up a repository from its purpose through templates, local initialization and a verified first delivery | [English](skills/development/repository/repository-setup/references/README.md) / [中文](skills/development/repository/repository-setup/references/README_zh.md) |
 | [testing](https://github.com/DreamSoul-AI/testing/blob/main/skills/testing/SKILL.md) | Plan and run project tests across Web, APIs, CLI and offline workflows, with evidence and reports (external repository, access required) | [Installation and use](https://github.com/DreamSoul-AI/testing/blob/main/skills/testing/INSTALL.md) |
 
 ### Management
 
 | Skill | Purpose | Docs |
 | --- | --- | --- |
-| [recruitment-plan](skills/recruitment-plan/SKILL.md) | Prepare channel copy, start conditions and the recruiting handoff | [English](skills/recruitment-plan/references/README.md) / [中文](skills/recruitment-plan/references/README_zh.md) |
-| [recruitment-posting](skills/recruitment-posting/SKILL.md) | Draft a candidate-facing job posting in the team's current format | [English](skills/recruitment-posting/references/README.md) / [中文](skills/recruitment-posting/references/README_zh.md) |
-| [recruitment-research](skills/recruitment-research/SKILL.md) | Research comparable jobs, compensation and channels with traceable evidence | [English](skills/recruitment-research/references/README.md) / [中文](skills/recruitment-research/references/README_zh.md) |
+| [recruitment-plan](skills/hr/recruitment/recruitment-plan/SKILL.md) | Prepare channel copy, start conditions and the recruiting handoff | [English](skills/hr/recruitment/recruitment-plan/references/README.md) / [中文](skills/hr/recruitment/recruitment-plan/references/README_zh.md) |
+| [recruitment-posting](skills/hr/recruitment/recruitment-posting/SKILL.md) | Draft a candidate-facing job posting in the team's current format | [English](skills/hr/recruitment/recruitment-posting/references/README.md) / [中文](skills/hr/recruitment/recruitment-posting/references/README_zh.md) |
+| [recruitment-research](skills/hr/recruitment/recruitment-research/SKILL.md) | Research comparable jobs, compensation and channels with traceable evidence | [English](skills/hr/recruitment/recruitment-research/references/README.md) / [中文](skills/hr/recruitment/recruitment-research/references/README_zh.md) |
 
 ## Tools
 

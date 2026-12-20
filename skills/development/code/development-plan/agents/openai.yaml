@@ -1,0 +1,4 @@
+interface:
+  display_name: "开发计划 development-plan"
+  short_description: "把真实用户需求变成可接手开发阶段、可复验证据和断点安排"
+  default_prompt: "用 $development-plan 把这项需求写成可接手的开发计划，沿项目现有入口给出阶段、验收和失败后的接续。"
