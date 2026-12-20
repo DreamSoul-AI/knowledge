@@ -75,8 +75,8 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 
 | **Platform** | **Skill** | **Purpose** | **Docs** |
 | --- | --- | --- | --- |
-| Antigravity | [antigravity-cli](skills/google/antigravity-cli/SKILL.md) | Dispatch and resume authorized CLI tasks; verify adopted desktop bridge handoffs | [English](skills/google/antigravity-cli/references/README.md) / [中文](skills/google/antigravity-cli/references/README_zh.md) |
-| Antigravity | [antigravity-setup](skills/google/antigravity-setup/SKILL.md) | Prepare App/CLI, Windows entry points, authentication and MCP verification | [English](skills/google/antigravity-setup/references/README.md) / [中文](skills/google/antigravity-setup/references/README_zh.md) |
+| Antigravity | [antigravity-cli](skills/google/antigravity/antigravity-cli/SKILL.md) | Dispatch and resume authorized CLI tasks; verify adopted desktop bridge handoffs | [English](skills/google/antigravity/antigravity-cli/references/README.md) / [中文](skills/google/antigravity/antigravity-cli/references/README_zh.md) |
+| Antigravity | [antigravity-setup](skills/google/antigravity/antigravity-setup/SKILL.md) | Prepare App/CLI, Windows entry points, authentication and MCP verification | [English](skills/google/antigravity/antigravity-setup/references/README.md) / [中文](skills/google/antigravity/antigravity-setup/references/README_zh.md) |
 | Feishu | [document-sync](skills/work/document-sync/SKILL.md) | Sync selected documents with baseline and conflict checks; Feishu supported | [English](skills/work/document-sync/references/README.md) / [中文](skills/work/document-sync/references/README_zh.md) |
 | Feishu | [lark-auth-reuse](skills/lark/lark-auth-reuse/SKILL.md) | Reuse existing Feishu authorization across chats and diagnose execution-identity differences | [English](skills/lark/lark-auth-reuse/references/README.md) / [中文](skills/lark/lark-auth-reuse/references/README_zh.md) |
 | Google Colab | [colab](skills/google/colab/SKILL.md) | Run scripts in authorized Colab sessions, retrieve outputs and verify shutdown | [English](skills/google/colab/references/README.md) / [中文](skills/google/colab/references/README_zh.md) |

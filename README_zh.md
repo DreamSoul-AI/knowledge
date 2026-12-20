@@ -75,8 +75,8 @@
 
 | **平台** | **技能** | **用途** | **说明** |
 | --- | --- | --- | --- |
-| Antigravity | [Antigravity 调用 antigravity-cli](skills/google/antigravity-cli/SKILL.md) | 派发与接续已授权 CLI 任务，核对已接入桌面桥接的交办回执 | [English](skills/google/antigravity-cli/references/README.md) / [中文](skills/google/antigravity-cli/references/README_zh.md) |
-| Antigravity | [Antigravity 安装 antigravity-setup](skills/google/antigravity-setup/SKILL.md) | 准备 App/CLI、Windows 入口、认证及 MCP 验收 | [English](skills/google/antigravity-setup/references/README.md) / [中文](skills/google/antigravity-setup/references/README_zh.md) |
+| Antigravity | [Antigravity 调用 antigravity-cli](skills/google/antigravity/antigravity-cli/SKILL.md) | 派发与接续已授权 CLI 任务，核对已接入桌面桥接的交办回执 | [English](skills/google/antigravity/antigravity-cli/references/README.md) / [中文](skills/google/antigravity/antigravity-cli/references/README_zh.md) |
+| Antigravity | [Antigravity 安装 antigravity-setup](skills/google/antigravity/antigravity-setup/SKILL.md) | 准备 App/CLI、Windows 入口、认证及 MCP 验收 | [English](skills/google/antigravity/antigravity-setup/references/README.md) / [中文](skills/google/antigravity/antigravity-setup/references/README_zh.md) |
 | 飞书 | [文档同步 document-sync](skills/work/document-sync/SKILL.md) | 同步指定文档，检查基线和冲突，目前支持飞书 | [English](skills/work/document-sync/references/README.md) / [中文](skills/work/document-sync/references/README_zh.md) |
 | 飞书 | [飞书授权复用 lark-auth-reuse](skills/lark/lark-auth-reuse/SKILL.md) | 复用对话间已有飞书授权，诊断执行身份差异 | [English](skills/lark/lark-auth-reuse/references/README.md) / [中文](skills/lark/lark-auth-reuse/references/README_zh.md) |
 | Google Colab | [Colab 运行时调用 colab](skills/google/colab/SKILL.md) | 在授权的 Colab 会话中执行脚本、取回产物并核对释放状态 | [English](skills/google/colab/references/README.md) / [中文](skills/google/colab/references/README_zh.md) |
