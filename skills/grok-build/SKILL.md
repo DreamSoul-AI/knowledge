@@ -5,6 +5,9 @@ description: 通过独立 Grok Build CLI（grok，含合并过渡期的 cursor-a
 
 # Grok Build 接入 grok-build
 
+查询 Bot 会话或收发 Bot 消息时使用 `grok-bot`；本技能处理独立 Build CLI 任务。
+
+
 ## 选择入口
 
 核对命令的实际路径、`--version` 和本机 `--help`。调用独立的 `grok` 可执行文件（统一版 2.x 或 1.x 稳定渠道）；当本机仍处于旧 `cursor-agent` 过渡期且未切换 `--channel grok` 时，兼容调用 `cursor-agent`（Windows PowerShell 5.1 策略受限时直接调用 `cursor-agent.cmd`）。安装、渠道、模型和登录属于不同状态。稳定渠道可用版本以 `grok update --check` 或本机 `update --help` 的实际回执为准。

@@ -1,6 +1,7 @@
 {
   "compatibility_entries": [
-    "code-architecture-analysis"
+    "code-architecture-analysis",
+    "grok"
   ],
   "legacy_mirrors": [
     "general-search",

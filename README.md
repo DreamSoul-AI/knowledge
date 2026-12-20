@@ -23,7 +23,7 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 | --- | --- | --- | --- |
 | General | [Setup and installation](#setup-and-installation) | Workspace bootstrap, Knowledge install/update, automation setup | 6 |
 | General | [Conversations and Agents](#conversations-and-agents) | Conversation lifecycle (`conversation-wrap-up`), multi-agent ops, learning & lexicon | 16 |
-| General | [Platform integrations and system](#platform-integrations-and-system) | Platform integrations (Antigravity, Feishu, Google Colab, Grok) & hardware/system management | 10 |
+| General | [Platform integrations and system](#platform-integrations-and-system) | Platform integrations (Antigravity, Feishu, Google Colab, Grok) & hardware/system management | 9 |
 | Departments | [Product](#product) | Product & project management (meetings, progress, summaries), Design (Figma) | 10 |
 | Departments | [R&D](#rd) | Research (search, literature, papers, study plans) & Engineering (code, repos, runtime) | 16 |
 | Departments | [Management](#management) | HR & Recruiting; extensible to admin, finance, and legal | 3 |
@@ -80,7 +80,6 @@ See [Installation and usage](<docs/Installation and usage.md>) for bootstrapping
 | Feishu | [document-sync](skills/work/document-sync/SKILL.md) | Sync selected documents with baseline and conflict checks; Feishu supported | [English](skills/work/document-sync/references/README.md) / [中文](skills/work/document-sync/references/README_zh.md) |
 | Feishu | [lark-auth-reuse](skills/lark/lark-auth-reuse/SKILL.md) | Reuse existing Feishu authorization across chats and diagnose execution-identity differences | [English](skills/lark/lark-auth-reuse/references/README.md) / [中文](skills/lark/lark-auth-reuse/references/README_zh.md) |
 | Google Colab | [colab](skills/google/colab/SKILL.md) | Run scripts in authorized Colab sessions, retrieve outputs and verify shutdown | [English](skills/google/colab/references/README.md) / [中文](skills/google/colab/references/README_zh.md) |
-| Grok | [grok](skills/grok/SKILL.md) | Choose Grok Bot or the standalone Grok Build CLI; resume tasks and verify actual results | [English](skills/grok/references/README.md) / [中文](skills/grok/references/README_zh.md) |
 | Grok | [grok-bot](skills/grok-bot/SKILL.md) | Query bots, inspect sessions and send authorized messages via Grok Bot CLI or MCP | [English](skills/grok-bot/references/README.md) / [中文](skills/grok-bot/references/README_zh.md) |
 | Grok | [grok-build](skills/grok-build/SKILL.md) | Delegate, resume, upgrade, and verify work via standalone Grok Build CLI (including merged cursor-agent compatibility) | [English](skills/grok-build/references/README.md) / [中文](skills/grok-build/references/README_zh.md) |
 

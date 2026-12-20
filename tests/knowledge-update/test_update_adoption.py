@@ -21,6 +21,14 @@ class AdoptionTests(unittest.TestCase):
         for name in rules.get('legacy_mirrors', []):
             self.assertEqual(catalog[name], REPO / rules['paths'][name])
 
+    def test_grok_compatibility_does_not_alias_either_executor(self):
+        rules = api.catalogue.manifest(REPO)
+        primary = api.catalogue.primary_catalog(REPO, rules)
+        self.assertNotIn('grok', primary)
+        self.assertTrue({'grok-bot', 'grok-build'} <= set(primary))
+        self.assertEqual(api.catalogue.canonical('grok', REPO, rules), 'grok')
+        self.assertTrue((api.catalogue.package_path(REPO, 'grok', rules) / 'SKILL.md').is_file())
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
@@ -75,6 +83,18 @@ class AdoptionTests(unittest.TestCase):
     def snapshot(self, path):
         return {p.relative_to(path).as_posix(): (p.read_bytes(), p.stat().st_mtime_ns)
                 for p in path.rglob('*') if p.is_file()} if path.exists() else {}
+
+    def test_previously_adopted_compatibility_entry_keeps_local_files(self):
+        self.package(self.old, 'compat-entry', 'old compatibility')
+        target = self.seed('compat-entry')
+        (target / 'local-note.txt').write_text('personal addition', encoding='utf-8')
+        self.record['layers'][0]['adopted'].append('compat-entry')
+        result = self.run_update()
+        self.assertEqual(result['status'], 'complete')
+        self.assertIn('retained compatibility', (target / 'SKILL.md').read_text())
+        self.assertEqual((target / 'local-note.txt').read_text(), 'personal addition')
+        self.assertFalse((self.user / 'grok-bot').exists())
+        self.assertFalse((self.user / 'grok-build').exists())
 
     def test_check_mode_never_mutates_targets_or_durable_state(self):
         self.seed('old-name')
