@@ -15,7 +15,7 @@
 
 ```text
 $skill-installer
-请安装 https://github.com/DreamSoul-AI/knowledge/tree/main/skills/lexicon 的完整技能包。
+请安装 https://github.com/DreamSoul-AI/knowledge/tree/main/skills/agent/rsi/lexicon 的完整技能包。
 ```
 
 ## 使用入口
