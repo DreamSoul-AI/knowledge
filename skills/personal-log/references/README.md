@@ -11,6 +11,14 @@ Install https://github.com/DreamSoul-AI/knowledge/tree/main/skills/personal-log
 
 Keep the complete skill folder and preserve existing customizations. Publishing does not install or enable the skill. The log URL and identity come from the current project's USER.md, not from bundled private records. Feishu editing requires the available lark-doc capability and the user's access.
 
+## Configure your own log
+
+Use an existing USER.md configuration, or prepare a user-confirmed local Markdown profile from the [blank template](local-profile.template.md). It may live at `references/local-profile.md` in the installed skill, or outside the skill with a pointer in USER.md. Each user defines their own targets, work/private boundaries, timezone, layout, markers and operation phrases. Shared installations must explicitly select the right user's file.
+
+For example, a user may define “rollover cleanup” as archiving the log's current date, preparing its next date and cleaning old records, while “organize/clean the log” keeps the date. These are optional mappings, not defaults. Report actual from/to dates when rolling over.
+
+Preserve filled profiles during updates; never overwrite them with the template or distribute real profiles, accounts or private log links. Configuration records preferences, not permission for an operation. See [configuration](configuration.md) for the complete boundaries. The released installation source is `main`.
+
 ## Use
 
 For a same-day update, check the original item when there is evidence of work today. Bold the title for tomorrow's follow-up. When the item is finished or explicitly off tomorrow's agenda, remove bold and keep today's checkmark. Preserve manual edits when plans are unclear. Leave the date, history and strikethroughs untouched.

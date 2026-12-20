@@ -8,9 +8,13 @@
 | `grok-build`（已合并 `cursor`） | Knowledge 正式分发 [grok-build 技能](../skills/grok-build/SKILL.md)，覆盖独立 Grok Build CLI（1.x 与统一版 2.x）及过渡期 `cursor-agent` 兼容入口；原独立 `cursor` 技能已合并入该技能。 |
 | `agent-task-manager` | 由 [Task Manager 产品仓](https://github.com/DreamSoul-AI/task-manager/tree/main)维护运行时与[完整技能](https://github.com/DreamSoul-AI/task-manager/tree/main/skills/agent-task-manager)。按产品仓的打包与安装说明更新本机。 |
 
+`personal-log` 使用 Knowledge `main` 的[正式技能](../skills/personal-log/SKILL.md)。各使用者从[空白模板](../skills/personal-log/references/local-profile.template.md)或既有个人文件配置日志；原个人分支安装切换来源时保留本地定制，真实本机配置不随技能发布。
+
 ## English
 
 Check the path and source the host actually loads before installing or updating a skill.
+
+Use Knowledge `main` for the [released personal-log skill](../skills/personal-log/SKILL.md). Each user configures their log with the [blank template](../skills/personal-log/references/local-profile.template.md) or an existing personal file. Preserve local profiles and customizations when switching from a personal branch; do not distribute them.
 
 | Skill | Source and use |
 | --- | --- |

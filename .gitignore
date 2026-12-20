@@ -1,4 +1,6 @@
 # Byte-compiled / optimized / DLL files
+# Filled personal-log profiles stay local; only the blank template is distributed.
+/skills/personal-log/references/local-profile.md
 __pycache__/
 *.py[cod]
 *$py.class
