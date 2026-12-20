@@ -1,3 +1,5 @@
 # 实验 Experiment
 
-- [agent-experiment](agent-experiment/SKILL.md)：验证方法在什么条件下有效。
+- [agent-experiment](agent-experiment/SKILL.md)
+
+分类目录用于导航。完整叶包按稳定 ID 安装，旧平铺路径保留为受校验的兼容副本。

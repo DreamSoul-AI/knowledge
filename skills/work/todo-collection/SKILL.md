@@ -1,0 +1,32 @@
+---
+name: todo-collection
+description: Collect and reconcile outstanding obligations from authorized logs, messages and replies, meeting actions, tasks, and conversations. Produce traceable AI, human, or review candidates with coverage and incremental checkpoints.
+---
+
+# Todo collection
+
+Collect obligations without maintaining the daily log's date, formatting, archive, or checkboxes. Those belong to the existing log workflow. Collection does not authorize execution, task creation, publication, or decisions on the user's behalf.
+
+## Read the configured scope
+
+Read project rules and the user's source configuration. Confirm the person, account, permitted resources, date range, existing task center, and local checkpoint. Keep private and team scopes separate. Use the available source-specific skill/API/CLI and its authentication rules; missing access is a coverage gap, not permission to switch identity, scrape a different surface, or read unrelated conversations.
+
+For each configured source, read new and changed material since the last successful position. Logs and work messages include body, comments, and comment replies. Meetings include explicit decisions and action items; do not invent owners or deadlines. Tasks include current status; conversations are limited to the authorized threads and messages. Paginate completely. Revisions changing during a read require a consistent reread or an explicit gap. A successful document body read does not prove comments were covered.
+
+## Identify the outstanding obligation
+
+Keep each independent deliverable separate from progress toward it. Watching an interview recording does not decide a second interview. Answering three questions does not deliver the promised communication process. A parent checkbox or a source saying "done" does not complete unrelated child obligations.
+
+Record source object/block/comment/reply or message identifiers, current revision, evidence link, time, the requested deliverable, completed part, outstanding part, and identity basis. Merge across sources only with explicit shared identifiers or verified evidence of the same obligation; similar titles alone remain separate review candidates. Preserve every contributing source reference. Read the current task center before proposing a new candidate; existing ready/in-progress tasks receive additional evidence, completed obligations are not reassigned. Explicitly authorized reopening must be distinguished from a late comment.
+
+Classify the outstanding part as AI work, a human review/decision/action, or unresolved review. Example: "recording watched; second interview undecided" remains human. Do not turn a proposal, meeting idea, or incoming content into execution authorization. Follow-ups requiring the user go through the existing authorized question/Planner route, once per stable question.
+
+## Reconcile and hand over
+
+For deterministic incremental reconciliation, read [the input contract](references/input-contract.md) and run `python scripts/reconcile.py INPUT.json --output RESULT.json`. Input is a normalized, reviewed extraction, not arbitrary source text and not an authenticated API response. The helper does not fetch sources, infer semantics, contact a task center, or publish tasks. It emits non-executable candidates, known-task matches, suppressed completed items, coverage gaps, and `next_state`.
+
+Review the result against the cited evidence. Persist `next_state` only alongside a successfully saved result. Keep the last good checkpoint for failed/stale/incomplete pages; do not skip the gap. Stable candidate IDs support retries and cross-source upserts; they are not task IDs or proof that delivery occurred. Before any separately authorized center write, recheck current task/version and authorization; resolve unknown write outcomes before retrying. The helper's candidate cache is not a second task authority.
+
+Report changed obligations, required human actions, matched existing tasks, and sources/components not covered, with direct evidence and the last successful position. An empty candidate list with gaps is not "nothing left to do". Hand catalog/index changes to its existing owner; do not modify another skill or shared index as part of collection.
+
+Validate locally with `python -m unittest discover -s tests -v` from this skill directory. Fixtures are synthetic. This does not validate real source access, semantic extraction, task-center writes, or platform installation.

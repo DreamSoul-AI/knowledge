@@ -1,6 +1,7 @@
 """Check bilingual index entries and tracked distribution files."""
 
 from pathlib import Path
+import json
 import re
 import subprocess
 import sys
@@ -44,13 +45,18 @@ def check_index(root):
             if (href := (link.group(1) or link.group(2))).endswith("/SKILL.md")
         )
         product_targets[name] = targets
-        match = re.search(
-            rf"^\|[^|\n]*\|\s*\[{product}\]\(#{product.lower()}\)\s*\|[^|\n]*\|\s*(\d+)\s*\|",
-            text,
-            re.MULTILINE,
-        )
-        if not targets or not match or int(match.group(1)) != len(targets):
-            problems.append(f"{name}: Product overview count must match its {len(targets)} skill rows")
+        # Homepage classification follows the canonical catalog, not an old
+        # department subtotal. Every active stable ID appears once in each language.
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('index_catalog', root / 'skills/knowledge-update/scripts/catalog.py')
+        api = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(api)
+        expected = {p.relative_to(root).as_posix() + '/SKILL.md' for p in api.primary_catalog(root).values()}
+        actual = [link.group(1) or link.group(2) for line in text.splitlines() if line.startswith('|')
+                  for link in LINK.finditer(line) if (link.group(1) or link.group(2)).startswith('skills/')
+                  and (link.group(1) or link.group(2)).endswith('/SKILL.md')]
+        if set(actual) != expected or len(actual) != len(expected):
+            problems.append(f'{name}: skill table must contain every canonical ID exactly once')
 
         row = [line for line in text.splitlines() if BROWSER + "SKILL.md" in line]
         if (len(row) != 1 or not row[0].startswith("|") or row[0].count("|") != 5
@@ -96,6 +102,19 @@ def check_distribution(root, tracked):
     return problems
 
 
+def check_mirror_distribution(root, tracked):
+    rules = json.loads(read(root, 'skills/knowledge-update/references/skill-catalog.json'))
+    problems = []
+    for name in rules.get('legacy_mirrors', []):
+        legacy, canonical = 'skills/' + name + '/', rules['paths'][name] + '/'
+        old = {p[len(legacy):] for p in tracked if p.startswith(legacy)}
+        new = {p[len(canonical):] for p in tracked if p.startswith(canonical)}
+        if old != new:
+            problems.append(f'{name}: distributed mirror file lists differ: '
+                            f'missing={sorted(old-new)}, extra={sorted(new-old)}')
+    return problems
+
+
 def main():
     try:
         result = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, check=True, capture_output=True)
@@ -105,7 +124,8 @@ def main():
         )
         if ignored.returncode not in (0, 1):
             return 2
-        problems = check_index(ROOT) + check_distribution(ROOT, tracked)
+        problems = (check_index(ROOT) + check_distribution(ROOT, tracked)
+                    + check_mirror_distribution(ROOT, tracked))
         if ignored.returncode != 0:
             problems.append(f"Local preferences must be ignored: {PREFERENCES}")
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:

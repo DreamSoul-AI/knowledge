@@ -1,3 +1,7 @@
 # 规划 Planning
 
-根据使用者目标明确范围、依赖与验收，并接回需要本人决定的问题。已有技能与具体职责按实际任务选择。
+- [alignment](alignment/SKILL.md)
+- [brainstorm](brainstorm/SKILL.md)
+- [goal-setting](goal-setting/SKILL.md)
+
+分类目录用于导航。完整叶包按稳定 ID 安装，旧平铺路径保留为受校验的兼容副本。
