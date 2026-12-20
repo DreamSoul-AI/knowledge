@@ -187,7 +187,7 @@ def install(args):
         catalog = {p.name: p for p in (knowledge / 'skills').iterdir()
                    if p.is_dir() and (p / 'SKILL.md').is_file() and p.name != 'code-architecture-analysis'}
     names = sorted(catalog) if args.all_skills else args.skills or ['workspace-sync', 'knowledge-update']
-    if catalog_helper.is_file():
+    if catalog_helper.is_file() and hasattr(catalog_api, 'installation_order'):
         names = catalog_api.installation_order(names, catalog_api.manifest(knowledge))
     if not names or len(set(names)) != len(names) or any(x not in catalog for x in names):
         raise ValueError('Select distinct skills from the pinned primary catalog')

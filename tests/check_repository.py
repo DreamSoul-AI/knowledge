@@ -117,6 +117,12 @@ def check_distribution(root, tracked):
 def check_mirror_distribution(root, tracked):
     rules = json.loads(read(root, 'skills/knowledge-update/references/skill-catalog.json'))
     problems = []
+    records = subprocess.check_output(['git', 'ls-files', '-s', '-z'], cwd=root).decode('utf-8').split('\0')
+    staged = {}
+    for record in filter(None, records):
+        metadata, path = record.split('\t', 1)
+        mode, blob, stage = metadata.split()
+        if stage == '0': staged[path] = (mode, blob)
     for name in rules.get('legacy_mirrors', []):
         legacy, canonical = 'skills/' + name + '/', rules['paths'][name] + '/'
         old = {p[len(legacy):] for p in tracked if p.startswith(legacy)}
@@ -124,6 +130,8 @@ def check_mirror_distribution(root, tracked):
         if old != new:
             problems.append(f'{name}: distributed mirror file lists differ: '
                             f'missing={sorted(old-new)}, extra={sorted(new-old)}')
+        elif any(staged[legacy+p] != staged[canonical+p] for p in old):
+            problems.append(f'{name}: staged mirror bytes or modes differ (including stored line endings)')
     return problems
 
 
