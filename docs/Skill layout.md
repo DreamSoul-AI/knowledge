@@ -34,6 +34,10 @@ most engineering and recruiting packages keep their root source paths. Their
 homepage labels are browsing categories, not a claim that these remaining source
 directories have already moved.
 
+The homepage uses Development for development and project-testing capabilities,
+and System for hardware and operating-system tools. Existing `skills/engineering/`
+source paths and stable skill IDs remain as recorded in the catalog.
+
 The root historical paths remain complete compatibility copies. The catalog
 checks every file against its classified package before resolving the stable ID.
 An ID is installed once, under the same flat host directory name. The two
