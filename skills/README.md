@@ -6,7 +6,7 @@ Installed packages retain their stable IDs in a flat host skills directory.
 
 | Source category | Entry |
 | --- | --- |
-| Agent planning, execution, experiment, coordination and experience learning | [agent](agent/README.md) |
+| Agent planning, execution, experiment, coordination and learning | [agent](agent/README.md) |
 | Daily work, logs, summaries, messages, synchronization and general research | [work](work/README.md) |
 | Workspace setup and synchronization | [workspace](workspace/README.md) |
 | Knowledge installation and updates | [knowledge](knowledge/README.md) |
@@ -18,7 +18,7 @@ Installed packages retain their stable IDs in a flat host skills directory.
 
 Some established packages still use their historical root source directories.
 Find [Conversation](../README.md#conversation), [Grok](../README.md#grok),
-[Lexicon](../README.md#lexicon), [Product](../README.md#product),
+[Product](../README.md#product),
 [Design](../README.md#design), [Engineering](../README.md#engineering) and
 [Management](../README.md#management) on the homepage. Their classification labels
 provide navigation and do not imply an unrecorded source migration.

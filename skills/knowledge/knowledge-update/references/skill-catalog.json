@@ -37,7 +37,8 @@
     "meeting-minutes",
     "personal-log",
     "todo-collection",
-    "work-wrap-up"
+    "work-wrap-up",
+    "lexicon"
   ],
   "paths": {
     "general-search": "skills/work/general-search",
@@ -73,7 +74,8 @@
     "meeting-minutes": "skills/meeting/meeting-minutes",
     "personal-log": "skills/work/personal-log",
     "todo-collection": "skills/work/todo-collection",
-    "work-wrap-up": "skills/work/work-wrap-up"
+    "work-wrap-up": "skills/work/work-wrap-up",
+    "lexicon": "skills/agent/rsi/lexicon"
   },
   "renames": {
     "codex-conversation-management": "conversation-management",

@@ -115,6 +115,30 @@ def check_mirror_distribution(root, tracked):
     return problems
 
 
+def check_automations_index(root):
+    """Keep current automation discovery on each homepage, including both guides."""
+    names = {p.name for p in (root / 'automations').iterdir()
+             if p.is_dir() and p.name.startswith('scheduled-')
+             and (p / 'prompt.md').is_file()}
+    expected = {(name, guide) for name in names for guide in ('README.md', 'README_zh.md')}
+    problems = []
+    for homepage in README_SECTIONS:
+        guides = []
+        for line in read(root, homepage).splitlines():
+            if not line.startswith('|'):
+                continue
+            for link in LINK.finditer(line):
+                target = link.group(1) or link.group(2)
+                match = re.fullmatch(r'automations/(scheduled-[a-z-]+)/(README(?:_zh)?\.md)', target)
+                if match:
+                    guides.append(match.groups())
+                    if not (root / target).is_file():
+                        problems.append(f'{homepage}: missing automation guide {target}')
+        if set(guides) != expected or len(guides) != len(expected):
+            problems.append(f'{homepage}: automation table must list every current definition with both guides')
+    return problems
+
+
 def main():
     try:
         result = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, check=True, capture_output=True)
@@ -124,7 +148,7 @@ def main():
         )
         if ignored.returncode not in (0, 1):
             return 2
-        problems = (check_index(ROOT) + check_distribution(ROOT, tracked)
+        problems = (check_index(ROOT) + check_automations_index(ROOT) + check_distribution(ROOT, tracked)
                     + check_mirror_distribution(ROOT, tracked))
         if ignored.returncode != 0:
             problems.append(f"Local preferences must be ignored: {PREFERENCES}")
