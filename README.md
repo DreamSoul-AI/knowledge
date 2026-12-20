@@ -132,7 +132,7 @@ See [the source layout](skills/README.md) for category paths and installation. C
 | [grok-bot](skills/grok-bot/SKILL.md) | Query bots, inspect sessions and send authorized messages via Grok Bot CLI or MCP | [English](skills/grok-bot/references/README.md) / [中文](skills/grok-bot/references/README_zh.md) |
 | [grok-build](skills/grok-build/SKILL.md) | Delegate, resume, upgrade, and verify work via standalone Grok Build CLI (including merged cursor-agent compatibility) | [English](skills/grok-build/references/README.md) / [中文](skills/grok-build/references/README_zh.md) |
 
-### Hardware and system management
+### System
 
 | **Platform** | **Skill** | **Purpose** | **Docs** |
 | --- | --- | --- | --- |
@@ -164,7 +164,7 @@ See [skill ownership and local variants](docs/Skill%20source%20ownership.md) for
 | [paper-intake](skills/research/paper-intake/SKILL.md) | Verify and file selected papers, reconcile indexes and hand off configured sync targets | [English](skills/research/paper-intake/references/README.md) / [中文](skills/research/paper-intake/references/README_zh.md) |
 | [research-plan](skills/research/research-plan/SKILL.md) | Research ideas, study plans, and experiment protocols | [English](skills/research/research-plan/references/README.md) / [中文](skills/research/research-plan/references/README_zh.md) |
 
-#### Engineering
+#### Development
 
 | Skill | Purpose | Docs |
 | --- | --- | --- |
@@ -177,10 +177,7 @@ See [skill ownership and local variants](docs/Skill%20source%20ownership.md) for
 | [public-website-deployment](skills/public-website-deployment/SKILL.md) | Deploy and update static sites, manage domains and migrations | [English](skills/public-website-deployment/references/README.md) / [中文](skills/public-website-deployment/references/README_zh.md) |
 | [python-environment](skills/python-environment/SKILL.md) | Inspect, prepare and troubleshoot Python environments | [English](skills/python-environment/references/README.md) / [中文](skills/python-environment/references/README_zh.md) |
 | [repository-setup](skills/engineering/repository-setup/SKILL.md) | Set up a repository from its purpose through templates, local initialization and a verified first delivery | [English](skills/engineering/repository-setup/references/README.md) / [中文](skills/engineering/repository-setup/references/README_zh.md) |
-
-| Platform | Skill | Purpose | Docs |
-| --- | --- | --- | --- |
-| Project | [testing](https://github.com/DreamSoul-AI/testing/blob/main/skills/testing/SKILL.md) | Plan and run project tests across Web, APIs, CLI and offline workflows, with evidence and reports (external repository, access required) | [Installation and use](https://github.com/DreamSoul-AI/testing/blob/main/skills/testing/INSTALL.md) |
+| [testing](https://github.com/DreamSoul-AI/testing/blob/main/skills/testing/SKILL.md) | Plan and run project tests across Web, APIs, CLI and offline workflows, with evidence and reports (external repository, access required) | [Installation and use](https://github.com/DreamSoul-AI/testing/blob/main/skills/testing/INSTALL.md) |
 
 ### Management
 
@@ -218,6 +215,14 @@ The [automation index](automations/README.md) maintains available definitions, c
 | [scheduled-work-summary](automations/scheduled-work-summary/prompt.md) | Draft work summaries for a configured reporting period | [English](automations/scheduled-work-summary/README.md) / [中文](automations/scheduled-work-summary/README_zh.md) |
 | [scheduled-workspace-sync](automations/scheduled-workspace-sync/prompt.md) | Update adopted workspace rules and capabilities within the configured scope | [English](automations/scheduled-workspace-sync/README.md) / [中文](automations/scheduled-workspace-sync/README_zh.md) |
 
-## Maintenance and license
+## Maintenance
 
-[Repository conventions](REPO.md) · [Documentation standard](<docs/knowledge 文档规范.md>) · [Documentation index](docs/README.md) · [MIT license](LICENSE). Maintenance rules govern contributors; public skill installation does not require access to private company materials.
+Before changing a skill, tool or index, read [AGENTS.md](AGENTS.md), the [repository conventions](REPO.md) and the [documentation standard](<docs/knowledge 文档规范.md>). Keep the bilingual homepages, installation paths, package dependencies and registered compatibility copies aligned. Distribute complete skill instructions, metadata, scripts and required resources; the [source layout](<docs/Skill layout.md>) explains how category paths map to stable skill IDs.
+
+Run `python -B -X utf8 tests/check_repository.py` from the repository root for index and distribution checks, then run the affected skill or tool's own checks. Save change notes in [Development Record](<docs/开发记录 Development Record/>) and actual validation evidence in [Run Record](<docs/运行记录 Run Record/>). The [documentation index](docs/README.md) connects current guides with their development and validation records.
+
+Start short-lived branches from `dev` and integrate through validated PRs. Publish a verified batch with a `dev → main` PR, then clean up completed task branches after checking local changes and active worktrees. Preserve registered long-lived branches and keep personal configuration and credentials local. These maintenance rules apply to contributors; each skill's guide states its own usage requirements.
+
+## License
+
+This repository is distributed under the [MIT License](LICENSE), with copyright © 2024 ColAI. Reuse and redistribution must retain the copyright and permission notice. Read the license for the full permissions and warranty disclaimer; consult each external skill or tool's source repository for its licensing and access information.
