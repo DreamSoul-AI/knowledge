@@ -15,6 +15,20 @@ SPEC.loader.exec_module(api)
 REV = 'b' * 40
 
 class AdoptionTests(unittest.TestCase):
+    def test_published_legacy_mirrors_match_canonical_packages(self):
+        rules = api.catalogue.manifest(REPO)
+        catalog = api.catalogue.primary_catalog(REPO, rules)
+        for name in rules.get('legacy_mirrors', []):
+            self.assertEqual(catalog[name], REPO / rules['paths'][name])
+
+    def test_grok_compatibility_does_not_alias_either_executor(self):
+        rules = api.catalogue.manifest(REPO)
+        primary = api.catalogue.primary_catalog(REPO, rules)
+        self.assertNotIn('grok', primary)
+        self.assertTrue({'grok-bot', 'grok-build'} <= set(primary))
+        self.assertEqual(api.catalogue.canonical('grok', REPO, rules), 'grok')
+        self.assertTrue((api.catalogue.package_path(REPO, 'grok', rules) / 'SKILL.md').is_file())
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
@@ -70,6 +84,18 @@ class AdoptionTests(unittest.TestCase):
         return {p.relative_to(path).as_posix(): (p.read_bytes(), p.stat().st_mtime_ns)
                 for p in path.rglob('*') if p.is_file()} if path.exists() else {}
 
+    def test_previously_adopted_compatibility_entry_keeps_local_files(self):
+        self.package(self.old, 'compat-entry', 'old compatibility')
+        target = self.seed('compat-entry')
+        (target / 'local-note.txt').write_text('personal addition', encoding='utf-8')
+        self.record['layers'][0]['adopted'].append('compat-entry')
+        result = self.run_update()
+        self.assertEqual(result['status'], 'complete')
+        self.assertIn('retained compatibility', (target / 'SKILL.md').read_text())
+        self.assertEqual((target / 'local-note.txt').read_text(), 'personal addition')
+        self.assertFalse((self.user / 'grok-bot').exists())
+        self.assertFalse((self.user / 'grok-build').exists())
+
     def test_check_mode_never_mutates_targets_or_durable_state(self):
         self.seed('old-name')
         before = self.snapshot(self.user)
@@ -78,6 +104,56 @@ class AdoptionTests(unittest.TestCase):
         self.assertTrue(any(i['skill'] == 'new-addition' for i in result['layers'][0]['items']))
         self.assertEqual(self.snapshot(self.user), before)
         self.assertFalse(self.state.exists())
+
+    def test_mapped_source_updates_flat_install_from_old_flat_baseline(self):
+        self.seed('stable-name')
+        moved = self.new / 'skills/work/stable-name'
+        moved.parent.mkdir(parents=True)
+        shutil.move(self.new / 'skills/stable-name', moved)
+        manifest = self.new / 'skills/knowledge-update/references/skill-catalog.json'
+        rules = json.loads(manifest.read_text())
+        rules['paths'] = {'stable-name': 'skills/work/stable-name'}
+        manifest.write_text(json.dumps(rules))
+        result = self.run_update()
+        self.assertEqual(result['status'], 'complete')
+        self.assertIn('version two', (self.user / 'stable-name/SKILL.md').read_text())
+        self.assertFalse((self.user / 'work').exists())
+
+    def test_reject_mapped_escape_and_missing_leaf(self):
+        manifest = self.new / 'skills/knowledge-update/references/skill-catalog.json'
+        rules = json.loads(manifest.read_text())
+        for value in ('skills/../stable-name', 'skills/work/stable-name'):
+            with self.subTest(value=value):
+                rules['paths'] = {'stable-name': value}
+                manifest.write_text(json.dumps(rules))
+                with self.assertRaises(ValueError):
+                    self.run_update(False)
+
+    def test_reject_duplicate_root_and_mapped_identity(self):
+        nested = self.new / 'skills/work/stable-name'
+        nested.parent.mkdir(parents=True)
+        shutil.copytree(self.new / 'skills/stable-name', nested)
+        manifest = self.new / 'skills/knowledge-update/references/skill-catalog.json'
+        rules = json.loads(manifest.read_text())
+        rules['paths'] = {'stable-name': 'skills/work/stable-name'}
+        manifest.write_text(json.dumps(rules))
+        with self.assertRaisesRegex(ValueError, 'Duplicate root'):
+            self.run_update(False)
+
+    def test_explicit_legacy_mirror_is_deduplicated_and_must_match(self):
+        nested = self.new / 'skills/work/stable-name'
+        nested.parent.mkdir(parents=True)
+        shutil.copytree(self.new / 'skills/stable-name', nested)
+        manifest = self.new / 'skills/knowledge-update/references/skill-catalog.json'
+        rules = json.loads(manifest.read_text())
+        rules['paths'] = {'stable-name': 'skills/work/stable-name'}
+        rules['legacy_mirrors'] = ['stable-name']
+        manifest.write_text(json.dumps(rules))
+        result = self.run_update(False)
+        self.assertEqual(sum(i['skill'] == 'stable-name' for i in result['layers'][0]['items']), 1)
+        (self.new / 'skills/stable-name/references/data.txt').write_text('diverged')
+        with self.assertRaisesRegex(ValueError, 'Legacy mirror differs'):
+            self.run_update(False)
 
     def test_all_adds_complete_packages_migrates_custom_and_rerun_is_noop(self):
         old = self.seed('old-name'); self.seed('stable-name')

@@ -4,6 +4,8 @@
 
 通过本机 Grok Bot CLI 或已加载的 MCP 连接查询 Bot、检查会话状态并完成用户明确指定的消息收发。
 
+独立 Build CLI 任务和会话接续使用 `grok-build`。
+
 ## 适用场景
 
 - 安装接入或排查本机 Grok Bot CLI / MCP 连接故障

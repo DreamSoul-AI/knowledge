@@ -22,9 +22,9 @@
 | **分类** | **模块** | **涵盖范围** | **数量** |
 | --- | --- | --- | --- |
 | 通用技能 | [环境与安装](#环境与安装) | 工作区准备、Knowledge 安装更新、自动化接入 | 6 |
-| 通用技能 | [对话与 Agent](#对话与-agent) | 对话管理（含 `conversation-wrap-up`）、多 Agent 协作、实验与沉淀词库 | 15 |
-| 通用技能 | [平台接入与硬件管理](#平台接入与硬件管理) | 平台接入（Antigravity / 飞书 / Google Colab / Grok）、硬件与系统管理 | 10 |
-| 部门技能 | [产品](#产品) | 产品与项目管理（会议、进展、总结留言）、设计（Figma） | 9 |
+| 通用技能 | [对话与 Agent](#对话与-agent) | 对话管理（含 `conversation-wrap-up`）、多 Agent 协作、实验与沉淀词库 | 16 |
+| 通用技能 | [平台接入与硬件管理](#平台接入与硬件管理) | 平台接入（Antigravity / 飞书 / Google Colab / Grok）、硬件与系统管理 | 9 |
+| 部门技能 | [产品](#产品) | 产品与项目管理（会议、进展、总结留言）、设计（Figma） | 10 |
 | 部门技能 | [研发](#研发) | 研究（调研、文献论文库、研究计划）、开发（代码仓库、环境部署） | 16 |
 | 部门技能 | [管理](#管理) | 人事（招聘全流程，后续可扩展行政、财务、商务、法务） | 3 |
 
@@ -35,8 +35,8 @@
 | **技能** | **用途** | **说明** |
 | --- | --- | --- |
 | [自动化安装 automation-install](skills/automation-install/SKILL.md) | 核对并接入已有定时定义，按采用者配置部署 | [English](skills/automation-install/references/README.md) / [中文](skills/automation-install/references/README_zh.md) |
-| [Knowledge 安装 knowledge-install](skills/knowledge-install/SKILL.md) | 首装公开能力，按权限接续 Workspace 准备 | [English](skills/knowledge-install/references/README.md) / [中文](skills/knowledge-install/references/README_zh.md) |
-| [能力更新 knowledge-update](skills/knowledge-update/SKILL.md) | 更新已采用的技能与工具，保留本地定制 | [English](skills/knowledge-update/references/README.md) / [中文](skills/knowledge-update/references/README_zh.md) |
+| [Knowledge 安装 knowledge-install](skills/knowledge/knowledge-install/SKILL.md) | 首装公开能力，按权限接续 Workspace 准备 | [English](skills/knowledge/knowledge-install/references/README.md) / [中文](skills/knowledge/knowledge-install/references/README_zh.md) |
+| [能力更新 knowledge-update](skills/knowledge/knowledge-update/SKILL.md) | 更新已采用的技能与工具，保留本地定制 | [English](skills/knowledge/knowledge-update/references/README.md) / [中文](skills/knowledge/knowledge-update/references/README_zh.md) |
 | [工作区安装 workspace-install](skills/workspace-install/SKILL.md) | 首次准备 Workspace，复用现有统一安装流程 | [English](skills/workspace-install/references/README.md) / [中文](skills/workspace-install/references/README_zh.md) |
 | [工作区管理 workspace-management](skills/workspace-management/SKILL.md) | 选择工作区和 Knowledge 的安装或更新路径 | [English](skills/workspace-management/references/README.md) / [中文](skills/workspace-management/references/README_zh.md) |
 | [工作区同步 workspace-sync](skills/workspace-sync/SKILL.md) | 合并工作区规则，接续能力更新及已配置的资料同步 | [English](skills/workspace-sync/references/README.md) / [中文](skills/workspace-sync/references/README_zh.md) |
@@ -60,10 +60,11 @@
 | **技能** | **用途** | **说明** |
 | --- | --- | --- |
 | [对齐 alignment](skills/alignment/SKILL.md) | 校准人的目标与Agent理解，形成共识并用实际结果核验 | [English](skills/alignment/references/README.md) / [中文](skills/alignment/references/README_zh.md) |
-| [Agent 实验执行 agent-experiment](skills/agent-experiment/SKILL.md) | 实跑有界 Agent 实验，核对实际行为和结论 | [English](skills/agent-experiment/references/README.md) / [中文](skills/agent-experiment/references/README_zh.md) |
+| [Agent 实验执行 agent-experiment](skills/agent/experiment/agent-experiment/SKILL.md) | 实跑有界 Agent 实验，核对实际行为和结论 | [English](skills/agent/experiment/agent-experiment/references/README.md) / [中文](skills/agent/experiment/agent-experiment/references/README_zh.md) |
+| [Agent Hub 操作 agent-hub](skills/agent/coordination/agent-hub/SKILL.md) | 使用现有 Agent Hub 领取和回报已授权工作 | [English](skills/agent/coordination/agent-hub/references/README.md) / [中文](skills/agent/coordination/agent-hub/references/README_zh.md) |
 | [Agent 巡检 agent-patrol](skills/agent-patrol/SKILL.md) | 核对已授权任务的实际状态，推进可完整验收的下一阶段 | [English](skills/agent-patrol/references/README.md) / [中文](skills/agent-patrol/references/README_zh.md) |
 | [目标制定 goal-setting](skills/goal-setting/SKILL.md) | 用实测差距制定下一项可验收的目标 | [English](skills/goal-setting/references/README.md) / [中文](skills/goal-setting/references/README_zh.md) |
-| [学习与经验提炼 learn](skills/learn/SKILL.md) | 回看过程、积累案例并提炼有依据的可复用做法 | [English](skills/learn/references/README.md) / [中文](skills/learn/references/README_zh.md) |
+| [学习与经验提炼 learn](skills/agent/rsi/learn/SKILL.md) | 回看过程、积累案例并提炼有依据的可复用做法 | [English](skills/agent/rsi/learn/references/README.md) / [中文](skills/agent/rsi/learn/references/README_zh.md) |
 | [词库 lexicon](skills/lexicon/SKILL.md) | 查用模糊词和常用写法，按项目、仓库及个人维护词库 | [English](skills/lexicon/references/README.md) / [中文](skills/lexicon/references/README_zh.md) |
 | [永生模式 lifelong](skills/lifelong/SKILL.md) | 让同一主对话用 Goals 和固定原生子代理持续接续并验收 | [English](skills/lifelong/references/README.md) / [中文](skills/lifelong/references/README_zh.md) |
 | [多 Agent 协作 multi-agent](skills/multi-agent/SKILL.md) | 组织分工、验收与接续，条件变化时按需调整角色 | [English](skills/multi-agent/references/README.md) / [中文](skills/multi-agent/references/README_zh.md) |
@@ -74,12 +75,11 @@
 
 | **平台** | **技能** | **用途** | **说明** |
 | --- | --- | --- | --- |
-| Antigravity | [Antigravity 调用 antigravity-cli](skills/antigravity-cli/SKILL.md) | 派发与接续已授权 CLI 任务，核对已接入桌面桥接的交办回执 | [English](skills/antigravity-cli/references/README.md) / [中文](skills/antigravity-cli/references/README_zh.md) |
-| Antigravity | [Antigravity 安装 antigravity-setup](skills/antigravity-setup/SKILL.md) | 准备 App/CLI、Windows 入口、认证及 MCP 验收 | [English](skills/antigravity-setup/references/README.md) / [中文](skills/antigravity-setup/references/README_zh.md) |
-| 飞书 | [文档同步 document-sync](skills/document-sync/SKILL.md) | 同步指定文档，检查基线和冲突，目前支持飞书 | [English](skills/document-sync/references/README.md) / [中文](skills/document-sync/references/README_zh.md) |
-| 飞书 | [飞书授权复用 lark-auth-reuse](skills/lark-auth-reuse/SKILL.md) | 复用对话间已有飞书授权，诊断执行身份差异 | [English](skills/lark-auth-reuse/references/README.md) / [中文](skills/lark-auth-reuse/references/README_zh.md) |
-| Google Colab | [Colab 运行时调用 colab](skills/colab/SKILL.md) | 在授权的 Colab 会话中执行脚本、取回产物并核对释放状态 | [English](skills/colab/references/README.md) / [中文](skills/colab/references/README_zh.md) |
-| Grok | [Grok 接入 grok](skills/grok/SKILL.md) | 选择 Grok Bot 或独立 Grok Build，接续原会话并核验实际产物 | [English](skills/grok/references/README.md) / [中文](skills/grok/references/README_zh.md) |
+| Antigravity | [Antigravity 调用 antigravity-cli](skills/google/antigravity/antigravity-cli/SKILL.md) | 派发与接续已授权 CLI 任务，核对已接入桌面桥接的交办回执 | [English](skills/google/antigravity/antigravity-cli/references/README.md) / [中文](skills/google/antigravity/antigravity-cli/references/README_zh.md) |
+| Antigravity | [Antigravity 安装 antigravity-setup](skills/google/antigravity/antigravity-setup/SKILL.md) | 准备 App/CLI、Windows 入口、认证及 MCP 验收 | [English](skills/google/antigravity/antigravity-setup/references/README.md) / [中文](skills/google/antigravity/antigravity-setup/references/README_zh.md) |
+| 飞书 | [文档同步 document-sync](skills/work/document-sync/SKILL.md) | 同步指定文档，检查基线和冲突，目前支持飞书 | [English](skills/work/document-sync/references/README.md) / [中文](skills/work/document-sync/references/README_zh.md) |
+| 飞书 | [飞书授权复用 lark-auth-reuse](skills/lark/lark-auth-reuse/SKILL.md) | 复用对话间已有飞书授权，诊断执行身份差异 | [English](skills/lark/lark-auth-reuse/references/README.md) / [中文](skills/lark/lark-auth-reuse/references/README_zh.md) |
+| Google Colab | [Colab 运行时调用 colab](skills/google/colab/SKILL.md) | 在授权的 Colab 会话中执行脚本、取回产物并核对释放状态 | [English](skills/google/colab/references/README.md) / [中文](skills/google/colab/references/README_zh.md) |
 | Grok | [Grok Bot 接入 grok-bot](skills/grok-bot/SKILL.md) | 通过本机 Grok Bot CLI 或 MCP 查询 Bot、检查会话及收发消息 | [English](skills/grok-bot/references/README.md) / [中文](skills/grok-bot/references/README_zh.md) |
 | Grok | [Grok Build 接入 grok-build](skills/grok-build/SKILL.md) | 通过独立 Grok Build CLI（含合并的 cursor-agent 兼容入口）派活、接续、升降级并验收 | [English](skills/grok-build/references/README.md) / [中文](skills/grok-build/references/README_zh.md) |
 
@@ -103,9 +103,10 @@
 | [日历会议归档 calendar-meeting-archive](skills/calendar-meeting-archive/SKILL.md) | 按负责人归档会议，优先复用已有成果 | [English](skills/calendar-meeting-archive/references/README.md) / [中文](skills/calendar-meeting-archive/references/README_zh.md) |
 | [会议总结 meeting-minutes](skills/meeting-minutes/SKILL.md) | 结合原始材料、补充材料和规范整理会议 | [English](skills/meeting-minutes/references/README.md) / [中文](skills/meeting-minutes/references/README_zh.md) |
 | [产品试用 product-usability-test](skills/product-usability-test/SKILL.md) | 模拟角色试用产品，独立补测功能与设置，分析用户行为和产品取舍 | [English](skills/product-usability-test/references/README.md) / [中文](skills/product-usability-test/references/README_zh.md) |
-| [项目进展同步 project-progress-sync](skills/project-progress-sync/SKILL.md) | 核对日志和任务差异，按授权双向同步进展 | [English](skills/project-progress-sync/references/README.md) / [中文](skills/project-progress-sync/references/README_zh.md) |
-| [工作留言 work-message](skills/work-message/SKILL.md) | 按各留言板成文，按授权交付 | [English](skills/work-message/references/README.md) / [中文](skills/work-message/references/README_zh.md) |
-| [工作总结 work-summary](skills/work-summary/SKILL.md) | 盘点成果、依据和未收尾项 | [English](skills/work-summary/references/README.md) / [中文](skills/work-summary/references/README_zh.md) |
+| [项目进展同步 project-progress-sync](skills/work/project-progress-sync/SKILL.md) | 核对日志和任务差异，按授权双向同步进展 | [English](skills/work/project-progress-sync/references/README.md) / [中文](skills/work/project-progress-sync/references/README_zh.md) |
+| [待办收集 todo-collection](skills/todo-collection/SKILL.md) | 核对授权来源，生成可追溯、去重的待办候选 | — |
+| [工作留言 work-message](skills/work/work-message/SKILL.md) | 按各留言板成文，按授权交付 | [English](skills/work/work-message/references/README.md) / [中文](skills/work/work-message/references/README_zh.md) |
+| [工作总结 work-summary](skills/work/work-summary/SKILL.md) | 盘点成果、依据和未收尾项 | [English](skills/work/work-summary/references/README.md) / [中文](skills/work/work-summary/references/README_zh.md) |
 | [整体收工 work-wrap-up](skills/work-wrap-up/SKILL.md) | 完成已授权收尾并保留受阻接续 | [English](skills/work-wrap-up/references/README.md) / [中文](skills/work-wrap-up/references/README_zh.md) |
 | [个人日志 personal-log](skills/personal-log/SKILL.md) | 按用户配置和授权原位维护日志，保留手改并核对接续 | [English](skills/personal-log/references/README.md) / [中文](skills/personal-log/references/README_zh.md) |
 
@@ -122,11 +123,11 @@
 | **技能** | **用途** | **说明** |
 | --- | --- | --- |
 | [头脑风暴 brainstorm](skills/brainstorm/SKILL.md) | 从经历、知识和上下文找灵感，汇集共同关系、发散、推演，再按目标聚焦 | [English](skills/brainstorm/references/README.md) / [中文](skills/brainstorm/references/README_zh.md) |
-| [通用调研 general-search](skills/general-search/SKILL.md) | 调研技术、工具和工程实践 | [English](skills/general-search/references/README.md) / [中文](skills/general-search/references/README_zh.md) |
-| [文献调研 literature-search](skills/literature-search/SKILL.md) | 检索筛选文献，形成综述与跨论文可复用研究资产 | [English](skills/literature-search/references/README.md) / [中文](skills/literature-search/references/README_zh.md) |
-| [论文分析 paper-analysis](skills/paper-analysis/SKILL.md) | 论文精读与分析 | [English](skills/paper-analysis/references/README.md) / [中文](skills/paper-analysis/references/README_zh.md) |
-| [论文入库 paper-intake](skills/paper-intake/SKILL.md) | 核验并收录指定论文，维护索引及多目标同步交接 | [English](skills/paper-intake/references/README.md) / [中文](skills/paper-intake/references/README_zh.md) |
-| [研究计划 research-plan](skills/research-plan/SKILL.md) | 从灵感形成研究计划与实验方案 | [English](skills/research-plan/references/README.md) / [中文](skills/research-plan/references/README_zh.md) |
+| [通用调研 general-search](skills/work/general-search/SKILL.md) | 调研技术、工具和工程实践 | [English](skills/work/general-search/references/README.md) / [中文](skills/work/general-search/references/README_zh.md) |
+| [文献调研 literature-search](skills/research/literature-search/SKILL.md) | 检索筛选文献，形成综述与跨论文可复用研究资产 | [English](skills/research/literature-search/references/README.md) / [中文](skills/research/literature-search/references/README_zh.md) |
+| [论文分析 paper-analysis](skills/research/paper-analysis/SKILL.md) | 论文精读与分析 | [English](skills/research/paper-analysis/references/README.md) / [中文](skills/research/paper-analysis/references/README_zh.md) |
+| [论文入库 paper-intake](skills/research/paper-intake/SKILL.md) | 核验并收录指定论文，维护索引及多目标同步交接 | [English](skills/research/paper-intake/references/README.md) / [中文](skills/research/paper-intake/references/README_zh.md) |
+| [研究计划 research-plan](skills/research/research-plan/SKILL.md) | 从灵感形成研究计划与实验方案 | [English](skills/research/research-plan/references/README.md) / [中文](skills/research/research-plan/references/README_zh.md) |
 
 #### 开发
 
@@ -140,7 +141,7 @@
 | [GitHub 仓库维护 github-maintenance](skills/github-maintenance/SKILL.md) | 接回汇总，实施代码与配置修复及仓库收尾 | [English](skills/github-maintenance/references/README.md) / [中文](skills/github-maintenance/references/README_zh.md) |
 | [公开网站部署 public-website-deployment](skills/public-website-deployment/SKILL.md) | 发布和更新静态网站，管理域名及迁移 | [English](skills/public-website-deployment/references/README.md) / [中文](skills/public-website-deployment/references/README_zh.md) |
 | [Python 环境管理与排障 python-environment](skills/python-environment/SKILL.md) | 检查、准备与诊断项目环境，优先复用已有环境 | [English](skills/python-environment/references/README.md) / [中文](skills/python-environment/references/README_zh.md) |
-| [新建仓库 repository-setup](skills/repository-setup/SKILL.md) | 按用途选模板，完成本地初始化与首次可验证交付 | [English](skills/repository-setup/references/README.md) / [中文](skills/repository-setup/references/README_zh.md) |
+| [新建仓库 repository-setup](skills/engineering/repository-setup/SKILL.md) | 按用途选模板，完成本地初始化与首次可验证交付 | [English](skills/engineering/repository-setup/references/README.md) / [中文](skills/engineering/repository-setup/references/README_zh.md) |
 
 #### 外部项目测试
 

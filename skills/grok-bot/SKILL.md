@@ -5,6 +5,9 @@ description: 用本机 Grok Bot CLI 或已加载的 MCP 连接查询 Bot、检�
 
 # Grok Bot 接入 grok-bot
 
+需要独立 Grok Build CLI 执行和接续工作时使用 `grok-build`；本技能处理 Bot 会话与消息。
+
+
 先读随包 [接入教程](references/connection.md)。优先复用本次指定或本机配置中已验证有效的 MCP / CLI 入口；入口失效时再回退到标准 `gbot` / `grok-bot` 诊断。
 
 1. **核准目标与身份**：先确认目标 Bot 名称、数字 ID 或 agent UUID 与本机登录账号一致；个人路径、账号和凭据保留在本机配置中。

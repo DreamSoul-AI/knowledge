@@ -1,0 +1,3 @@
+{"type": "session_meta", "payload": {"id": "example"}}
+{"timestamp": "2026-01-01T00:30:00Z", "type": "response_item", "payload": {"type": "message", "id": "example-user-1", "role": "user", "content": [{"type": "input_text", "text": "Review the completed feature and remaining tests."}], "internal_chat_message_metadata_passthrough": {"content_item_kinds": ["user.text"]}}}
+{"timestamp": "2026-01-01T00:45:00Z", "type": "response_item", "payload": {"type": "message", "id": "example-final-1", "role": "assistant", "phase": "final_answer", "status": "completed", "content": [{"type": "output_text", "text": "The feature is implemented; integration testing remains."}]}}

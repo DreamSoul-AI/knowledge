@@ -17,6 +17,6 @@ description: 将给定论文链接、标识或 PDF 核验后收入现有论文�
 
 ## 3. 按真实类型同步
 
-已选同步目标逐一处理。配套 Markdown/Docx 用 [document-sync](../document-sync/SKILL.md)，提供目标、方向、对象身份与基线；PDF 和其他格式走各平台正常文件入口。结果不明先查原对象，失败只补对应目标。网盘目录写入和云端已读取分别记录。见[同步与上游交接](references/intake-delivery.md)。
+已选同步目标逐一处理。配套 Markdown/Docx 用 [document-sync](https://github.com/DreamSoul-AI/knowledge/blob/main/skills/work/document-sync/SKILL.md)，提供目标、方向、对象身份与基线；PDF 和其他格式走各平台正常文件入口。结果不明先查原对象，失败只补对应目标。网盘目录写入和云端已读取分别记录。见[同步与上游交接](references/intake-delivery.md)。
 
 先报论文、版本及新增或复用结果，再给真实本地或云端入口。回给 `literature-search` 稳定身份、阅读深度、索引和未完成目标。另见 [中文用法](references/README_zh.md)和[English guide](references/README.md)。

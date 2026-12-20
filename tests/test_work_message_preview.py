@@ -5,7 +5,7 @@ from xml.etree import ElementTree as ET
 
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "skills" / "work-message" / "scripts"))
+sys.path.insert(0, str(ROOT / "skills" / "work" / "work-message" / "scripts"))
 import preview_boards
 
 

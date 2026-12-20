@@ -8,7 +8,7 @@ import unittest
 
 import export_sources as batch
 
-REVIEW = Path(__file__).resolve().parents[2] / "conversation-review"
+REVIEW = batch.default_review_skill()
 
 
 def record(identifier, stamp, role="user", phase=None, text="public", kind="message", **extra):

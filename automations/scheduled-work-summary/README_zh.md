@@ -8,4 +8,4 @@
 
 填写实际项目的[配置](config.example.yaml)，使用[提示词](prompt.md)执行。启用和调整调度走宿主原生工具；Codex 默认使用本机 Heartbeat。安装时立即按固定业务时刻用只读或隔离输出试跑，保留回执。用固定日窗口和周窗口各跑一例。对照原始时间核成果归属，同窗复跑读回既有稿，不重复追加。
 
-关联技能 [work-summary](../../skills/work-summary/SKILL.md)。
+关联技能 [work-summary](../../skills/work/work-summary/SKILL.md)。

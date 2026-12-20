@@ -2,7 +2,7 @@
 
 [简体中文](README_zh.md) · [General Search Skill](../SKILL.md)
 
-Ask a compatible agent to install the complete [general-search directory](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/general-search), including references and scripts. In Codex, try “Use `$general-search` to compare two upload tools when a transfer is interrupted.” Give the audience, constraints and output location. Expect a separate outline first, then a report.
+Ask a compatible agent to install the complete [general-search directory](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/work/general-search), including references and scripts. In Codex, try “Use `$general-search` to compare two upload tools when a transfer is interrupted.” Give the audience, constraints and output location. Expect a separate outline first, then a report.
 
 From the skill directory run `python scripts/check_report.py "outline.md" "report.md"`. Add `--feishu` for Feishu formatting and `--json` for structured results. The [checker](../scripts/check_report.py) reads local files only. Exit 0 means no errors, although warnings may remain. Exit 1 means it found errors. Exit 2 indicates an argument or input problem. Inspect the rendered document, evidence and reasoning separately.
 

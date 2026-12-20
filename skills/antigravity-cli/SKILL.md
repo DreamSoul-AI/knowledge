@@ -28,6 +28,6 @@ agy --sandbox --conversation "<已有 CLI 会话 ID>" -p "<本轮接续>" --outp
 
 桌面同 ID 接续、ACP 无历史重放探测或 Antigravity → Codex 反向诊断，见 [会话归属与诊断](references/session-and-diagnostics.md)。[官方 Headless 命令](https://antigravity.google/docs/cli/headless/)
 
-若本次明确使用 Antigravity 桌面已接入的本地 Stdio MCP 向 Codex 交办，使用同一参考中的[桌面桥接操作](references/session-and-diagnostics.md#桌面桥接操作)。这与向 agy 的 CLI ID 派发是两条路径，不混用 ID 或把消息入队当成任务完成。桥接安装与权限准备交已采用的 `antigravity-setup`，不在操作阶段改生产配置。
+若本次明确使用 Antigravity 桌面已接入的本地 Stdio MCP 向 Codex 交办，使用同一参考中的[桌面桥接操作](references/session-and-diagnostics.md#桌面桥接操作antigravity--codex)。这与向 agy 的 CLI ID 派发是两条路径，不混用 ID 或把消息入队当成任务完成。桥接安装与权限准备交已采用的 `antigravity-setup`，不在操作阶段改生产配置。
 
 **严禁使用 Computer Use 或浏览器去点击、读取或操作 Antigravity 桌面窗口来发消息。** 当 Codex 需要向 Antigravity 桌面原对话回传消息、审阅请求或结果，且 CLI/ACP 无法直推桌面原 ID 时，直接向双方约定的固定共享交接文件（如 `.tmp/antigravity-codex-bridge/collab-sync.md`）末尾**只追加不覆盖**写入带北京时间、方向、唯一消息 ID 和正文的条目，由 Antigravity 侧读回。

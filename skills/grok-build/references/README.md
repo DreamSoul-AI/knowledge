@@ -4,6 +4,8 @@
 
 Delegate bounded tasks to the standalone Grok Build CLI (`grok`, including the transitional `cursor-agent` / `cursor-agent.cmd` entry merged from the former `cursor` skill), resume sessions in place, and verify real outputs from Codex, Antigravity, or other hosts.
 
+For Bot sessions and messages, use `grok-bot`.
+
 ## When to Use
 
 - Delegating code reviews, design comparisons, isolated implementations, or pure-worker CLI batches to Grok Build / Cursor Agent

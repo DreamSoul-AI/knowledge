@@ -3,7 +3,9 @@ name: grok
 description: 统一接入 Grok Bot 和 Grok Build。适用于回读 Bot 会话、在已授权范围内交办任务，或用独立 Grok Build CLI 启动、接续并验收任务。
 ---
 
-# Grok
+# Grok（历史兼容入口）
+
+此入口保留供已有安装和历史调用接续。新任务按下方条件选择 `grok-bot` 或 `grok-build`；两者不会被自动互换。
 
 ## 选 Bot 或 Build
 
