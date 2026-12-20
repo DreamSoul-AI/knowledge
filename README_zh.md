@@ -22,9 +22,9 @@
 | **分类** | **模块** | **涵盖范围** | **数量** |
 | --- | --- | --- | --- |
 | 通用技能 | [环境与安装](#环境与安装) | 工作区准备、Knowledge 安装更新、自动化接入 | 6 |
-| 通用技能 | [对话与 Agent](#对话与-agent) | 对话管理（含 `conversation-wrap-up`）、多 Agent 协作、实验与沉淀词库 | 15 |
+| 通用技能 | [对话与 Agent](#对话与-agent) | 对话管理（含 `conversation-wrap-up`）、多 Agent 协作、实验与沉淀词库 | 16 |
 | 通用技能 | [平台接入与硬件管理](#平台接入与硬件管理) | 平台接入（Antigravity / 飞书 / Google Colab / Grok）、硬件与系统管理 | 10 |
-| 部门技能 | [产品](#产品) | 产品与项目管理（会议、进展、总结留言）、设计（Figma） | 9 |
+| 部门技能 | [产品](#产品) | 产品与项目管理（会议、进展、总结留言）、设计（Figma） | 10 |
 | 部门技能 | [研发](#研发) | 研究（调研、文献论文库、研究计划）、开发（代码仓库、环境部署） | 16 |
 | 部门技能 | [管理](#管理) | 人事（招聘全流程，后续可扩展行政、财务、商务、法务） | 3 |
 
@@ -61,6 +61,7 @@
 | --- | --- | --- |
 | [对齐 alignment](skills/alignment/SKILL.md) | 校准人的目标与Agent理解，形成共识并用实际结果核验 | [English](skills/alignment/references/README.md) / [中文](skills/alignment/references/README_zh.md) |
 | [Agent 实验执行 agent-experiment](skills/agent/experiment/agent-experiment/SKILL.md) | 实跑有界 Agent 实验，核对实际行为和结论 | [English](skills/agent/experiment/agent-experiment/references/README.md) / [中文](skills/agent/experiment/agent-experiment/references/README_zh.md) |
+| [Agent Hub 操作 agent-hub](skills/agent/coordination/agent-hub/SKILL.md) | 使用现有 Agent Hub 领取和回报已授权工作 | [English](skills/agent/coordination/agent-hub/references/README.md) / [中文](skills/agent/coordination/agent-hub/references/README_zh.md) |
 | [Agent 巡检 agent-patrol](skills/agent-patrol/SKILL.md) | 核对已授权任务的实际状态，推进可完整验收的下一阶段 | [English](skills/agent-patrol/references/README.md) / [中文](skills/agent-patrol/references/README_zh.md) |
 | [目标制定 goal-setting](skills/goal-setting/SKILL.md) | 用实测差距制定下一项可验收的目标 | [English](skills/goal-setting/references/README.md) / [中文](skills/goal-setting/references/README_zh.md) |
 | [学习与经验提炼 learn](skills/agent/rsi/learn/SKILL.md) | 回看过程、积累案例并提炼有依据的可复用做法 | [English](skills/agent/rsi/learn/references/README.md) / [中文](skills/agent/rsi/learn/references/README_zh.md) |
