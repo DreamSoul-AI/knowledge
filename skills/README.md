@@ -19,7 +19,7 @@ Installed packages retain their stable IDs in a flat host skills directory.
 Some established packages still use their historical root source directories.
 Find [Conversation](../README.md#conversation), [Grok](../README.md#grok),
 [Product](../README.md#product),
-[Design](../README.md#design), [Engineering](../README.md#engineering) and
+[Design](../README.md#design), [Development](../README.md#development) and
 [Management](../README.md#management) on the homepage. Their classification labels
 provide navigation and do not imply an unrecorded source migration.
 

@@ -58,11 +58,23 @@ def check_index(root):
         if set(actual) != expected or len(actual) != len(expected):
             problems.append(f'{name}: skill table must contain every canonical ID exactly once')
 
+        development = "Development" if name == "README.md" else "开发"
+        match = re.search(rf"^#### {development}\s*$([\s\S]*?)(?=^#{{1,4}} |\Z)", text, re.MULTILINE)
+        table = []
+        if match:
+            for line in match.group(1).strip().splitlines():
+                if line.startswith("|"):
+                    table.append(line)
+                elif table:
+                    break
+        header = "| Skill | Purpose | Docs |" if name == "README.md" else "| 技能 | 用途 | 说明 |"
         row = [line for line in text.splitlines() if TESTING + "SKILL.md" in line]
-        if (len(row) != 1 or not row[0].startswith("|") or row[0].count("|") != 5
-                or TESTING + "INSTALL.md" not in row[0]
+        if (len(row) != 1 or len(table) < 3 or table[0] != header
+                or table[1] != "| --- | --- | --- |"
+                or any(line.count("|") != 4 for line in table)
+                or row[0] not in table[2:] or TESTING + "INSTALL.md" not in row[0]
                 or row[0] not in section(text, engineering, next_section).splitlines()):
-            problems.append(f"{name}: testing must be one R&D table row with its setup link")
+            problems.append(f"{name}: testing must share the three-column {development} skill table with its setup link")
 
     if product_targets["README.md"] != product_targets["README_zh.md"]:
         problems.append("Product skill targets differ between the two READMEs")

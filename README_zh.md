@@ -132,7 +132,7 @@
 | [Grok Bot 接入 grok-bot](skills/grok-bot/SKILL.md) | 通过本机 Grok Bot CLI 或 MCP 查询 Bot、检查会话及收发消息 | [English](skills/grok-bot/references/README.md) / [中文](skills/grok-bot/references/README_zh.md) |
 | [Grok Build 接入 grok-build](skills/grok-build/SKILL.md) | 通过独立 Grok Build CLI（含合并的 cursor-agent 兼容入口）派活、接续、升降级并验收 | [English](skills/grok-build/references/README.md) / [中文](skills/grok-build/references/README_zh.md) |
 
-### 硬件与系统管理
+### 系统
 
 | **平台** | **技能** | **用途** | **说明** |
 | --- | --- | --- | --- |
@@ -164,7 +164,7 @@
 | [论文入库 paper-intake](skills/research/paper-intake/SKILL.md) | 核验并收录指定论文，维护索引及多目标同步交接 | [English](skills/research/paper-intake/references/README.md) / [中文](skills/research/paper-intake/references/README_zh.md) |
 | [研究计划 research-plan](skills/research/research-plan/SKILL.md) | 从灵感形成研究计划与实验方案 | [English](skills/research/research-plan/references/README.md) / [中文](skills/research/research-plan/references/README_zh.md) |
 
-#### 工程
+#### 开发
 
 | 技能 | 用途 | 说明 |
 | --- | --- | --- |
@@ -177,10 +177,7 @@
 | [公开网站部署 public-website-deployment](skills/public-website-deployment/SKILL.md) | 发布和更新静态网站，管理域名及迁移 | [English](skills/public-website-deployment/references/README.md) / [中文](skills/public-website-deployment/references/README_zh.md) |
 | [Python 环境管理与排障 python-environment](skills/python-environment/SKILL.md) | 检查、准备与诊断项目环境，优先复用已有环境 | [English](skills/python-environment/references/README.md) / [中文](skills/python-environment/references/README_zh.md) |
 | [新建仓库 repository-setup](skills/engineering/repository-setup/SKILL.md) | 按用途选模板，完成本地初始化与首次可验证交付 | [English](skills/engineering/repository-setup/references/README.md) / [中文](skills/engineering/repository-setup/references/README_zh.md) |
-
-| 平台 | 技能 | 用途 | 说明 |
-| --- | --- | --- | --- |
-| 项目 | [测试 testing](https://github.com/DreamSoul-AI/testing/blob/main/skills/testing/SKILL.md) | 组织 Web、接口、命令行及离线项目的测试计划、执行取证和报告（外部仓库，需访问权限） | [安装与使用](https://github.com/DreamSoul-AI/testing/blob/main/skills/testing/INSTALL.md) |
+| [测试 testing](https://github.com/DreamSoul-AI/testing/blob/main/skills/testing/SKILL.md) | 组织 Web、接口、命令行及离线项目的测试计划、执行取证和报告（外部仓库，需访问权限） | [安装与使用](https://github.com/DreamSoul-AI/testing/blob/main/skills/testing/INSTALL.md) |
 
 ### 管理
 
@@ -218,6 +215,14 @@
 | [定时工作总结 scheduled-work-summary](automations/scheduled-work-summary/prompt.md) | 从配置材料形成指定周期的工作总结草稿 | [English](automations/scheduled-work-summary/README.md) / [中文](automations/scheduled-work-summary/README_zh.md) |
 | [定时工作区同步 scheduled-workspace-sync](automations/scheduled-workspace-sync/prompt.md) | 更新配置范围内已采用的工作区规则与技能工具 | [English](automations/scheduled-workspace-sync/README.md) / [中文](automations/scheduled-workspace-sync/README_zh.md) |
 
-## 维护与许可证
+## 维护
 
-[仓库约定](REPO.md) · [文档规范](<docs/knowledge 文档规范.md>) · [文档与历史证据](docs/README.md) · [MIT 许可证](LICENSE)。维护规则约束仓库维护者，不将公司私有资料变成安装公共技能的前置条件。
+修改技能、工具或目录索引前，先读 [AGENTS.md](AGENTS.md)、[仓库约定](REPO.md)和[文档规范](<docs/knowledge 文档规范.md>)。同步核对双语首页、安装路径、包内依赖与已登记的兼容副本，完整分发技能主文、界面元数据、脚本及必要资源。源码分类与稳定技能 ID 的对应关系见[源码布局](<docs/Skill layout.md>)。
+
+从仓库根运行 `python -B -X utf8 tests/check_repository.py` 检查索引与分发内容，再按改动运行对应技能或工具的专项检查。变更说明归入[开发记录 Development Record](<docs/开发记录 Development Record/>)，实际验证依据归入[运行记录 Run Record](<docs/运行记录 Run Record/>)；[文档导航](docs/README.md)连接现行指南与相关开发、验证记录。
+
+日常从 `dev` 建短期分支，验证后通过 PR 集成。发布时核对整个批次，再通过 `dev → main` PR 交付；收尾先检查本地改动和在用工作树，再清理已完成的任务分支。按仓库约定保留已登记的长期分支，个人配置及凭据留在本地。这些维护要求供贡献者采用，各技能的使用条件由随包说明维护。
+
+## 许可证
+
+本仓库采用 [MIT 许可证](LICENSE)，版权声明为 © 2024 ColAI。使用、修改和再分发时保留版权及许可声明，完整授权条件和无担保声明以许可证正文为准。外部维护的技能与工具，请查看各自来源仓库的许可证和访问要求。
