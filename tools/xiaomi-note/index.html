@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>小米Note</title>
+  <title>小米 Note</title>
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/app.js"></script>
 </head>
@@ -16,10 +16,10 @@
     <div id="todo-view">
     <header class="page-heading">
       <div>
-        <h1>小米Note</h1>
+        <h1>小米 Note</h1>
         <p id="source">正在读取月度笔记…</p>
       </div>
-      <button id="refresh" type="button">刷新</button>
+      <button id="refresh" type="button" title="重新加载页面并保留暂存">刷新</button>
     </header>
 
     <section class="card" aria-label="待办清单">
@@ -31,23 +31,44 @@
         <label for="new-task-date">日期</label>
         <input id="new-task-date" type="date" required>
         <label for="new-task-title" class="visually-hidden">待办标题</label>
-        <input id="new-task-title" type="text" maxlength="200" placeholder="输入待办标题" required>
-        <button id="add-task" type="submit" disabled>新增待办</button>
+        <input id="new-task-title" type="text" maxlength="200" placeholder="添加当天待办…" required>
+        <button id="add-task" type="submit" disabled>添加</button>
       </form>
       <div class="list">
         <div class="list-heading">
-          <h2 id="date-heading">待办清单</h2>
+          <h2 id="date-heading">当日待办</h2>
           <div class="list-controls">
             <span id="count"></span>
-            <button id="remove-unchecked" type="button" class="remove-task" hidden disabled>删除未勾选</button>
+            <details class="more-actions"><summary aria-label="更多操作">···</summary><button id="remove-unchecked" type="button" class="remove-task" hidden disabled>删除未勾选</button></details>
           </div>
         </div>
         <progress id="progress" aria-label="完成进度" hidden></progress>
         <ul id="tasks"></ul>
       </div>
+      <aside class="followup-panel" id="ongoing" hidden>
+        <details class="followup-details">
+          <summary><span id="personal-heading">持续跟进</span><span class="drop-hint">拖入条目</span><span id="followup-count"></span></summary>
+          <p class="followup-hint">每日例行按天勾选，其余未完成事项自动接续。</p>
+          <ul id="routine-followups" aria-label="每日例行"></ul>
+          <ul id="auto-followups"></ul>
+          <ul id="personal-tasks"></ul>
+          <details id="personal-completed" hidden>
+            <summary>已完成</summary>
+            <ul id="personal-completed-tasks"></ul>
+          </details>
+          <details class="followup-add">
+            <summary>添加持续事项</summary>
+            <form id="personal-task-form" class="add-task-form personal-task-form">
+              <label for="personal-task-title" class="visually-hidden">持续跟进标题</label>
+              <input id="personal-task-title" type="text" maxlength="200" placeholder="事项名称" required>
+              <button id="add-personal-task" type="submit" disabled>添加</button>
+            </form>
+          </details>
+        </details>
+      </aside>
       <div class="actions" id="actions" hidden>
         <div>
-          <div id="pending" aria-live="polite">各日期的改动会自动暂存</div>
+          <div id="pending" aria-live="polite">改动会自动暂存</div>
           <p id="draft-conflict" hidden></p>
         </div>
         <div class="action-buttons">

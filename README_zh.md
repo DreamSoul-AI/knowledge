@@ -115,7 +115,7 @@ conversation-archive 依赖同级完整 conversation-review。同装两个技能
 | Grok Bot | [Grok Bot 命令行工具 grok-bot-cli](tools/grok-bot-cli/) | 启动本机安装的上游 CLI | [English](tools/grok-bot-cli/README.md) / [中文](tools/grok-bot-cli/README_zh.md) |
 | Codex / VS Code / Windows | [Codex VS Code 通知 codex-vscode-windows-notify](tools/codex-vscode-windows-notify/) | Codex VS Code 任务完成后的原生 Windows 通知 | [English](tools/codex-vscode-windows-notify/README.md) / [中文](tools/codex-vscode-windows-notify/README_zh.md) |
 | 本地文件系统 | [多仓库共享资源接入 shared-repository-resources](tools/shared-repository-resources/) | 按配置复用目录资源；新示例使用 `shared/` 存储、`.shared/` 仓内入口 | [English](tools/shared-repository-resources/README.md) / [中文](tools/shared-repository-resources/README_zh.md) |
-| 小米笔记 | [小米Note](tools/xiaomi-note/) | 在电脑编辑待办和随手记，通过小米云同步 | [English](tools/xiaomi-note/README.md) / [中文](tools/xiaomi-note/README_zh.md) |
+| 小米笔记 | [小米 Note](tools/xiaomi-note/) | 在电脑编辑待办和随手记，通过小米云同步 | [English](tools/xiaomi-note/README.md) / [中文](tools/xiaomi-note/README_zh.md) |
 
 ## 定时任务 Automations
 
