@@ -1,3 +1,5 @@
-# 经验学习 RSI
+# 经验学习 Experience learning
 
-- [learn](learn/SKILL.md)：从工作证据中归纳可复用经验。
+- [learn](learn/SKILL.md)
+
+分类目录用于导航。完整叶包按稳定 ID 安装，旧平铺路径保留为受校验的兼容副本。

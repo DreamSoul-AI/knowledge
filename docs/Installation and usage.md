@@ -1,5 +1,7 @@
 # Installation and usage
 
+Source packages may be nested under categories. Copy the complete leaf path linked from the homepage. Installed packages remain flat under stable IDs. Registered root-level copies preserve legacy paths; the catalog validates and deduplicates them.
+
 [中文](安装与使用.md) · [Back to home](../README.md)
 
 ## Install in Codex

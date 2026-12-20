@@ -1,0 +1,27 @@
+mode: check
+workspace: null
+adopted_record: null
+source_revision: null
+knowledge_update:
+  adopted_only: true
+  once_per_run: true
+github_distribution:
+  enabled: false
+  organizations: []
+  repositories: []
+  exclusions: []
+private_git:
+  enabled: false
+  repo: null
+  branch: null
+  allowlist: []
+  dependencies: []
+
+drive_download:
+  enabled: false # Separate from scheduling, template updates and private Git.
+  name_map: null # Optional local JSON: exact original type/token and cloud_name -> one safe local_name.
+  roots: [] # Each configured root identifies root_token, local_prefix and private checkpoint.
+  exclusions: [] # Preserve per-item reasons in the discovery report.
+  max_pages_per_run: 20
+  max_items_per_run: 20
+  pairs: null # Existing original type/token to verified local path; reuse per-document receipts.

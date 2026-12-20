@@ -1,0 +1,4 @@
+interface:
+  display_name: "对齐"
+  short_description: "澄清人和 Agent 的目标理解，并据证据调整行动。"
+  default_prompt: "Use $alignment to align our understanding of this task and keep the work moving."

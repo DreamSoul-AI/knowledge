@@ -1,0 +1,12 @@
+{
+  "variables": ["received", "preview", "review", "listed"],
+  "goal": "listed and (review == received)",
+  "children": {
+    "保留未结记录": "listed",
+    "预审识别补件": "preview == received"
+  },
+  "cases": {
+    "仍缺凭据": "not received",
+    "已收凭据": "received"
+  }
+}

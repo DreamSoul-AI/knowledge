@@ -1,0 +1,4 @@
+interface:
+  display_name: "整体收工 work-wrap-up"
+  short_description: "复用既有能力串起整体收工、实际同步和未完保全"
+  default_prompt: "用 $work-wrap-up 收尾本轮已确认范围，复用已有成果和外部回执，核同步/留言/停止，保留未完与接续入口。"

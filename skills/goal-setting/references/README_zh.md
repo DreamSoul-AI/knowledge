@@ -20,6 +20,6 @@
 
 首次开工、成果或标准实质改变、切换里程碑时，由主对话执行[原生目标更新](native-goals.md)。返工或换方法仍在原目标内就沿用。未完成且只能改状态时，保留原目标并记「原生目标待更新」。有限目标整体验收通过并核实完成后，才按授权创建后继目标。
 
-主对话回读确认原对话、目标正文和 `active` 状态后，再按新目标[派工](../../multi-agent/references/README_zh.md)。用 [lifelong](../../lifelong/references/README_zh.md) 跨回合接续时，先查固定搭档的在途工作和已有产物，沿同一原生子代理 ID 接回。
+主对话回读确认原对话、目标正文和 `active` 状态后，再按新目标[派工](https://github.com/DreamSoul-AI/knowledge/blob/420c2edc480d938364b2526659710ef7398b89c8/skills/multi-agent/references/README_zh.md)。用 [lifelong](https://github.com/DreamSoul-AI/knowledge/blob/420c2edc480d938364b2526659710ef7398b89c8/skills/lifelong/references/README_zh.md) 跨回合接续时，先查固定搭档的在途工作和已有产物，沿同一原生子代理 ID 接回。
 
 单独阅读本技能时，可从 [lifelong](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/lifelong) 和 [multi-agent](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/multi-agent) 的正式入口打开按需使用的配套参考。
