@@ -164,7 +164,7 @@
 | [论文入库 paper-intake](skills/research/paper-intake/SKILL.md) | 核验并收录指定论文，维护索引及多目标同步交接 | [English](skills/research/paper-intake/references/README.md) / [中文](skills/research/paper-intake/references/README_zh.md) |
 | [研究计划 research-plan](skills/research/research-plan/SKILL.md) | 从灵感形成研究计划与实验方案 | [English](skills/research/research-plan/references/README.md) / [中文](skills/research/research-plan/references/README_zh.md) |
 
-#### Engineering
+#### 工程
 
 | 技能 | 用途 | 说明 |
 | --- | --- | --- |
