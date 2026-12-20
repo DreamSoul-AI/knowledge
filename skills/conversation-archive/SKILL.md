@@ -9,7 +9,7 @@ description: 保存指定对话的可追溯公开记录与回顾，保留来源�
 
 - **普通 Markdown / 文本**：在明确本地目标中保留原文件原始字节、来源身份与内容哈希，回顾另存；目标已有不同正文时保留旧版，不用摘要替换原件。缺消息、附件、角色或时间时如实注明；目标位置未明确时先确认，不默认上传云端。
 - **Codex 完整原始 JSONL**：走下方 `archive.py` 解析、版本、原话与时间校验流程（`archive.py` 不接受普通 Markdown，禁止伪造 `session_meta`）。
-- **Antigravity 原生日志**：显式传 `--source-format antigravity`，读取与截断恢复统一走 review 的[来源适配](../conversation-review/references/antigravity-source.md)，再复用本归档版本与原话校验（当前保存已验证公开消息投影，未接入 `GENERIC` 工具结果）。
+- **Antigravity 原生日志**：显式传 `--source-format antigravity`，读取与截断恢复统一走 review 的[来源适配](https://github.com/DreamSoul-AI/knowledge/blob/e22c3c42192e57edec429138a44a2390c5e1c8df/skills/conversation-review/references/antigravity-source.md)，再复用本归档版本与原话校验（当前保存已验证公开消息投影，未接入 `GENERIC` 工具结果）。
 - **其他宿主**：有可读原始导出与对应解析适配时执行保真归档；缺少原始导出时按普通材料保存并注明缺口。
 
 ## Codex 归档适配
@@ -51,7 +51,7 @@ python scripts/archive.py --source <指定会话.jsonl> --session <会话ID> --t
 
 ## 第一部分的整理
 
-调用 review 按其 [回顾组织](../conversation-review/references/review-standard.md) 提供单独的流程摘要。归档时保留原 # 一、流程摘要 结构、基于实际流程的 Mermaid 图和必要来源定位。摘要缺失时脚本仅生成占位，不能当作正式交付。语义回顾由 Agent 实际阅读后完成，不是解析器自动生成。
+调用 review 按其 [回顾组织](https://github.com/DreamSoul-AI/knowledge/blob/e22c3c42192e57edec429138a44a2390c5e1c8df/skills/conversation-review/references/review-standard.md) 提供单独的流程摘要。归档时保留原 # 一、流程摘要 结构、基于实际流程的 Mermaid 图和必要来源定位。摘要缺失时脚本仅生成占位，不能当作正式交付。语义回顾由 Agent 实际阅读后完成，不是解析器自动生成。
 
 会话 ID、截止记录 ID 和核对文件保留在本地归档。生成的正文只链接读者可访问的资料，不添加指向本地原始记录、工具、时间或核对报告的链接。原话中本来就有的链接保持原样归档。准备飞书分享版时，核对原话中的本地引用，有经核实的云端对应入口时可在分享版替换链接，否则仅保留名称和原话文字，不将本机路径做成可点击入口。
 

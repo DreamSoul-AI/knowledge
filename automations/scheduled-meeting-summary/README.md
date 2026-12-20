@@ -19,9 +19,9 @@ The configuration is read by an agent. There is currently no configuration parse
 
 ## Dependencies
 
-1. [Calendar Meeting Archive](../../skills/calendar-meeting-archive/SKILL.md) coordinates sources, responsibility, existing drafts, grouping and incremental recovery
+1. [Meeting Archive](../../skills/meeting/meeting-archive/SKILL.md) coordinates sources, responsibility, existing drafts, grouping and incremental recovery
 2. [Meeting Minutes](../../skills/meeting-minutes/SKILL.md) receives original and supplementary material, applicable standards and existing drafts when content work is needed
-3. [Document Sync](../../skills/work/document-sync/SKILL.md) receives explicit artifacts and per-artifact destinations for authorized uploads
+3. [Document Sync](../../skills/work/information/document-sync/SKILL.md) receives explicit artifacts and per-artifact destinations for authorized uploads
 
 The deployment supplies installed skill paths and versions. Calendar, meeting and document access also require platform tools and permissions for the actual user. Follow each skill's runtime requirements.
 

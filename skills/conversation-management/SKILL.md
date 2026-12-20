@@ -15,6 +15,7 @@ description: 对话能力的统一入口，衔接侧栏分区整理、归属管�
 | 保存可追溯原文 | `conversation-archive`，复用 review 解析与已有证据 |
 | 继续已获准的中断任务 | `conversation-resume`，核对停因与剩余工作 |
 | 重读工作区规则 | `conversation-refresh`，由目标对话读完并回复，业务保持原状态 |
+| 结束任务、交付阶段结果或留下可接续断点 | `conversation-wrap-up`，核实际完成范围，执行已授权尾项并交付成果与未完事项 |
 
 ## 整理归属
 

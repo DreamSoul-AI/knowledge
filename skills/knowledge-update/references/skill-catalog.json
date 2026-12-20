@@ -33,19 +33,37 @@
     "workspace-management",
     "workspace-sync",
     "automation-install",
-    "calendar-meeting-archive",
     "meeting-minutes",
     "personal-log",
     "todo-collection",
     "work-wrap-up",
-    "lexicon"
+    "lexicon",
+    "code-analysis",
+    "code-design",
+    "development-plan",
+    "filescan",
+    "python-environment",
+    "github-maintenance",
+    "github-summary",
+    "public-website-deployment",
+    "recruitment-research",
+    "recruitment-posting",
+    "recruitment-plan",
+    "conversation-management",
+    "conversation-maintenance",
+    "conversation-review",
+    "conversation-archive",
+    "conversation-resume",
+    "conversation-refresh",
+    "conversation-wrap-up",
+    "product-usability-test"
   ],
   "paths": {
-    "general-search": "skills/work/general-search",
-    "document-sync": "skills/work/document-sync",
-    "project-progress-sync": "skills/work/project-progress-sync",
-    "work-message": "skills/work/work-message",
-    "work-summary": "skills/work/work-summary",
+    "general-search": "skills/work/information/general-search",
+    "document-sync": "skills/work/information/document-sync",
+    "project-progress-sync": "skills/work/tasks/project-progress-sync",
+    "work-message": "skills/work/communication/work-message",
+    "work-summary": "skills/work/records/work-summary",
     "literature-search": "skills/research/literature-search",
     "paper-analysis": "skills/research/paper-analysis",
     "paper-intake": "skills/research/paper-intake",
@@ -54,7 +72,7 @@
     "antigravity-cli": "skills/google/antigravity/antigravity-cli",
     "antigravity-setup": "skills/google/antigravity/antigravity-setup",
     "lark-auth-reuse": "skills/lark/lark-auth-reuse",
-    "repository-setup": "skills/engineering/repository-setup",
+    "repository-setup": "skills/development/repository/repository-setup",
     "agent-experiment": "skills/agent/experiment/agent-experiment",
     "learn": "skills/agent/rsi/learn",
     "knowledge-install": "skills/knowledge/knowledge-install",
@@ -70,12 +88,33 @@
     "workspace-management": "skills/workspace/workspace-management",
     "workspace-sync": "skills/workspace/workspace-sync",
     "automation-install": "skills/automation/automation-install",
-    "calendar-meeting-archive": "skills/meeting/calendar-meeting-archive",
     "meeting-minutes": "skills/meeting/meeting-minutes",
-    "personal-log": "skills/work/personal-log",
-    "todo-collection": "skills/work/todo-collection",
-    "work-wrap-up": "skills/work/work-wrap-up",
-    "lexicon": "skills/agent/rsi/lexicon"
+    "personal-log": "skills/work/records/personal-log",
+    "todo-collection": "skills/work/tasks/todo-collection",
+    "work-wrap-up": "skills/work/tasks/work-wrap-up",
+    "lexicon": "skills/agent/rsi/lexicon",
+    "code-analysis": "skills/development/code/code-analysis",
+    "code-design": "skills/development/code/code-design",
+    "development-plan": "skills/development/code/development-plan",
+    "filescan": "skills/development/code/filescan",
+    "python-environment": "skills/development/environment/python-environment",
+    "github-maintenance": "skills/development/repository/github-maintenance",
+    "github-summary": "skills/development/repository/github-summary",
+    "public-website-deployment": "skills/development/deployment/public-website-deployment",
+    "recruitment-research": "skills/hr/recruitment/recruitment-research",
+    "recruitment-posting": "skills/hr/recruitment/recruitment-posting",
+    "recruitment-plan": "skills/hr/recruitment/recruitment-plan",
+    "conversation-management": "skills/conversation/conversation-management",
+    "conversation-maintenance": "skills/conversation/conversation-maintenance",
+    "conversation-review": "skills/conversation/conversation-review",
+    "conversation-archive": "skills/conversation/conversation-archive",
+    "conversation-resume": "skills/conversation/conversation-resume",
+    "conversation-refresh": "skills/conversation/conversation-refresh",
+    "conversation-wrap-up": "skills/conversation/conversation-wrap-up",
+    "meeting-archive": "skills/meeting/meeting-archive",
+    "product-usability-test": "skills/product/product-usability-test",
+    "product-search": "skills/product/product-search",
+    "product-analysis": "skills/product/product-analysis"
   },
   "renames": {
     "codex-conversation-management": "conversation-management",
@@ -89,6 +128,36 @@
     "workspace-update": "workspace-sync",
     "grok-bot-cli": "grok-bot",
     "gorkbot": "grok-bot",
-    "cursor": "grok-build"
+    "cursor": "grok-build",
+    "calendar-meeting-archive": "meeting-archive",
+    "product-trial-collection": "product-search",
+    "product-trial-analysis": "product-analysis"
+  },
+  "historical_paths": {
+    "product-trial-collection": "skills/product-usability-test/product-trial-collection",
+    "product-trial-analysis": "skills/product-usability-test/product-trial-analysis"
+  },
+  "bundled_migrations": [
+    {
+      "parent": "product-usability-test",
+      "path": "product-trial-collection",
+      "legacy": "product-trial-collection",
+      "skill": "product-search"
+    },
+    {
+      "parent": "product-usability-test",
+      "path": "product-trial-analysis",
+      "legacy": "product-trial-analysis",
+      "skill": "product-analysis"
+    }
+  ],
+  "skill_dependencies": {
+    "product-usability-test": [
+      "product-search",
+      "product-analysis"
+    ],
+    "conversation-archive": [
+      "conversation-review"
+    ]
   }
 }

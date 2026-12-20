@@ -324,5 +324,74 @@ class AdoptionTests(unittest.TestCase):
         self.assertEqual(again['status'],'complete')
         self.assertEqual([i['skill'] for i in again['layers'][0]['items']],['new-name'])
 
+    def bundled_parent(self):
+        old_parent = self.package(self.old, 'parent-skill', 'old parent')
+        self.package(self.new, 'parent-skill', 'new parent')
+        shutil.move(str(self.old/'skills/old-name'), str(old_parent/'old-name'))
+        path=self.new/'skills/knowledge-update/references/skill-catalog.json'
+        rules=json.loads(path.read_text())
+        rules.update(historical_paths={'old-name':'skills/parent-skill/old-name'},
+                     bundled_migrations=[{'parent':'parent-skill','path':'old-name','legacy':'old-name','skill':'new-name'}],
+                     skill_dependencies={'parent-skill':['new-name']})
+        path.write_text(json.dumps(rules))
+        self.record.pop('selection')
+        self.record['layers'][0]['adopted']=['parent-skill']
+        self.seed('parent-skill')
+        return self.user/'parent-skill'
+
+    def test_bundled_child_migrates_customization_before_parent_and_rerun_is_noop(self):
+        parent=self.bundled_parent()
+        child=parent/'old-name'
+        with (child/'SKILL.md').open('a') as file: file.write('\nPersonal appended note.\n')
+        (child/'local-profile.md').write_text('private preference')
+        preview=self.run_update(False)
+        self.assertEqual(preview['status'],'complete')
+        self.assertTrue((child/'SKILL.md').is_file())
+        result=self.run_update()
+        self.assertEqual(result['status'],'complete')
+        self.assertFalse((child/'SKILL.md').exists())
+        self.assertIn('Personal appended note.',(self.user/'new-name/SKILL.md').read_text())
+        self.assertEqual((self.user/'new-name/local-profile.md').read_text(),'private preference')
+        self.assertIn('new parent',(parent/'SKILL.md').read_text())
+        before=self.snapshot(self.user); state=self.snapshot(self.state)
+        again=self.run_update()
+        self.assertEqual(again['status'],'complete')
+        self.assertTrue(all(i['status']=='unchanged' for i in again['layers'][0]['items']))
+        self.assertEqual(self.snapshot(self.user),before)
+        self.assertEqual(self.snapshot(self.state),state)
+
+    def test_bundled_child_conflict_preserves_parent_and_original_child(self):
+        parent=self.bundled_parent()
+        (parent/'old-name/references/data.txt').write_text('local conflicting edit')
+        before=self.snapshot(parent)
+        result=self.run_update()
+        self.assertEqual(result['status'],'partial')
+        self.assertEqual(self.snapshot(parent),before)
+        self.assertFalse((self.user/'new-name').exists())
+        self.assertEqual(next(i for i in result['layers'][0]['items'] if i['skill']=='parent-skill')['status'],'dependency-pending')
+
+    def test_parent_conflict_retains_nested_package_after_child_promotion(self):
+        parent=self.bundled_parent()
+        (parent/'references/data.txt').write_text('parent conflicting edit')
+        before=self.snapshot(parent)
+        result=self.run_update()
+        self.assertEqual(result['status'],'partial')
+        self.assertTrue((self.user/'new-name/SKILL.md').is_file())
+        self.assertEqual(self.snapshot(parent),before)
+
+    def test_held_bundled_legacy_does_not_change_parent(self):
+        parent=self.bundled_parent()
+        self.record['layers'][0]['keep_legacy']=['old-name']
+        before=self.snapshot(parent)
+        self.assertEqual(self.run_update()['status'],'partial')
+        self.assertEqual(self.snapshot(parent),before)
+
+    def test_excluded_dependency_does_not_remove_old_bundle(self):
+        parent=self.bundled_parent()
+        self.record['selection']={'mode':'selected','skills':['parent-skill'],'exclusions':['new-name']}
+        before=self.snapshot(parent)
+        self.assertEqual(self.run_update()['status'],'partial')
+        self.assertEqual(self.snapshot(parent),before)
+
 
 if __name__=='__main__': unittest.main()

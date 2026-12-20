@@ -33,6 +33,10 @@ CLI 校验固定 Git 检出的完整 skills 文件清单及正文，或复用 kn
 
 ## 改名和保护
 
+分类来源由 `paths` 映射到稳定技能名，源码可多层嵌套，安装后仍按独立技能名平铺。声明的必需包会随所选入口一并核对：产品完整试用需要 product-search、product-analysis，对话归档需要 conversation-review。仅选独立产品阶段时不启动另一阶段。
+
+会议归档旧名 calendar-meeting-archive 迁为 meeting-archive。旧产品父包内的 product-trial-collection、product-trial-analysis 分别迁为 product-search、product-analysis。更新器用 `historical_paths` 找旧源基线，先将已采用父包里的阶段及可干净合并的本地偏好迁入新独立包，再更新父入口。阶段冲突、排除必需包或 `keep_legacy` 明确保留旧阶段时，父包保持原状；父入口自身冲突时，旧嵌套阶段也保留以便继续使用。已成功的新独立包和恢复备份保留，后续从实况接续。
+
 正式映射固定在随包 JSON，不按相似名字、显示名或使用者临时别名猜迁移。每层分别查旧包与新包，包括仅装旧名及项目新名/用户旧名并存。新包校验、完整读回后，才将退休旧包移到发现根以外的恢复备份；保留额外文件、可干净合并的定制和原换行。旧包与新包各有定制时，以新正式源为共同依据合并，冲突保留原入口，不整体选一侧覆盖。
 
 仍在正式源发布的兼容入口按维护说明保留，例如 `code-architecture-analysis`，全量不重复安装它，明确已采用时可继续核对。`grok-bot-cli`、`gorkbot` 已统一迁移至 `grok-bot`，`cursor` 已合并至 `grok-build`，均在随包 JSON 中声明映射。

@@ -173,11 +173,26 @@ def reconcile(source, revision, record, state_dir, work_dir, apply=False, base_s
             elif mode == 'selected':
                 wanted = selected
         wanted = wanted - exclusions
+        wanted = set(catalogue.installation_order(wanted, rules)) - exclusions
+        bundled = [entry for entry in rules.get('bundled_migrations', [])
+                   if entry['parent'] in wanted
+                   and (root / entry['parent'] / entry['path'] / 'SKILL.md').is_file()]
+        wanted.update(entry['skill'] for entry in bundled if entry['skill'] not in exclusions)
+        completed, bundle_proofs = {}, {}
         report = {'path': key, 'authorized_write': layer.get('writable') is True, 'items': []}
         result['layers'].append(report)
-        for name in sorted(wanted):
+        for name in catalogue.installation_order(wanted, rules):
+            if name not in wanted: continue
             item = {'skill': name}
             report['items'].append(item)
+            completed[name] = item
+            dependencies = rules.get('skill_dependencies', {}).get(name, [])
+            if any(child not in completed or completed[child].get('status') not in
+                   ('unchanged', 'changes', 'updated', 'installed') for child in dependencies):
+                item.update(status='dependency-pending'); continue
+            parent_bundles = [entry for entry in bundled if entry['parent'] == name]
+            if any(entry['skill'] not in bundle_proofs for entry in parent_bundles):
+                item.update(status='dependency-pending'); continue
             incoming = catalogue.package_path(source, name, rules)
             if not (incoming / 'SKILL.md').is_file():
                 item.update(status='missing-source'); continue
@@ -187,6 +202,8 @@ def reconcile(source, revision, record, state_dir, work_dir, apply=False, base_s
             # Only retired mappings are removed; published compatibility entries stay.
             old_names = [old for old, new in rules['renames'].items() if new == name
                          and not (catalogue.package_path(source, old, rules) / 'SKILL.md').is_file() and (root / old).exists()]
+            bundled_names = [entry['parent'] + '/' + entry['path'] for entry in bundled if entry['skill'] == name]
+            old_names += bundled_names
             target = root / name
             old_packages = [(root / old, updater.inventory(root / old)) for old in old_names]
             current_hash = updater.inventory(target) if target.exists() else None
@@ -194,7 +211,7 @@ def reconcile(source, revision, record, state_dir, work_dir, apply=False, base_s
                 item.update(status='conflict', reason='Installed directory/name mismatch'); continue
             item['retire'] = old_names
             item['reference_review'] = old_names[:]  # Caller references are not silently rewritten.
-            held_names = sorted(keep_legacy.intersection(old_names))
+            held_names = sorted(keep_legacy.intersection(Path(old).name for old in old_names))
             if held_names:
                 item.update(status='legacy-references-pending', retire=[], retained_legacy=held_names)
                 continue
@@ -204,14 +221,29 @@ def reconcile(source, revision, record, state_dir, work_dir, apply=False, base_s
                 raise ValueError('Invalid saved baseline path')
             base = state_dir / 'baselines' / saved_base
             base = base if (base / 'SKILL.md').is_file() else None
-            if base is None and base_source and (catalogue.package_path(base_source, name) / 'SKILL.md').is_file():
-                base = catalogue.package_path(base_source, name)
+            if base is None and base_source and (catalogue.previous_package(base_source, name, rules) / 'SKILL.md').is_file():
+                base = catalogue.previous_package(base_source, name, rules)
             prepared = None
             with tempfile.TemporaryDirectory(prefix='adoption-', dir=work_dir) as temp:
                 staging = Path(temp)
                 if target.exists():
                     prepared = staging / name
                     shutil.copytree(target, prepared)
+                    if parent_bundles:
+                        for entry in parent_bundles:
+                            proof = bundle_proofs[entry['skill']]
+                            old = root / entry['parent'] / entry['path']
+                            if updater.inventory(old) != proof['old'] or (apply and updater.inventory(root / entry['skill']) != proof['new']):
+                                item.update(status='conflict', reason='Bundled package changed before parent update'); break
+                        if item.get('status') == 'conflict': continue
+                        if base:
+                            filtered = staging / 'parent-base'; shutil.copytree(base, filtered); base = filtered
+                        for entry in parent_bundles:
+                            for container in (prepared, base):
+                                if container and (container / entry['path']).exists():
+                                    removed = (container / entry['path']).resolve()
+                                    if not removed.is_relative_to(staging.resolve()): raise ValueError('Bundle staging escapes work directory')
+                                    shutil.rmtree(removed)
                     update = updater.update_package(prepared, incoming, base, True, staging / 'merge')
                     if update['status'] not in ('updated', 'unchanged'):
                         item.update(status=update['status'], detail=update); continue
@@ -224,11 +256,11 @@ def reconcile(source, revision, record, state_dir, work_dir, apply=False, base_s
                             raise ValueError('Invalid saved legacy baseline path')
                         candidate_base = state_dir / 'baselines' / path
                         if (candidate_base / 'SKILL.md').is_file(): old_base = candidate_base
-                    if old_base is None and base_source and (catalogue.package_path(base_source, old.name) / 'SKILL.md').is_file():
-                        old_base = catalogue.package_path(base_source, old.name)
+                    if old_base is None and base_source and (catalogue.previous_package(base_source, old.name, rules) / 'SKILL.md').is_file():
+                        old_base = catalogue.previous_package(base_source, old.name, rules)
                     if identity(old) != old.name:
                         item.update(status='conflict', reason='Legacy directory/name mismatch'); break
-                    migrated = staging / ('migrated-' + old.name)
+                    migrated = staging / ('migrated-' + old.relative_to(root).as_posix().replace('/', '__'))
                     shutil.copytree(old, migrated)
                     merge = updater.update_package(migrated, incoming, old_base, True, staging / 'merge')
                     if merge['status'] not in ('updated', 'unchanged') or identity(migrated) != name:
@@ -250,6 +282,9 @@ def reconcile(source, revision, record, state_dir, work_dir, apply=False, base_s
                 changes = current_hash != full or bool(old_names)
                 item['status'] = 'changes' if changes else 'unchanged'
                 if not apply:
+                    for old, original in old_packages:
+                        if old.relative_to(root).as_posix() in bundled_names:
+                            bundle_proofs[name] = {'old': original, 'new': full}
                     continue
                 if layer.get('writable') is not True:
                     if changes: item['status'] = 'needs-permission'
@@ -263,7 +298,7 @@ def reconcile(source, revision, record, state_dir, work_dir, apply=False, base_s
                     backup = state_dir / 'backups' / uuid.uuid4().hex
                     backup.mkdir(parents=True)
                     for old, _ in old_packages:
-                        shutil.copytree(old, backup / old.name)
+                        shutil.copytree(old, backup / old.relative_to(root).as_posix().replace('/', '__'))
                     if target.exists(): shutil.copytree(target, backup / name)
                     item['backup'] = str(backup)
                     if target.exists():
@@ -294,8 +329,13 @@ def reconcile(source, revision, record, state_dir, work_dir, apply=False, base_s
                             item.update(status='conflict', reason='Legacy changed before retirement'); break
                     if item.get('status') == 'conflict': continue
                     for old, _ in old_packages:
-                        shutil.move(str(old), str(backup / ('retired-' + old.name)))
+                        if old.relative_to(root).as_posix() not in bundled_names:
+                            shutil.move(str(old), str(backup / ('retired-' + old.name)))
                     item['status'] = 'updated' if current_hash is not None else 'installed'
+                for old, original in old_packages:
+                    if old.relative_to(root).as_posix() in bundled_names:
+                        bundle_proofs[name] = {'old': original, 'new': full}
+                        item['bundled_cleanup'] = 'parent-update'
                 # Persist each completed item so partial failures resume from real baselines.
                 relative = Path(hashlib_key(key)) / name / revision
                 baseline_dir = state_dir / 'baselines' / relative
@@ -311,7 +351,7 @@ def reconcile(source, revision, record, state_dir, work_dir, apply=False, base_s
                         next_layer.pop(old_name)
                 next_state['layers'][key] = next_layer
                 save_if_changed(receipt_path, next_state)
-    incomplete = {'conflict', 'failed', 'needs-permission', 'missing-source', 'missing-installer', 'legacy-references-pending'}
+    incomplete = {'conflict', 'failed', 'needs-permission', 'missing-source', 'missing-installer', 'legacy-references-pending', 'dependency-pending'}
     has_incomplete_items = any(item['status'] in incomplete for layer in result['layers'] for item in layer['items'])
     result['status'] = 'partial' if 'scope_status' in result or has_incomplete_items else 'complete'
     return result

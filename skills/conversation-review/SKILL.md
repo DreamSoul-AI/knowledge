@@ -24,4 +24,4 @@ description: 回看指定对话或用户提供的聊天记录，梳理目标、�
 ## 3. 回复与交接
 
 - 默认直接在当前对话回答：先给总体结论，再展开关键转折、现行决定、未完事项和成果入口。
-- 涉及确认暂停或继续恢复任务时，按需转交 [conversation-resume](../conversation-resume/SKILL.md)；需要保真归档时供 `conversation-archive` 调用；跨对话工作盘点交给 `work-summary`。
+- 涉及确认暂停或继续恢复任务时，按需转交 [conversation-resume](https://github.com/DreamSoul-AI/knowledge/blob/e22c3c42192e57edec429138a44a2390c5e1c8df/skills/conversation-resume/SKILL.md)；需要保真归档时供 `conversation-archive` 调用；跨对话工作盘点交给 `work-summary`。

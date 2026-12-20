@@ -15,7 +15,7 @@ Install the full skill directory from this repository:
 
 ```text
 $skill-installer
-Please install the full skill package from https://github.com/DreamSoul-AI/knowledge/tree/main/skills/antigravity-cli.
+Please install the full skill package from https://github.com/DreamSoul-AI/knowledge/tree/main/skills/google/antigravity/antigravity-cli.
 ```
 
 ## Usage
