@@ -14,7 +14,7 @@ PREFERENCES = f"{PRODUCT}/product-trial-collection/trial-reader-preferences.loca
 ARCHIVE = "skills/conversation-archive"
 ARCHIVE_ZIP = "skills/conversation-archive.zip"
 BRAINSTORM = "skills/brainstorm"
-BROWSER = "https://github.com/DreamSoul-AI/testing-system/blob/main/skills/browser-test/"
+TESTING = "https://github.com/DreamSoul-AI/testing/blob/main/skills/testing/"
 README_SECTIONS = {
     "README.md": ("Product", "R&D", "Management"),
     "README_zh.md": ("产品", "研发", "管理"),
@@ -58,11 +58,11 @@ def check_index(root):
         if set(actual) != expected or len(actual) != len(expected):
             problems.append(f'{name}: skill table must contain every canonical ID exactly once')
 
-        row = [line for line in text.splitlines() if BROWSER + "SKILL.md" in line]
+        row = [line for line in text.splitlines() if TESTING + "SKILL.md" in line]
         if (len(row) != 1 or not row[0].startswith("|") or row[0].count("|") != 5
-                or BROWSER + "INSTALL.md" not in row[0]
+                or TESTING + "INSTALL.md" not in row[0]
                 or row[0] not in section(text, engineering, next_section).splitlines()):
-            problems.append(f"{name}: browser-test must be one R&D table row with its setup link")
+            problems.append(f"{name}: testing must be one R&D table row with its setup link")
 
     if product_targets["README.md"] != product_targets["README_zh.md"]:
         problems.append("Product skill targets differ between the two READMEs")
