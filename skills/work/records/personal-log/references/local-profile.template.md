@@ -25,7 +25,7 @@ Do not store credentials or tokens here. / 不在此保存凭据或令牌。
 - Checkbox meaning / 勾选含义：
 - Bold meaning / 加粗含义：
 - Underline meaning / 下划线含义：
-- Checked/struck-through item retention / 已勾划线项保留方式：
+- Rollover checkbox reset and struck-through item retention / 换日取消勾选与划线项保留方式：
 - Optional daily-continuation profile explicitly adopted / 是否明确采用每日接续版式：
 
 ## Operation phrases / 操作用语
