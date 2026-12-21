@@ -225,6 +225,7 @@ trial-reader-preferences.local.md
 !/skills/personal-log/scripts/
 /skills/personal-log/scripts/*
 !/skills/personal-log/scripts/plan-alignment.py
+!/skills/personal-log/scripts/check-rollover.py
 
 !/skills/personal-log/scripts/README.md
 
@@ -306,6 +307,7 @@ trial-reader-preferences.local.md
 !/skills/work/information/general-search/scripts/check_report.py
 !/skills/work/records/personal-log/scripts/
 !/skills/work/records/personal-log/scripts/plan-alignment.py
+!/skills/work/records/personal-log/scripts/check-rollover.py
 !/skills/work/records/personal-log/scripts/README.md
 !/skills/work/records/work-summary/scripts/
 !/skills/work/records/work-summary/scripts/export_sources.py
