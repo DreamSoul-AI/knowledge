@@ -23,4 +23,8 @@ python -m unittest discover -s tests -v
 
 The helper reconciles extracted records; source access and semantic extraction happen before this step. Save a successful result with its `next_state`; retain the last good checkpoint for failed or incomplete pages. Coverage, source revision and direct evidence remain part of the handoff.
 
+The optional revisioned withdrawal record suppresses cancelled source evidence without confusing it with completion or an empty page. An explicit daily selection produces a separate `log_handover`; selection alone does not check a log item. Actual progress needs separate evidence and the receiving log's configured interpretation. Existing log edits and unselected items are preserved by its authorized writer. These are local handover suggestions, not log writes or task execution.
+
 Install this complete package, including `scripts/`, `tests/` and `references/`. [Skill instructions](../SKILL.md) · [中文](README_zh.md).
+
+For separately configured IM, work-message boards, document comments and notifications, use the [message coverage contract](message-coverage.md) and `scripts/prepare_sources.py`. It checks reviewed snapshots, retains source metadata/checkpoints and reports missing or unresolved reads. It performs no live message retrieval, semantic extraction or dispatch. The [synthetic example](message-example.json) deliberately has two unread sources and must not be reported as complete coverage.

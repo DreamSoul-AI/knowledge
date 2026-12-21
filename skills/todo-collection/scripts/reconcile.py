@@ -51,7 +51,7 @@ def reconcile(data):
         cursor = cursors.get(sid, 0)
         if type(cursor) is not int or cursor < 0:
             raise ValueError("Invalid checkpoint")
-        gap, ended = None, False
+        gap, ended, committed_pages = None, False, 0
         if source.get("authorized") is not True:
             gap = "not_authorized"
         elif source.get("kind") not in COMPONENTS:
@@ -116,6 +116,7 @@ def reconcile(data):
                 cursor = page["to"]
                 cursors[sid] = cursor
                 ended = page["has_more"] is False
+                committed_pages += 1
             except (ValueError, KeyError, TypeError) as exc:
                 gap = str(exc)
                 break
@@ -123,7 +124,8 @@ def reconcile(data):
             gap = "pagination_not_finished"
         if gap is None and source.get("error"):
             gap = source["error"]
-        coverage.append({"source_id": sid, "cursor": cursor, "status": "gap" if gap else "covered", "gap": gap})
+        coverage.append({"source_id": sid, "cursor": cursor, "status": "gap" if gap else "covered", "gap": gap,
+                         "committed_pages": committed_pages})
     # Revoked or omitted sources must not survive in result OR next_state.
     # Drop their cursor so renewed authorization requires a fresh read from zero.
     allowed = {s["id"] for s in data["sources"] if s.get("authorized") is True and s.get("kind") in COMPONENTS}

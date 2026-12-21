@@ -2,6 +2,8 @@
 
 顶层 schema 为 `todo-collection/v1`，`now` 是带时区 ISO 时间；`max_age_seconds` 默认 86400。`sources` 是本次配置的全部来源，`hub` 是已获准读取的当前中心条目，`state` 是上次输出的 next_state，首次可省略。来源遗漏不能由脚本自动发现，调用方须对照配置清单。
 
+消息四来源的配置、元数据与规范化前置可用 [消息覆盖合同](message-coverage.md)。它调用同一 v1 对账器，不将通知或留言板等同于 IM 读取。coverage 额外输出 `committed_pages`，供上层仅保存真正提交页的元数据；不改变旧 v1 items 的含义。
+
 来源字段：id、kind（log/message/meeting/task/conversation）、authorized 布尔值、pages 数组。每页 from/to 是单调整数游标，from 必须等于该来源当前成功游标；正常有变化页 to 大于 from；无变化终页可 from=to 且 items=[]、has_more=false；complete=true 表示这一页正文及规定组件完整，不是整源分页已结束。末页 has_more=false 才说明本批读完。observed_at 是实际读取时刻；components 覆盖 log/message 的 body/comments/replies、meeting 的 actions、task 的 body、conversation 的 messages。分页缺失、未来/过期采样、组件缺失或明确 error 都保留缺口。一个来源失败不丢弃其他来源已成功的页，也不越过失败页。
 
 每个 items 条目是一项已核对的义务：matter_id、obligation_id、record_id、revision（非负整数）、source_ref、identity_basis、title、remaining、completed 布尔值、disposition（ai/human/review）。身份键与依据来自明确的共同事项/交付引用，不能仅把相似标题换成同一键。progress 可记录已完成部分。脚本不判断这些字段是否符合原文，Agent 必须核证。不同来源同一义务用相同 matter_id/obligation_id，保留各 source_ref；交付不同必须使用不同 obligation_id。
