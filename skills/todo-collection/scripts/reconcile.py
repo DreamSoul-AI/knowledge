@@ -87,8 +87,16 @@ def reconcile(data):
                     withdrawn = item.get("withdrawn", False)
                     if type(withdrawn) is not bool or (withdrawn and (item["completed"] or not isinstance(item.get("withdrawal_basis"), str) or not item["withdrawal_basis"].strip())):
                         raise ValueError("invalid_withdrawal")
-                    row = copy.deepcopy(updates.get(k, cache.get(k, {"candidate_id": k, "sources": {}})))
                     refkey = json.dumps([sid, item["record_id"]], ensure_ascii=False)
+                    # A message may initially contain several deliverables, but
+                    # cannot silently acquire a different identity on replay.
+                    known_identity = refkey in cache.get(k, {}).get("sources", {})
+                    if not known_identity:
+                        for other_key, cached_row in cache.items():
+                            previous = updates.get(other_key, cached_row)["sources"].get(refkey)
+                            if other_key != k and previous and not previous.get("withdrawn", False):
+                                raise ValueError("record_identity_remap_requires_withdrawal")
+                    row = copy.deepcopy(updates.get(k, cache.get(k, {"candidate_id": k, "sources": {}})))
                     old = row["sources"].get(refkey)
                     if old and old["revision"] > item["revision"]:
                         raise ValueError("revision_regression")

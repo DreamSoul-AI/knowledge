@@ -81,6 +81,59 @@ class MessageCoverage(unittest.TestCase):
         d["reads"][sid]["pages"]=[page([row],**{"from":1,"to":2})]
         r=m.prepare(d);self.assertEqual(r["candidates"][0]["outstanding"],["updated current deliverable"])
 
+    def test_same_message_cannot_remap_live_obligation(self):
+        d=data();first=m.prepare(d);sid=m.source_id(d["configured_sources"][0]);d["state"]=first["next_state"]
+        replacement=record("replacement");replacement["obligation"]["revision"]=2
+        d["reads"][sid]["pages"]=[page([replacement],**{"from":1,"to":2})]
+        r=m.prepare(d)
+        self.assertFalse(r["coverage_complete"])
+        self.assertEqual(r["coverage"][0]["gap"],"record_identity_remap_requires_withdrawal")
+        self.assertEqual(r["coverage"][0]["cursor"],1)
+        self.assertEqual(r["candidates"],first["candidates"])
+        self.assertEqual(r["message_records"],first["message_records"])
+
+    def test_withdraw_then_remap_same_message_in_one_page(self):
+        d=data();first=m.prepare(d);sid=m.source_id(d["configured_sources"][0]);d["state"]=first["next_state"]
+        withdrawal=record();withdrawal["obligation"].update(revision=2,withdrawn=True,withdrawal_basis="fixture:replace old deliverable")
+        d["reads"][sid]["pages"]=[page([withdrawal,record("replacement")],**{"from":1,"to":2})]
+        r=m.prepare(d)
+        self.assertTrue(r["coverage_complete"])
+        self.assertEqual([x["obligation_id"] for x in r["candidates"]],["replacement"])
+        self.assertEqual(r["suppressed"][0]["reason"],"obligation_withdrawn")
+
+    def test_withdraw_committed_before_later_identity_change(self):
+        d=data();first=m.prepare(d);sid=m.source_id(d["configured_sources"][0]);d["state"]=first["next_state"]
+        withdrawal=record();withdrawal["obligation"].update(revision=2,withdrawn=True,withdrawal_basis="fixture:explicit cancellation")
+        d["reads"][sid]["pages"]=[page([withdrawal],**{"from":1,"to":2})]
+        second=m.prepare(d);d["state"]=second["next_state"]
+        d["reads"][sid]["pages"]=[page([record("replacement")],**{"from":2,"to":3})]
+        r=m.prepare(d)
+        self.assertTrue(r["coverage_complete"])
+        self.assertEqual([x["obligation_id"] for x in r["candidates"]],["replacement"])
+
+    def test_failed_withdrawal_page_cannot_enable_later_remap(self):
+        d=data();first=m.prepare(d);sid=m.source_id(d["configured_sources"][0]);d["state"]=first["next_state"]
+        withdrawal=record();withdrawal["obligation"].update(revision=2,withdrawn=True,withdrawal_basis="fixture:explicit replacement")
+        invalid=record("invalid");invalid["obligation"]["revision"]=-1
+        d["reads"][sid]["pages"]=[page([withdrawal,record("replacement"),invalid],**{"from":1,"to":2})]
+        failed=m.prepare(d)
+        self.assertEqual(failed["coverage"][0]["cursor"],1)
+        d["state"]=failed["next_state"]
+        d["reads"][sid]["pages"]=[page([record("replacement")],**{"from":1,"to":2})]
+        r=m.prepare(d)
+        self.assertEqual(r["coverage"][0]["gap"],"record_identity_remap_requires_withdrawal")
+        self.assertEqual(r["candidates"],first["candidates"])
+
+    def test_multiple_deliverables_initially_extracted_can_be_updated(self):
+        d=data([record("first"),record("second")]);first=m.prepare(d)
+        self.assertEqual(len(first["candidates"]),2)
+        sid=m.source_id(d["configured_sources"][0]);d["state"]=first["next_state"]
+        changed=record("second");changed["obligation"].update(revision=2,remaining="revised second deliverable")
+        d["reads"][sid]["pages"]=[page([changed],**{"from":1,"to":2})]
+        r=m.prepare(d)
+        self.assertTrue(r["coverage_complete"])
+        self.assertEqual(len(r["candidates"]),2)
+
     def test_failed_page_preserves_cursor_and_candidate(self):
         d=data();a=m.prepare(d);sid=m.source_id(d["configured_sources"][0]);d["state"]=a["next_state"]
         d["reads"][sid]["pages"]=[page([],**{"from":1,"to":2,"error":"access_denied"})]
