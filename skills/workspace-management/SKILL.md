@@ -10,7 +10,8 @@ description: 作为工作区与 Knowledge 能力的管理入口，按首次准�
 | 本次要做什么 | 实际入口 |
 | --- | --- |
 | 第一次准备 Workspace，包括没有本地检出 | 工作区安装 workspace-install，复用Knowledge 安装 knowledge-install 的模板及必要依赖首装 |
-| 同步已存在的 Workspace | workspace-sync |
+| 同步已存在的 Workspace 的目录和资料 | workspace-sync |
+| 维护一个或多个工作区、采用模板规则或统筹已采用能力更新 | workspace-maintain |
 | 首装 Knowledge，或整套首次准备 Workspace＋Knowledge | Knowledge 安装 knowledge-install |
 | 只检查／更新已采用的技能或工具 | knowledge-update |
 

@@ -26,8 +26,9 @@ See [the source layout](skills/README.md) for category paths and installation. C
 | Skill | Purpose | Docs |
 | --- | --- | --- |
 | [workspace-install](skills/workspace/workspace-install/SKILL.md) | Prepare Workspace for the first time through the existing installer | [English](skills/workspace/workspace-install/references/README.md) / [中文](skills/workspace/workspace-install/references/README_zh.md) |
+| [workspace-maintain](skills/workspace/workspace-maintain/SKILL.md) | Coordinate workspace maintenance, template adoption and capability updates | [English](skills/workspace/workspace-maintain/references/README.md) / [中文](skills/workspace/workspace-maintain/references/README_zh.md) |
 | [workspace-management](skills/workspace/workspace-management/SKILL.md) | Choose the Workspace and Knowledge setup or update route | [English](skills/workspace/workspace-management/references/README.md) / [中文](skills/workspace/workspace-management/references/README_zh.md) |
-| [workspace-sync](skills/workspace/workspace-sync/SKILL.md) | Merge workspace rules and hand off adopted-capability updates and configured document sync | [English](skills/workspace/workspace-sync/references/README.md) / [中文](skills/workspace/workspace-sync/references/README_zh.md) |
+| [workspace-sync](skills/workspace/workspace-sync/SKILL.md) | Synchronize workspace directories and data across configured endpoints | [English](skills/workspace/workspace-sync/references/README.md) / [中文](skills/workspace/workspace-sync/references/README_zh.md) |
 
 ### Knowledge
 

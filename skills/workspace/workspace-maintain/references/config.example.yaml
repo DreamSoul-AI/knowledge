@@ -1,0 +1,20 @@
+# Agent-readable example, not a scheduler or executable manifest.
+mode: check
+workspaces: [] # Each item: id, root, sync_config, adopted_record.
+relations: [] # Each item: source, target, kind, explicit scope if applicable.
+maintenance:
+  checks: [sync_health, retention_coverage]
+  updates: []
+schedule_ref: null # Existing host task only; does not create/change a schedule.
+# Legacy single-workspace adoption fields are also accepted:
+workspace: null
+adopted_record: null
+source_revision: null
+knowledge_update:
+  adopted_only: true
+  once_per_run: true
+github_distribution:
+  enabled: false
+  organizations: []
+  repositories: []
+  exclusions: []
