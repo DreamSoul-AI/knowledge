@@ -97,3 +97,5 @@ python scripts/github_summary.py collect --repo <仓库路径> --name owner/proj
 ~~~text
 python -B tests/test_intake.py -v
 ~~~
+
+经验默认在来源项目自己的repo Issue收录。使用可用GitHub API/CLI读取全部状态、正文更新及后续评论，再补既有文档；不要求每仓建经验folder。文件采集脚本不负责枚举或提交Issue。保留repo/永久URL及覆盖缺口，中央归并沿learn，不能据文件快照声称平台已提交或扩大写权限。

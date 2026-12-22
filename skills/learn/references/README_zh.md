@@ -28,3 +28,11 @@ $skill-installer
 
 - [跨对话协作与接收方分工](coordination.md)
 - [基于样本集的经验提炼](learn-from-dataset.md)
+
+## 经验收录位置
+
+默认写当前项目自己的repo Issue。先核真正项目、remote/fork目标、身份、Issues开关与可提交权限；查全部状态和后续评论，同题先补旧Issue，没有才新增，附条件、依据与永久URL。不强制新标签或每项目经验folder；已有folder/Markdown及本人明确选择的其他渠道仍可用。
+
+不能提Issue时沿已有合法可写位置留待收稿，交具体路径、原因和提交状态；只有没有来源repo才用已配置中央。中央不可达但来源Issue可写仍可正常收录，不冒称中央已收。中央Learnings维护者按REPO直接归并原项目主题，不为已有收件自提重复Issue；持续查来源Issues（含关闭项更新及后续评论）和既有文档，保留repo/URL。
+
+结束交Issue URL或文件路径，说明补旧/新增/复用、实际提交/推送与中央未收原因。建Issue不等于Git push、改技能、安装或发布；无新证据仍可零新增。

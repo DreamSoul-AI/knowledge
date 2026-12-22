@@ -97,3 +97,5 @@ python -B tests/test_intake.py -v
 ~~~
 
 After installation, compare all distributed files against the adopted fixed commit and run the checks from the installed directory. Explicit use of the skill does not establish automatic discovery or selection by the desktop app. These tests do not establish production cleanup, concurrent writers, other devices or untested platform behavior.
+
+Source project Issues are the default lesson intake. Read all states, body updates and follow-up comments through the available GitHub API/CLI, then supplement with existing documents. No per-repository experience folder is required. File collection helpers do not enumerate or submit Issues. Preserve repository/permanent URL and coverage gaps; central consolidation follows learn and does not prove source submission or authorize writes.
