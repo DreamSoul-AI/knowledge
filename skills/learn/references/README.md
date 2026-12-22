@@ -6,6 +6,8 @@ Collect lessons from work logs and feedback, review complex workflows, categoriz
 
 ## When to Use
 
+- Proactively check when a user names or corrects a skill, a skill/template may need improvement, or execution fails or deviates from expectations. Diagnose before changing rules; normal use with no new evidence can produce zero new entries.
+
 - Running retrospectives, capturing lessons, or curating Learnings entries
 - Evaluating whether a verified practice should graduate into a rule or skill update
 
