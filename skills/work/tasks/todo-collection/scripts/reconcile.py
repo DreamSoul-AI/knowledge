@@ -51,7 +51,7 @@ def reconcile(data):
         cursor = cursors.get(sid, 0)
         if type(cursor) is not int or cursor < 0:
             raise ValueError("Invalid checkpoint")
-        gap, ended = None, False
+        gap, ended, committed_pages = None, False, 0
         if source.get("authorized") is not True:
             gap = "not_authorized"
         elif source.get("kind") not in COMPONENTS:
@@ -84,13 +84,33 @@ def reconcile(data):
                         raise ValueError("invalid_revision")
                     if type(item.get("completed")) is not bool or item.get("disposition") not in ("ai", "human", "review"):
                         raise ValueError("invalid_item_status")
-                    row = copy.deepcopy(updates.get(k, cache.get(k, {"candidate_id": k, "sources": {}})))
+                    withdrawn = item.get("withdrawn", False)
+                    if type(withdrawn) is not bool or (withdrawn and (item["completed"] or not isinstance(item.get("withdrawal_basis"), str) or not item["withdrawal_basis"].strip())):
+                        raise ValueError("invalid_withdrawal")
                     refkey = json.dumps([sid, item["record_id"]], ensure_ascii=False)
+                    # A message may initially contain several deliverables, but
+                    # cannot silently acquire a different identity on replay.
+                    known_identity = refkey in cache.get(k, {}).get("sources", {})
+                    if not known_identity:
+                        for other_key, cached_row in cache.items():
+                            previous = updates.get(other_key, cached_row)["sources"].get(refkey)
+                            if other_key != k and previous and not previous.get("withdrawn", False):
+                                raise ValueError("record_identity_remap_requires_withdrawal")
+                    row = copy.deepcopy(updates.get(k, cache.get(k, {"candidate_id": k, "sources": {}})))
                     old = row["sources"].get(refkey)
                     if old and old["revision"] > item["revision"]:
                         raise ValueError("revision_regression")
                     observation = {f: item[f] for f in ("revision", "source_ref", "identity_basis", "title", "remaining", "completed", "disposition")}
                     observation["progress"] = item.get("progress", "")
+                    # Optional fields leave legacy v1 observations byte-compatible.
+                    if withdrawn:
+                        observation.update(withdrawn=True, withdrawal_basis=item["withdrawal_basis"])
+                    if old and old.get("withdrawn") and not withdrawn:
+                        if not isinstance(item.get("reopening_basis"), str) or not item["reopening_basis"].strip():
+                            raise ValueError("reopening_requires_evidence")
+                        observation["reopening_basis"] = item["reopening_basis"]
+                    elif item.get("reopening_basis"):
+                        observation["reopening_basis"] = item["reopening_basis"]
                     if old and old["revision"] == item["revision"] and old != observation:
                         raise ValueError("same_revision_changed")
                     row["sources"][refkey] = observation
@@ -104,6 +124,7 @@ def reconcile(data):
                 cursor = page["to"]
                 cursors[sid] = cursor
                 ended = page["has_more"] is False
+                committed_pages += 1
             except (ValueError, KeyError, TypeError) as exc:
                 gap = str(exc)
                 break
@@ -111,7 +132,8 @@ def reconcile(data):
             gap = "pagination_not_finished"
         if gap is None and source.get("error"):
             gap = source["error"]
-        coverage.append({"source_id": sid, "cursor": cursor, "status": "gap" if gap else "covered", "gap": gap})
+        coverage.append({"source_id": sid, "cursor": cursor, "status": "gap" if gap else "covered", "gap": gap,
+                         "committed_pages": committed_pages})
     # Revoked or omitted sources must not survive in result OR next_state.
     # Drop their cursor so renewed authorization requires a fresh read from zero.
     allowed = {s["id"] for s in data["sources"] if s.get("authorized") is True and s.get("kind") in COMPONENTS}
@@ -137,7 +159,11 @@ def reconcile(data):
     # Reconciliation is idempotent: the stable candidate identity enables an upsert.
     for k, row in cache.items():
         hub = existing.get(k)
-        observations = list(row["sources"].values())
+        observations = [r for r in row["sources"].values() if not r.get("withdrawn", False)]
+        if not observations:
+            suppressed[k] = {"candidate_id": k, "reason": "obligation_withdrawn",
+                             "sources": copy.deepcopy(row["sources"])}
+            continue
         if hub and hub["status"] == "completed":
             suppressed[k] = {"candidate_id": k, "reason": "existing_completed", "task_id": hub["task_id"]}
             continue
@@ -146,12 +172,39 @@ def reconcile(data):
             continue
         outstanding = [r for r in observations if not r["completed"]]
         kinds = {r["disposition"] for r in outstanding}
-        candidates.append({**copy.deepcopy(row), "action": "append_to_existing" if hub else "upsert_candidate",
+        candidates.append({**copy.deepcopy(row), "title": observations[0]["title"],
+                           "action": "append_to_existing" if hub else "upsert_candidate",
                            "task_id": hub["task_id"] if hub else None, "executable": False,
                            "disposition": next(iter(kinds)) if len(kinds) == 1 and not any(r["completed"] for r in observations) else "review",
                            "outstanding": list(dict.fromkeys(r["remaining"] for r in outstanding)),
                            "completion_conflict": any(r["completed"] for r in observations)})
+    # Selection is an explicit handover, never completion or a write request.
+    handover, selected_ids = [], set()
+    available = {row["candidate_id"]: row for row in candidates}
+    for choice in data.get("selection", []):
+        k = key(choice)
+        if k in selected_ids or k not in cache or type(choice.get("selected_today")) is not bool:
+            raise ValueError("invalid_selection_identity")
+        selected_ids.add(k)
+        if not isinstance(choice.get("selection_basis"), str) or not choice["selection_basis"].strip():
+            raise ValueError("missing_selection_evidence")
+        if not choice["selected_today"]:
+            continue
+        if k not in available:
+            raise ValueError("selected_obligation_not_outstanding")
+        progressed = choice.get("actual_progress_confirmed", False)
+        if type(progressed) is not bool or (progressed and (not isinstance(choice.get("progress_basis"), str) or not choice["progress_basis"].strip())):
+            raise ValueError("missing_progress_evidence")
+        handover.append({"candidate_id": k, "matter_id": choice["matter_id"],
+                         "obligation_id": choice["obligation_id"], "selected_today": True,
+                         "selection_basis": choice["selection_basis"],
+                         "actual_progress_confirmed": progressed,
+                         "progress_basis": choice.get("progress_basis", "") if progressed else "",
+                         "new_item_checked": progressed,
+                         "existing_item_action": "apply_confirmed_progress" if progressed else "preserve_existing_progress",
+                         "sources": copy.deepcopy(available[k]["sources"]), "executable": False})
     return {"schema": "todo-collection-result/v1", "candidates": candidates,
+            "log_handover": handover,
             "suppressed": list(suppressed.values()), "coverage": coverage,
             "coverage_complete": all(r["status"] == "covered" for r in coverage), "next_state": state}
 
