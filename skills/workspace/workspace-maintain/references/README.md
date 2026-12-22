@@ -6,6 +6,6 @@ workspace-sync handles workspace data and directory synchronization. workspace-m
 
 ## Standalone adoption
 
-This is an isolated source candidate, not a published release. Read the complete leaf folder at the reviewed checkout; after release, install from the verified release commit. Do not infer availability from an unverified main URL.
+Pin the reviewed source commit and install the complete leaf package, including metadata, references, scripts where present, and declarations. For an explicitly reviewed unreleased revision, use its exact checkout; for a published revision, use the verified release commit. Do not infer that main already includes a particular revision.
 
 For maintenance that invokes synchronization or capability updates, provide the complete workspace-sync and knowledge-update packages from the same reviewed source. Check the actual installed paths and per-run authority; a missing dependency blocks only its selected route. The caller may use data-only workspace-sync independently. No scheduler is installed or switched.

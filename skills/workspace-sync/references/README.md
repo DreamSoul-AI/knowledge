@@ -6,6 +6,6 @@ workspace-sync handles workspace data and directory synchronization. workspace-m
 
 ## Standalone adoption
 
-This is an isolated source candidate, not a published release. Read the complete leaf folder at the reviewed checkout; after release, install from the verified release commit. Do not infer availability from an unverified main URL.
+Pin the reviewed source commit and install the complete leaf package, including metadata, references, scripts where present, and declarations. For an explicitly reviewed unreleased revision, use its exact checkout; for a published revision, use the verified release commit. Do not infer that main already includes a particular revision.
 
 Data synchronization can use this package alone with the platform/document dependencies required by the chosen route. Legacy template/adoption requests now need the complete workspace-maintain package and knowledge-update from the same reviewed source. Keep the old template-adoption reference as a compatibility handoff; do not silently fall back to the former mixed update behavior. Existing runtime schedules are not changed by installing either package.
