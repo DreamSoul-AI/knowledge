@@ -26,3 +26,5 @@ Natural-day reporting derives the previous day and fixed cutoff from the schedul
 ## Validation
 
 The first distribution reuses learn's isolated intake evidence. Two configured scenarios verified delayed natural-day attribution, a read-only manual window, explicit corrections written only to an authorized project target, a personal-dictionary candidate and exclusion of an Agent guess. This does not establish live scheduled triggering, real vocabulary writes or platform synchronization. No skill installation or deployed-task change is included.
+
+Follow learn for project-local Issue intake: append related Issues across all states before creating new ones; central runs inspect source body/comment increments and existing documents. No mandatory per-project folder, deletion or migration follows. Return repository/permanent URL or exact fallback path and submission state; central receipt, Git push and release are separate.
