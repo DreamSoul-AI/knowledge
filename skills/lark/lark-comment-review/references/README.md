@@ -9,14 +9,14 @@ Review a specified set of Lark documents and complete comment threads, resolve q
 Install the complete leaf package at `skills/lark/lark-comment-review` under the stable host ID `lark-comment-review`. Python 3.9+ and its standard library support the local checker; business access requires an existing `lark-cli` installation and the applicable `lark-doc`, `lark-drive` and `lark-shared` skills. These external packages are not bundled here. Follow their identity and authorization instructions, explicitly using user identity for operations performed for a user.
 
 
-This is a local receiving candidate, not a package currently available from Knowledge main. Inspect the supplied review checkout and its [receiving record](<../../../../docs/开发记录 Development Record/2026-12-23 飞书评论审阅接收候选.md>) first. Do not substitute a guessed main URL. If local evaluation is authorized, give the installer the complete leaf directory, for example:
+Prefer the complete canonical package from a verified, fixed formal release. When evaluating an unpublished candidate, inspect the actual supplied review checkout and its [receiving record](<../../../../docs/开发记录 Development Record/2026-12-23 飞书评论审阅接收候选.md>), rather than guessing a main URL. If local evaluation is authorized, give the existing installer the complete leaf directory, for example:
 
 ```text
 $skill-installer
 Install the complete local package from <review-checkout>/skills/lark/lark-comment-review as lark-comment-review. Preview differences against the existing installation and preserve local changes before applying.
 ```
 
-Replace the placeholder with the actual supplied review checkout. This is an optional installer request, not authorization to run it during this source review. Once formally published, use that release's verified canonical source and full package instead. Source review, installation, host discovery and actual invocation are separate checks.
+Replace the placeholder with the actual supplied review checkout. Preview differences and preserve local changes before applying. This is an optional installer request, not authorization to run it during source review. Source review, installation, host discovery and actual invocation are separate checks.
 
 ## Use
 
