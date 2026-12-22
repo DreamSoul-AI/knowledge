@@ -114,7 +114,8 @@
     "meeting-archive": "skills/meeting/meeting-archive",
     "product-usability-test": "skills/product/product-usability-test",
     "product-search": "skills/product/product-search",
-    "product-analysis": "skills/product/product-analysis"
+    "product-analysis": "skills/product/product-analysis",
+    "lark-comment-review": "skills/lark/lark-comment-review"
   },
   "renames": {
     "codex-conversation-management": "conversation-management",

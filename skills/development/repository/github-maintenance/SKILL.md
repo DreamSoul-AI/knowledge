@@ -29,6 +29,6 @@ description: 维护指定 GitHub 仓库及本地检出，批量同步、定位�
 
 按明确文件清单提交，沿各仓目标分支和 PR 流程交付。公开源、个人配置和机器文件的边界沿项目约定。读取精确 PR 头、实际门禁和远端结果，确认已发布、已合、待审或受阻的具体状态。
 
-需要补充信息时只向 github-summary 补取缺失对象，已收到同轮清单时直接接续，避免相互重复调用。经验候选交 learn 或原接收方，来源清理按[收尾要求](references/source-closeout.md)。关闭已解决 Issue、清理临时分支及处理停滞 PR 时复用 `github-cleanup`，核对合入、在用工作树及恢复依据。Workspace 规则采用交 [workspace-sync](https://github.com/DreamSoul-AI/knowledge/blob/e22c3c42192e57edec429138a44a2390c5e1c8df/skills/workspace-sync/SKILL.md)。技能缺失时沿同一要求使用现有 GitHub 工具或 CLI，保留证据。
+需要补充信息时只向 github-summary 补取缺失对象，已收到同轮清单时直接接续，避免相互重复调用。经验候选交 learn 或原接收方。涉及分支去向、在途稿、发布或来源清理时，读取[收尾判读](references/source-closeout.md)。关闭已解决 Issue、清理临时分支及处理停滞 PR 时复用 `github-cleanup`，核对合入、在用工作树及恢复依据。Workspace 规则采用交 [workspace-sync](https://github.com/DreamSoul-AI/knowledge/blob/e22c3c42192e57edec429138a44a2390c5e1c8df/skills/workspace-sync/SKILL.md)。技能缺失时沿同一要求使用现有 GitHub 工具或 CLI，保留证据。
 
 用同一轮次、仓库、对象和观察版本接续维护回执，保存预览、已执行、已验证和受阻的实际状态。写入前重读精确对象，已经处理的跳过，版本前进的只补核该项，结果不明先查原回执。独立可做项继续。交付逐仓结果和直接入口，说明实际修复、验证、PR 与目标分支、本地保留内容及未完成项。源代码已提交、PR 已合、软件已发布、机器已安装分别回读。已授权且可独立推进的工作连续完成。

@@ -11,3 +11,5 @@
 scope.targets 每项使用 source、hostId、threadId 三字段。能回读对话元数据仅说明身份可核；附件接口只作用于调用者时，无法读取其他对话的附件要单独记覆盖缺口。
 
 未配置 targets 或范围来源不可用时，只记具体缺口，不扩成全host或全账号。日常check不为盘点唤醒业务对话；跨上下文消息协调需有用户明确许可。技能使用正式Knowledge定义URL，单独安装不依赖运行时automations目录。
+
+侧栏维护在示例中默认关闭。按需配置 `execution.sidebar_maintenance` 的检查/执行模式、`scope.targets` 内精确目标、授权与当前用途规则入口。跨工作区检查由维护技能编排，原生移位沿 conversation-management；按已确认用途或明确暂停/恢复决定处理，不凭idle转区。保护手动变更，先核待定动作再重试，执行后回读精确位置及非目标顺序。移位不改变业务运行、项目/cwd/Git/权限或系统归档；覆盖不足列候选。定义本身不部署或启用调度。
