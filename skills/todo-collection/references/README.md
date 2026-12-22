@@ -1,4 +1,4 @@
-# Todo collection
+# todo-collection
 
 Use `todo-collection` to reconcile unfinished obligations across the logs, messages, meetings, task systems and conversations you authorize. It produces traceable candidates and coverage gaps for review or handoff.
 
