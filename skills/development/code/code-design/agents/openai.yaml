@@ -1,3 +1,4 @@
 interface:
   display_name: "代码设计 code-design"
-  short_description: "按项目约束设计组件、接口和依赖，并映射到源码、测试、配置及迁移顺序"
+  short_description: "从使用目标推导代码架构设计与代码结构设计，用实施和验收反例双向校正"
+  default_prompt: "用 $code-design 先列大纲，再写代码架构设计与代码结构设计。沿同一场景双向核对职责、接口和状态，按反例修订并将验收条件交给开发计划。"
