@@ -1,6 +1,7 @@
 # workspace
 
 - [workspace-install](workspace-install/SKILL.md)
+- [workspace-maintain](workspace-maintain/SKILL.md)
 - [workspace-management](workspace-management/SKILL.md)
 - [workspace-sync](workspace-sync/SKILL.md)
 

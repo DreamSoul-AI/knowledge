@@ -115,7 +115,8 @@
     "product-usability-test": "skills/product/product-usability-test",
     "product-search": "skills/product/product-search",
     "product-analysis": "skills/product/product-analysis",
-    "lark-comment-review": "skills/lark/lark-comment-review"
+    "lark-comment-review": "skills/lark/lark-comment-review",
+    "workspace-maintain": "skills/workspace/workspace-maintain"
   },
   "renames": {
     "codex-conversation-management": "conversation-management",
@@ -159,6 +160,10 @@
     ],
     "conversation-archive": [
       "conversation-review"
+    ],
+    "workspace-maintain": [
+      "workspace-sync",
+      "knowledge-update"
     ]
   }
 }
