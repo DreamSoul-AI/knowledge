@@ -19,6 +19,16 @@ execution:
   approved_cleanup: []
   authority_reference: null
   read_message_bodies: false
+  sidebar_maintenance:
+    enabled: false
+    # check reports candidates; execute requires applicable continuing authorization.
+    mode: check
+    authority_reference: null
+    purpose_rules_reference: null
+    # Exclude both moves from and moves into these current native section IDs.
+    excluded_sidebar_section_ids: []
+    # Exact source/hostId/threadId targets must also belong to scope.targets.
+    targets: []
 output:
   directory: null
 state:

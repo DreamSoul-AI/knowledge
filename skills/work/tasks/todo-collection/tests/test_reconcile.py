@@ -30,4 +30,67 @@ class T(unittest.TestCase):
   d=data([item('secret')]);a=m.reconcile(d);d['state']=a['next_state'];d['sources'][0]['authorized']=False;d['sources'][0]['pages']=[];b=m.reconcile(d);self.assertNotIn('fixture:r',str(b));self.assertFalse(b['candidates']);self.assertNotIn('s',b['next_state']['cursors']);d['state']=b['next_state'];d['sources'][0]['authorized']=True;d['sources'][0]['pages']=[dict(page([]),**{'from':1,'to':1})];c=m.reconcile(d);self.assertEqual(c['coverage'][0]['gap'],'cursor_gap')
  def test_revoked_one_source_keeps_only_authorized_other(self):
   d=data([item('secret')]);d['sources'].append({'id':'other','kind':'meeting','authorized':True,'pages':[dict(page([item('secret',record='safe')]),components=['actions'])]});a=m.reconcile(d);d['state']=a['next_state'];d['sources'][0]['authorized']=False;d['sources'][0]['pages']=[];d['sources'][1]['pages']=[dict(page([]),**{'from':1,'to':1,'components':['actions']})];b=m.reconcile(d);self.assertNotIn('fixture:r',str(b));self.assertIn('fixture:safe',str(b));self.assertEqual(len(b['candidates']),1)
+class WithdrawalAndSelection(unittest.TestCase):
+ def advance(self,d,state,items):
+  d=copy.deepcopy(d);d['state']=state;cursor=state['cursors']['s']
+  d['sources'][0]['pages']=[dict(page(items),**{'from':cursor,'to':cursor+1 if items else cursor})]
+  return d
+ def withdrawn(self,oid='x',revision=2):
+  return dict(item(oid),revision=revision,withdrawn=True,withdrawal_basis='fixture:user explicitly cancelled')
+ def selection(self,oid='x',**kwargs):
+  return dict(matter_id='matter',obligation_id=oid,selected_today=True,selection_basis='fixture:chosen today',**kwargs)
+ def test_old_checkpoint_receives_withdrawal_then_no_change_retry(self):
+  d=data([item('x')]);old=m.reconcile(d)['next_state']
+  update=self.advance(d,old,[self.withdrawn()]);a=m.reconcile(update)
+  self.assertFalse(a['candidates']);self.assertEqual(a['suppressed'][0]['reason'],'obligation_withdrawn')
+  self.assertEqual(a,m.reconcile(update))
+  b=m.reconcile(self.advance(d,a['next_state'],[]));self.assertFalse(b['candidates'])
+  self.assertEqual(a['next_state'],b['next_state'])
+ def test_stale_revision_cannot_resurrect_tombstone(self):
+  d=data([self.withdrawn()]);a=m.reconcile(d)
+  b=m.reconcile(self.advance(d,a['next_state'],[item('x')]))
+  self.assertFalse(b['candidates']);self.assertEqual(b['coverage'][0]['gap'],'revision_regression')
+ def test_reopening_requires_higher_revision_and_explicit_basis(self):
+  d=data([self.withdrawn()]);a=m.reconcile(d)
+  b=m.reconcile(self.advance(d,a['next_state'],[dict(item('x'),revision=3)]));self.assertFalse(b['candidates'])
+  c=m.reconcile(self.advance(d,a['next_state'],[dict(item('x'),revision=3,reopening_basis='fixture:new explicit obligation')]))
+  self.assertEqual(len(c['candidates']),1)
+ def test_withdraw_one_source_preserves_other_obligation(self):
+  d=data([self.withdrawn()]);d['sources'].append(dict(id='other',kind='meeting',authorized=True,pages=[dict(page([item('x',record='other')]),components=['actions'])]))
+  r=m.reconcile(d);self.assertEqual(len(r['candidates']),1);self.assertEqual(r['candidates'][0]['outstanding'],['deliver'])
+ def test_failure_and_empty_page_do_not_cancel(self):
+  d=data([item('x')]);a=m.reconcile(d)
+  for pages in ([dict(page([]),**{'from':1,'to':1})],[dict(page([]),**{'from':1,'to':2,'error':'denied'})]):
+   q=copy.deepcopy(d);q['state']=a['next_state'];q['sources'][0]['pages']=pages
+   self.assertEqual(len(m.reconcile(q)['candidates']),1)
+ def test_withdrawal_needs_evidence_and_is_not_completion(self):
+  for v in (dict(self.withdrawn(),withdrawal_basis=''),dict(self.withdrawn(),completed=True)):
+   r=m.reconcile(data([v]));self.assertFalse(r['candidates']);self.assertEqual(r['coverage'][0]['cursor'],0)
+  r=m.reconcile(data([item('x',done=True)]));self.assertEqual(r['suppressed'][0]['reason'],'obligation_completed')
+ def test_selection_only_is_unchecked_and_preserves_hand_edits(self):
+  d=data([item('x'),item('unselected')]);d['selection']=[self.selection()]
+  a=m.reconcile(d);h=a['log_handover'][0]
+  self.assertFalse(h['new_item_checked']);self.assertEqual(h['existing_item_action'],'preserve_existing_progress')
+  self.assertEqual(len(a['candidates']),2);self.assertEqual(len(a['next_state']['candidates']),2)
+  self.assertEqual(a,m.reconcile(d))
+ def test_confirmed_actual_progress_does_not_depend_on_selection_symbol(self):
+  d=data([item('x')]);d['selection']=[self.selection(actual_progress_confirmed=True,progress_basis='fixture:actual delivered draft')]
+  h=m.reconcile(d)['log_handover'][0];self.assertTrue(h['new_item_checked']);self.assertEqual(h['existing_item_action'],'apply_confirmed_progress')
+ def test_selection_does_not_imply_destination_or_dispatch(self):
+  d=data([item('x')]);d['selection']=[self.selection()];h=m.reconcile(d)['log_handover'][0]
+  self.assertFalse(h['executable']);self.assertNotIn('destination',h)
+ def test_bad_selection_fails_closed(self):
+  for choice in (self.selection('unknown'),dict(self.selection(),selection_basis=''),self.selection(actual_progress_confirmed=True)):
+   d=data([item('x')]);d['selection']=[choice]
+   with self.assertRaises(ValueError):m.reconcile(d)
+ def test_unselected_not_cancelled_and_cannot_select_withdrawn(self):
+  d=data([item('x')]);d['selection']=[dict(self.selection(),selected_today=False)]
+  self.assertEqual(len(m.reconcile(d)['candidates']),1)
+  d=data([self.withdrawn()]);d['selection']=[self.selection()]
+  with self.assertRaises(ValueError):m.reconcile(d)
+ def test_page_validation_is_atomic_for_withdrawals(self):
+  d=data([item('x')]);a=m.reconcile(d);bad=dict(item('y'),withdrawn=True)
+  r=m.reconcile(self.advance(d,a['next_state'],[self.withdrawn(),bad]))
+  self.assertEqual(len(r['candidates']),1);self.assertEqual(r['coverage'][0]['cursor'],1)
+
 if __name__=='__main__':unittest.main()

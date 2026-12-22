@@ -1,0 +1,117 @@
+{
+  "schema": "todo-message-snapshots/v1",
+  "now": "2026-12-20T03:00:01Z",
+  "configured_sources": [
+    {
+      "channel": "im",
+      "account_id": "fixture-account",
+      "object_id": "im",
+      "since": "2026-12-20T00:00:00Z",
+      "until": "2026-12-21T00:00:00Z",
+      "scope_basis": "fixture:explicit object and time authorization",
+      "authorized": true
+    },
+    {
+      "channel": "work_message",
+      "account_id": "fixture-account",
+      "object_id": "work_message",
+      "since": "2026-12-20T00:00:00Z",
+      "until": "2026-12-21T00:00:00Z",
+      "scope_basis": "fixture:explicit object and time authorization",
+      "authorized": true
+    },
+    {
+      "channel": "document_comment",
+      "account_id": "fixture-account",
+      "object_id": "document_comment",
+      "since": "2026-12-20T00:00:00Z",
+      "until": "2026-12-21T00:00:00Z",
+      "scope_basis": "fixture:explicit object and time authorization",
+      "authorized": true
+    },
+    {
+      "channel": "notification",
+      "account_id": "fixture-account",
+      "object_id": "notification",
+      "since": "2026-12-20T00:00:00Z",
+      "until": "2026-12-21T00:00:00Z",
+      "scope_basis": "fixture:explicit object and time authorization",
+      "authorized": true
+    }
+  ],
+  "reads": {
+    "[\"im\",\"fixture-account\",\"im\",\"2026-12-20T00:00:00Z\",\"2026-12-21T00:00:00Z\"]": {
+      "pages": [
+        {
+          "from": 0,
+          "to": 1,
+          "observed_at": "2026-12-20T03:00:00Z",
+          "complete": true,
+          "has_more": false,
+          "components": [
+            "messages",
+            "replies"
+          ],
+          "records": [
+            {
+              "id": "msg-1",
+              "sender_id": "fixture-sender",
+              "source_ref": "fixture:message-1",
+              "created_at": "2026-12-20T01:00:00Z",
+              "modified_at": "2026-12-20T02:00:00Z",
+              "signal": "explicit_assignment",
+              "responsibility_basis": "fixture:assigned reviewer owns delivery",
+              "obligation": {
+                "matter_id": "matter",
+                "obligation_id": "delivery",
+                "revision": 1,
+                "identity_basis": "fixture:explicit shared deliverable ID",
+                "title": "deliver",
+                "remaining": "deliver revised draft",
+                "completed": false,
+                "disposition": "ai"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "[\"work_message\",\"fixture-account\",\"work_message\",\"2026-12-20T00:00:00Z\",\"2026-12-21T00:00:00Z\"]": {
+      "pages": [
+        {
+          "from": 0,
+          "to": 1,
+          "observed_at": "2026-12-20T03:00:00Z",
+          "complete": true,
+          "has_more": false,
+          "components": [
+            "comments",
+            "replies",
+            "body"
+          ],
+          "records": [
+            {
+              "id": "board-comment-1",
+              "sender_id": "fixture-sender",
+              "source_ref": "fixture:manual-repost",
+              "created_at": "2026-12-20T01:00:00Z",
+              "modified_at": "2026-12-20T02:00:00Z",
+              "signal": "explicit_assignment",
+              "responsibility_basis": "fixture:assigned reviewer owns delivery",
+              "obligation": {
+                "matter_id": "matter",
+                "obligation_id": "delivery",
+                "revision": 1,
+                "identity_basis": "fixture:explicit shared deliverable ID",
+                "title": "deliver",
+                "remaining": "deliver revised draft",
+                "completed": false,
+                "disposition": "ai"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
