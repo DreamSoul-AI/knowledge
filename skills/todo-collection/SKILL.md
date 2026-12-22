@@ -3,7 +3,7 @@ name: todo-collection
 description: Collect and reconcile outstanding obligations from authorized logs, messages and replies, meeting actions, tasks, and conversations. Produce traceable AI, human, or review candidates with coverage and incremental checkpoints.
 ---
 
-# Todo collection
+# 待办收集 todo-collection
 
 Collect obligations without maintaining the daily log's date, formatting, archive, or checkboxes. Those belong to the existing log workflow. Collection does not authorize execution, task creation, publication, or decisions on the user's behalf.
 
