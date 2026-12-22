@@ -9,7 +9,7 @@ Review a specified set of Lark documents and complete comment threads, resolve q
 Install the complete leaf package at `skills/lark/lark-comment-review` under the stable host ID `lark-comment-review`. Python 3.9+ and its standard library support the local checker; business access requires an existing `lark-cli` installation and the applicable `lark-doc`, `lark-drive` and `lark-shared` skills. These external packages are not bundled here. Follow their identity and authorization instructions, explicitly using user identity for operations performed for a user.
 
 
-Prefer the complete canonical package from a verified, fixed formal release. When evaluating an unpublished candidate, inspect the actual supplied review checkout and its [receiving record](<../../../../docs/开发记录 Development Record/2026-12-23 飞书评论审阅接收候选.md>), rather than guessing a main URL. If local evaluation is authorized, give the existing installer the complete leaf directory, for example:
+Prefer the complete canonical package from a verified, fixed formal release. When evaluating an unpublished candidate, inspect the actual supplied review checkout and its [receiving record](<https://github.com/DreamSoul-AI/knowledge/blob/767926b22f26b8a209d5bfed65ed5a78afea309e/docs/%E5%BC%80%E5%8F%91%E8%AE%B0%E5%BD%95%20Development%20Record/2026-12-23%20%E9%A3%9E%E4%B9%A6%E8%AF%84%E8%AE%BA%E5%AE%A1%E9%98%85%E6%8E%A5%E6%94%B6%E5%80%99%E9%80%89.md>), rather than guessing a main URL. If local evaluation is authorized, give the existing installer the complete leaf directory, for example:
 
 ```text
 $skill-installer

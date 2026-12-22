@@ -9,7 +9,7 @@
 从`skills/lark/lark-comment-review`安装完整叶包，宿主目录稳定标识为`lark-comment-review`。本地校验器使用Python 3.9+标准库；飞书访问复用已有lark-cli和适用的lark-doc、lark-drive、lark-shared，不在本包内重复分发。代表用户操作显式指定用户身份，按相应技能核实际身份、目标与授权。
 
 
-优先使用已核实、固定正式发布版本的分类主源完整包。评估未发布候选时，先读取本次实际交付的审阅检出及[接收记录](<../../../../docs/开发记录 Development Record/2026-12-23 飞书评论审阅接收候选.md>)，不拼猜main安装URL。确已授权本地试用时，可向现有安装器提供完整叶包，例如：
+优先使用已核实、固定正式发布版本的分类主源完整包。评估未发布候选时，先读取本次实际交付的审阅检出及[接收记录](<https://github.com/DreamSoul-AI/knowledge/blob/767926b22f26b8a209d5bfed65ed5a78afea309e/docs/%E5%BC%80%E5%8F%91%E8%AE%B0%E5%BD%95%20Development%20Record/2026-12-23%20%E9%A3%9E%E4%B9%A6%E8%AF%84%E8%AE%BA%E5%AE%A1%E9%98%85%E6%8E%A5%E6%94%B6%E5%80%99%E9%80%89.md>)，不拼猜main安装URL。确已授权本地试用时，可向现有安装器提供完整叶包，例如：
 
 ```text
 $skill-installer
