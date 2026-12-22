@@ -126,6 +126,7 @@ Browse complete packages by [records](skills/work/records/README.md), [tasks](sk
 | Skill | Purpose | Docs |
 | --- | --- | --- |
 | [lark-auth-reuse](skills/lark/lark-auth-reuse/SKILL.md) | Reuse existing Feishu authorization across chats and diagnose execution-identity differences | [English](skills/lark/lark-auth-reuse/references/README.md) / [中文](skills/lark/lark-auth-reuse/references/README_zh.md) |
+| [lark-comment-review](skills/lark/lark-comment-review/SKILL.md) | Review complete document comment threads, draft evidence-backed answers and recover reply state | [English](skills/lark/lark-comment-review/references/README.md) / [中文](skills/lark/lark-comment-review/references/README_zh.md) |
 
 ### Grok
 
