@@ -627,7 +627,7 @@ function renderPersonalTasks() {
     const item = renderTask(row, source);
     item.dataset.title = drafts.get(source.date)?.get(row.key)?.renameTo ?? row.title;
     const grip = item.querySelector('.drag-handle');
-    if (grip) grip.title = '拖动调整持续跟进顺序，或用上下方向键；顺序自动保存在本机';
+    if (grip) grip.title = '拖动调整持续跟进顺序，或用上下方向键；顺序先在本机暂存，提交后保存到云笔记';
     return item;
   };
   const routines = [...recurring].flatMap(title => {
