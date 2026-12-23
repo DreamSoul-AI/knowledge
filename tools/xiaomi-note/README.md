@@ -16,11 +16,11 @@ Run `npm start` and keep it running while you use the page. Set `port` to change
 
 Use the handle on the left to reorder a list or drag a dated task into ongoing follow-ups. Ongoing tasks are stored once in the schedule note, retaining their title and checked state. Use Edit to rename an existing task. Ordering, renaming, transfers and checkmarks are staged and saved together with Submit All. Transfers can be undone.
 
-The main view shows one checklist for the selected date. Complete tasks there. The collapsed automatic carryover settings show only independent source items and editing controls, without a second completion checklist or mixed date and frequency badges. The existing local scheduler adds the three daily routines and carries unfinished items forward.
+The follow-up section shows daily routines for the selected date, unfinished items from the latest checklist and independent ongoing tasks with consistent controls and no per-row frequency or source-date badges. Drag across these sources to reorder the combined view, or focus a handle and use the arrow keys. This view order is saved automatically in the local browser across reloads and date changes; it does not reorder historical checklists in Xiaomi. The built-in routines are 开会, Email and 家居用具. Dropping these routines from a dated checklist into follow-ups locates the existing routine and preserves its dated record. A separately configured local scheduler creates daily entries and carries unfinished tasks forward. Starting the web app provides viewing and editing.
 
 ## Sync
 
-In automatic carryover settings, click **补齐当天缺项** to fill missing unfinished items and the three daily routines in the selected date. Existing titles, checkmarks, ordering and staged renames or deletions are preserved. Repeated clicks do not add duplicates. Changes are staged until **Submit All**; ongoing source entries remain available.
+In follow-ups, click **补齐所选日期（MM/DD）** to fill missing unfinished items and the three daily routines in the selected date. Existing titles, checkmarks, ordering and staged renames or deletions are preserved. Repeated clicks do not add duplicates. Changes are staged until **Submit All**; ongoing source entries remain available.
 
 Stage changes across dates and submit them together. Select a date and enter a title to add a task. Saving creates the date section when it is missing. You can mark or unmark checkboxes, remove selected entries, or stage removal of the unchecked entries for a day. In Quick Notes, add a timestamped entry or edit the existing text. Refresh on the task page reloads the interface and cloud data, restoring staged changes from the current tab's session storage.
 
