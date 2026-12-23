@@ -47,20 +47,20 @@
       </div>
       <aside class="followup-panel" id="ongoing" hidden>
         <details class="followup-details">
-          <summary><span id="personal-heading">持续跟进</span><span class="drop-hint">拖入条目</span><span id="followup-count"></span></summary>
-          <p class="followup-hint">每日例行按天勾选，其余未完成事项自动接续。</p>
-          <button id="update-followups" type="button" disabled>更新到当天</button>
+          <summary><span id="personal-heading">自动接续设置</span><span id="followup-count"></span></summary>
+          <p class="followup-hint">开会、Email、家居用具每天自动添加；其他未完成事项接到下一天。完成后在上方当天清单勾选。</p>
+          <button id="update-followups" type="button" disabled>补齐当天缺项</button>
           <ul id="routine-followups" aria-label="每日例行"></ul>
           <ul id="auto-followups"></ul>
-          <ul id="personal-tasks" aria-label="持续跟进清单"></ul>
+          <ul id="personal-tasks" aria-label="自动接续事项设置"></ul>
           <details id="personal-completed" hidden>
             <summary>已完成</summary>
             <ul id="personal-completed-tasks"></ul>
           </details>
           <details class="followup-add">
-            <summary>添加持续事项</summary>
+            <summary>添加自动接续事项</summary>
             <form id="personal-task-form" class="add-task-form personal-task-form">
-              <label for="personal-task-title" class="visually-hidden">持续跟进标题</label>
+              <label for="personal-task-title" class="visually-hidden">自动接续事项名称</label>
               <input id="personal-task-title" type="text" maxlength="200" placeholder="事项名称" required>
               <button id="add-personal-task" type="submit" disabled>添加</button>
             </form>

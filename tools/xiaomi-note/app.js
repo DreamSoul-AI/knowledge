@@ -374,7 +374,7 @@ function reorderFollowups(source, target, after = false) {
   try { localStorage.setItem(followupOrderStorageKey, JSON.stringify(followupOrder)); }
   catch { render(); status('顺序已调整，但浏览器无法保存；请保持页面打开。', true); return; }
   render();
-  status('持续跟进顺序已保存到本机，刷新后保留。');
+  status('设置顺序已保存到本机。');
 }
 
 function stageFollowupsForSelectedDate() {
@@ -437,7 +437,7 @@ function stagePersonalMove(source) {
   const target = currentList('personal');
   const targetChanges = drafts.get('personal') ?? new Map();
   if (target.ambiguous || displayedRows(target, targetChanges).some(item => (targetChanges.get(item.key)?.renameTo ?? item.title) === title)) {
-    status('持续跟进中已有同名事项，请先核对。', true);
+    status('自动接续设置中已有同名事项。', true);
     return;
   }
   const checked = change?.checked ?? row.checked;
@@ -451,7 +451,7 @@ function stagePersonalMove(source) {
   storeDrafts();
   render();
   element('ongoing').querySelector('.followup-details').open = true;
-  status('已暂存到持续跟进，提交后同步。');
+  status('已暂存到自动接续设置，提交后同步。');
 }
 
 function attachDrag(item, row, day) {
@@ -462,7 +462,7 @@ function attachDrag(item, row, day) {
   grip.type = 'button';
   grip.className = 'drag-handle';
   grip.textContent = '⠿';
-  grip.title = '拖动排序，或拖入持续跟进；也可用上下方向键排序';
+  grip.title = '拖动排序，或用上下方向键排序';
   grip.setAttribute('aria-label', '拖动排序：' + row.title);
   grip.draggable = false;
   item.prepend(grip);
@@ -552,52 +552,29 @@ function attachDrag(item, row, day) {
 
 
 function renderPersonalTasks() {
-  const latest = snapshot.days[0];
-  const pending = drafts.get(latest?.date);
-  const recurring = new Set(['开会', 'Email', '家居用具']);
-  const selected = currentDay();
   const list = currentList('personal');
-  const personalPending = drafts.get('personal');
-  const personalRows = displayedRows(list, personalPending).filter(row => !personalPending?.get(row.key)?.remove);
-  const ongoingTitles = new Set(personalRows.map(row => personalPending?.get(row.key)?.renameTo ?? row.title));
-  const createRow = (row, source, badge) => {
-    const item = renderTask(row, source);
-    item.dataset.title = drafts.get(source.date)?.get(row.key)?.renameTo ?? row.title;
-    const grip = item.querySelector('.drag-handle');
-    if (grip) grip.title = '拖动调整持续跟进顺序，或用上下方向键；顺序自动保存在本机';
-    const marker = document.createElement('small');
-    marker.className = 'task-context';
-    marker.textContent = badge;
-    item.querySelector('label').append(marker);
+  const pending = drafts.get('personal');
+  const rows = displayedRows(list, pending).filter(row => !pending?.get(row.key)?.remove);
+  const createSetting = row => {
+    const item = renderTask(row, list);
+    item.dataset.title = pending?.get(row.key)?.renameTo ?? row.title;
+    // Completion belongs to the dated checklist, not this source/settings view.
+    item.querySelector('input').hidden = true;
+    item.querySelector('.drag-handle')?.setAttribute('title', '拖动调整顺序');
     return item;
   };
-  const routines = [...recurring].flatMap(title => {
-    const row = selected?.rows.find(row => row.title === title);
-    return row && !drafts.get(selected.date)?.get(row.key)?.remove
-      ? [createRow(row, selected, '每日 · ' + selected.date.slice(5).replace('-', '/'))] : [];
-  });
-  element('routine-followups').replaceChildren();
-  const followups = displayedRows(latest, pending).filter(row => {
-    const change = pending?.get(row.key);
-    return !(change?.checked ?? row.checked) && !change?.remove && !change?.moveToPersonal &&
-      !recurring.has(row.title) && !ongoingTitles.has(change?.renameTo ?? row.title);
-  }).map(row => createRow(row, latest, latest.date.slice(5).replace('-', '/')));
-  element('auto-followups').replaceChildren();
-  const open = personalRows.filter(row => !(personalPending?.get(row.key)?.checked ?? row.checked) || row.add)
-    .map(row => createRow(row, list, row.add ? '待提交' : '持续'));
-  const completed = personalRows.filter(row => (personalPending?.get(row.key)?.checked ?? row.checked) && !row.add)
-    .map(row => createRow(row, list, '持续'));
-  element('followup-count').textContent = (routines.length + followups.length + open.length) + ' 项';
+  const open = rows.filter(row => !(pending?.get(row.key)?.checked ?? row.checked) || row.add)
+    .map(createSetting);
   const positions = new Map(followupOrder.map((title, index) => [title, index]));
-  const all = [...routines, ...followups, ...open];
-  all.sort((a, b) => (positions.get(a.dataset.title) ?? Infinity) - (positions.get(b.dataset.title) ?? Infinity));
-  element('personal-tasks').replaceChildren(...all);
-  element('personal-completed').hidden = !completed.length;
-  element('personal-completed').querySelector('summary').textContent = '已完成（' + completed.length + '）';
-  element('personal-completed-tasks').replaceChildren(...completed);
-  element('update-followups').textContent = '更新到 ' + activeDate.slice(5).replace('-', '/');
+  open.sort((a, b) => (positions.get(a.dataset.title) ?? Infinity) - (positions.get(b.dataset.title) ?? Infinity));
+  element('routine-followups').replaceChildren();
+  element('auto-followups').replaceChildren();
+  element('personal-tasks').replaceChildren(...open);
+  element('followup-count').textContent = '';
+  element('personal-completed').hidden = true;
+  element('personal-completed-tasks').replaceChildren();
+  element('update-followups').textContent = '补齐当天缺项';
 }
-
 function selectDay(date) {
   if (date === activeDate) return;
   activeDate = date;
@@ -707,7 +684,7 @@ element('personal-task-form').addEventListener('submit', event => {
   const changes = drafts.get('personal') ?? new Map();
   const key = 'add:' + title;
   if (list.ambiguous || list.rows.some(row => row.title === title) || changes.has(key)) {
-    status('已有同名持续跟进，或小米上的个人清单重复。请先核对。', true);
+    status('已有同名自动接续事项，请先核对。', true);
     return;
   }
   changes.set(key, { key, title, add: true, checked: false });
@@ -715,7 +692,7 @@ element('personal-task-form').addEventListener('submit', event => {
   personalTaskTitle.value = '';
   renderPersonalTasks();
   updateControls();
-  status('已暂存持续跟进。');
+  status('已暂存自动接续事项。');
   personalTaskTitle.focus();
 });
 element('remove-unchecked').addEventListener('click', () => {
