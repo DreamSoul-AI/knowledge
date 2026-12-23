@@ -9,6 +9,8 @@ Collect obligations without maintaining the daily log's date, formatting, archiv
 
 ## Read the configured scope
 
+For a user-maintained source list, semantic aliases/references and an existing index entrance, read [source resolution](references/source-list.md). Resolve only explicit configured targets; a candidate Base may be metadata-only, and neither aliases nor a URL authorize record reads or dispatch.
+
 Read project rules and the user's source configuration. Confirm the person, account, permitted resources, date range, existing task center, and local checkpoint. Keep private and team scopes separate. Use the available source-specific skill/API/CLI and its authentication rules; missing access is a coverage gap, not permission to switch identity, scrape a different surface, or read unrelated conversations.
 
 For each configured source, read new and changed material since the last successful position. Logs and work messages include body, comments, and comment replies. Meetings include explicit decisions and action items; do not invent owners or deadlines. Tasks include current status; conversations are limited to the authorized threads and messages. Paginate completely. Revisions changing during a read require a consistent reread or an explicit gap. A successful document body read does not prove comments were covered.

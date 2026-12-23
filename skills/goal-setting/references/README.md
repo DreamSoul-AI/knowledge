@@ -4,6 +4,8 @@
 
 Give the lead conversation the agreed long-term direction, scope, existing artifacts, and observed results. The lead selects the next objective, explains why it matters, and identifies acceptance criteria and evidence someone else can verify. Keep the agreed criteria when the deliverable is already clear.
 
+For multi-step work, state the complete outcome and convergence criteria, compare whole-scope, batch, and item-by-item approaches, then select actions. Reuse valid evidence and replan when scope or cost changes materially; keep small edits lightweight.
+
 ## Choose the next objective
 
 The [skill instructions](../SKILL.md) use three levels beneath the long-term direction, as needed. For a single deliverable, specifying the outcome and how to check it can be enough.
