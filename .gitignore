@@ -126,6 +126,9 @@ res/
 .vscode/
 .DS_Store
 scripts/
+!skills/product/feature-design/scripts/
+!skills/product/feature-design/scripts/*.py
+!skills/product/feature-design/scripts/*.js
 !skills/conversation-archive/scripts/
 !skills/conversation-archive/scripts/*.py
 

@@ -150,9 +150,10 @@
 
 | 技能 | 用途 | 说明 |
 | --- | --- | --- |
-| [产品试用 product-usability-test](skills/product/product-usability-test/SKILL.md) | 模拟角色试用产品，独立补测功能与设置，分析用户行为和产品取舍 | [English](skills/product/product-usability-test/references/README.md) / [中文](skills/product/product-usability-test/references/README_zh.md) |
-| [产品探索 product-search](skills/product/product-search/SKILL.md) | 实际探索产品、采集角色试用记录与独立补测证据 | [English](skills/product/product-search/references/README.md) / [中文](skills/product/product-search/references/README_zh.md) |
+| [产品功能设计 feature-design](skills/product/feature-design/SKILL.md) | 设计用户流程、状态和验收条件，写入可编辑 Figma 原型并回读 | [English](skills/product/feature-design/references/README.md) / [中文](skills/product/feature-design/references/README_zh.md) |
 | [产品分析 product-analysis](skills/product/product-analysis/SKILL.md) | 分析已有试用材料、产品机制与设计取舍，形成有依据的研究结论 | [English](skills/product/product-analysis/references/README.md) / [中文](skills/product/product-analysis/references/README_zh.md) |
+| [产品探索 product-search](skills/product/product-search/SKILL.md) | 实际探索产品、采集角色试用记录与独立补测证据 | [English](skills/product/product-search/references/README.md) / [中文](skills/product/product-search/references/README_zh.md) |
+| [产品试用 product-usability-test](skills/product/product-usability-test/SKILL.md) | 模拟角色试用产品，独立补测功能与设置，分析用户行为和产品取舍 | [English](skills/product/product-usability-test/references/README.md) / [中文](skills/product/product-usability-test/references/README_zh.md) |
 
 ### 设计
 
