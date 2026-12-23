@@ -2,3 +2,7 @@
 skills/work-summary/examples/batch/source.jsonl text eol=lf
 skills/work/work-summary/examples/batch/source.jsonl text eol=lf
 skills/work/records/work-summary/examples/batch/source.jsonl text eol=lf
+
+# knowledge-install checks the updater against the exact Git blob.
+skills/knowledge-update/scripts/update_package.py text eol=lf
+skills/knowledge/knowledge-update/scripts/update_package.py text eol=lf
