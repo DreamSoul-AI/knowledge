@@ -1,7 +1,9 @@
 # GitHub 仓库维护
 
-github-summary 获取变化与来源，github-maintenance 接手已授权的代码、测试、配置、构建和文档修复，以及分支、PR 和 Issue 收尾。每天复用同一轮清单，Maintenance 按需调用 github-cleanup，返回逐项实际结果。
+github-summary 获取变化与来源，github-maintenance 接手已授权的代码、测试、配置、构建和文档修复，以及分支、PR 和 Issue 收尾。每天复用同一轮清单，Maintenance 使用包内收尾规则，返回逐项实际结果。
 
 已有汇总直接接回，写入前只补核对象的新状态。没有新提交时仍核对存量未完项。只读请求给预览。安装完整技能包后使用 [技能入口](../SKILL.md)，目录整理参考 [文档专项](docs-maintenance.md)。
 
-分支去向、在途稿和已授权发布接续见[收尾判读](source-closeout.md)。按实际接收分支比较，核干净旧检出是否仍在用，区分候选归档与最终采用；精确核验继续复用github-cleanup，能力不可用时沿主入口既有CLI回退并保留证据。
+分支去向、在途稿和已授权发布接续见[收尾判读](source-closeout.md)。按实际接收分支比较，核干净旧检出是否仍在用，区分候选归档与最终采用；精确核验使用包内规则及现有GitHub工具或CLI，不依赖另装清理技能。
+
+完整采用Maintenance后可由本收尾流程处理旧称github-cleanup的请求；文案不注册宿主级别名，也不自动停用现装Cleanup。旧调用方及发现入口按另行明确的采用范围迁移，保留恢复副本，其他清理工具不受影响。
