@@ -1,4 +1,5 @@
-import { createHash } from 'node:crypto';
+import { readState, writeState, findLink } from './lineage.mjs';
+import { randomUUID, createHash } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 
 const dateLine = /^<text(?: [^>]+)?>(\d{2})\/(\d{2})\/(\d{4})<\/text>$/u;
@@ -103,6 +104,12 @@ function insertNewRows(latest, insertions) {
   return result + lines.slice(offset).join('');
 }
 
+// Synchronous inspection for the existing external daily executor adapter. No cloud access or selection.
+export function inspectSchedule(content, month, xmlToMarkdown) {
+  const parsed = parse(content, month, xmlToMarkdown);
+  return { ...parsed, state: readState(content) };
+}
+
 export function createNotebook({ cloud, month, title, xmlToMarkdown }) {
   async function read() {
     const note = await cloud.read();
@@ -110,10 +117,13 @@ export function createNotebook({ cloud, month, title, xmlToMarkdown }) {
     if (!parsed.headings.some(({ date }) => date.startsWith(month + '-'))) {
       throw new PageError(502, '找不到月度笔记的日期段，请核对笔记格式。');
     }
-    return { note, ...parsed };
+    let state;
+    try { state = readState(note.content); }
+    catch (error) { throw new PageError(409, error.message); }
+    return { note, ...parsed, state };
   }
 
-  function view({ sections }) {
+  function view({ sections, state, note }) {
     const list = (date, parts = []) => {
       const rows = parts.flat();
       const counts = new Map();
@@ -122,18 +132,26 @@ export function createNotebook({ cloud, month, title, xmlToMarkdown }) {
         date,
         ambiguous: parts.length > 1,
         rows: rows.map(({ key, title, checked }) => ({
-          key, title, checked, editable: parts.length === 1 && counts.get(title) === 1,
+          key, title, checked, lineage: findLink(state, date, key)?.id, editable: parts.length === 1 && counts.get(title) === 1,
         })),
       };
     };
     const days = [...sections].filter(([date]) => date !== 'personal')
       .sort(([a], [b]) => b.localeCompare(a)).map(([date, parts]) => list(date, parts));
-    return { title, month, days, ongoing: [list('personal', sections.get('personal'))], readAt: new Date().toISOString() };
+    return { title, month, stateStored: note.content.includes('<!-- xiaomi-note-state:'), lineage: state, days, ongoing: [list('personal', sections.get('personal'))], readAt: new Date().toISOString() };
   }
 
-  async function save({ days = [], ongoing = [], orders = [] } = {}) {
+  async function save({ days = [], ongoing = [], orders = [], bindings = [], lineageBefore, linkedBefore = [], sourceGuards = [], followupOrder } = {}) {
+    // Never mutate caller drafts while expanding a linked transaction.
+    days = structuredClone(days); ongoing = structuredClone(ongoing);
+    if (!Array.isArray(sourceGuards) || sourceGuards.length > 200 || !Array.isArray(bindings) || bindings.length > 100 || !Array.isArray(linkedBefore) || linkedBefore.length > 3200 ||
+        followupOrder !== undefined && (!Array.isArray(followupOrder) || followupOrder.length > 500 ||
+          new Set(followupOrder).size !== followupOrder.length ||
+          followupOrder.some(title => typeof title !== 'string' || !title.trim() || title.length > 200 || /[\u0000-\u001f]/u.test(title)))) {
+      throw new PageError(400, '关联或视图排序格式不正确。');
+    }
     if (!Array.isArray(days) || !Array.isArray(ongoing) || !Array.isArray(orders) || days.length > 31 || ongoing.length > 1 ||
-        !days.length && !ongoing.length && !orders.length || ongoing.some(group => group?.date !== 'personal')) {
+        !days.length && !ongoing.length && !orders.length && !bindings.length && followupOrder === undefined || ongoing.some(group => group?.date !== 'personal')) {
       throw new PageError(400, '请选择日期和要提交的变更。');
     }
     if (!Array.isArray(orders) || orders.length > 32 || new Set(orders.map(order => order?.date)).size !== orders.length ||
@@ -186,6 +204,65 @@ export function createNotebook({ cloud, month, title, xmlToMarkdown }) {
       }
     }
     const latest = await read();
+    const state = structuredClone(latest.state);
+    const stateWrite = bindings.length || followupOrder !== undefined;
+    const resolve = ref => {
+      if (!ref || typeof ref.key !== 'string' || typeof ref.date !== 'string') throw new PageError(400, '关联引用不正确。');
+      const parts = latest.sections.get(ref.date) ?? [];
+      const matches = parts.flat().filter(row => row.key === ref.key);
+      if (parts.length !== 1 || matches.length !== 1 || parts[0].filter(row => row.title === matches[0].title).length !== 1)
+        throw new PageError(409, '关联事项已改名、删除或存在歧义，请重新确认关联。');
+      return matches[0];
+    };
+    for (const guard of sourceGuards) {
+      if (typeof guard?.before !== 'boolean' || resolve(guard).checked !== guard.before)
+        throw new PageError(409, '延续来源状态已变化，请重新生成预览。');
+    }
+    for (const group of batch) for (const change of group.changes) {
+      if (change.moveToPersonal && findLink(state, group.date, change.key))
+        throw new PageError(409, '该副本已关联持续来源，请直接编辑持续来源；移除日期副本可用删除，不重复转入。');
+    }
+    const linkedActions = batch.flatMap(group => group.changes.map(change => ({ date: group.date, change })))
+      .filter(({ date, change }) => !change.add && change.checked !== undefined && !change.remove &&
+        findLink(state, date, change.key));
+    if ((lineageBefore !== undefined || stateWrite || linkedActions.length) && !isDeepStrictEqual(lineageBefore, latest.state))
+      throw new PageError(409, '关联或排序已在其他客户端变化，请刷新。');
+    const desired = new Map();
+    for (const { date, change } of linkedActions) {
+      const link = findLink(state, date, change.key);
+      if (desired.has(link.id) && desired.get(link.id) !== change.checked)
+        throw new PageError(409, '同一关联事项的勾选决定相互冲突。');
+      desired.set(link.id, change.checked);
+      for (const ref of link.refs) {
+        const row = resolve(ref);
+        const before = linkedBefore.filter(item => item?.date === ref.date && item.key === ref.key);
+        if (before.length !== 1 || before[0].checked !== row.checked)
+          throw new PageError(409, '关联事项状态已变化，请刷新后重试。');
+        let group = batch.find(item => item.date === ref.date);
+        const existing = group?.changes.find(item => item.key === ref.key);
+        if (existing && (existing.remove || existing.moveToPersonal ||
+            existing.checked !== undefined && existing.checked !== change.checked))
+          throw new PageError(409, '关联变更与当前暂存操作冲突。');
+        if (existing) existing.checked = change.checked;
+        else if (row.checked !== change.checked) {
+          if (!group) { group = { date: ref.date, changes: [] }; batch.push(group); }
+          group.changes.push({ key: row.key, title: row.title, before: row.checked, checked: change.checked });
+        }
+      }
+    }
+    // Confirm existing identities before any XML edit. An add target is resolved only after this transaction.
+    for (const binding of bindings) {
+      if (binding?.source?.date !== 'personal' || !validDate(binding?.target?.date, month) ||
+          binding.target.date === binding.source.date) throw new PageError(400, '仅可关联持续来源与本月指定日期。');
+      const source = resolve(binding.source);
+      if (source.checked !== binding.source.before) throw new PageError(409, '持续来源状态已变化。');
+      if (binding.target.add === true) {
+        const additions = batch.find(group => group.date === binding.target.date)?.changes
+          .filter(change => change.add && change.title === binding.target.title) ?? [];
+        if (additions.length !== 1 || (latest.sections.get(binding.target.date) ?? []).flat()
+          .some(row => row.title === binding.target.title)) throw new PageError(409, '待关联新副本已变化。');
+      } else if (resolve(binding.target).checked !== binding.target.before) throw new PageError(409, '日期副本状态已变化。');
+    }
     for (const order of orders) {
       const parts = latest.sections.get(order.date) ?? [];
       const rows = parts[0] ?? [];
@@ -308,6 +385,43 @@ export function createNotebook({ cloud, month, title, xmlToMarkdown }) {
       rows.forEach((row, index) => { sorted.lines[row.index] = originalLines[index]; });
       expected = sorted.lines.join('');
     }
+    // Retarget only explicit renames/removals; never infer identity from a changed external title.
+    const after = parse(expected, month, xmlToMarkdown);
+    for (const group of batch) for (const change of group.changes) {
+      const link = findLink(state, group.date, change.key);
+      if (!link) continue;
+      if (change.remove || change.moveToPersonal) {
+        link.refs = link.refs.filter(ref => !(ref.date === group.date && ref.key === change.key));
+      } else if (change.renameTo !== undefined) {
+        const rows = (after.sections.get(group.date) ?? []).flat().filter(row => row.title === change.renameTo);
+        if (rows.length !== 1) throw new PageError(409, '无法确认改名后的关联身份。');
+        link.refs.find(ref => ref.date === group.date && ref.key === change.key).key = rows[0].key;
+      }
+    }
+    state.links = state.links.filter(link => link.refs.length > 1 && link.refs.some(ref => ref.date === 'personal'));
+    for (const binding of bindings) {
+      const sourceChange = batch.find(group => group.date === 'personal')?.changes.find(change => change.key === binding.source.key);
+      if (sourceChange?.remove || sourceChange?.moveToPersonal) throw new PageError(409, '来源正在移除，不能同时关联。');
+      const sourceRows = (after.sections.get('personal') ?? []).flat().filter(row =>
+        sourceChange?.renameTo !== undefined ? row.title === sourceChange.renameTo : row.key === binding.source.key);
+      const targetChange = batch.find(group => group.date === binding.target.date)?.changes.find(change => change.key === binding.target.key);
+      const targetRows = (after.sections.get(binding.target.date) ?? []).flat().filter(row => binding.target.add
+        ? row.title === binding.target.title : targetChange?.renameTo !== undefined
+          ? row.title === targetChange.renameTo : row.key === binding.target.key);
+      if (sourceRows.length !== 1 || targetRows.length !== 1) throw new PageError(409, '关联对象不唯一或已删除。');
+      const source = { date: 'personal', key: sourceRows[0].key };
+      const target = { date: binding.target.date, key: targetRows[0].key };
+      let link = findLink(state, source.date, source.key);
+      const occupied = findLink(state, target.date, target.key);
+      if (occupied && occupied !== link) throw new PageError(409, '副本已关联其他来源。');
+      if (!link) { link = { id: randomUUID(), refs: [source] }; state.links.push(link); }
+      if (!link.refs.some(ref => ref.date === target.date && ref.key === target.key)) {
+        if (link.refs.some(ref => ref.date === target.date)) throw new PageError(409, '同一天已有关联副本。');
+        link.refs.push(target);
+      }
+    }
+    if (followupOrder !== undefined) state.order = followupOrder;
+    if (!isDeepStrictEqual(state, latest.state)) expected = writeState(expected, state);
     if (expected === latest.note.content) return { ...view(latest), outcome: 'already-current' };
     // One attempt. After a transport error, the readback is the authoritative result.
     let acknowledged = false;
