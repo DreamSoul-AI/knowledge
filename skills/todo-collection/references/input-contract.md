@@ -31,3 +31,5 @@ next_state 仅保存来源游标与候选的结构化摘要/来源引用，用�
 选中项可附 `actual_progress_confirmed=true` 与非空 `progress_basis`。它表示有已核的实际进展（不等于整项完成），默认 false；选择符号本身不能作为进展依据。输出 `log_handover` 保留稳定身份、sources 与两类依据，`executable=false`。只有选择时 `new_item_checked=false`、`existing_item_action=preserve_existing_progress`；有实际进展证据时前者 true、后者 apply_confirmed_progress，由日志流程核对其配置后采用。此字段仅为交接建议，不是直接勾选命令；如果目标日志的勾选表示全部完成，须进一步核完成证据。
 
 脚本不选择工作/私人目标，不保存日志版本或覆盖日志原稿。接收者先核本次合入授权、用户配置、原事项及最新日志，保留人工勾选和移动，已有项补依据而非重插；回读实际路径/版式/链接及无关范围。未选项留候选汇总，不维护第三套当日完成清单。每次交接重新提供本次 selection，next_state 不将今日选择永久缓存为未来安排。
+
+消息来源的可用性status与作者状态分开。经原生message_type=system及已审排除依据确认的非义务系统事件，可按[消息合同](message-coverage.md#native-system-events-with-unknown-authors)显式保留sender_status=unknown/sender_id=null；原消息ID、账号来源及真实时间仍必需。不对普通未知作者、义务、不可用记录或失败页降级放行，旧v1输入和游标语义不变。
