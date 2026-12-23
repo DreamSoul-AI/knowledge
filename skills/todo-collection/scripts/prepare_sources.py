@@ -58,9 +58,19 @@ def prepare(data):
                 # after the channel-specific completeness checks above pass.
                 page["components"] = ["messages"] if kind == "conversation" else ["body", "comments", "replies"]
                 for record in raw_page.get("records", []):
-                    for field in ("id", "sender_id", "source_ref", "created_at", "modified_at"):
+                    for field in ("id", "source_ref", "created_at", "modified_at"):
                         if not isinstance(record.get(field), str) or not record[field].strip():
                             raise ValueError("missing_message_metadata")
+                    sender_status = record.get("sender_status", "known")
+                    if sender_status == "unknown":
+                        # Only an explicitly reviewed native system event may lack an author.
+                        if (channel != "im" or "sender_id" not in record or record["sender_id"] is not None
+                                or record.get("message_type") != "system"
+                                or "obligation" not in record or record["obligation"] is not None
+                                or record.get("status") != "available"):
+                            raise ValueError("invalid_unknown_system_sender")
+                    elif sender_status != "known" or not isinstance(record.get("sender_id"), str) or not record["sender_id"].strip():
+                        raise ValueError("missing_message_metadata")
                     created, modified = timestamp(record["created_at"]), timestamp(record["modified_at"])
                     if modified < created or modified > timestamp(page["observed_at"]):
                         raise ValueError("invalid_message_times")
@@ -95,7 +105,7 @@ def prepare(data):
                         item["record_id"], item["source_ref"] = record["id"], record["source_ref"]
                         page["items"].append(item)
                     page_records.append({k: copy.deepcopy(record[k]) for k in
-                                         ("id", "sender_id", "source_ref", "created_at", "modified_at", "reply_to", "status", "signal", "responsibility_basis", "exclusion_basis", "resolved_original_ref") if k in record})
+                                         ("id", "sender_id", "sender_status", "message_type", "source_ref", "created_at", "modified_at", "reply_to", "status", "signal", "responsibility_basis", "exclusion_basis", "resolved_original_ref") if k in record})
             except (KeyError, ValueError, TypeError) as exc:
                 page["error"] = str(exc)
             source["pages"].append(page)

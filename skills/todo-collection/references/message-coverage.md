@@ -17,7 +17,7 @@ Input schema is `todo-message-snapshots/v1`. Supply `now`, `configured_sources`,
 
 The wrapper checks these components before mapping to legacy reconciler names. Public output preserves the channel. The mapping is an internal compatibility detail, never a claim that document body or IM was read.
 
-Every record has nonempty `id`, `sender_id`, `source_ref`, `created_at`, `modified_at`, optional `reply_to`, and `status` (`available` default, `deleted`, `inaccessible`). Modification time must be in the configured window and no later than observation. Old messages edited in the current window remain readable. Sender and scope are supplied attribution, not verified host identity.
+Every record has nonempty `id`, `source_ref`, `created_at`, `modified_at` and, normally, nonempty `sender_id`, optional `reply_to`, and `status` (`available` default, `deleted`, `inaccessible`). Modification time must be in the configured window and no later than observation. Old messages edited in the current window remain readable. Sender and scope are supplied attribution, not verified host identity.
 
 ## Reviewed extraction
 
@@ -47,3 +47,9 @@ python -B -X utf8 -m unittest discover -s tests -v
 ```
 
 The synthetic example intentionally omits two configured reads, so it produces gaps alongside a candidate. It is not a demonstration of full real-platform coverage. Tests cover per-channel coverage, metadata, explicit identity merge, edits, withdrawals/completion, sharing-only records, unresolved notifications, missing replies, failed pages, scope changes and revocation. Source access, actual semantic extraction and center/log writes remain outside these offline tests.
+
+## Native system events with unknown authors
+
+Existing v1 records keep the same requirements by default (`sender_status: "known"`). An IM-channel reviewed non-obligation native system event may explicitly supply `sender_status: "unknown"`, `sender_id: null`, `message_type: "system"`, `status: "available"`, `obligation: null`, and a nonempty `exclusion_basis`. The type must come from the original platform record, not from guessing an unknown author's role; the existing source reader and reviewer are responsible for that attribution. Source account/object, stable native message ID, original link and real created/modified timestamps remain mandatory and checked. This branch never generates an obligation. A non-system message, an obligation, a missing/placeholder author value, missing identity/time, or unavailable record cannot use this exception.
+
+`sender_status` describes author attribution only; it is not the message availability `status`. Do not fabricate an author or use observation time as a missing message timestamp. Both fields are retained in committed message metadata without body text. Whole-page failure still preserves the last successful cursor and metadata. Raw reader success checkpoints and strict reviewed-page checkpoints remain distinct; a semantic gap does not require fetching unchanged raw pages again. Empty increments preserve committed metadata, including an unknown author; no scope identity or cursor semantics change.
