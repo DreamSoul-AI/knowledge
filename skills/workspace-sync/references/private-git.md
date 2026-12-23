@@ -10,4 +10,4 @@
 
 检查模式只读比较，不写目标、不提交、不推送。`private_git.enabled: false` 且本次未明确选择该路线时不运行。用户已明确选择和授权的常规写入连续执行，不再逐文件重复问。目标仓库、范围或权限确实不明时仅补必要歧义。
 
-配置字段不是伪CLI参数，可由USER、既有采用记录或本次自然语言表达等价输入。组织采用和分发由 workspace-maintain 按 github_distribution.enabled、既有清单/排除项及授权统筹，实际 Git/PR 操作沿明确目标执行，不借个人私有同步遍历组织。
+配置字段不是伪CLI参数，可由USER、既有采用记录或本次自然语言表达等价输入。组织采用和分发由 workspace-maintenance 按 github_distribution.enabled、既有清单/排除项及授权统筹，实际 Git/PR 操作沿明确目标执行，不借个人私有同步遍历组织。

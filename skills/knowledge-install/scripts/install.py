@@ -136,6 +136,25 @@ def workspace_incoming(source, target_type, stage, current, base):
         (base / '.gitignore').write_bytes(existing)
 
 
+def select_packages(source, catalog, requested, catalog_api=None):
+    """Allow explicitly selected published compatibility packages, never all-by-default."""
+    names = list(requested)
+    if not names or len(set(names)) != len(names):
+        raise ValueError('Select distinct skills from the pinned primary catalog')
+    selected_catalog = dict(catalog)
+    if catalog_api is not None and hasattr(catalog_api, 'installation_order'):
+        rules = catalog_api.manifest(source)
+        for name in names:
+            if name not in selected_catalog and name in rules.get('renames', {}) and name in rules.get('paths', {}):
+                path = catalog_api.package_path(source, name, rules)
+                if (path / 'SKILL.md').is_file():
+                    selected_catalog[name] = path
+        names = catalog_api.installation_order(names, rules)
+    if any(name not in selected_catalog for name in names):
+        raise ValueError('Select distinct skills from the pinned primary catalog')
+    return selected_catalog, names
+
+
 def install(args):
     sys.dont_write_bytecode = True
     work, skills = Path(args.work_dir).resolve(), Path(args.skills_dir).resolve()
@@ -187,10 +206,7 @@ def install(args):
         catalog = {p.name: p for p in (knowledge / 'skills').iterdir()
                    if p.is_dir() and (p / 'SKILL.md').is_file() and p.name != 'code-architecture-analysis'}
     names = sorted(catalog) if args.all_skills else args.skills or ['workspace-sync', 'knowledge-update']
-    if catalog_helper.is_file() and hasattr(catalog_api, 'installation_order'):
-        names = catalog_api.installation_order(names, catalog_api.manifest(knowledge))
-    if not names or len(set(names)) != len(names) or any(x not in catalog for x in names):
-        raise ValueError('Select distinct skills from the pinned primary catalog')
+    catalog, names = select_packages(knowledge, catalog, names, catalog_api if catalog_helper.is_file() else None)
     result = {'mode': 'apply' if args.apply else 'preview', 'versions': pins, 'catalog': sorted(catalog),
               'selected': names, 'excluded': sorted(set(catalog) - set(names)), 'knowledge': [],
               'workspace': {'status': 'not-selected'}, 'runtime_installed': False, 'scheduler_enabled': False,

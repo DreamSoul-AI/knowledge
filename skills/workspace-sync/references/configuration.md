@@ -4,7 +4,7 @@
 
 原字段继续有效：`mode`、`workspace`、`private_git`、`drive_download`。原 `drive_download` 内 roots、pairs、name_map、exclusions、页/项限制以及已配置 checkpoint 和成功回执均原位复用。子配置有方向/删除策略时原样传给 document-sync，不从“同步”推断双向。不存在统一 checkpoint 字段时沿实际 roots 和既有队列找到当前入口，不臆造文件。
 
-旧混合配置中的 `adopted_record`、`source_revision`、`knowledge_update`、`github_distribution` 由 workspace-maintain 解释。保留原字段，不要求用户当场重写；sync 只读本轮同步相关部分，不因维护字段存在就执行环境更新或分发。若用户明确要混合维护，转 maintain，由其把同一旧配置中的同步部分交回 sync。
+旧混合配置中的 `adopted_record`、`source_revision`、`knowledge_update`、`github_distribution` 由 workspace-maintenance 解释。保留原字段，不要求用户当场重写；sync 只读本轮同步相关部分，不因维护字段存在就执行环境更新或分发。若用户明确要混合维护，转 maintain，由其把同一旧配置中的同步部分交回 sync。
 
 新配置可使用 `personal_storage` 登记可选个人保存端：每项含 id、adapter、profile_ref、local_root/remote_root、direction、allowlist、exclusions、receipt 和 verification。此为 Agent 读取契约，不代表已有供应商传输实现。未填不开启；供应商、路径和凭据引用只在使用者外部配置中保存。参见[个人保存端](personal-storage.md)。
 

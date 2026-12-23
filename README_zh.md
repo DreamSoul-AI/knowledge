@@ -26,7 +26,7 @@
 | 技能 | 用途 | 说明 |
 | --- | --- | --- |
 | [工作区安装 workspace-install](skills/workspace/workspace-install/SKILL.md) | 首次准备 Workspace，复用现有统一安装流程 | [English](skills/workspace/workspace-install/references/README.md) / [中文](skills/workspace/workspace-install/references/README_zh.md) |
-| [工作区维护 workspace-maintain](skills/workspace/workspace-maintain/SKILL.md) | 统筹工作区关系、模板采用及已采用能力更新 | [English](skills/workspace/workspace-maintain/references/README.md) / [中文](skills/workspace/workspace-maintain/references/README_zh.md) |
+| [工作区维护 workspace-maintenance](skills/workspace/workspace-maintenance/SKILL.md) | 统筹工作区关系、模板采用及已采用能力更新 | [English](skills/workspace/workspace-maintenance/references/README.md) / [中文](skills/workspace/workspace-maintenance/references/README_zh.md) |
 | [工作区管理 workspace-management](skills/workspace/workspace-management/SKILL.md) | 选择工作区和 Knowledge 的安装或更新路径 | [English](skills/workspace/workspace-management/references/README.md) / [中文](skills/workspace/workspace-management/references/README_zh.md) |
 | [工作区同步 workspace-sync](skills/workspace/workspace-sync/SKILL.md) | 按配置核对和同步工作区目录及资料 | [English](skills/workspace/workspace-sync/references/README.md) / [中文](skills/workspace/workspace-sync/references/README_zh.md) |
 

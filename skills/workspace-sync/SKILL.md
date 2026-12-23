@@ -1,6 +1,6 @@
 ---
 name: workspace-sync
-description: 按外置配置核对或同步工作区与 Git、飞书及可用云端之间的目录和资料，接续发现队列、对象配对及回执。适用于整个空间的增量、归位和恢复；模板采用、能力更新与多工作区维护交 workspace-maintain。
+description: 按外置配置核对或同步工作区与 Git、飞书及可用云端之间的目录和资料，接续发现队列、对象配对及回执。适用于整个空间的增量、归位和恢复；模板采用、能力更新与多工作区维护交 workspace-maintenance。
 ---
 
 # 工作区同步 workspace-sync
@@ -30,4 +30,4 @@ description: 按外置配置核对或同步工作区与 Git、飞书及可用云
 
 ## 与工作区维护的边界
 
-模板、规则采用、knowledge-update、跨工作区关系和组织采用统筹转交当前可用 workspace-maintain。旧请求明确要求这些工作时读取其入口并沿原授权接续；只要求资料同步时不调用环境更新。旧“更新工作区”若配置和上下文能确定目的就直接路由，确实影响执行且仍不明才补问。旧引用保留[模板采用跳转](references/template-adoption.md)。不自行创建或调整定时任务。
+模板、规则采用、knowledge-update、跨工作区关系和组织采用统筹转交当前可用 workspace-maintenance。旧请求明确要求这些工作时读取其入口并沿原授权接续；只要求资料同步时不调用环境更新。旧“更新工作区”若配置和上下文能确定目的就直接路由，确实影响执行且仍不明才补问。旧引用保留[模板采用跳转](references/template-adoption.md)。不自行创建或调整定时任务。

@@ -116,7 +116,8 @@
     "product-search": "skills/product/product-search",
     "product-analysis": "skills/product/product-analysis",
     "lark-comment-review": "skills/lark/lark-comment-review",
-    "workspace-maintain": "skills/workspace/workspace-maintain"
+    "workspace-maintain": "skills/workspace/workspace-maintain",
+    "workspace-maintenance": "skills/workspace/workspace-maintenance"
   },
   "renames": {
     "codex-conversation-management": "conversation-management",
@@ -133,7 +134,8 @@
     "cursor": "grok-build",
     "calendar-meeting-archive": "meeting-archive",
     "product-trial-collection": "product-search",
-    "product-trial-analysis": "product-analysis"
+    "product-trial-analysis": "product-analysis",
+    "workspace-maintain": "workspace-maintenance"
   },
   "historical_paths": {
     "product-trial-collection": "skills/product-usability-test/product-trial-collection",
@@ -162,6 +164,9 @@
       "conversation-review"
     ],
     "workspace-maintain": [
+      "workspace-maintenance"
+    ],
+    "workspace-maintenance": [
       "workspace-sync",
       "knowledge-update"
     ]
