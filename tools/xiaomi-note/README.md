@@ -16,7 +16,7 @@ Run `npm start` and keep it running while you use the page. Set `port` to change
 
 Use the handle on the left to reorder a list or drag a dated task into ongoing follow-ups. Ongoing tasks are stored once in the schedule note, retaining their title and checked state. Use Edit to rename an existing task. Ordering, renaming, transfers and checkmarks are staged and saved together with Submit All. Transfers can be undone.
 
-The follow-up section shows daily routines for the selected date, unfinished items from the latest checklist and independent ongoing tasks with consistent controls and date markers. The built-in routines are 开会, Email and 家居用具. Dropping these routines into follow-ups locates the existing routine and preserves its dated record. A separately configured local scheduler creates daily entries and carries unfinished tasks forward. Starting the web app provides viewing and editing.
+The follow-up section shows daily routines for the selected date, unfinished items from the latest checklist and independent ongoing tasks with consistent controls and date markers. Drag across these sources to reorder the combined view, or focus a handle and use the arrow keys. This view order is saved automatically in the local browser across reloads and date changes; it does not reorder historical checklists in Xiaomi. The built-in routines are 开会, Email and 家居用具. Dropping these routines from a dated checklist into follow-ups locates the existing routine and preserves its dated record. A separately configured local scheduler creates daily entries and carries unfinished tasks forward. Starting the web app provides viewing and editing.
 
 ## Sync
 

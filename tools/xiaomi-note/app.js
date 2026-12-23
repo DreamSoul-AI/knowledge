@@ -8,6 +8,12 @@ let orderDrafts;
 try { orderDrafts = new Map(JSON.parse(sessionStorage.getItem(orderStorageKey) ?? '[]')); }
 catch { orderDrafts = new Map(); }
 let dragging;
+const followupOrderStorageKey = 'xiaomi-followup-order-v1';
+let followupOrder;
+try {
+  const saved = JSON.parse(localStorage.getItem(followupOrderStorageKey) ?? '[]');
+  followupOrder = Array.isArray(saved) ? saved.filter(title => typeof title === 'string') : [];
+} catch { followupOrder = []; }
 const select = element('day');
 const newTaskDate = element('new-task-date');
 const newTaskTitle = element('new-task-title');
@@ -357,6 +363,18 @@ function stageOrder(date, sourceKey, targetKey, after = false) {
   status('顺序已暂存，提交后同步到小米。');
 }
 
+function reorderFollowups(source, target, after = false) {
+  const titles = [...element('personal-tasks').children].map(item => item.dataset.title);
+  if (!titles.includes(source) || !titles.includes(target) || source === target) return;
+  titles.splice(titles.indexOf(source), 1);
+  titles.splice(titles.indexOf(target) + Number(after), 0, source);
+  followupOrder = [...titles, ...followupOrder.filter(title => !titles.includes(title))];
+  try { localStorage.setItem(followupOrderStorageKey, JSON.stringify(followupOrder)); }
+  catch { render(); status('顺序已调整，但浏览器无法保存；请保持页面打开。', true); return; }
+  render();
+  status('持续跟进顺序已保存到本机，刷新后保留。');
+}
+
 function restoreMoveSource(change) {
   if (!change?.sourceDate) return;
   const changes = drafts.get(change.sourceDate) ?? new Map();
@@ -375,7 +393,7 @@ function stagePersonalMove(source) {
   const title = change?.renameTo ?? row.title;
   if (['开会', 'Email', '家居用具'].includes(title)) {
     element('ongoing').querySelector('.followup-details').open = true;
-    element('routine-followups').querySelectorAll('li').forEach(item => {
+    element('personal-tasks').querySelectorAll('li').forEach(item => {
       item.classList.toggle('routine-highlight', item.dataset.title === title);
     });
     status('“' + title + '”已是每日例行，当天记录保留，次日自动重新待勾选。');
@@ -428,13 +446,20 @@ function attachDrag(item, row, day) {
   });
   grip.addEventListener('pointermove', event => {
     if (!origin || Math.hypot(event.clientX - origin.x, event.clientY - origin.y) < 5) return;
-    dragging = { date: day.date, key: row.key };
+    dragging = { date: day.date, key: row.key, followup: item.parentElement?.id === 'personal-tasks', title: item.dataset.title };
     document.querySelectorAll('.drop-before, .drop-after, .drop-active').forEach(node =>
       node.classList.remove('drop-before', 'drop-after', 'drop-active'));
     item.classList.add('dragging');
     const hit = document.elementFromPoint(event.clientX, event.clientY);
     const zone = hit?.closest('#ongoing');
-    if (zone && day.date !== 'personal') zone.classList.add('drop-active');
+    if (dragging.followup) {
+      const target = hit?.closest('#personal-tasks > li');
+      if (target && target !== item) {
+        const bounds = target.getBoundingClientRect();
+        target.classList.add(event.clientY > bounds.top + bounds.height / 2 ? 'drop-after' : 'drop-before');
+      }
+    }
+    else if (zone && day.date !== 'personal') zone.classList.add('drop-active');
     else {
       const target = hit?.closest('[data-drag-key]');
       if (target && target.dataset.dragList === day.date && target !== item) {
@@ -450,7 +475,14 @@ function attachDrag(item, row, day) {
     const hit = document.elementFromPoint(event.clientX, event.clientY);
     clear();
     if (!source) return;
-    if (hit?.closest('#ongoing') && source.date !== 'personal') stagePersonalMove(source);
+    if (source.followup) {
+      const target = hit?.closest('#personal-tasks > li');
+      if (target) {
+        const bounds = target.getBoundingClientRect();
+        reorderFollowups(source.title, target.dataset.title, event.clientY > bounds.top + bounds.height / 2);
+      }
+    }
+    else if (hit?.closest('#ongoing') && source.date !== 'personal') stagePersonalMove(source);
     else {
       const target = hit?.closest('[data-drag-key]');
       if (target && target.dataset.dragList === source.date) {
@@ -463,6 +495,15 @@ function attachDrag(item, row, day) {
   grip.addEventListener('keydown', event => {
     if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
     event.preventDefault();
+    if (item.parentElement?.id === 'personal-tasks') {
+      const siblings = [...item.parentElement.children];
+      const next = siblings[siblings.indexOf(item) + (event.key === 'ArrowUp' ? -1 : 1)];
+      if (next) reorderFollowups(item.dataset.title, next.dataset.title, event.key === 'ArrowDown');
+      element('personal-tasks').querySelectorAll('li').forEach(node => {
+        if (node.dataset.title === item.dataset.title) node.querySelector('.drag-handle')?.focus();
+      });
+      return;
+    }
     const rows = displayedRows(currentList(day.date), drafts.get(day.date));
     const next = rows[rows.findIndex(item => item.key === row.key) + (event.key === 'ArrowUp' ? -1 : 1)];
     if (next) {
@@ -486,7 +527,9 @@ function renderPersonalTasks() {
   const ongoingTitles = new Set(personalRows.map(row => personalPending?.get(row.key)?.renameTo ?? row.title));
   const createRow = (row, source, badge) => {
     const item = renderTask(row, source);
-    item.dataset.title = row.title;
+    item.dataset.title = drafts.get(source.date)?.get(row.key)?.renameTo ?? row.title;
+    const grip = item.querySelector('.drag-handle');
+    if (grip) grip.title = '拖动调整持续跟进顺序，或用上下方向键；顺序自动保存在本机';
     const marker = document.createElement('small');
     marker.className = 'task-context';
     marker.textContent = badge;
@@ -498,19 +541,22 @@ function renderPersonalTasks() {
     return row && !drafts.get(selected.date)?.get(row.key)?.remove
       ? [createRow(row, selected, '每日 · ' + selected.date.slice(5).replace('-', '/'))] : [];
   });
-  element('routine-followups').replaceChildren(...routines);
+  element('routine-followups').replaceChildren();
   const followups = displayedRows(latest, pending).filter(row => {
     const change = pending?.get(row.key);
     return !(change?.checked ?? row.checked) && !change?.remove && !change?.moveToPersonal &&
       !recurring.has(row.title) && !ongoingTitles.has(change?.renameTo ?? row.title);
   }).map(row => createRow(row, latest, latest.date.slice(5).replace('-', '/')));
-  element('auto-followups').replaceChildren(...followups);
+  element('auto-followups').replaceChildren();
   const open = personalRows.filter(row => !(personalPending?.get(row.key)?.checked ?? row.checked) || row.add)
     .map(row => createRow(row, list, row.add ? '待提交' : '持续'));
   const completed = personalRows.filter(row => (personalPending?.get(row.key)?.checked ?? row.checked) && !row.add)
     .map(row => createRow(row, list, '持续'));
   element('followup-count').textContent = (routines.length + followups.length + open.length) + ' 项';
-  element('personal-tasks').replaceChildren(...open);
+  const positions = new Map(followupOrder.map((title, index) => [title, index]));
+  const all = [...routines, ...followups, ...open];
+  all.sort((a, b) => (positions.get(a.dataset.title) ?? Infinity) - (positions.get(b.dataset.title) ?? Infinity));
+  element('personal-tasks').replaceChildren(...all);
   element('personal-completed').hidden = !completed.length;
   element('personal-completed').querySelector('summary').textContent = '已完成（' + completed.length + '）';
   element('personal-completed-tasks').replaceChildren(...completed);
