@@ -68,6 +68,7 @@ li small { margin-left: auto; color: var(--muted); font-size: 11px; }
 .more-actions > summary { cursor: pointer; list-style: none; letter-spacing: 2px; color: var(--muted); padding: 3px 8px; }
 .more-actions > button { position: absolute; right: 0; top: 28px; z-index: 2; background: white; border: 1px solid var(--line); padding: 10px; font-size: 12px; box-shadow: 0 4px 18px #27312f0c; }
 .followup-panel { border-top: 1px solid var(--line); padding: 17px 24px; background: #fbfcfa; }
+#update-followups { font-size: 12px; padding: 6px 10px; margin: 0 0 10px; border: 1px solid var(--line); background: white; border-radius: 6px; }
 .daily-routine { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-bottom: 12px; }
 .daily-routine span { color: #4a6254; }
 .followup-details > summary { display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; font-size: 13px; }

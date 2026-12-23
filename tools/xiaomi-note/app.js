@@ -189,6 +189,8 @@ function updateControls() {
   element('undo').hidden = !pending?.size && !orderDrafts.has(activeDate) && !orderDrafts.has('personal');
   element('undo').disabled = busy;
   element('save').disabled = busy || requiresRefresh || (!drafts.size && !orderDrafts.size) || !!conflicts.length;
+  element('update-followups').disabled = busy || requiresRefresh || !snapshot ||
+    !!currentDay()?.ambiguous || !!currentList('personal')?.ambiguous;
 }
 
 function render() {
@@ -373,6 +375,39 @@ function reorderFollowups(source, target, after = false) {
   catch { render(); status('顺序已调整，但浏览器无法保存；请保持页面打开。', true); return; }
   render();
   status('持续跟进顺序已保存到本机，刷新后保留。');
+}
+
+function stageFollowupsForSelectedDate() {
+  if (element('update-followups').disabled) return;
+  const changes = drafts.get(activeDate) ?? new Map();
+  const known = new Set(displayedRows(currentList(activeDate), changes).flatMap(row =>
+    [row.title, changes.get(row.key)?.renameTo].filter(Boolean)));
+  // Keep explicit deletions and renames respected on repeat clicks.
+  for (const change of changes.values()) {
+    known.add(change.title);
+    if (change.renameTo) known.add(change.renameTo);
+  }
+  const recurring = new Set(['开会', 'Email', '家居用具']);
+  const candidates = [...recurring].map(title => ({ title }));
+  for (const list of [snapshot.days[0], currentList('personal')]) {
+    const pending = drafts.get(list?.date);
+    for (const row of displayedRows(list, pending)) {
+      const change = pending?.get(row.key);
+      if (change?.remove || change?.moveToPersonal || (change?.checked ?? row.checked)) continue;
+      candidates.push({ title: change?.renameTo ?? row.title });
+    }
+  }
+  let added = 0;
+  for (const { title } of candidates) {
+    if (known.has(title)) continue;
+    const key = 'add:' + title;
+    changes.set(key, { key, title, add: true, checked: false });
+    known.add(title);
+    added++;
+  }
+  if (added) updateDrafts(activeDate, changes);
+  status(added ? '已为 ' + activeDate + ' 暂存 ' + added + ' 项缺项，点“提交全部到小米”保存。'
+    : '所选日期已包含持续跟进事项，没有重复添加。');
 }
 
 function restoreMoveSource(change) {
@@ -560,6 +595,7 @@ function renderPersonalTasks() {
   element('personal-completed').hidden = !completed.length;
   element('personal-completed').querySelector('summary').textContent = '已完成（' + completed.length + '）';
   element('personal-completed-tasks').replaceChildren(...completed);
+  element('update-followups').textContent = '更新到 ' + activeDate.slice(5).replace('-', '/');
 }
 
 function selectDay(date) {
@@ -636,6 +672,7 @@ async function synchronize(batch) {
 }
 
 select.addEventListener('change', () => selectDay(select.value));
+element('update-followups').addEventListener('click', stageFollowupsForSelectedDate);
 element('add-task-form').addEventListener('submit', event => {
   event.preventDefault();
   if (element('add-task').disabled) return;

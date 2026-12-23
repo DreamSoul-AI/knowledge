@@ -20,6 +20,8 @@ The follow-up section shows daily routines for the selected date, unfinished ite
 
 ## Sync
 
+In follow-ups, click **更新到 MM/DD** to fill missing unfinished items and the three daily routines in the selected date. Existing titles, checkmarks, ordering and staged renames or deletions are preserved. Repeated clicks do not add duplicates. Changes are staged until **Submit All**; ongoing source entries remain available.
+
 Stage changes across dates and submit them together. Select a date and enter a title to add a task. Saving creates the date section when it is missing. You can mark or unmark checkboxes, remove selected entries, or stage removal of the unchecked entries for a day. In Quick Notes, add a timestamped entry or edit the existing text. Refresh on the task page reloads the interface and cloud data, restoring staged changes from the current tab's session storage.
 
 The app checks current cloud content before each write and reads back the result. Drafts remain available when a conflict is detected. Phone edits made in the short interval between the cloud read and upload can still race with the upload.
