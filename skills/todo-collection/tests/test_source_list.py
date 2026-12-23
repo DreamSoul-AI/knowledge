@@ -58,3 +58,44 @@ class SourceListTests(unittest.TestCase):
 
 
 if __name__ == "__main__": unittest.main()
+
+
+class PersonalProfileTests(unittest.TestCase):
+    def config(self):
+        return {"schema": "personal-todo-collection-profile/v1", "sources": [{"id": "a", "label": "My work", "enabled": True, "adapter": "configured_reader", "reference": "<private-reference>", "scope": "explicit limited scope", "destination": "<private-destination>"}], "semantic_index": {"work": ["a"]}, "references": ["work"], "incremental": {"checkpoint": "<do-not-open>"}, "rules": {"selection": "not completion"}, "disabled_unconfigured": [{"id": "private-chat", "reason": "not configured"}]}
+
+    def test_existing_profile_alias(self):
+        r = MODULE.resolve(self.config())
+        self.assertEqual(r["decisions"][0]["status"], "resolved")
+        self.assertEqual(r["selected_sources"][0]["access_mode"], "metadata_only")
+        self.assertFalse(r["fetch_performed"])
+
+    def test_options_and_context_preserved(self):
+        c = self.config(); r = MODULE.resolve(c)
+        self.assertEqual(r["selected_sources"][0]["destination"], "<private-destination>")
+        self.assertEqual(r["profile_context"]["rules"], c["rules"])
+        self.assertEqual(r["profile_context"]["incremental"], c["incremental"])
+
+    def test_no_reference_no_implicit_all(self):
+        c = self.config(); c.pop("references")
+        self.assertEqual(MODULE.resolve(c)["selected_sources"], [])
+
+    def test_disabled_unconfigured_not_enabled(self):
+        c = self.config(); c["references"] = ["private-chat"]
+        self.assertEqual(MODULE.resolve(c)["decisions"][0]["status"], "unknown")
+
+    def test_profile_disabled_preserved(self):
+        c = self.config(); c["sources"][0]["enabled"] = False
+        self.assertEqual(MODULE.resolve(c)["decisions"][0]["status"], "disabled")
+
+    def test_missing_reference_is_error(self):
+        c = self.config(); c["sources"][0].pop("reference")
+        with self.assertRaisesRegex(ValueError, "missing_profile_reference"): MODULE.resolve(c)
+
+    def test_index_not_followed_and_group_not_guessed(self):
+        c = self.config(); b = copy.deepcopy(c["sources"][0]); b["id"] = "b"; c["sources"].append(b); c["semantic_index"]["work"] = ["a", "b"]
+        self.assertEqual(MODULE.resolve(c)["decisions"][0]["status"], "ambiguous")
+
+    def test_input_profile_not_modified(self):
+        c = self.config(); old = copy.deepcopy(c); MODULE.resolve(c)
+        self.assertEqual(c, old)
