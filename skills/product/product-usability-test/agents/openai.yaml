@@ -1,4 +1,0 @@
-interface:
-  display_name: "产品试用 product-usability-test"
-  short_description: "Coordinate product trials and evidence-backed analysis"
-  default_prompt: "Use $product-usability-test for a full product trial and analysis, keeping the collection report and research report separate."

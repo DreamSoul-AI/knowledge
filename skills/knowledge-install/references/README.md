@@ -44,3 +44,5 @@ Report tools/runtime setup, platform accounts/resource access, shared-resource l
 The orchestration is adapted from Workspace [draft #124](https://github.com/DreamSoul-AI/workspace/pull/124); its template mapping and isolated evidence are reused, while Workspace retains template ownership. No private standards text is bundled here. The prior Windows CODEX_HOME probe established discovery and full-body loading for two update skills using a local protocol recorder, not actual model execution. New-machine, cross-platform, account and scheduler claims remain outside that evidence. See the PR's sanitized validation record for this entry's bounded tests.
 
 [Skill](../SKILL.md) · [中文](README_zh.md)
+
+Explicitly selecting a still-published old-name compatibility package includes its canonical dependencies. Default all-skills selection excludes duplicate compatibility entries; unknown or duplicate selections remain errors.

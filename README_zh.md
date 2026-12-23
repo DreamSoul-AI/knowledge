@@ -26,7 +26,7 @@
 | 技能 | 用途 | 说明 |
 | --- | --- | --- |
 | [工作区安装 workspace-install](skills/workspace/workspace-install/SKILL.md) | 首次准备 Workspace，复用现有统一安装流程 | [English](skills/workspace/workspace-install/references/README.md) / [中文](skills/workspace/workspace-install/references/README_zh.md) |
-| [工作区维护 workspace-maintain](skills/workspace/workspace-maintain/SKILL.md) | 统筹工作区关系、模板采用及已采用能力更新 | [English](skills/workspace/workspace-maintain/references/README.md) / [中文](skills/workspace/workspace-maintain/references/README_zh.md) |
+| [工作区维护 workspace-maintenance](skills/workspace/workspace-maintenance/SKILL.md) | 统筹工作区关系、模板采用及已采用能力更新 | [English](skills/workspace/workspace-maintenance/references/README.md) / [中文](skills/workspace/workspace-maintenance/references/README_zh.md) |
 | [工作区管理 workspace-management](skills/workspace/workspace-management/SKILL.md) | 选择工作区和 Knowledge 的安装或更新路径 | [English](skills/workspace/workspace-management/references/README.md) / [中文](skills/workspace/workspace-management/references/README_zh.md) |
 | [工作区同步 workspace-sync](skills/workspace/workspace-sync/SKILL.md) | 按配置核对和同步工作区目录及资料 | [English](skills/workspace/workspace-sync/references/README.md) / [中文](skills/workspace/workspace-sync/references/README_zh.md) |
 
@@ -112,6 +112,7 @@
 | 技能 | 用途 | 说明 |
 | --- | --- | --- |
 | [会议归档 meeting-archive](skills/meeting/meeting-archive/SKILL.md) | 按负责人归档会议，优先复用已有成果 | [English](skills/meeting/meeting-archive/references/README.md) / [中文](skills/meeting/meeting-archive/references/README_zh.md) |
+| [会议背景 meeting-background](skills/meeting/meeting-background/SKILL.md) | 按使用者配置的来源与版式准备本人会议背景 | [English](skills/meeting/meeting-background/references/README.md) / [中文](skills/meeting/meeting-background/references/README_zh.md) |
 | [会议总结 meeting-minutes](skills/meeting/meeting-minutes/SKILL.md) | 结合原始材料、补充材料和规范整理会议 | [English](skills/meeting/meeting-minutes/references/README.md) / [中文](skills/meeting/meeting-minutes/references/README_zh.md) |
 
 ### Google
@@ -147,11 +148,14 @@
 
 ### 产品
 
+[产品调研 Product Research](skills/product/README.md) 按问题选择产品发现、产品试用和产品分析三个步骤，可独立使用或连续执行。
+
 | 技能 | 用途 | 说明 |
 | --- | --- | --- |
-| [产品试用 product-usability-test](skills/product/product-usability-test/SKILL.md) | 模拟角色试用产品，独立补测功能与设置，分析用户行为和产品取舍 | [English](skills/product/product-usability-test/references/README.md) / [中文](skills/product/product-usability-test/references/README_zh.md) |
-| [产品探索 product-search](skills/product/product-search/SKILL.md) | 实际探索产品、采集角色试用记录与独立补测证据 | [English](skills/product/product-search/references/README.md) / [中文](skills/product/product-search/references/README_zh.md) |
+| [产品功能设计 feature-design](skills/product/feature-design/SKILL.md) | 设计用户流程、状态和验收条件，写入可编辑 Figma 原型并回读 | [English](skills/product/feature-design/references/README.md) / [中文](skills/product/feature-design/references/README_zh.md) |
 | [产品分析 product-analysis](skills/product/product-analysis/SKILL.md) | 分析已有试用材料、产品机制与设计取舍，形成有依据的研究结论 | [English](skills/product/product-analysis/references/README.md) / [中文](skills/product/product-analysis/references/README_zh.md) |
+| [产品发现 product-search](skills/product/product-search/SKILL.md) | 从需求、产品或渠道发现竞品与替代方案，核实来源和获取入口 | [English](skills/product/product-search/references/README.md) / [中文](skills/product/product-search/references/README_zh.md) |
+| [产品试用 product-trial](skills/product/product-trial/SKILL.md) | 从获取安装到实际使用、取回产物和独立补测，交付体验报告和证据 | [English](skills/product/product-trial/references/README.md) / [中文](skills/product/product-trial/references/README_zh.md) |
 
 ### 设计
 

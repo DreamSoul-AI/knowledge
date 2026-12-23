@@ -1,6 +1,6 @@
-# 产品研究与洞察分析 product-analysis
+# 产品分析 product-analysis
 
-读取已有试用与证据，检验解释和反例，单独交付产品研究报告。可独立调用，不重新开展采集。
+读取已有试用记录与证据，核对解释和反例，单独交付产品研究报告。可独立调用，不重新开展采集。
 
 [中文安装与使用](references/README_zh.md) · [English guide](references/README.md) · [技能指令](SKILL.md)
 

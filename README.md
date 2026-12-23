@@ -26,7 +26,7 @@ See [the source layout](skills/README.md) for category paths and installation. C
 | Skill | Purpose | Docs |
 | --- | --- | --- |
 | [workspace-install](skills/workspace/workspace-install/SKILL.md) | Prepare Workspace for the first time through the existing installer | [English](skills/workspace/workspace-install/references/README.md) / [中文](skills/workspace/workspace-install/references/README_zh.md) |
-| [workspace-maintain](skills/workspace/workspace-maintain/SKILL.md) | Coordinate workspace maintenance, template adoption and capability updates | [English](skills/workspace/workspace-maintain/references/README.md) / [中文](skills/workspace/workspace-maintain/references/README_zh.md) |
+| [workspace-maintenance](skills/workspace/workspace-maintenance/SKILL.md) | Coordinate workspace maintenance, template adoption and capability updates | [English](skills/workspace/workspace-maintenance/references/README.md) / [中文](skills/workspace/workspace-maintenance/references/README_zh.md) |
 | [workspace-management](skills/workspace/workspace-management/SKILL.md) | Choose the Workspace and Knowledge setup or update route | [English](skills/workspace/workspace-management/references/README.md) / [中文](skills/workspace/workspace-management/references/README_zh.md) |
 | [workspace-sync](skills/workspace/workspace-sync/SKILL.md) | Synchronize workspace directories and data across configured endpoints | [English](skills/workspace/workspace-sync/references/README.md) / [中文](skills/workspace/workspace-sync/references/README_zh.md) |
 
@@ -112,6 +112,7 @@ Browse complete packages by [records](skills/work/records/README.md), [tasks](sk
 | Skill | Purpose | Docs |
 | --- | --- | --- |
 | [meeting-archive](skills/meeting/meeting-archive/SKILL.md) | Reuse existing results and archive calendar meetings by ownership | [English](skills/meeting/meeting-archive/references/README.md) / [中文](skills/meeting/meeting-archive/references/README_zh.md) |
+| [meeting-background](skills/meeting/meeting-background/SKILL.md) | Prepare an author’s meeting background using configured sources and presentation preferences | [English](skills/meeting/meeting-background/references/README.md) / [中文](skills/meeting/meeting-background/references/README_zh.md) |
 | [meeting-minutes](skills/meeting/meeting-minutes/SKILL.md) | Summarize meetings using supplied material and rules | [English](skills/meeting/meeting-minutes/references/README.md) / [中文](skills/meeting/meeting-minutes/references/README_zh.md) |
 
 ### Google
@@ -147,11 +148,14 @@ See [skill ownership and local variants](docs/Skill%20source%20ownership.md) for
 
 ### Product
 
+[Product Research](skills/product/README.md) combines three independent steps. Discover products, try selected candidates and analyze the evidence, or start with the materials you have.
+
 | Skill | Purpose | Docs |
 | --- | --- | --- |
-| [product-usability-test](skills/product/product-usability-test/SKILL.md) | Run role-based product trials, check feature coverage and analyze usability evidence | [English](skills/product/product-usability-test/references/README.md) / [中文](skills/product/product-usability-test/references/README_zh.md) |
-| [product-search](skills/product/product-search/SKILL.md) | Explore products through real trials and capture role-based observations and independent feature checks | [English](skills/product/product-search/references/README.md) / [中文](skills/product/product-search/references/README_zh.md) |
+| [feature-design](skills/product/feature-design/SKILL.md) | Design user flows and acceptance criteria, write editable Figma prototypes and verify the result | [English](skills/product/feature-design/references/README.md) / [中文](skills/product/feature-design/references/README_zh.md) |
 | [product-analysis](skills/product/product-analysis/SKILL.md) | Analyze existing trial evidence, product mechanisms and design tradeoffs | [English](skills/product/product-analysis/references/README.md) / [中文](skills/product/product-analysis/references/README_zh.md) |
+| [product-search](skills/product/product-search/SKILL.md) | Find competitors and alternatives by task, product or channel and verify access routes | [English](skills/product/product-search/references/README.md) / [中文](skills/product/product-search/references/README_zh.md) |
+| [product-trial](skills/product/product-trial/SKILL.md) | Try products from acquisition and setup through actual use, artifact retrieval and follow-up checks | [English](skills/product/product-trial/references/README.md) / [中文](skills/product/product-trial/references/README_zh.md) |
 
 ### Design
 

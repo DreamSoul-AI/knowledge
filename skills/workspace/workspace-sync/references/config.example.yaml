@@ -16,4 +16,4 @@ drive_download:
   max_items_per_run: 20
   pairs: null # Reuse current object identities and per-document receipts.
 personal_storage: [] # Optional Agent-readable entries; see configuration.md.
-# Legacy adoption fields remain readable by workspace-maintain in mixed configs.
+# Legacy adoption fields remain readable by workspace-maintenance in mixed configs.

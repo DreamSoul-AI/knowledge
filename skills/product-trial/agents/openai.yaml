@@ -1,0 +1,4 @@
+interface:
+  display_name: "产品试用 product-trial"
+  short_description: "Try a product from first contact through real use"
+  default_prompt: "Use $product-trial to try the specified product from the agreed starting point within my permissions. Record setup, actual actions, artifacts and follow-up checks in a trial report."

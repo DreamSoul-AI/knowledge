@@ -1,4 +1,4 @@
 interface:
-  display_name: "产品研究与洞察分析 product-analysis"
+  display_name: "产品分析 product-analysis"
   short_description: "Analyze product evidence and design trade-offs"
-  default_prompt: "Use $product-analysis to analyze the supplied product records and artifacts, verify counterexamples, and deliver a traceable research report without rerunning collection."
+  default_prompt: "Use $product-analysis to analyze supplied records and artifacts, check counterexamples and deliver a traceable research report without rerunning the trial."

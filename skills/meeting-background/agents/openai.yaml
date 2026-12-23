@@ -1,0 +1,4 @@
+interface:
+  display_name: "会议背景 meeting-background"
+  short_description: "按使用者配置整理指定会议的个人进展、总结与安排"
+  default_prompt: "用 $meeting-background 先读我的个人配置与项目会议约定，确认日期和本人范围，列大纲后给完整草稿。"

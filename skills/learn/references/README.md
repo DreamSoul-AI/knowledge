@@ -4,6 +4,8 @@
 
 Collect lessons from work logs and feedback, review complex workflows, categorize cases, distill evidence-backed reusable practices, and track adoption status.
 
+Cross-conversation handoffs start by checking the original thread and any existing review cutoff. Use conversation-review for the relevant public context before diagnosing evolving requirements, corrections, authority or acceptance; reuse unchanged evidence and read later changes. A clear standalone note does not require a full-history scan.
+
 ## When to Use
 
 - Proactively check when a user names or corrects a skill, a skill/template may need improvement, or execution fails or deviates from expectations. Diagnose before changing rules; normal use with no new evidence can produce zero new entries.

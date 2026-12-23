@@ -19,7 +19,7 @@
         <h1>小米 Note</h1>
         <p id="source">正在读取月度笔记…</p>
       </div>
-      <button id="refresh" type="button">刷新</button>
+      <button id="refresh" type="button" title="重新加载页面并保留暂存">刷新</button>
     </header>
 
     <section class="card" aria-label="待办清单">
@@ -27,20 +27,51 @@
         <nav id="recent" aria-label="最近日期"></nav>
         <label class="choose-date">全部日期 <select id="day"></select></label>
       </div>
+      <form id="add-task-form" class="add-task-form" aria-label="新增待办" hidden>
+        <label for="new-task-date">日期</label>
+        <input id="new-task-date" type="date" required>
+        <label for="new-task-title" class="visually-hidden">待办标题</label>
+        <input id="new-task-title" type="text" maxlength="200" placeholder="添加当天待办…" required>
+        <button id="add-task" type="submit" disabled>添加</button>
+      </form>
       <div class="list">
         <div class="list-heading">
-          <h2 id="date-heading">待办清单</h2>
+          <h2 id="date-heading">当日待办</h2>
           <div class="list-controls">
             <span id="count"></span>
-            <button id="remove-unchecked" type="button" class="remove-task" hidden disabled>删除未勾选</button>
+            <details class="more-actions"><summary aria-label="更多操作">···</summary><button id="remove-unchecked" type="button" class="remove-task" hidden disabled>删除未勾选</button></details>
           </div>
         </div>
         <progress id="progress" aria-label="完成进度" hidden></progress>
         <ul id="tasks"></ul>
       </div>
+      <aside class="followup-panel" id="ongoing" hidden>
+        <details class="followup-details">
+          <summary><span id="personal-heading">持续跟进</span><span class="drop-hint">拖入条目</span><span id="followup-count"></span></summary>
+          <p class="followup-hint">未完成事项自动接到当天；后来新增或修改的事项，可补齐到上方选中的日期。</p>
+          <button id="update-followups" type="button" disabled>更新到当天</button>
+          <button id="cancel-bindings" type="button">取消待保存关联</button>
+          <p class="followup-hint">已关联项的勾选会同步持续来源与所有明确关联的日期副本；关联确认本身不改勾选。</p>
+          <ul id="routine-followups" aria-label="每日例行"></ul>
+          <ul id="auto-followups"></ul>
+          <ul id="personal-tasks" aria-label="持续跟进清单"></ul>
+          <details id="personal-completed" hidden>
+            <summary>已完成</summary>
+            <ul id="personal-completed-tasks"></ul>
+          </details>
+          <details class="followup-add">
+            <summary>添加持续事项</summary>
+            <form id="personal-task-form" class="add-task-form personal-task-form">
+              <label for="personal-task-title" class="visually-hidden">持续跟进标题</label>
+              <input id="personal-task-title" type="text" maxlength="200" placeholder="事项名称" required>
+              <button id="add-personal-task" type="submit" disabled>添加</button>
+            </form>
+          </details>
+        </details>
+      </aside>
       <div class="actions" id="actions" hidden>
         <div>
-          <div id="pending" aria-live="polite">各日期的改动会自动暂存</div>
+          <div id="pending" aria-live="polite">改动会自动暂存</div>
           <p id="draft-conflict" hidden></p>
         </div>
         <div class="action-buttons">

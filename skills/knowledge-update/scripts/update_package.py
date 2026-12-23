@@ -7,6 +7,7 @@ import shutil
 import stat
 import subprocess
 import tempfile
+import time
 import uuid
 from pathlib import Path
 
@@ -17,6 +18,23 @@ def digest(path):
         for chunk in iter(lambda: stream.read(1024 * 1024), b''):
             h.update(chunk)
     return h.hexdigest()
+
+
+def replace_staged(temp, target, original, expected):
+    # Windows may briefly deny a replace while another process has a handle.
+    # Bound the wait and never retry over an edit made during that window.
+    delays = iter((0.025, 0.075, 0.2))
+    while True:
+        try:
+            os.replace(temp, target)
+            return
+        except OSError as error:
+            delay = next(delays, None)
+            if delay is None or getattr(error, 'winerror', None) not in (5, 32, 33):
+                raise
+            time.sleep(delay)
+            if (digest(target) if target.exists() else None) != original or digest(temp) != expected:
+                raise RuntimeError(f'Concurrent change during replacement: {target.name}') from error
 
 
 def inventory(root):
@@ -213,7 +231,7 @@ def update_package(current, incoming, base=None, apply=False, work_dir=None, bef
                 temp = target.with_name(target.name + '.knowledge-update-' + uuid.uuid4().hex)
                 try:
                     shutil.copy2(stage / name, temp)
-                    os.replace(temp, target)
+                    replace_staged(temp, target, original.get(name), expected)
                 finally:
                     if temp.exists():
                         temp.unlink()
