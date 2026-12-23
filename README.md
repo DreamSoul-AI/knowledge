@@ -159,7 +159,7 @@ See [skill ownership and local variants](docs/Skill%20source%20ownership.md) for
 
 | Platform | Skill | Purpose | Docs |
 | --- | --- | --- | --- |
-| Figma | [figma-design](https://github.com/DreamSoul-AI/figma/blob/main/src/figma-design/SKILL.md) | Reconstruct editable designs from frontend code and verify prototype outcomes (external repo, [latest release](https://github.com/DreamSoul-AI/figma/releases/latest), repo access required) | [English](<docs/Installation and usage.md>) / [中文](docs/安装与使用.md) |
+| Figma | [figma-design](https://github.com/DreamSoul-AI/figma-design/blob/main/src/figma-design/SKILL.md) | Reconstruct editable designs from frontend code and verify prototype outcomes (external repo, [latest release](https://github.com/DreamSoul-AI/figma-design/releases/latest), repo access required) | [English](<docs/Installation and usage.md>) / [中文](docs/安装与使用.md) |
 
 ### R&D
 
