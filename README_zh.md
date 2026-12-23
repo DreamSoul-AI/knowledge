@@ -157,7 +157,7 @@
 
 | 平台 | 技能 | 用途 | 说明 |
 | --- | --- | --- | --- |
-| Figma | [Figma 设计 figma-design](https://github.com/DreamSoul-AI/figma/blob/main/src/figma-design/SKILL.md) | 从前端复刻可编辑设计，并按实际结果验收原型（外部仓库，[正式发布](https://github.com/DreamSoul-AI/figma/releases/latest)，需访问权限） | [English](<docs/Installation and usage.md>) / [中文](docs/安装与使用.md) |
+| Figma | [Figma 设计 figma-design](https://github.com/DreamSoul-AI/figma-design/blob/main/src/figma-design/SKILL.md) | 从前端复刻可编辑设计，并按实际结果验收原型（外部仓库，[正式发布](https://github.com/DreamSoul-AI/figma-design/releases/latest)，需访问权限） | [English](<docs/Installation and usage.md>) / [中文](docs/安装与使用.md) |
 
 ### 研发
 
