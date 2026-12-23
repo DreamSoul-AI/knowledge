@@ -7,6 +7,13 @@ const orderStorageKey = 'xiaomi-todo-orders-v1';
 let orderDrafts;
 try { orderDrafts = new Map(JSON.parse(sessionStorage.getItem(orderStorageKey) ?? '[]')); }
 catch { orderDrafts = new Map(); }
+const bindingStorageKey = 'xiaomi-todo-bindings-v1';
+const viewOrderStorageKey = 'xiaomi-followup-order-draft-v1';
+let bindingDrafts;
+try { bindingDrafts = JSON.parse(sessionStorage.getItem(bindingStorageKey) ?? '[]'); }
+catch { bindingDrafts = []; }
+if (!Array.isArray(bindingDrafts)) bindingDrafts = [];
+let followupOrderDirty = false;
 let dragging;
 const followupOrderStorageKey = 'xiaomi-followup-order-v1';
 let followupOrder;
@@ -14,6 +21,10 @@ try {
   const saved = JSON.parse(localStorage.getItem(followupOrderStorageKey) ?? '[]');
   followupOrder = Array.isArray(saved) ? saved.filter(title => typeof title === 'string') : [];
 } catch { followupOrder = []; }
+try {
+  const pendingOrder = JSON.parse(sessionStorage.getItem(viewOrderStorageKey) ?? 'null');
+  if (Array.isArray(pendingOrder)) { followupOrder = pendingOrder; followupOrderDirty = true; }
+} catch { /* Keep existing browser order as an uncommitted migration preview. */ }
 const select = element('day');
 const newTaskDate = element('new-task-date');
 const newTaskTitle = element('new-task-title');
@@ -40,6 +51,9 @@ function storeDrafts() {
     const saved = [...drafts].map(([date, changes]) => [date, [...changes.values()]]);
     sessionStorage.setItem(draftStorageKey, JSON.stringify(saved));
     sessionStorage.setItem(orderStorageKey, JSON.stringify([...orderDrafts]));
+    sessionStorage.setItem(bindingStorageKey, JSON.stringify(bindingDrafts));
+    if (followupOrderDirty) sessionStorage.setItem(viewOrderStorageKey, JSON.stringify(followupOrder));
+    else sessionStorage.removeItem(viewOrderStorageKey);
     draftStorageFailed = false;
   } catch {
     draftStorageFailed = true;
@@ -80,6 +94,7 @@ function updateDrafts(date, changes) {
 }
 
 function stageRemovals(rows, date = activeDate) {
+  if (rows.some(row => row.lineage) && !window.confirm('删除只移除所选条目并解除它的关联；其他副本及勾选保留。若删除持续来源，其日期副本以后独立操作。是否暂存删除？')) return;
   const changes = drafts.get(date) ?? new Map();
   for (const { key, title, checked: before } of rows) {
     const checked = changes.get(key)?.checked ?? before;
@@ -119,8 +134,10 @@ function updateControls() {
   if (moves) staged.push(moves + ' 项待转为持续跟进');
   if (renames) staged.push(renames + ' 项文字修改');
   if (checkmarks) staged.push(checkmarks + ' 项勾选变更');
+  if (bindingDrafts.length) staged.push(bindingDrafts.length + ' 项关联待确认保存');
+  if (followupOrderDirty) staged.push('持续跟进视图排序');
   if (orderDrafts.size) staged.push(orderDrafts.size + ' 份清单排序');
-  element('pending').textContent = drafts.size || orderDrafts.size ? '已暂存 · ' + staged.join(' · ') : '改动会自动暂存';
+  element('pending').textContent = drafts.size || orderDrafts.size || bindingDrafts.length || followupOrderDirty ? '已暂存 · ' + staged.join(' · ') : '改动会自动暂存';
   const conflicts = snapshot ? [...drafts].filter(([date, changes]) => {
     const day = currentList(date);
     return [...changes.values()].some(change => {
@@ -188,7 +205,7 @@ function updateControls() {
   }
   element('undo').hidden = !pending?.size && !orderDrafts.has(activeDate) && !orderDrafts.has('personal');
   element('undo').disabled = busy;
-  element('save').disabled = busy || requiresRefresh || (!drafts.size && !orderDrafts.size) || !!conflicts.length;
+  element('save').disabled = busy || requiresRefresh || (!drafts.size && !orderDrafts.size && !bindingDrafts.length && !followupOrderDirty) || !!conflicts.length;
   element('update-followups').disabled = busy || requiresRefresh || !snapshot ||
     !!currentDay()?.ambiguous || !!currentList('personal')?.ambiguous;
 }
@@ -247,6 +264,11 @@ function renderTask(row, day) {
     const text = document.createElement('span');
     text.textContent = change?.renameTo ?? row.title;
     const stageCheckmark = () => {
+      const link = snapshot.lineage.links.find(item => item.id === row.lineage);
+      if (link && !window.confirm('本次勾选将同步：' + link.refs.map(ref => ref.date === 'personal' ? '持续来源' : ref.date).join('、') +
+          '。只传播勾选，不修改其他副本文字；是否暂存？')) {
+        input.checked = change?.checked ?? row.checked; return;
+      }
       const changes = drafts.get(day.date) ?? new Map();
       if (row.add) changes.set(row.key, { ...changes.get(row.key), checked: input.checked });
       else {
@@ -259,6 +281,12 @@ function renderTask(row, day) {
       updateDrafts(day.date, changes);
     };
     input.addEventListener('change', stageCheckmark);
+    if (row.lineage) {
+      const linked = document.createElement('small');
+      linked.textContent = ' · 已关联';
+      label.title = '提交勾选时同步该持续来源与明确关联的日期副本；改名不改其他副本文字。';
+      label.append(linked);
+    }
     label.append(input, text);
     if (!row.editable || row.add) {
       const tag = document.createElement('small');
@@ -371,10 +399,10 @@ function reorderFollowups(source, target, after = false) {
   titles.splice(titles.indexOf(source), 1);
   titles.splice(titles.indexOf(target) + Number(after), 0, source);
   followupOrder = [...titles, ...followupOrder.filter(title => !titles.includes(title))];
-  try { localStorage.setItem(followupOrderStorageKey, JSON.stringify(followupOrder)); }
-  catch { render(); status('顺序已调整，但浏览器无法保存；请保持页面打开。', true); return; }
+  followupOrderDirty = true;
+  storeDrafts();
   render();
-  status('持续跟进顺序已保存到本机，刷新后保留。');
+  status('视图顺序已暂存，提交后存入同一云笔记；其他Web客户端刷新后读取。手机原生列表不受此视图排序控制。');
 }
 
 function stageFollowupsForSelectedDate() {
@@ -405,7 +433,34 @@ function stageFollowupsForSelectedDate() {
     known.add(title);
     added++;
   }
-  if (added) updateDrafts(activeDate, changes);
+  // Existing same-title entries are suggestions only. Identity is established by explicit confirmation.
+  const suggestions = [];
+  const personal = currentList('personal');
+  for (const source of personal?.rows ?? []) {
+    if (!source.editable || drafts.get('personal')?.has(source.key)) continue;
+    const targets = currentList(activeDate)?.rows.filter(row => row.title === source.title) ?? [];
+    const addition = [...changes.values()].find(change => change.add && change.title === source.title);
+    if (targets.length > 1 || targets.some(row => !row.editable)) {
+      status('同名副本有歧义，保留原勾选和文字，请先核对重复项。', true); continue;
+    }
+    const target = targets[0];
+    if (target && changes.has(target.key) || !target && !addition) continue;
+    if (target?.lineage && target.lineage === source.lineage) continue;
+    const binding = {
+      source: { date: 'personal', key: source.key, before: source.checked },
+      target: target ? { date: activeDate, key: target.key, before: target.checked }
+        : { date: activeDate, title: addition.title, add: true },
+    };
+    if (bindingDrafts.some(item => item.source.key === source.key && item.target.date === activeDate)) continue;
+    suggestions.push({ binding, title: source.title, source, target });
+  }
+  if (suggestions.length && window.confirm('确认关联以下持续来源与所选日期副本？同名仅作候选，确认表示同一事项。\n' +
+      suggestions.map(item => item.title + '：持续' + (item.source.checked ? '已完成' : '未完成') +
+        ' / 副本' + (item.target ? item.target.checked ? '已完成' : '未完成' : '新增未完成')).join('\n') +
+      '\n本次只保存关系，不改现有勾选；以后勾选任一关联项将同步其持续来源及所有明确关联的日期副本。')) {
+    bindingDrafts.push(...suggestions.map(item => item.binding));
+  }
+  if (added || bindingDrafts.length) updateDrafts(activeDate, changes);
   status(added ? '已为 ' + activeDate + ' 暂存 ' + added + ' 项缺项，点“提交全部到小米”保存。'
     : '所选日期已包含持续跟进事项，没有重复添加。');
 }
@@ -419,11 +474,19 @@ function restoreMoveSource(change) {
   else drafts.delete(change.sourceDate);
 }
 
+function isLinkedSource(date, key) {
+  return snapshot?.lineage?.links.some(link => link.refs.some(ref => ref.date === date && ref.key === key)) ?? false;
+}
+
 function stagePersonalMove(source) {
   const list = currentList(source.date);
   const sourceChanges = drafts.get(source.date) ?? new Map();
   const row = displayedRows(list, sourceChanges).find(row => row.key === source.key);
   if (!row?.editable) return;
+  if (isLinkedSource(source.date, row.key)) {
+    status('该副本已关联持续来源，请直接编辑持续来源；移除日期副本可用删除，不重复转入。现有草稿和关联保持。', true);
+    return;
+  }
   const change = sourceChanges.get(row.key);
   const title = change?.renameTo ?? row.title;
   if (['开会', 'Email', '家居用具'].includes(title)) {
@@ -650,7 +713,13 @@ async function synchronize(batch) {
     if (batch) {
       drafts.clear();
       orderDrafts.clear();
+      bindingDrafts = [];
+      followupOrderDirty = false;
       storeDrafts();
+    }
+    if (!followupOrderDirty) {
+      if (snapshot.stateStored) followupOrder = [...snapshot.lineage.order];
+      else if (followupOrder.length) { followupOrderDirty = true; storeDrafts(); }
     }
     if (!currentDay() && !drafts.has(activeDate)) activeDate = snapshot.days[0].date;
     const time = new Date(snapshot.readAt).toLocaleTimeString('zh-CN', { hour12: false });
@@ -668,6 +737,7 @@ async function synchronize(batch) {
 }
 
 select.addEventListener('change', () => selectDay(select.value));
+element('cancel-bindings').addEventListener('click', () => { bindingDrafts = []; storeDrafts(); render(); status('已取消待保存的关联，勾选和文字未变。'); });
 element('update-followups').addEventListener('click', stageFollowupsForSelectedDate);
 element('add-task-form').addEventListener('submit', event => {
   event.preventDefault();
@@ -736,6 +806,12 @@ element('undo').addEventListener('click', () => {
 });
 element('save').addEventListener('click', () => {
   if (element('save').disabled) return;
+  // Restored session drafts can predate a new link. Reject the original UI remove+add transfer before serialization.
+  if ([...drafts.values()].some(changes => [...changes.values()].some(change => change.add && change.sourceDate &&
+      isLinkedSource(change.sourceDate, change.sourceKey)))) {
+    status('暂存的转入操作已涉及关联副本，请撤销该转入后核对持续来源。草稿和关联保持，未提交。', true);
+    return;
+  }
   const batch = [...drafts].map(([date, changes]) => ({
     date,
     changes: [...changes.values()].map(({ key, title, before, add, remove, checked, moveToPersonal, renameTo }) => {
@@ -752,10 +828,14 @@ element('save').addEventListener('click', () => {
       .map(row => drafts.get(date)?.get(row.key)?.renameTo ?? row.title),
   }));
   void synchronize({ days: batch.filter(item => item.date !== 'personal'),
-    ongoing: batch.filter(item => item.date === 'personal'), orders });
+    ongoing: batch.filter(item => item.date === 'personal'), orders,
+    bindings: bindingDrafts, lineageBefore: snapshot.lineage,
+    linkedBefore: [...snapshot.days, ...snapshot.ongoing].flatMap(group => group.rows.map(row =>
+      ({ date: group.date, key: row.key, checked: row.checked }))),
+    ...(followupOrderDirty ? { followupOrder } : {}) });
 });
 window.addEventListener('beforeunload', event => {
-  if (!draftStorageFailed || !drafts.size && !orderDrafts.size) return;
+  if (!draftStorageFailed || !drafts.size && !orderDrafts.size && !bindingDrafts.length && !followupOrderDirty) return;
   event.preventDefault();
   event.returnValue = '';
 });
