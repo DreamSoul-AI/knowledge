@@ -16,13 +16,14 @@ def adapt_personal_profile(data):
     for original in data.get("sources", []):
         source = dict(original)
         reference = original.get("reference")
-        if not isinstance(reference, str) or not reference.strip():
+        has_reference = isinstance(reference, str) and bool(reference.strip())
+        if not has_reference and original.get("enabled") is not False:
             raise ValueError("missing_profile_reference")
         aliases = original.get("aliases", [])
         if not isinstance(aliases, list):
             raise ValueError("invalid_aliases")
         label = original.get("label")
-        source.update(locator={"reference": reference}, aliases=aliases + ([label] if label else []),
+        source.update(locator={"reference": reference} if has_reference else {}, aliases=aliases + ([label] if label else []),
                       access_mode=original.get("access_mode", "metadata_only"),
                       scope_basis=original.get("scope_basis", original.get("scope", "")),
                       kind=original.get("kind", original.get("adapter")))
