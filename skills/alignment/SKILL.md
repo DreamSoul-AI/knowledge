@@ -1,6 +1,6 @@
 ---
 name: alignment
-description: Align human and Agent understanding during consequential work. Use when the goal or intended outcome has multiple plausible interpretations, corrections repeat, or the work no longer matches what the user wants.
+description: Align human and Agent understanding during consequential work. Use when the goal or intended outcome has multiple plausible interpretations, corrections repeat, the work no longer matches what the user wants, or the user explicitly requests an interview or calibration.
 ---
 
 # 对齐
@@ -13,6 +13,12 @@ description: Align human and Agent understanding during consequential work. Use 
 - **Plan mode**：借鉴先探索事实，再澄清意图和关键约束，最后形成可交接方案与验收条件的顺序。用户明确只讨论或先规划时，相关分支保持规划范围；明确转入执行后，按已有授权接续。技能文字不能自行切换宿主的真实协作模式。
 
 两项参照的原文、适用差异与示例见[方法与案例](references/method-and-cases.md)。不把所有任务都变成完整访谈或重复审批。
+
+## 选择对齐方式
+
+默认保持轻量：目标清楚直接做，单处分歧只问影响结果的关键问题。用户明确要求访谈、校准或集中澄清时，先结合上下文、已确认决定和可自查事实估计范围，再按[访谈与收敛](references/interview.md)展开，不将日常任务自动升级为访谈。
+
+用户明确“一次问完”时，首轮按主题分组列出当前能识别的全部实质问题，不用单题试探拖成多轮；依赖前答的问题可同时说明触发条件，不要求用户回答尚不适用的分支。复杂访谈未指定方式时，优先集中独立问题；只有答案会改变后续分支或用户指定，才逐项追问。支持语音式自由陈述、跳序和合并回答，从实际回答提取已决内容后动态收敛，不把问题数量或轮次变成配额。
 
 ## 工作方式
 

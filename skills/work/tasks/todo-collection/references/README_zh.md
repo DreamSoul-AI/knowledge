@@ -28,3 +28,5 @@ python -m unittest discover -s tests -v
 安装时保留整个包，包括 `scripts/`、`tests/` 和 `references/`。[技能正文](../SKILL.md) · [English](README.md)。
 
 即时通讯、工作留言板、文档评论与通知按四类配置分别核覆盖。按[消息覆盖合同](message-coverage.md)运行 `scripts/prepare_sources.py`，保留已审快照的消息身份、来源和断点，缺读或通知原件未定位均留下缺口。它不读取真实消息、不自动判断责任、不派工。[合成例子](message-example.json)故意保留两项未读来源，不能报告成全量覆盖。
+
+用户可维护明确来源清单、已确认语义别名/refer及既有索引入口，见[来源定位合同](source-list.md)。本地解析只匹配明确别名，不抓取索引或读取Base记录；候选Base先核获准元数据，实际表/视图、责任/状态、时间范围与断点未明确前不读任务记录。原归并/消息快照合同与成功状态不迁移。

@@ -28,3 +28,5 @@ The optional revisioned withdrawal record suppresses cancelled source evidence w
 Install this complete package, including `scripts/`, `tests/` and `references/`. [Skill instructions](../SKILL.md) · [中文](README_zh.md).
 
 For separately configured IM, work-message boards, document comments and notifications, use the [message coverage contract](message-coverage.md) and `scripts/prepare_sources.py`. It checks reviewed snapshots, retains source metadata/checkpoints and reports missing or unresolved reads. It performs no live message retrieval, semantic extraction or dispatch. The [synthetic example](message-example.json) deliberately has two unread sources and must not be reported as complete coverage.
+
+Per-user source lists, confirmed semantic references and existing index hints use [source resolution](source-list.md). The local helper resolves explicit aliases only; it does not fetch an index or authenticate/read Base records. Metadata inspection and actual records/obligation extraction have separate scope.

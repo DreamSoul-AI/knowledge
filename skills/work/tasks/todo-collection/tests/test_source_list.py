@@ -1,0 +1,60 @@
+import copy
+import importlib.util
+from pathlib import Path
+import unittest
+
+SPEC = importlib.util.spec_from_file_location("source_list", Path(__file__).parents[1] / "scripts/resolve_source_list.py")
+MODULE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(MODULE)
+
+
+class SourceListTests(unittest.TestCase):
+    def config(self):
+        return {"schema": "todo-source-list/v1", "sources": [{"id": "tasks", "kind": "base", "enabled": True, "aliases": ["My Tasks"], "locator": {"url": "<private-source-url>"}, "access_mode": "metadata_only", "scope_basis": "explicit metadata inspection only"}], "references": [" my   tasks "]}
+
+    def test_explicit_alias_only(self):
+        r = MODULE.resolve(self.config())
+        self.assertEqual(r["decisions"][0]["status"], "resolved")
+        self.assertEqual(r["selected_sources"][0]["access_mode"], "metadata_only")
+        self.assertFalse(r["executable"])
+        self.assertFalse(r["fetch_performed"])
+
+    def test_disabled_not_promoted(self):
+        c = self.config(); c["sources"][0]["enabled"] = False
+        self.assertEqual(MODULE.resolve(c)["decisions"][0]["status"], "disabled")
+        self.assertEqual(MODULE.resolve(c)["selected_sources"], [])
+
+    def test_ambiguous_including_disabled(self):
+        c = self.config(); other = copy.deepcopy(c["sources"][0]); other.update(id="other", enabled=False); c["sources"].append(other)
+        self.assertEqual(MODULE.resolve(c)["decisions"][0]["status"], "ambiguous")
+        self.assertEqual(MODULE.resolve(c)["selected_sources"], [])
+
+    def test_no_fuzzy_guess_or_url_expansion(self):
+        c = self.config(); c["references"] = ["tasks today", "https://unconfigured.invalid/"]
+        self.assertEqual([d["status"] for d in MODULE.resolve(c)["decisions"]], ["unknown", "unknown"])
+
+    def test_index_is_locator_not_fetch(self):
+        c = self.config(); c.update(index_ref="<private-index>", semantic_refs=[{"label": "current work", "source_ids": ["tasks"]}], references=["current work"])
+        r = MODULE.resolve(c); self.assertEqual(r["decisions"][0]["source_ids"], ["tasks"]); self.assertFalse(r["fetch_performed"])
+
+    def test_empty_requests_select_nothing(self):
+        c = self.config(); c["references"] = []
+        self.assertEqual(MODULE.resolve(c)["selected_sources"], [])
+
+    def test_missing_scope_rejected(self):
+        c = self.config(); c["sources"][0].pop("scope_basis")
+        with self.assertRaisesRegex(ValueError, "missing_scope_basis"): MODULE.resolve(c)
+
+    def test_unknown_index_target_rejected(self):
+        c = self.config(); c["semantic_refs"] = [{"label": "x", "source_ids": ["missing"]}]
+        with self.assertRaisesRegex(ValueError, "unknown_index_target"): MODULE.resolve(c)
+
+    def test_duplicate_source_identity_rejected(self):
+        c = self.config(); c["sources"].append(copy.deepcopy(c["sources"][0]))
+        with self.assertRaisesRegex(ValueError, "invalid_or_duplicate_source_id"): MODULE.resolve(c)
+
+    def test_alias_changes_do_not_mutate_input(self):
+        c = self.config(); old = copy.deepcopy(c); MODULE.resolve(c); self.assertEqual(c, old)
+
+
+if __name__ == "__main__": unittest.main()

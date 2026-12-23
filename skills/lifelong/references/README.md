@@ -4,6 +4,8 @@
 
 Follow the [skill instructions](../SKILL.md) when the same lead conversation should continue work and verify results across turns. Provide an agreed direction or milestone, acceptance criteria, and a readable Markdown checkpoint. Run the workflow only when asked to start or resume. Treat a status request as read-only.
 
+Continue toward the complete outcome for the current scope. Replan when repeated small steps do not close the critical gap. Reviewing lessons after a pause or cleared goal does not authorize restarting the work or mode.
+
 ## Installation
 
 Install lifelong together with [goal-setting](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/goal-setting) and [multi-agent](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/multi-agent) in the same skills directory using the host's usual installation procedure. Those public entries also work when you are reading only the standalone lifelong package.

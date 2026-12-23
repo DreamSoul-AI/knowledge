@@ -4,6 +4,8 @@
 
 需要同一主对话跨回合推进和验收时，按[主指令](../SKILL.md)启动。准备用户确认的长期方向或里程碑、通过条件和可回读的 Markdown 检查点。只有收到启动或恢复要求才执行。查询进度时只读现状。
 
+连续接续服务本轮完整成果；重复小步未缩小关键差距时先重规划。用户暂停或清除目标后，复盘交接不恢复原业务或模式。
+
 ## 安装
 
 按当前宿主的安装方式，把 lifelong、[goal-setting](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/goal-setting) 和 [multi-agent](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/multi-agent) 装在同一技能目录。只打开 lifelong 独立包时，也可从这两个正式入口读取配套技能。
