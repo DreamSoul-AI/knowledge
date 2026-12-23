@@ -99,3 +99,31 @@ class PersonalProfileTests(unittest.TestCase):
     def test_input_profile_not_modified(self):
         c = self.config(); old = copy.deepcopy(c); MODULE.resolve(c)
         self.assertEqual(c, old)
+
+
+class PendingPersonalProfileTests(unittest.TestCase):
+    def profile(self):
+        return {"schema": "personal-todo-collection-profile/v1", "sources": [
+            {"id": "ready", "enabled": True, "reference": "<configured>", "scope": "bounded"},
+            {"id": "pending", "label": "Later", "enabled": False, "reference": None,
+             "setup_status": "needs_configuration", "reason": "scope not chosen"}],
+            "semantic_index": {"later": ["pending"]}, "references": ["ready", "later"]}
+
+    def test_disabled_missing_reference_does_not_block_active_source(self):
+        c = self.profile(); old = copy.deepcopy(c); result = MODULE.resolve(c)
+        self.assertEqual([d["status"] for d in result["decisions"]], ["resolved", "disabled"])
+        self.assertEqual([s["id"] for s in result["selected_sources"]], ["ready"])
+        pending = MODULE.adapt_personal_profile(c)["sources"][1]
+        self.assertEqual(pending["locator"], {})
+        self.assertEqual(pending["setup_status"], "needs_configuration")
+        self.assertEqual(pending["reason"], "scope not chosen")
+        self.assertEqual(c, old); self.assertFalse(result["executable"])
+
+    def test_enabling_pending_source_still_requires_reference(self):
+        c = self.profile(); c["sources"][1]["enabled"] = True
+        with self.assertRaisesRegex(ValueError, "missing_profile_reference"): MODULE.resolve(c)
+
+    def test_disabled_pending_source_with_no_reference_key_is_preserved(self):
+        c = self.profile(); c["sources"][1].pop("reference"); c["references"] = ["pending"]
+        r = MODULE.resolve(c); self.assertEqual(r["decisions"][0]["status"], "disabled")
+        self.assertEqual(r["selected_sources"], [])
