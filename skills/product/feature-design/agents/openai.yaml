@@ -1,0 +1,3 @@
+interface:
+  display_name: "产品功能设计 feature-design"
+  short_description: "从用户目标推导功能规则和验收，并可生成、写入与核对可编辑 Figma 原型"
