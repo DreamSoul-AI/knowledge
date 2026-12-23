@@ -112,6 +112,7 @@
 | 技能 | 用途 | 说明 |
 | --- | --- | --- |
 | [会议归档 meeting-archive](skills/meeting/meeting-archive/SKILL.md) | 按负责人归档会议，优先复用已有成果 | [English](skills/meeting/meeting-archive/references/README.md) / [中文](skills/meeting/meeting-archive/references/README_zh.md) |
+| [会议背景 meeting-background](skills/meeting/meeting-background/SKILL.md) | 按使用者配置的来源与版式准备本人会议背景 | [English](skills/meeting/meeting-background/references/README.md) / [中文](skills/meeting/meeting-background/references/README_zh.md) |
 | [会议总结 meeting-minutes](skills/meeting/meeting-minutes/SKILL.md) | 结合原始材料、补充材料和规范整理会议 | [English](skills/meeting/meeting-minutes/references/README.md) / [中文](skills/meeting/meeting-minutes/references/README_zh.md) |
 
 ### Google

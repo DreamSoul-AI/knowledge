@@ -112,6 +112,7 @@ Browse complete packages by [records](skills/work/records/README.md), [tasks](sk
 | Skill | Purpose | Docs |
 | --- | --- | --- |
 | [meeting-archive](skills/meeting/meeting-archive/SKILL.md) | Reuse existing results and archive calendar meetings by ownership | [English](skills/meeting/meeting-archive/references/README.md) / [中文](skills/meeting/meeting-archive/references/README_zh.md) |
+| [meeting-background](skills/meeting/meeting-background/SKILL.md) | Prepare an author’s meeting background using configured sources and presentation preferences | [English](skills/meeting/meeting-background/references/README.md) / [中文](skills/meeting/meeting-background/references/README_zh.md) |
 | [meeting-minutes](skills/meeting/meeting-minutes/SKILL.md) | Summarize meetings using supplied material and rules | [English](skills/meeting/meeting-minutes/references/README.md) / [中文](skills/meeting/meeting-minutes/references/README_zh.md) |
 
 ### Google
