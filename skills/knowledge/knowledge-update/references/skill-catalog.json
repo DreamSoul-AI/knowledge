@@ -33,6 +33,7 @@
     "workspace-management",
     "workspace-sync",
     "automation-install",
+    "meeting-background",
     "meeting-minutes",
     "personal-log",
     "todo-collection",
@@ -117,7 +118,8 @@
     "product-analysis": "skills/product/product-analysis",
     "lark-comment-review": "skills/lark/lark-comment-review",
     "workspace-maintain": "skills/workspace/workspace-maintain",
-    "workspace-maintenance": "skills/workspace/workspace-maintenance"
+    "workspace-maintenance": "skills/workspace/workspace-maintenance",
+    "meeting-background": "skills/meeting/meeting-background"
   },
   "renames": {
     "codex-conversation-management": "conversation-management",
