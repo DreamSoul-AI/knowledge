@@ -324,6 +324,101 @@ class AdoptionTests(unittest.TestCase):
         self.assertEqual(again['status'],'complete')
         self.assertEqual([i['skill'] for i in again['layers'][0]['items']],['new-name'])
 
+    def test_product_steps_install_independently_and_old_collection_selects_trial(self):
+        for requested, expected in [('product-search', 'product-search'),
+                                    ('product-analysis', 'product-analysis'),
+                                    ('product-trial', 'product-trial'),
+                                    ('product-usability-test', 'product-trial'),
+                                    ('product-trial-collection', 'product-trial')]:
+            with self.subTest(requested=requested):
+                self.record['selection'] = {'mode': 'selected', 'skills': [requested]}
+                result = self.reconcile(REPO, REV, self.record, False, None)
+                self.assertEqual(result['status'], 'complete')
+                self.assertEqual([i['skill'] for i in result['layers'][0]['items']], [expected])
+
+    def old_trial_suite(self):
+        parent = self.package(self.old, 'product-usability-test', 'coordinator')
+        for child in ('product-trial-collection', 'product-trial-analysis'):
+            old = self.package(self.old, child, 'old phase')
+            shutil.move(str(old), str(parent / child))
+        self.record['selection'] = {'mode': 'selected', 'skills': [parent.name]}
+        return self.seed(parent.name)
+
+    def test_nested_trial_upgrade_uses_saved_parent_when_old_source_is_offline(self):
+        parent = self.old_trial_suite()
+        self.record['layers'][0]['adopted'] = [parent.name]
+        initial = self.reconcile(self.old, 'a' * 40, self.record, True, None)
+        self.assertEqual(initial['status'], 'complete', initial)
+        (parent / 'product-trial-collection/notes.md').write_text('trial notes')
+        (parent / 'product-trial-analysis/notes.md').write_text('analysis notes')
+        before = self.snapshot(self.user)
+        preview = self.reconcile(REPO, REV, self.record, False, None)
+        self.assertEqual(preview['status'], 'complete', preview)
+        self.assertEqual(before, self.snapshot(self.user))
+        result = self.reconcile(REPO, REV, self.record, True, None)
+        self.assertEqual(result['status'], 'complete', result)
+        self.assertFalse(parent.exists())
+        self.assertEqual((self.user / 'product-trial/notes.md').read_text(), 'trial notes')
+        self.assertEqual((self.user / 'product-analysis/notes.md').read_text(), 'analysis notes')
+
+    def test_old_trial_merges_collection_into_parent_and_promotes_analysis_once(self):
+        parent = self.old_trial_suite()
+        preference = 'trial-reader-preferences.local.md'
+        (parent / 'product-trial-collection' / preference).write_text('plain language')
+        (parent / 'product-trial-analysis' / 'notes.md').write_text('keep analysis notes')
+        before = self.snapshot(self.user)
+        preview = self.reconcile(REPO, REV, self.record, False, self.old)
+        self.assertEqual(preview['status'], 'complete')
+        self.assertEqual(before, self.snapshot(self.user))
+        result = self.reconcile(REPO, REV, self.record, True, self.old)
+        self.assertEqual(result['status'], 'complete', result)
+        self.assertFalse(parent.exists())
+        trial = self.user / 'product-trial'
+        self.assertEqual((trial / preference).read_text(), 'plain language')
+        self.assertEqual((self.user / 'product-analysis/notes.md').read_text(), 'keep analysis notes')
+        self.assertFalse((self.user / 'product-search').exists())
+        self.assertEqual(list(trial.rglob('SKILL.md')), [trial / 'SKILL.md'])
+        after = self.snapshot(self.user)
+        repeat = self.reconcile(REPO, REV, self.record, True, self.old)
+        self.assertEqual(repeat['status'], 'complete')
+        self.assertEqual(after, self.snapshot(self.user))
+
+    def test_conflicting_nested_trial_preferences_leave_original_suite_intact(self):
+        parent = self.old_trial_suite()
+        preference = 'trial-reader-preferences.local.md'
+        (parent / preference).write_text('local parent preference')
+        (parent / 'product-trial-collection' / preference).write_text('different child preference')
+        before = self.snapshot(parent)
+        result = self.reconcile(REPO, REV, self.record, True, self.old)
+        self.assertEqual(result['status'], 'partial')
+        self.assertEqual(before, self.snapshot(parent))
+
+    def test_held_trial_parent_keeps_both_embedded_stages(self):
+        parent = self.old_trial_suite()
+        self.record['layers'][0]['keep_legacy'] = [parent.name]
+        before = self.snapshot(self.user)
+        result = self.reconcile(REPO, REV, self.record, True, self.old)
+        self.assertEqual(result['status'], 'partial')
+        self.assertEqual(before, self.snapshot(self.user))
+
+    def test_flat_trial_rename_merges_both_personalizations_without_extra_packages(self):
+        legacy = 'product-usability-test'
+        self.package(self.old, legacy, 'old independent trial')
+        old = self.seed(legacy)
+        (old / 'trial-reader-preferences.local.md').write_text('plain language')
+        trial = self.user / 'product-trial'
+        shutil.copytree(REPO / 'skills/product/product-trial', trial)
+        (trial / 'local-notes.md').write_text('existing notes')
+        self.record['selection'] = {'mode': 'selected', 'skills': [legacy, trial.name]}
+        result = self.reconcile(REPO, REV, self.record, True, self.old)
+        self.assertEqual(result['status'], 'complete', result)
+        self.assertEqual(list(self.user.iterdir()), [trial])
+        self.assertEqual((trial / 'trial-reader-preferences.local.md').read_text(), 'plain language')
+        self.assertEqual((trial / 'local-notes.md').read_text(), 'existing notes')
+        item, = result['layers'][0]['items']
+        self.assertIn(legacy, item['reference_review'])
+        self.assertTrue((Path(item['backup']) / legacy / 'SKILL.md').is_file())
+
     def bundled_parent(self):
         old_parent = self.package(self.old, 'parent-skill', 'old parent')
         self.package(self.new, 'parent-skill', 'new parent')
@@ -376,7 +471,7 @@ class AdoptionTests(unittest.TestCase):
         before=self.snapshot(parent)
         result=self.run_update()
         self.assertEqual(result['status'],'partial')
-        self.assertTrue((self.user/'new-name/SKILL.md').is_file())
+        self.assertTrue((self.user/'new-name/SKILL.md').is_file(), result)
         self.assertEqual(self.snapshot(parent),before)
 
     def test_held_bundled_legacy_does_not_change_parent(self):

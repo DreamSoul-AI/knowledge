@@ -57,7 +57,7 @@
     "conversation-resume",
     "conversation-refresh",
     "conversation-wrap-up",
-    "product-usability-test"
+    "product-trial"
   ],
   "paths": {
     "general-search": "skills/work/information/general-search",
@@ -113,7 +113,7 @@
     "conversation-refresh": "skills/conversation/conversation-refresh",
     "conversation-wrap-up": "skills/conversation/conversation-wrap-up",
     "meeting-archive": "skills/meeting/meeting-archive",
-    "product-usability-test": "skills/product/product-usability-test",
+    "product-trial": "skills/product/product-trial",
     "product-search": "skills/product/product-search",
     "feature-design": "skills/product/feature-design",
     "product-analysis": "skills/product/product-analysis",
@@ -136,7 +136,8 @@
     "gorkbot": "grok-bot",
     "cursor": "grok-build",
     "calendar-meeting-archive": "meeting-archive",
-    "product-trial-collection": "product-search",
+    "product-usability-test": "product-trial",
+    "product-trial-collection": "product-trial",
     "product-trial-analysis": "product-analysis",
     "workspace-maintain": "workspace-maintenance"
   },
@@ -149,7 +150,7 @@
       "parent": "product-usability-test",
       "path": "product-trial-collection",
       "legacy": "product-trial-collection",
-      "skill": "product-search"
+      "skill": "product-trial"
     },
     {
       "parent": "product-usability-test",
@@ -159,10 +160,6 @@
     }
   ],
   "skill_dependencies": {
-    "product-usability-test": [
-      "product-search",
-      "product-analysis"
-    ],
     "conversation-archive": [
       "conversation-review"
     ],

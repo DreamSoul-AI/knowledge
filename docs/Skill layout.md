@@ -23,7 +23,7 @@ skills/
     environment/    python-environment
     repository/     repository-setup, github-maintenance, github-summary
     deployment/     public-website-deployment
-  product/          product-usability-test, product-search, product-analysis
+  product/          product-search, product-trial, product-analysis
   hr/recruitment/   recruitment-research, recruitment-posting, recruitment-plan
   meeting/          meeting-archive, meeting-minutes
   workspace/        workspace-install, workspace-management, workspace-sync
@@ -45,10 +45,11 @@ maps stable IDs to source paths. For example, `skills/work/information/general-s
 installs as `<host skills>/general-search/`. Each leaf includes its instructions,
 metadata, guides, scripts, templates and resources. Category folders are navigation.
 
-The installer expands declared required packages: product-usability-test needs
-product-search and product-analysis; conversation-archive needs conversation-review.
-An independent product stage can be installed on its own. Runtime handoffs locate
-installed skills by stable ID and pass explicit input, output and preference paths.
+The installer expands declared required packages, such as conversation-review
+for conversation-archive. [Product Research](../skills/product/README.md) names
+a workflow. Install product-search for discovery, product-trial for
+hands-on trials and product-analysis for interpretation. Each can run alone.
+Handoffs use stable IDs and explicit evidence and preference paths.
 
 ## Update paths and names together
 
@@ -57,15 +58,16 @@ Update them with their canonical package. The catalog checks all files and insta
 each identity once, preserving existing bootstrap and source consumers.
 
 Official renames map calendar-meeting-archive to meeting-archive,
-product-trial-collection to product-search, and product-trial-analysis to
-product-analysis. Historical commits retain their original layouts.
-`historical_paths` locates previous embedded stages without rewriting old sources.
+both product-usability-test and product-trial-collection to product-trial, and product-trial-analysis
+to product-analysis. `historical_paths` locates the original embedded packages.
+Existing product-search installations now provide discovery. Review old trial
+callers and select product-trial for them. Old automatic analysis
+callers should explicitly request a handoff to product-analysis.
 
-For an adopted old product workflow, the updater reconciles its embedded stages
-into independent packages before updating the parent. It preserves cleanly
-mergeable local preferences and additional files. Child conflicts or explicit
-legacy holds retain the original parent and stages; a parent conflict also
-retains the original embedded paths. Backups stay outside the discovery root.
+For an installed legacy bundle, the updater promotes the analysis child first.
+It merges the collection child and local preferences into the staged trial
+package. Conflicts and explicit holds retain the old parent and embedded paths.
+Backups stay outside the discovery root.
 
 See [adoption and migration](../skills/knowledge/knowledge-update/references/adoption.md)
 for preview, writable layers, caller review and recovery. Successful reruns do not

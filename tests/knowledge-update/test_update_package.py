@@ -133,6 +133,42 @@ class PackageUpdateTests(unittest.TestCase):
         for name in ['a.txt', 'b.txt']:
             self.assertEqual((self.current / name).read_text(), 'old\n')
 
+    def test_windows_replace_recovers_from_brief_denial(self):
+        self.seed('SKILL.md', 'old')
+        self.put(self.new, 'SKILL.md', 'new')
+        replace = os.replace
+        attempts = []
+        def deny_once(src, dest):
+            attempts.append(dest)
+            if len(attempts) == 1:
+                error = PermissionError('brief refusal')
+                error.winerror = 5
+                raise error
+            replace(src, dest)
+        with patch.object(updater.os, 'replace', side_effect=deny_once):
+            result = self.run_update(apply=True)
+        self.assertEqual(result['status'], 'updated', result)
+        self.assertEqual(len(attempts), 2)
+        self.assertEqual((self.current / 'SKILL.md').read_text(), 'new')
+
+    def test_windows_replace_stops_on_persistent_denial_or_concurrent_edit(self):
+        for edited in (False, True):
+            with self.subTest(edited=edited):
+                self.seed('SKILL.md', 'old')
+                self.put(self.new, 'SKILL.md', 'new')
+                def deny(src, dest):
+                    if edited:
+                        dest.write_text('concurrent')
+                    error = PermissionError('persistent refusal')
+                    error.winerror = 32
+                    raise error
+                with patch.object(updater.os, 'replace', side_effect=deny) as replace:
+                    result = self.run_update(apply=True)
+                self.assertEqual(result['status'], 'failed', result)
+                self.assertEqual(replace.call_count, 1 if edited else 4)
+                self.assertEqual((self.current / 'SKILL.md').read_text(), 'concurrent' if edited else 'old')
+                self.assertEqual(list(self.current.glob('*.knowledge-update-*')), [])
+
     def test_rollback_keeps_another_writers_edit(self):
         for name in ['a.txt', 'b.txt']:
             self.seed(name, 'old\n')

@@ -148,12 +148,14 @@ See [skill ownership and local variants](docs/Skill%20source%20ownership.md) for
 
 ### Product
 
+[Product Research](skills/product/README.md) combines three independent steps. Discover products, try selected candidates and analyze the evidence, or start with the materials you have.
+
 | Skill | Purpose | Docs |
 | --- | --- | --- |
 | [feature-design](skills/product/feature-design/SKILL.md) | Design user flows and acceptance criteria, write editable Figma prototypes and verify the result | [English](skills/product/feature-design/references/README.md) / [中文](skills/product/feature-design/references/README_zh.md) |
 | [product-analysis](skills/product/product-analysis/SKILL.md) | Analyze existing trial evidence, product mechanisms and design tradeoffs | [English](skills/product/product-analysis/references/README.md) / [中文](skills/product/product-analysis/references/README_zh.md) |
-| [product-search](skills/product/product-search/SKILL.md) | Explore products through real trials and capture role-based observations and independent feature checks | [English](skills/product/product-search/references/README.md) / [中文](skills/product/product-search/references/README_zh.md) |
-| [product-usability-test](skills/product/product-usability-test/SKILL.md) | Run role-based product trials, check feature coverage and analyze usability evidence | [English](skills/product/product-usability-test/references/README.md) / [中文](skills/product/product-usability-test/references/README_zh.md) |
+| [product-search](skills/product/product-search/SKILL.md) | Find competitors and alternatives by task, product or channel and verify access routes | [English](skills/product/product-search/references/README.md) / [中文](skills/product/product-search/references/README_zh.md) |
+| [product-trial](skills/product/product-trial/SKILL.md) | Try products from acquisition and setup through actual use, artifact retrieval and follow-up checks | [English](skills/product/product-trial/references/README.md) / [中文](skills/product/product-trial/references/README_zh.md) |
 
 ### Design
 
