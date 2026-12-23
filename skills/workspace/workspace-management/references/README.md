@@ -6,7 +6,7 @@ One routing entry for Workspace and Knowledge setup/update. It delegates executi
 | --- | --- |
 | First Workspace preparation, with no local checkout required | [workspace-install](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/workspace-install) |
 | Synchronize data and directories of an existing Workspace | [workspace-sync](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/workspace-sync) |
-| Maintain workspace relationships, adopt templates/rules or coordinate adopted capabilities | workspace-maintain (complete reviewed leaf package; verify release availability before installation) |
+| Maintain workspace relationships, adopt templates/rules or coordinate adopted capabilities | workspace-maintenance (complete reviewed leaf package; verify release availability before installation) |
 | First Knowledge installation, or complete Workspace plus Knowledge setup | [knowledge-install](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/knowledge-install) |
 | Check/update already adopted skills or tools only | [knowledge-update](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/knowledge-update) |
 
