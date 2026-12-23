@@ -105,6 +105,19 @@ def verify_source(source, revision):
             raise ValueError('Source differs from fixed Git tree: ' + name)
 
 
+def stage_package(installed, destination, baseline, bundles):
+    """Copy a package and leave separately migrated children out of both sides."""
+    children = {entry['path'] for entry in bundles if entry['parent'] == installed.name}
+    def copy(source, target):
+        shutil.copytree(source, target, ignore=lambda path, names: children if Path(path) == source else ())
+    copy(installed, destination)
+    if not children or not baseline:
+        return baseline
+    filtered = destination.with_name(destination.name + '-baseline')
+    copy(baseline, filtered)
+    return filtered
+
+
 def reconcile(source, revision, record, state_dir, work_dir, apply=False, base_source=None, installer=None):
     if not re.fullmatch(r'[0-9a-f]{40}', revision):
         raise ValueError('Use a fixed full source commit')
@@ -174,14 +187,25 @@ def reconcile(source, revision, record, state_dir, work_dir, apply=False, base_s
                 wanted = selected
         wanted = wanted - exclusions
         wanted = set(catalogue.installation_order(wanted, rules)) - exclusions
-        bundled = [entry for entry in rules.get('bundled_migrations', [])
-                   if entry['parent'] in wanted
-                   and (root / entry['parent'] / entry['path'] / 'SKILL.md').is_file()]
+        bundled = []
+        for entry in rules.get('bundled_migrations', []):
+            # The on-disk parent may itself have been renamed.
+            destination = catalogue.canonical(entry['parent'], source, rules)
+            if (destination in wanted and entry['parent'] not in keep_legacy
+                    and (root / entry['parent'] / entry['path'] / 'SKILL.md').is_file()):
+                bundled.append(dict(entry, destination=destination))
         wanted.update(entry['skill'] for entry in bundled if entry['skill'] not in exclusions)
+        # Only installed bundles impose ordering. A child folded into its own
+        # parent is merged in the parent's staging area, with no self-edge.
+        ordering = dict(rules.get('skill_dependencies', {}))
+        for entry in bundled:
+            parent, child = entry['destination'], entry['skill']
+            if child != parent:
+                ordering[parent] = [*ordering.get(parent, []), child]
         completed, bundle_proofs = {}, {}
         report = {'path': key, 'authorized_write': layer.get('writable') is True, 'items': []}
         result['layers'].append(report)
-        for name in catalogue.installation_order(wanted, rules):
+        for name in catalogue.installation_order(wanted, dict(rules, skill_dependencies=ordering)):
             if name not in wanted: continue
             item = {'skill': name}
             report['items'].append(item)
@@ -190,9 +214,22 @@ def reconcile(source, revision, record, state_dir, work_dir, apply=False, base_s
             if any(child not in completed or completed[child].get('status') not in
                    ('unchanged', 'changes', 'updated', 'installed') for child in dependencies):
                 item.update(status='dependency-pending'); continue
-            parent_bundles = [entry for entry in bundled if entry['parent'] == name]
-            if any(entry['skill'] not in bundle_proofs for entry in parent_bundles):
+            parent_bundles = [entry for entry in bundled if entry['destination'] == name]
+            if any(entry['skill'] != name and entry['skill'] not in bundle_proofs for entry in parent_bundles):
                 item.update(status='dependency-pending'); continue
+            # Check separately promoted packages even when the new parent
+            # does not yet exist. In-place folds are checked with old_packages.
+            for entry in parent_bundles:
+                if entry['skill'] == name:
+                    continue
+                proof = bundle_proofs[entry['skill']]
+                child = root / entry['parent'] / entry['path']
+                if (updater.inventory(child) != proof['old'] or
+                        (apply and updater.inventory(root / entry['skill']) != proof['new'])):
+                    item.update(status='conflict', reason='Bundled package changed before parent update')
+                    break
+            if item.get('status') == 'conflict':
+                continue
             incoming = catalogue.package_path(source, name, rules)
             if not (incoming / 'SKILL.md').is_file():
                 item.update(status='missing-source'); continue
@@ -228,40 +265,28 @@ def reconcile(source, revision, record, state_dir, work_dir, apply=False, base_s
                 staging = Path(temp)
                 if target.exists():
                     prepared = staging / name
-                    shutil.copytree(target, prepared)
-                    if parent_bundles:
-                        for entry in parent_bundles:
-                            proof = bundle_proofs[entry['skill']]
-                            old = root / entry['parent'] / entry['path']
-                            if updater.inventory(old) != proof['old'] or (apply and updater.inventory(root / entry['skill']) != proof['new']):
-                                item.update(status='conflict', reason='Bundled package changed before parent update'); break
-                        if item.get('status') == 'conflict': continue
-                        if base:
-                            filtered = staging / 'parent-base'; shutil.copytree(base, filtered); base = filtered
-                        for entry in parent_bundles:
-                            for container in (prepared, base):
-                                if container and (container / entry['path']).exists():
-                                    removed = (container / entry['path']).resolve()
-                                    if not removed.is_relative_to(staging.resolve()): raise ValueError('Bundle staging escapes work directory')
-                                    shutil.rmtree(removed)
+                    base = stage_package(target, prepared, base, parent_bundles)
                     update = updater.update_package(prepared, incoming, base, True, staging / 'merge')
                     if update['status'] not in ('updated', 'unchanged'):
                         item.update(status=update['status'], detail=update); continue
                 for old, original in old_packages:
                     old_base = None
-                    old_saved = layer_state.get(old.name, {}).get('baseline')
+                    # The receipt tracks installation roots. Nested packages share
+                    # the parent's snapshot, even if a standalone copy also exists.
+                    package, *nested = old.relative_to(root).parts
+                    old_saved = layer_state.get(package, {}).get('baseline')
                     if old_saved:
                         path = Path(old_saved)
                         if path.is_absolute() or '..' in path.parts:
                             raise ValueError('Invalid saved legacy baseline path')
-                        candidate_base = state_dir / 'baselines' / path
+                        candidate_base = (state_dir / 'baselines' / path).joinpath(*nested)
                         if (candidate_base / 'SKILL.md').is_file(): old_base = candidate_base
                     if old_base is None and base_source and (catalogue.previous_package(base_source, old.name, rules) / 'SKILL.md').is_file():
                         old_base = catalogue.previous_package(base_source, old.name, rules)
                     if identity(old) != old.name:
                         item.update(status='conflict', reason='Legacy directory/name mismatch'); break
                     migrated = staging / ('migrated-' + old.relative_to(root).as_posix().replace('/', '__'))
-                    shutil.copytree(old, migrated)
+                    old_base = stage_package(old, migrated, old_base, parent_bundles)
                     merge = updater.update_package(migrated, incoming, old_base, True, staging / 'merge')
                     if merge['status'] not in ('updated', 'unchanged') or identity(migrated) != name:
                         item.update(status='conflict', reason='Legacy customization needs resolution', detail=merge); break
@@ -325,6 +350,10 @@ def reconcile(source, revision, record, state_dir, work_dir, apply=False, base_s
                         raise ValueError('New package readback mismatch; legacy entries retained')
                     # Move to a non-discovery backup only after the entire new package is readable.
                     for old, h in old_packages:
+                        # Nested originals were included in the verified parent
+                        # write and backup. Only separate packages remain to retire.
+                        if old.parent == target:
+                            continue
                         if updater.inventory(old) != h:
                             item.update(status='conflict', reason='Legacy changed before retirement'); break
                     if item.get('status') == 'conflict': continue
