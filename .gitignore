@@ -128,6 +128,7 @@ res/
 scripts/
 !skills/product/aios-ux-draft/scripts/
 !skills/product/aios-ux-draft/scripts/*.js
+!skills/product/aios-ux-draft/scripts/review.py
 !skills/product/feature-design/scripts/
 !skills/product/feature-design/scripts/*.py
 !skills/product/feature-design/scripts/*.js
