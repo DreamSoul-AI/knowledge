@@ -152,6 +152,7 @@
 
 | 技能 | 用途 | 说明 |
 | --- | --- | --- |
+| [AIOS 高保真起稿 aios-ux-draft](skills/product/aios-ux-draft/SKILL.md) | 实验版，按功能编号或文档在 Figma 用已发布组件绘制并核验首稿 | [English](skills/product/aios-ux-draft/references/README.md) / [中文](skills/product/aios-ux-draft/references/README_zh.md) |
 | [产品功能设计 feature-design](skills/product/feature-design/SKILL.md) | 设计用户流程、状态和验收条件，写入可编辑 Figma 原型并回读 | [English](skills/product/feature-design/references/README.md) / [中文](skills/product/feature-design/references/README_zh.md) |
 | [产品分析 product-analysis](skills/product/product-analysis/SKILL.md) | 分析已有试用材料、产品机制与设计取舍，形成有依据的研究结论 | [English](skills/product/product-analysis/references/README.md) / [中文](skills/product/product-analysis/references/README_zh.md) |
 | [产品发现 product-search](skills/product/product-search/SKILL.md) | 从需求、产品或渠道发现竞品与替代方案，核实来源和获取入口 | [English](skills/product/product-search/references/README.md) / [中文](skills/product/product-search/references/README_zh.md) |

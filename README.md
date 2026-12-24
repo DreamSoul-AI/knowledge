@@ -152,6 +152,7 @@ See [skill ownership and local variants](docs/Skill%20source%20ownership.md) for
 
 | Skill | Purpose | Docs |
 | --- | --- | --- |
+| [aios-ux-draft](skills/product/aios-ux-draft/SKILL.md) | Experimental. Draft and verify editable Figma screens from a feature ID or spec using published components | [English](skills/product/aios-ux-draft/references/README.md) / [中文](skills/product/aios-ux-draft/references/README_zh.md) |
 | [feature-design](skills/product/feature-design/SKILL.md) | Design user flows and acceptance criteria, write editable Figma prototypes and verify the result | [English](skills/product/feature-design/references/README.md) / [中文](skills/product/feature-design/references/README_zh.md) |
 | [product-analysis](skills/product/product-analysis/SKILL.md) | Analyze existing trial evidence, product mechanisms and design tradeoffs | [English](skills/product/product-analysis/references/README.md) / [中文](skills/product/product-analysis/references/README_zh.md) |
 | [product-search](skills/product/product-search/SKILL.md) | Find competitors and alternatives by task, product or channel and verify access routes | [English](skills/product/product-search/references/README.md) / [中文](skills/product/product-search/references/README_zh.md) |
