@@ -1,4 +1,4 @@
-# AIOS UX drafting · V3.4 experimental
+# AIOS UX drafting · V3.5 experimental
 
 [中文](README_zh.md) · [Agent instructions](../SKILL.md)
 
@@ -10,11 +10,13 @@ $skill-installer Install https://github.com/DreamSoul-AI/knowledge/tree/main/ski
 
 ## Try a draft
 
-In a configured project, select this skill and provide a feature ID such as `M02` or attach a specification. You can also say `$aios-ux-draft Draft the attached feature`. Open the returned Figma frame and check the entry point and main action. Walk through the flow. Reply “Confirm” to post the previewed comment on the matching Feishu record with a real mention of the configured reviewer and a frame link. Request changes to review a new draft first. Say “review only, no edits” to inspect an existing design.
+Select the skill and attach a specification, paste text, provide a local file path, share a GitHub or Feishu link, or send a feature ID. With a readable spec you can draft without a Feishu record or ID. For example, send `$aios-ux-draft Draft the account settings flow from docs/accounts.md`. The agent follows the referenced Git revision and separates requested features from background references.
+
+Open the Figma link and walk through the flow. Request changes by naming the step. A missing or ambiguous record leaves the draft available for review. Once the correct Feishu record and comment preview are shown, reply “Confirm” to submit that revision and mention the bound reviewer. Earlier feedback cannot authorize a later comment. Say “review only, no edits” for read-only work.
 
 ## One-time project setup
 
-Use approved project settings or specify a private `aios-ux-draft.local.json` outside the repository. See the [configuration example](README_zh.md). Supply your feature table, design reference, repository and reviewer as needed. ID lookup requires table access. Connect a native Figma editing tool with access to the source page, published components and write access to the team page. No .fig download is required. Keep credentials in the connector.
+Use approved project settings or specify a private `aios-ux-draft.local.json` outside the repository. See the [configuration example](README_zh.md). Supply the design reference, repository and feature table as needed. Table lookup and comment submission require Feishu access. Drafting from a document requires access to the source and to Figma. Connect a native Figma editing tool with access to the source page, published components and write access to the team page. No .fig download is required. Keep credentials in the connector.
 
 Pass only the figma object as config. Replace sample values with verified file keys and API node IDs. For T01, list the five initial component keys in this order — sidebar, menu, header, composer and navigation. Each corresponding variantKeys array lists extra approved variants. Empty lists allow only the initial variants. Omit both template IDs and key arrays for other layouts.
 
