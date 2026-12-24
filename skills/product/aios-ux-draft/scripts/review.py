@@ -1,0 +1,144 @@
+"""Preview one Feishu Base handoff. Use --confirmed only after the author confirms."""
+import argparse
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+
+
+def require(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+
+def cli(*args):
+    exe = shutil.which("lark-cli") or str(Path.home() / ".local/bin/lark-cli")
+    p = subprocess.run([exe, *args, "--as", "user", "--format", "json"],
+                       capture_output=True, text=True, timeout=45, check=False)
+    require(p.returncode == 0, "请检查飞书登录、权限和 CLI 版本")
+    result = json.loads(p.stdout)
+    require(result.get("ok") is True and result.get("identity") == "user", "无法核实飞书用户")
+    return result
+
+
+def locate(d):
+    url = urlsplit(d["featureTable"])
+    q = parse_qs(url.query)
+    require(url.scheme == "https" and (url.hostname or "").endswith((".feishu.cn", ".larksuite.com"))
+            and re.fullmatch(r"/base/[A-Za-z0-9]+/?", url.path), "请使用原多维表格地址")
+    base = url.path.strip("/").split("/")[-1]
+    table, view = q["table"][0], q["view"][0]
+    require(len(q["table"]) == len(q["view"]) == 1 and re.fullmatch(r"tbl\w+", table)
+            and re.fullmatch(r"vew\w+", view), "表或视图不唯一")
+    fields = ["功能编号", "功能", "记录类型"]
+    filters = {"logic": "and", "conditions": [[fields[0], "==", d["code"]]]}
+    data = cli("base", "+record-list", "--base-token", base, "--table-id", table,
+               "--field-id", fields[0], "--field-id", fields[1], "--field-id", fields[2],
+               "--filter-json", json.dumps(filters, ensure_ascii=False), "--limit", "2")["data"]
+    require(data["has_more"] is False and data["record_id_list"] == [d["record"]]
+            and len(data["data"]) == 1, "编号未唯一匹配原记录")
+    row = dict(zip(data["fields"], data["data"][0]))
+    require(row["功能编号"] == d["code"] and row["功能"] == d["name"]
+            and row["记录类型"] in (d["kind"], [d["kind"]]), "记录内容已变，请重新核对")
+    people = cli("contact", "+search-user", "--query", d["reviewer"], "--exclude-external-users")["data"]
+    hits = [u for u in people["users"] if u.get("localized_name") == d["reviewer"]
+            and u.get("is_activated") is True and u.get("is_cross_tenant") is False]
+    require(people["has_more"] is False and len(hits) == 1 and hits[0]["open_id"].startswith("ou_"),
+            "需核实唯一在职接手人")
+    return base, table, view, hits[0]["open_id"]
+
+
+def existing(d, table, uid, tag):
+    seen, token = set(), ""
+    while True:
+        flags = ["--page-token", token] if token else []
+        data = cli("drive", "+list-comments", "--url", d["featureTable"],
+                   "--solved-status", "all", "--page-size", "100", *flags)["data"]
+        for item in data["items"]:
+            replies = item["reply_list"]["replies"]
+            if not replies:
+                continue
+            r = replies[0]
+            elements = r["content"]["elements"]
+            body = "".join((e.get("text_run") or {}).get("text", "") for e in elements)
+            if tag not in body and not (d["frame"] in body and d["version"] in body):
+                continue
+            extra = r.get("extra") or {}
+            info = (json.loads(extra) if isinstance(extra, str) else extra).get("notify_extra", {})
+            require(info.get("record") and info.get("table"), "疑似重复，需在详情核对")
+            if (info["table"], info["record"]) != (table, d["record"]):
+                continue
+            require(tag in body and d["frame"] in body and
+                    any((e.get("person") or {}).get("user_id") == uid for e in elements),
+                    "发现同版评论或提及不一致，请核对详情，勿重发")
+            return item["comment_id"]
+        if data["has_more"] is False:
+            return None
+        token = data["page_token"]
+        require(token and token not in seen, "分页异常，需手动核对")
+        seen.add(token)
+
+
+def handoff(d, confirmed=None, state_dir=None):
+    for key in ("featureTable", "reviewer", "workspaceFileKey", "record", "code", "name",
+                "kind", "version", "frame", "summary", "tested", "focus"):
+        require(isinstance(d[key], str) and d[key].strip(), "缺少 " + key)
+    require(d.get("qaPassed") is True, "暂停提审")
+    frame = urlsplit(d["frame"])
+    require(frame.scheme == "https" and frame.hostname in ("figma.com", "www.figma.com")
+            and frame.path.split("/")[1:3] == ["design", d["workspaceFileKey"]]
+            and parse_qs(frame.query).get("node-id"), "缺少团队区具体画板链接")
+    base, table, view, uid = locate(d)
+    tag = f"【{d['code']} · UX {d['version']}】"
+    text = (f" {tag}{d['name']}，{d['summary']}。制稿人已确认流程，请接手复核。"
+            f"\n{d['tested']}。请重点看{d['focus']}。\n{d['frame']}")
+    parts = [{"type": "mention_user", "mention_user": uid}, {"type": "text", "text": text}]
+    args = ["drive", "+add-comment", "--doc", d["featureTable"], "--block-id",
+            "!".join([table, d["record"], view]), "--content", json.dumps(parts, ensure_ascii=False)]
+    pre = cli(*args, "--dry-run")
+    plan = pre["data"]
+    expected = {"block_id": table, "base_record_id": d["record"], "base_view_id": view}
+    require(pre.get("dry_run") and plan["file_token"] == base and len(plan["api"]) == 1
+            and plan["api"][0]["body"] == {"anchor": expected, "file_type": "bitable",
+                                            "reply_elements": parts}, "请核实记录与提及格式")
+    binding = json.dumps([d, uid, plan["context"]["user_open_id"]], sort_keys=True)
+    preview = hashlib.sha256(binding.encode()).hexdigest()[:20]
+    if confirmed is None:
+        return {"status": "待制稿人确认，未发送", "preview": preview, "reviewer": d["reviewer"], "comment": text}
+    require(confirmed == preview, "内容、对象或账号变化，需重新确认")
+    prior = existing(d, table, uid, tag)
+    if prior:
+        return {"status": "已存在，未重复发送", "comment_id": prior}
+    require(state_dir is not None, "缺少本次交接目录")
+    key = hashlib.sha256(f"{base}/{table}/{d['record']}/{tag}".encode()).hexdigest()[:24]
+    guard = state_dir / (".review-" + key)
+    try:
+        with guard.open("x", encoding="utf-8") as lock:
+            lock.write("本版已尝试发送，先查原记录")
+    except FileExistsError:
+        return {"status": "已尝试过，结果待核实，禁止重发"}
+    receipt = {}
+    try:
+        receipt = cli(*args)["data"]
+        cid = existing(d, table, uid, tag)
+        if cid and (not receipt.get("comment_id") or str(receipt["comment_id"]) == str(cid)):
+            return {"status": "已核实记录评论和提及", "comment_id": cid}
+    except Exception:
+        pass
+    return {"status": "发送结果待核实，禁止重发，请查看原记录", "comment_id": receipt.get("comment_id")}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("request", type=Path)
+    parser.add_argument("--confirmed", metavar="PREVIEW")
+    opts = parser.parse_args()
+    try:
+        result = handoff(json.loads(opts.request.read_text(encoding="utf-8")), opts.confirmed, opts.request.resolve().parent)
+    except (KeyError, ValueError, TypeError, IndexError, AttributeError, OSError, subprocess.SubprocessError) as exc:
+        sys.exit(f"未执行发送，请检查输入和飞书权限。{exc}")
+    print(json.dumps(result, ensure_ascii=False))
