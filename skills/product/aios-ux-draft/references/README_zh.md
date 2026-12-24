@@ -1,4 +1,4 @@
-# AIOS 高保真起稿 · V3.3 实验版
+# AIOS 高保真起稿 · V3.4 实验版
 
 [English](README.md) · [执行规则](../SKILL.md)
 
@@ -19,12 +19,22 @@ $skill-installer 请安装 https://github.com/DreamSoul-AI/knowledge/tree/main/s
 以下为字段示例。仅将 figma 对象作为脚本的 config。用源文件实际值替换示例，节点 ID 按 Figma API 格式填写。T01 五个 Key 依次对应项目与会话、桌面菜单栏、会话顶栏、消息输入、主导航。variantKeys 同序列出各自允许的附加变体，默认只允许初始变体。其他画面可省略两个模板 ID 和两个 Key 数组。密码和令牌留在连接器内。
 
 ```json
-{"featureTable":"FEATURE_TABLE","reference":"DESIGN_REFERENCE","repository":"PRODUCT_REPO","reviewer":"REVIEWER",
+{"featureTable":"FEATURE_TABLE","reference":"DESIGN_REFERENCE","repository":"PRODUCT_REPO",
  "figma":{"workspaceFileKey":"WORKSPACE","workspacePageId":"TEAM_PAGE",
  "sourceFileKey":"LIBRARY","sourcePageId":"AIOS_PAGE","templateSectionId":"TEMPLATE_SECTION","templateId":"T01_FRAME",
  "t01Keys":["SIDEBAR","MENU","HEADER","INPUT","NAV"],"variantKeys":[[],[],[],[],[]]}}
 ```
 
+## 固定接手人
+
+项目负责人预先在本机 `~/.config/aios-ux-draft/reviewer.json` 维护独立绑定。使用同一飞书应用核实的姓名、应用 ID 和接手人 Open ID，替换示例字段。配置保留在本地。任务不能传入这些字段，也不能按当前登录人补全。旧版预览需要重做。
+
+```json
+{"reviewer":"FULL_NAME","appId":"APP_ID","reviewerOpenId":"APP_SCOPED_OPEN_ID"}
+```
+
+只有包内脚本可以发送。缺少绑定、身份不符或试图提及自己时，停止发送并保留稿件。不能改用界面发送。
+
 ## 验收
 
-按[功能分区](canvas.md)检查放稿位置。对照[组件规则](components.md)和[模板检查](template.md)复核每个实例来源、画面与交互。缺关键控件或无法验证时暂停提审。按[确认与评论规则](review.md)预览消息并等待。每项每版只发一次，回读评论与人员标签。使用 Python 3.9+ 与已登录的 lark-cli，或有评论权限的飞书界面。featureTable 须包含表和视图，reviewer 填通讯录全名。配置留在本地。未确认不发送，默认不私聊、不改字段、不提交代码。
+按[功能分区](canvas.md)检查放稿位置。对照[组件规则](components.md)和[模板检查](template.md)复核每个实例来源、画面与交互。缺关键控件或无法验证时暂停提审。按[确认与评论规则](review.md)预览消息并等待。每项每版只发一次，回读评论与人员标签。使用 Python 3.9+ 和已登录且有评论权限的 lark-cli。featureTable 须包含表和视图。未确认不发送，默认不私聊、不改字段、不提交代码。
