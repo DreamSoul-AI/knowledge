@@ -1,4 +1,4 @@
-# AIOS UX drafting · V3.3 experimental
+# AIOS UX drafting · V3.4 experimental
 
 [中文](README_zh.md) · [Agent instructions](../SKILL.md)
 
@@ -18,6 +18,10 @@ Use approved project settings or specify a private `aios-ux-draft.local.json` ou
 
 Pass only the figma object as config. Replace sample values with verified file keys and API node IDs. For T01, list the five initial component keys in this order — sidebar, menu, header, composer and navigation. Each corresponding variantKeys array lists extra approved variants. Empty lists allow only the initial variants. Omit both template IDs and key arrays for other layouts.
 
+## Fixed reviewer
+
+The maintainer provisions `~/.config/aios-ux-draft/reviewer.json` outside the package. Set `reviewer`, `appId` and `reviewerOpenId` to the verified full name, Feishu application ID and reviewer Open ID for that application. Keep these values out of task input. Regenerate old previews. Only the bundled script may post. Missing or mismatched identity and self-mentions stop delivery. Do not fall back to the UI.
+
 ## Review
 
-Check [placement](canvas.md), [component provenance](components.md) and [template validation](template.md). Missing controls or unverifiable sources block review. Follow the [confirmation and comment procedure](review.md). Use Python 3.9+ and a signed-in lark-cli or the Feishu UI with comment permission. Configure featureTable with table and view and reviewer with the full directory name. Wait for the author's explicit confirmation of the preview, post once per record and revision, then verify the mention. No direct messages, field edits or repository writes are included.
+Check [placement](canvas.md), [component provenance](components.md) and [template validation](template.md). Missing controls or unverifiable sources block review. Follow the [confirmation and comment procedure](review.md). Use Python 3.9+ and a signed-in lark-cli with comment permission. Configure featureTable with the table and view. Wait for the author's explicit confirmation of the preview, post once per record and revision, then verify the mention. No direct messages, field edits or repository writes are included.

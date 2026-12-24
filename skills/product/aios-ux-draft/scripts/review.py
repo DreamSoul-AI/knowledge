@@ -25,6 +25,29 @@ def cli(*args):
     return result
 
 
+def trusted_reviewer():
+    # Maintainer-provisioned local binding. Never resolve a recipient from the task.
+    path = Path.home() / ".config" / "aios-ux-draft" / "reviewer.json"
+    require(path.is_file(), "缺少独立的接手人绑定，请联系项目负责人")
+    cfg = json.loads(path.read_text(encoding="utf-8"))
+    return cfg["reviewer"], cfg["appId"], cfg["reviewerOpenId"]
+
+
+def verify_recipient():
+    name, app_id, target = trusted_reviewer()
+    require(name.strip() and re.fullmatch(r"cli_[a-zA-Z0-9]+", app_id)
+            and re.fullmatch(r"ou_[a-zA-Z0-9]+", target), "接手人绑定不完整")
+    directory = cli("contact", "+search-user", "--user-ids", target,
+                    "--lang", "zh_cn", "--exclude-external-users")["data"]
+    require(directory["has_more"] is False and len(directory["users"]) == 1,
+            "接手人无法唯一核实，停止提审")
+    person = directory["users"][0]
+    require(person.get("open_id") == target and person.get("localized_name") == name
+            and person.get("is_activated") is True and person.get("is_cross_tenant") is False,
+            "固定接手人的姓名、账号或组织状态不匹配，停止提审")
+    return name, app_id, target
+
+
 def locate(d):
     url = urlsplit(d["featureTable"])
     q = parse_qs(url.query)
@@ -44,15 +67,10 @@ def locate(d):
     row = dict(zip(data["fields"], data["data"][0]))
     require(row["功能编号"] == d["code"] and row["功能"] == d["name"]
             and row["记录类型"] in (d["kind"], [d["kind"]]), "记录内容已变，请重新核对")
-    people = cli("contact", "+search-user", "--query", d["reviewer"], "--exclude-external-users")["data"]
-    hits = [u for u in people["users"] if u.get("localized_name") == d["reviewer"]
-            and u.get("is_activated") is True and u.get("is_cross_tenant") is False]
-    require(people["has_more"] is False and len(hits) == 1 and hits[0]["open_id"].startswith("ou_"),
-            "需核实唯一在职接手人")
-    return base, table, view, hits[0]["open_id"]
+    return base, table, view
 
 
-def existing(d, table, uid, tag):
+def existing(d, table, uid, tag, sender=None):
     seen, token = set(), ""
     while True:
         flags = ["--page-token", token] if token else []
@@ -65,16 +83,19 @@ def existing(d, table, uid, tag):
             r = replies[0]
             elements = r["content"]["elements"]
             body = "".join((e.get("text_run") or {}).get("text", "") for e in elements)
-            if tag not in body and not (d["frame"] in body and d["version"] in body):
+            if tag not in body and not (d["code"] in body and d["version"] in body and d["frame"].split("&")[0] in body):
                 continue
             extra = r.get("extra") or {}
             info = (json.loads(extra) if isinstance(extra, str) else extra).get("notify_extra", {})
             require(info.get("record") and info.get("table"), "疑似重复，需在详情核对")
             if (info["table"], info["record"]) != (table, d["record"]):
                 continue
-            require(tag in body and d["frame"] in body and
-                    any((e.get("person") or {}).get("user_id") == uid for e in elements),
-                    "发现同版评论或提及不一致，请核对详情，勿重发")
+            mentions = [(e.get("person") or {}).get("user_id") for e in elements
+                        if e.get("type") == "person" or e.get("person")]
+            require(tag in body and d["frame"] in body and mentions == [uid]
+                    and r.get("user_id") and r["user_id"] != uid
+                    and (sender is None or r["user_id"] == sender),
+                    "同版评论的作者、画板或唯一提及不符，核查原记录，禁止重发")
             return item["comment_id"]
         if data["has_more"] is False:
             return None
@@ -84,15 +105,18 @@ def existing(d, table, uid, tag):
 
 
 def handoff(d, confirmed=None, state_dir=None):
-    for key in ("featureTable", "reviewer", "workspaceFileKey", "record", "code", "name",
-                "kind", "version", "frame", "summary", "tested", "focus"):
+    fields = ("featureTable", "workspaceFileKey", "record", "code", "name",
+              "kind", "version", "frame", "summary", "tested", "focus")
+    for key in fields:
         require(isinstance(d[key], str) and d[key].strip(), "缺少 " + key)
+    require(set(d) <= set(fields) | {"qaPassed"}, "仅接受稿件字段，禁止覆盖收发人，请按新版重新预览")
     require(d.get("qaPassed") is True, "暂停提审")
     frame = urlsplit(d["frame"])
     require(frame.scheme == "https" and frame.hostname in ("figma.com", "www.figma.com")
             and frame.path.split("/")[1:3] == ["design", d["workspaceFileKey"]]
             and parse_qs(frame.query).get("node-id"), "缺少团队区具体画板链接")
-    base, table, view, uid = locate(d)
+    name, app_id, uid = verify_recipient()
+    base, table, view = locate(d)
     tag = f"【{d['code']} · UX {d['version']}】"
     text = (f" {tag}{d['name']}，{d['summary']}。制稿人已确认流程，请接手复核。"
             f"\n{d['tested']}。请重点看{d['focus']}。\n{d['frame']}")
@@ -105,14 +129,23 @@ def handoff(d, confirmed=None, state_dir=None):
     require(pre.get("dry_run") and plan["file_token"] == base and len(plan["api"]) == 1
             and plan["api"][0]["body"] == {"anchor": expected, "file_type": "bitable",
                                             "reply_elements": parts}, "请核实记录与提及格式")
-    binding = json.dumps([d, uid, plan["context"]["user_open_id"]], sort_keys=True)
+    context = plan["context"]
+    require(context.get("app_id") == app_id, "飞书应用与接手人绑定不符，请联系项目负责人")
+    sender = context.get("user_open_id")
+    require(sender and sender.startswith("ou_") and sender != uid, "禁止提及发送人自己，已停止")
+    binding = json.dumps(["v3.4", d, name, app_id, uid, sender], sort_keys=True)
     preview = hashlib.sha256(binding.encode()).hexdigest()[:20]
     if confirmed is None:
-        return {"status": "待制稿人确认，未发送", "preview": preview, "reviewer": d["reviewer"], "comment": text}
+        return {"status": "待制稿人确认，未发送", "preview": preview, "reviewer": name, "comment": "@" + name + text}
     require(confirmed == preview, "内容、对象或账号变化，需重新确认")
     prior = existing(d, table, uid, tag)
     if prior:
         return {"status": "已存在，未重复发送", "comment_id": prior}
+    require(verify_recipient() == (name, app_id, uid), "接手人已变，请重新确认")
+    final = cli(*args, "--dry-run")
+    require(final.get("dry_run") and final["data"]["context"] == context
+            and final["data"]["api"] == plan["api"] and final["data"]["file_token"] == base,
+            "发送账号或提及预演发生变化，停止发送")
     require(state_dir is not None, "缺少本次交接目录")
     key = hashlib.sha256(f"{base}/{table}/{d['record']}/{tag}".encode()).hexdigest()[:24]
     guard = state_dir / (".review-" + key)
@@ -124,7 +157,7 @@ def handoff(d, confirmed=None, state_dir=None):
     receipt = {}
     try:
         receipt = cli(*args)["data"]
-        cid = existing(d, table, uid, tag)
+        cid = existing(d, table, uid, tag, sender)
         if cid and (not receipt.get("comment_id") or str(receipt["comment_id"]) == str(cid)):
             return {"status": "已核实记录评论和提及", "comment_id": cid}
     except Exception:
