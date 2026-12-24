@@ -1,4 +1,4 @@
-# AIOS UX drafting · V3.2 experimental
+# AIOS UX drafting · V3.3 experimental
 
 [中文](README_zh.md) · [Agent instructions](../SKILL.md)
 
@@ -10,7 +10,7 @@ $skill-installer Install https://github.com/DreamSoul-AI/knowledge/tree/main/ski
 
 ## Try a draft
 
-In a configured project, select this skill and provide a feature ID such as `M02` or attach a specification. You can also say `$aios-ux-draft Draft the attached feature`. Open the returned Figma frame and check the entry point and main action. The design owner takes over edits. Say “review only, no edits” to inspect an existing design.
+In a configured project, select this skill and provide a feature ID such as `M02` or attach a specification. You can also say `$aios-ux-draft Draft the attached feature`. Open the returned Figma frame and check the entry point and main action. Walk through the flow. Reply “Confirm” to post the previewed comment on the matching Feishu record with a real mention of the configured reviewer and a frame link. Request changes to review a new draft first. Say “review only, no edits” to inspect an existing design.
 
 ## One-time project setup
 
@@ -20,4 +20,4 @@ Pass only the figma object as config. Replace sample values with verified file k
 
 ## Review
 
-Check [placement](canvas.md), [component provenance](components.md) and [template validation](template.md). Missing controls or unverifiable sources block review. Report the frame links, tested interactions, gaps and [handoff draft](review.md). Sending a message, updating a record and committing code each require explicit authorization.
+Check [placement](canvas.md), [component provenance](components.md) and [template validation](template.md). Missing controls or unverifiable sources block review. Follow the [confirmation and comment procedure](review.md). Use Python 3.9+ and a signed-in lark-cli or the Feishu UI with comment permission. Configure featureTable with table and view and reviewer with the full directory name. Wait for the author's explicit confirmation of the preview, post once per record and revision, then verify the mention. No direct messages, field edits or repository writes are included.

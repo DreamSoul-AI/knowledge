@@ -1,6 +1,6 @@
 interface:
   display_name: "AIOS 高保真首稿与提审 · 实验版"
-  short_description: "实验版，发一个功能编号或一份功能文档，自动绘制并检查 AIOS 高保真首稿"
+  short_description: "实验版，按编号或文档起稿，等制稿人确认流程后在飞书记录评论并提及设计负责人"
   default_prompt: "用 $aios-ux-draft 起稿。"
 policy:
   allow_implicit_invocation: true
