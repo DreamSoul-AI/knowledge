@@ -1,0 +1,6 @@
+interface:
+  display_name: "AIOS 高保真首稿与提审 · 实验版"
+  short_description: "实验版，发一个功能编号或一份功能文档，自动绘制并检查 AIOS 高保真首稿"
+  default_prompt: "用 $aios-ux-draft 起稿。"
+policy:
+  allow_implicit_invocation: true

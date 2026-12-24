@@ -22,6 +22,7 @@ Use the three independent packages above for discovery, hands-on trials and evid
 
 ## 产品设计 Product design
 
+- [AIOS 高保真起稿 aios-ux-draft](aios-ux-draft/SKILL.md) · 实验版 / Experimental
 - [产品功能设计 feature-design](feature-design/SKILL.md)
 
 Install complete leaf packages by stable skill ID. This category is navigation.
