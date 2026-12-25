@@ -1,4 +1,5 @@
 """Offline tests for the reviewer identity and comment guard."""
+from copy import deepcopy
 import hashlib
 import json
 import runpy
@@ -17,7 +18,16 @@ class ReviewTests(unittest.TestCase):
         self.request = dict(featureTable="https://example.feishu.cn/base/B?table=tblT&view=vewV",
                             workspaceFileKey="W", record="recR", code="X01", name="Sample",
                             kind="Feature", version="V1", frame="https://www.figma.com/design/W/A?node-id=1-2",
-                            summary="Draft", tested="Static", focus="Entry", qaPassed=True)
+                            summary="Draft", tested="Autoplay", focus="Entry", qaPassed=True)
+        url = "https://www.figma.com/proto/W/A?page-id=1%3A1&node-id=2-1&starting-point-node-id=2%3A1"
+        steps = [dict(id="2:1", source="1:2", delay=3, next="2:2"),
+                 dict(id="2:2", source="1:3", delay=4, next="2:3"), dict(id="2:3", source="1:4")]
+        observed = [dict(id="2:1", seconds=0, visible="entry"), dict(id="2:2", seconds=3.2, visible="saving"),
+                    dict(id="2:3", seconds=7.3, visible="saved")]
+        self.request.update(autoplay=url,
+            wiring=dict(file="W", page="1:1", version="V1", flow="X01 · 自动播放 · V1",
+                        original="abc12345", demo="dd123456", section="2:0", steps=steps),
+            playback=dict(url=url, version="V1", original="abc12345", demo="dd123456", noInput=True, finished=True, observed=observed))
         self.posts, self.cards = [], []
         self.sender, self.target, self.app = "ou_author", "ou_reviewer", "cli_example"
         self.directory_id, self.active = self.target, True
@@ -68,7 +78,7 @@ class ReviewTests(unittest.TestCase):
     def fake_team(self):
         import team_config as team
         self.team = team
-        self.data = dict(featureTable=self.request["featureTable"], figma=dict(workspaceFileKey="W"),
+        self.data = dict(featureTable=self.request["featureTable"], figma=dict(workspaceFileKey="W", workspacePageId="1:1"),
                          review=json.loads(self.cfg.read_text()))
         self.payload = json.dumps(self.data, sort_keys=True, separators=(",", ":")).encode()
         check = patch.object(team, "EXPECTED", hashlib.sha256(self.payload).hexdigest())
@@ -108,10 +118,9 @@ class ReviewTests(unittest.TestCase):
         self.assertFalse(self.posts)
 
     def test_walkthrough_and_preview(self):
-        self.request.update(prototype="https://www.figma.com/proto/W/A?node-id=1-2",
-                            recording="https://example.feishu.cn/file/videoA")
+        self.request.update(recording="https://example.feishu.cn/file/videoA")
         draft = self.send(self.request)
-        for key in ("prototype", "recording"):
+        for key in ("autoplay", "recording"):
             self.assertIn(self.request[key], draft["comment"])
         with self.assertRaises(ValueError):
             self.submit()
@@ -130,11 +139,72 @@ class ReviewTests(unittest.TestCase):
                 ("recording", "https://other.feishu.cn/file/movie"),
                 ("recording", "https://example.feishu.cn/file/movie?token=private"),
                 ("recording", "https://example.feishu.cn/file/movie\nmore"),
-                ("prototype", "https://www.figma.com/proto/Other/A?node-id=1-2"),
-                ("prototype", "https://www.figma.com/design/W/A?node-id=1-2")]:
+                ("autoplay", "https://www.figma.com/proto/Other/A?node-id=1-2"),
+                ("autoplay", "https://www.figma.com/design/W/A?node-id=1-2")]:
             with self.subTest(key=key, link=link), self.assertRaises(ValueError):
                 self.send(dict(self.request, **{key: link}))
         self.assertFalse(self.posts)
+
+    def test_local_without_feishu(self):
+        data = {k:self.request[k] for k in ("version", "frame", "autoplay", "wiring",
+                                           "playback", "qaPassed", "workspaceFileKey")}
+        check = self.send.__globals__["check_delivery"]
+        self.assertEqual(check(data)["steps"], 3)
+        with self.assertRaises(ValueError):
+            check(dict(data, playback={}))
+        self.assertFalse(self.posts)
+
+    def test_no_fallback(self):
+        for key in ("autoplay", "wiring", "playback", "qaPassed"):
+            bad = dict(self.request, recording="https://example.feishu.cn/file/videoA")
+            del bad[key]
+            for token in (None, self.preview):
+                with self.subTest(field=key), self.assertRaises(ValueError):
+                    self.send(bad, token, self.root)
+        with self.assertRaises(ValueError):
+            self.send(dict(self.request, prototype=self.request["autoplay"]))
+        self.assertFalse(self.posts)
+
+    def test_wrong_flow(self):
+        for link in ("node-id=1-2&starting-point-node-id=1-2", "node-id=2-1",
+                     "node-id=2-1&starting-point-node-id=2-2",
+                     "node-id=2-1&starting-point-node-id=2-1&node-id=2-2"):
+            bad = deepcopy(self.request)
+            bad["autoplay"] = bad["playback"]["url"] = "https://www.figma.com/proto/W/A?page-id=1-1&" + link
+            with self.subTest(link=link), self.assertRaises(ValueError):
+                self.send(bad)
+        self.assertFalse(self.posts)
+
+    def test_broken_playback(self):
+        for mutate in [
+                lambda w,r: r.update(noInput=False), lambda w,r: r.update(finished=False),
+                lambda w,r: r.update(version="V0"), lambda w,r: r.update(original="bbbbbbbb"),
+                lambda w,r: r["observed"].pop(1), lambda w,r: r["observed"].reverse(),
+                lambda w,r: r["observed"][1].update(seconds=0.1),
+                lambda w,r: r["observed"][1].update(visible=" "),
+                lambda w,r: w.update(demo="aaaaaaaa"), lambda w,r: w.update(flow="X03 · 自动播放 · V1"),
+                lambda w,r: w.update(page="1:2"), lambda w,r: w["steps"][1].update(id="1:2"),
+                lambda w,r: w["steps"][1].update(delay=0), lambda w,r: w["steps"][0].update(next="2:3"),
+                lambda w,r: w["steps"][-1].update(next="2:1")]:
+            bad = deepcopy(self.request)
+            mutate(bad["wiring"], bad["playback"])
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                self.send(bad)
+        self.assertFalse(self.posts)
+
+    def test_changed_evidence_requires_new_confirmation(self):
+        self.request["playback"]["observed"][1]["seconds"] = 3.5
+        with self.assertRaises(ValueError):
+            self.submit()
+        self.assertFalse(self.posts)
+
+    def test_missing_autoplay_in_comment(self):
+        self.submit()
+        text = self.cards[0]["reply_list"]["replies"][0]["content"]["elements"][1]["text_run"]
+        text["text"] = text["text"].replace(self.request["autoplay"], "")
+        with self.assertRaises(ValueError):
+            self.submit()
+        self.assertEqual(len(self.posts), 1)
 
     def test_confirm_once(self):
         self.assertFalse(self.posts)
