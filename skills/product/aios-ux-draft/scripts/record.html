@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src blob:; base-uri 'none'; form-action 'none'">
+<title>AIOS · 原型录屏</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:#182232;font:15px/1.7 system-ui,sans-serif}
+main{max-width:780px;margin:clamp(16px,7vh,80px) auto;padding:0 18px}
+header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{margin-bottom:18px;font-size:13px;color:#57677d}b{color:#172233;font-size:17px;letter-spacing:.06em}
+article{border:1px solid #dce1e8;border-radius:20px;background:white;padding:clamp(20px,4vw,38px);box-shadow:0 8px 42px #14243f08}
+h1{font-size:28px;line-height:1.35;margin:0}ol{padding-left:22px;margin:22px 0;color:#46566c}li{margin:8px 0;padding-left:4px}li::marker{color:#3258cb;font-weight:650}
+time{font:600 20px ui-monospace,monospace;color:#52637b}body.live time{color:#b72538}
+button,a{font:600 15px system-ui,sans-serif;border:none;color:white;background:#2756d8;border-radius:10px;padding:13px 20px;text-decoration:none;cursor:pointer}
+button:hover,a:hover{filter:brightness(.92)}button:disabled{opacity:.55;cursor:wait}#stop{background:#bb253a}
+video{background:#121721;width:100%;max-height:48vh;border-radius:12px;margin-bottom:16px}
+p{font-size:14px;color:#52637b;margin:0 0 16px;padding-top:18px;border-top:1px solid #e6e9ef}
+footer{font-size:13px;color:#56657a;margin:16px 2px}
+</style>
+<main>
+<header><b>AIOS</b><span>原型走查　/　仅保存在本机</span></header>
+<article>
+<div class="row"><h1>录一遍操作流程</h1><time id="timer">00:00</time></div>
+<ol>
+<li>在同一浏览器打开 Figma 的「演示」标签页，回到流程起点。</li>
+<li>点击下方按钮，只选原型标签页。确认共享后立即开始录制。</li>
+<li>走完流程，点击浏览器的「停止共享」，回到这里回看并保存。</li>
+</ol>
+<video id="player" controls playsinline hidden aria-label="本次录屏回放"></video>
+<p role="status" id="status">请用演示数据，录制中不要在原型标签页打开其他内容。</p>
+<div class="row">
+<button id="start">选择原型标签页并录制</button>
+<button id="stop" hidden>停止录制</button>
+<a id="save" hidden>保存视频</a>
+</div>
+</article>
+<footer><span>只录画面　·　最长约 3 分钟</span><span>不会自动上传或提审</span></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const start=el('start'), stopBtn=el('stop'), player=el('player'), save=el('save');
+const info=el('status'), timer=el('timer');
+let active=null, lastURL='';
+const clock=s=>[Math.floor(s/60),s%60].map(n=>String(n).padStart(2,'0')).join(':');
+function end(){
+  if(!active) return;
+  const {stream,rec,tick,limit}=active;
+  active=null;
+  clearInterval(tick); clearTimeout(limit);
+  stopBtn.hidden=true;
+  document.body.classList.remove('live');
+  if(rec.state!=='inactive') rec.stop();
+  stream.getTracks().forEach(t=>t.stop());
+}
+function ready(message){
+  info.textContent=message;
+  start.hidden=false; start.disabled=false;
+  save.hidden=!lastURL; player.hidden=!lastURL;
+  start.textContent=lastURL?'重新录制':'选择原型标签页并录制';
+}
+function capture(stream){
+  const track=stream.getVideoTracks()[0];
+  if(!track || track.readyState!=='live' || track.getSettings().displaySurface!=='browser'){
+    stream.getTracks().forEach(t=>t.stop());
+    ready('未录制。请在共享面板中选择单个浏览器标签页。');
+    return;
+  }
+  const type=['video/mp4','video/webm;codecs=vp8','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+  if(!type) throw Error('format');
+  const rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:4000000});
+  const parts=[];
+  let failed=false;
+  rec.ondataavailable=e=>{if(e.data.size) parts.push(e.data)};
+  rec.onerror=()=>{failed=true;end()};
+  rec.onstop=()=>{
+    end();
+    if(failed || !parts.length){ready('未生成新视频，请检查浏览器录制权限后重试。');return}
+    const blob=new Blob(parts,{type:rec.mimeType || type});
+    if(lastURL) URL.revokeObjectURL(lastURL);
+    lastURL=URL.createObjectURL(blob);
+    player.src=lastURL;
+    save.href=lastURL;
+    const ext=blob.type.startsWith('video/mp4')?'mp4':'webm';
+    save.download='AIOS-'+new Date().toISOString().slice(0,19).replace(/:/g,'-')+'.'+ext;
+    save.textContent='保存 '+ext.toUpperCase()+' · '+(blob.size<104858?Math.ceil(blob.size/1024)+' KB':(blob.size/1048576).toFixed(1)+' MB');
+    ready('已停止。先回看起点、关键操作和结果，确认无敏感信息再保存。关闭页面会清除未保存的录像。');
+  };
+  track.onended=end;
+  rec.start(1000);
+  const began=performance.now();
+  timer.textContent='00:00';
+  active={stream,rec,tick:setInterval(()=>{timer.textContent=clock(Math.floor((performance.now()-began)/1000))},500),limit:setTimeout(end,180000)};
+  start.hidden=true; stopBtn.hidden=false; save.hidden=true; player.hidden=true;
+  document.body.classList.add('live');
+  info.textContent='正在录制。切换到 Figma 原型，演示主流程和必要的返回或重试。';
+}
+start.onclick=async()=>{
+  if(active || start.disabled) return;
+  if(lastURL && !confirm('新录屏成功后会替换本页的上一次回放。继续吗？'))return;
+  start.disabled=true; player.pause();
+  info.textContent='请选择 Figma 原型标签页。';
+  let stream;
+  try{
+    stream=await navigator.mediaDevices.getDisplayMedia({
+      video:{displaySurface:'browser',frameRate:{ideal:30,max:30}},audio:false,
+      monitorTypeSurfaces:'exclude',selfBrowserSurface:'exclude',surfaceSwitching:'exclude'
+    });
+    capture(stream);
+  }catch(e){
+    stream?.getTracks().forEach(t=>t.stop());
+    ready(e.name==='NotAllowedError'?'未开始录制。已取消选择或没有共享权限。':'无法开始录制，请使用支持标签页共享的桌面版 Chrome 或 Edge。');
+  }
+};
+stopBtn.onclick=end;
+window.addEventListener('pagehide',()=>{end();if(lastURL)URL.revokeObjectURL(lastURL)});
+if(!navigator.mediaDevices?.getDisplayMedia || !window.MediaRecorder){
+  start.disabled=true;
+  info.textContent='当前环境不支持标签页录制。请用桌面版 Chrome 或 Edge 打开本地文件。';
+}
+</script>
+</html>
