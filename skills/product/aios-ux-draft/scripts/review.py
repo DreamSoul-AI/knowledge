@@ -82,6 +82,31 @@ def locate(d):
     return base, table, view
 
 
+def review_links(d):
+    lines = []
+    for key in ("prototype", "recording"):
+        if key not in d:
+            continue
+        raw = d[key]
+        require(isinstance(raw, str) and not re.search(r"[\s\\\x00-\x1f\x7f]", raw),
+                "请检查交接链接")
+        url = urlsplit(raw)
+        require(url.scheme == "https" and not url.fragment, "请提供正式 HTTPS 链接")
+        if key == "prototype":
+            require(url.netloc in ("figma.com", "www.figma.com")
+                    and url.path.split("/")[1:3] == ["proto", d["workspaceFileKey"]]
+                    and re.fullmatch(r"\d+[-:]\d+", parse_qs(url.query).get("node-id", [""])[0]),
+                    "请提供本工作区带起点的 Figma 原型链接")
+            lines.append("交互预览 " + raw)
+        else:
+            host = urlsplit(d["featureTable"]).hostname
+            require(url.netloc == host and host.endswith((".feishu.cn", ".larksuite.com"))
+                    and re.fullmatch(r"/file/[a-zA-Z0-9]+", url.path) and not url.query,
+                    "请提供与功能表同域的飞书视频文件链接")
+            lines.append("走查录屏 " + raw)
+    return "".join("\n" + line for line in lines)
+
+
 def existing(d, table, uid, tag, sender=None):
     seen, token = set(), ""
     while True:
@@ -105,6 +130,7 @@ def existing(d, table, uid, tag, sender=None):
             mentions = [(e.get("person") or {}).get("user_id") for e in elements
                         if e.get("type") == "person" or e.get("person")]
             require(tag in body and d["frame"] in body and mentions == [uid]
+                    and all(d[k] in body for k in ("prototype", "recording") if k in d)
                     and r.get("user_id") and r["user_id"] != uid
                     and (sender is None or r["user_id"] == sender),
                     "同版评论的作者、画板或唯一提及不符，核查原记录，禁止重发")
@@ -121,17 +147,18 @@ def handoff(d, confirmed=None, state_dir=None):
               "kind", "version", "frame", "summary", "tested", "focus")
     for key in fields:
         require(isinstance(d[key], str) and d[key].strip(), "缺少 " + key)
-    require(set(d) <= set(fields) | {"qaPassed"}, "仅接受稿件字段，禁止覆盖收发人，请按新版重新预览")
+    require(set(d) <= set(fields) | {"qaPassed", "prototype", "recording"}, "仅接受稿件字段，禁止覆盖收发人，请按新版重新预览")
     require(d.get("qaPassed") is True, "暂停提审")
     frame = urlsplit(d["frame"])
     require(frame.scheme == "https" and frame.hostname in ("figma.com", "www.figma.com")
             and frame.path.split("/")[1:3] == ["design", d["workspaceFileKey"]]
             and parse_qs(frame.query).get("node-id"), "缺少团队区具体画板链接")
+    links = review_links(d)
     name, app_id, uid = verify_recipient(d)
     base, table, view = locate(d)
     tag = f"【{d['code']} · UX {d['version']}】"
     text = (f" {tag}{d['name']}，{d['summary']}。制稿人已确认流程，请接手复核。"
-            f"\n{d['tested']}。请重点看{d['focus']}。\n{d['frame']}")
+            f"\n{d['tested']}。请重点看{d['focus']}。\n{d['frame']}{links}")
     parts = [{"type": "mention_user", "mention_user": uid}, {"type": "text", "text": text}]
     args = ["drive", "+add-comment", "--doc", d["featureTable"], "--block-id",
             "!".join([table, d["record"], view]), "--content", json.dumps(parts, ensure_ascii=False)]
@@ -145,7 +172,7 @@ def handoff(d, confirmed=None, state_dir=None):
     require(context.get("app_id") == app_id, "飞书应用与接手人绑定不符，请联系项目负责人")
     sender = context.get("user_open_id")
     require(sender and sender.startswith("ou_") and sender != uid, "禁止提及发送人自己，已停止")
-    binding = json.dumps(["v3.5.1", d, name, app_id, uid, sender], sort_keys=True)
+    binding = json.dumps(["v3.5.2", d, name, app_id, uid, sender], sort_keys=True)
     preview = hashlib.sha256(binding.encode()).hexdigest()[:20]
     if confirmed is None:
         return {"status": "待制稿人确认，未发送", "preview": preview, "reviewer": name, "comment": "@" + name + text}
