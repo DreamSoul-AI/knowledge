@@ -26,7 +26,7 @@ async function inspectAIOS(id, profile, offset = 0) {
     byKey.get(main.key).push(inst.id);
     direct.set(inst.id,main.key);
   }
-  function outer(n) {
+  async function outer(n) {
     if(n.type==="INSTANCE") {
       const overrides = n.overrides.flatMap(o=>o.overriddenFields.filter(f=>!["name","width","height"].includes(f)));
       if(overrides.length) review.push([n.id,"核对是否仅公开属性",Array.from(new Set(overrides))]);
@@ -34,17 +34,18 @@ async function inspectAIOS(id, profile, offset = 0) {
       return;
     }
     if(["COMPONENT","COMPONENT_SET"].includes(n.type)) problem(n,"画板中含母组件");
+    const wired = n.getInteractionsAsync && (await n.getInteractionsAsync()).length;
     if(n.type==="TEXT") {
-      if(n.reactions?.length) problem(n,"独立文字存在交互");
+      if(wired) problem(n,"独立文字存在交互");
       else review.push([n.id,"核实独立文案",n.name.slice(0,35)]);
       return;
     }
     if(n.type!=="FRAME") problem(n,"实例外的图形或非布局节点，需核实");
-    else if(n!==root && (n.reactions?.length || n.fills?.some?.(f=>f.visible!==false && f.type==="IMAGE") || n.strokes?.length || n.cornerRadius!==0 || n.effects?.length)) problem(n,"核对疑似自绘控件或截图");
+    else if(n!==root && (wired || n.fills?.some?.(f=>f.visible!==false && f.type==="IMAGE") || n.strokes?.length || n.cornerRadius!==0 || n.effects?.length)) problem(n,"核对疑似自绘控件或截图");
     else if(n!==root) review.push([n.id,"布局",n.name.slice(0,35)]);
-    for(const child of n.children||[]) outer(child);
+    for(const child of n.children||[]) await outer(child);
   }
-  outer(root);
+  await outer(root);
   const isT = root.getSharedPluginData("dreamsoul.aios","template")==="T01.v1";
   if (isT && profile!=="T01") problem(root,"禁止跳过 T01 校验");
   if(profile==="T01") {

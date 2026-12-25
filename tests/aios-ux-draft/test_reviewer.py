@@ -19,14 +19,18 @@ class ReviewTests(unittest.TestCase):
                             workspaceFileKey="W", record="recR", code="X01", name="Sample",
                             kind="Feature", version="V1", frame="https://www.figma.com/design/W/A?node-id=1-2",
                             summary="Draft", tested="Autoplay", focus="Entry", qaPassed=True)
-        url = "https://www.figma.com/proto/W/A?page-id=1%3A1&node-id=2-1&starting-point-node-id=2%3A1"
-        steps = [dict(id="2:1", source="1:2", delay=3, next="2:2"),
-                 dict(id="2:2", source="1:3", delay=4, next="2:3"), dict(id="2:3", source="1:4")]
-        observed = [dict(id="2:1", seconds=0, visible="entry"), dict(id="2:2", seconds=3.2, visible="saving"),
-                    dict(id="2:3", seconds=7.3, visible="saved")]
+        url = "https://www.figma.com/proto/W/A?page-id=1%3A1&node-id=2-1&starting-point-node-id=2%3A9"
+        steps = [dict(id="2:1", source="1:2", scene=1, phase="state", delay=1, next="2:2",
+                      transition="SMART_ANIMATE", duration=0.25),
+                 dict(id="2:2", source="1:2", scene=1, phase="drag", delay=0.07, next="2:3",
+                      transition="SMART_ANIMATE", duration=0.3),
+                 dict(id="2:3", source="1:3", scene=1, phase="state", delay=3, next="2:9",
+                      transition="DISSOLVE", duration=0.35)]
+        observed = [dict(id="2:1", seconds=0, visible="entry"), dict(id="2:3", seconds=2, visible="saved"),
+                    dict(id="2:9", seconds=5.3, visible="menu")]
         self.request.update(autoplay=url,
             wiring=dict(file="W", page="1:1", version="V1", flow="X01 · 自动播放 · V1",
-                        original="abc12345", demo="dd123456", section="2:0", steps=steps),
+                        original="abc12345", demo="dd123456", section="2:0", menu="2:9", steps=steps),
             playback=dict(url=url, version="V1", original="abc12345", demo="dd123456", noInput=True, finished=True, observed=observed))
         self.posts, self.cards = [], []
         self.sender, self.target, self.app = "ou_author", "ou_reviewer", "cli_example"
@@ -166,7 +170,8 @@ class ReviewTests(unittest.TestCase):
         self.assertFalse(self.posts)
 
     def test_wrong_flow(self):
-        for link in ("node-id=1-2&starting-point-node-id=1-2", "node-id=2-1",
+        for link in ("node-id=2-2&starting-point-node-id=2-9", "node-id=2-1&starting-point-node-id=2-1",
+                     "node-id=1-2&starting-point-node-id=1-2", "node-id=2-1",
                      "node-id=2-1&starting-point-node-id=2-2",
                      "node-id=2-1&starting-point-node-id=2-1&node-id=2-2"):
             bad = deepcopy(self.request)
@@ -180,10 +185,11 @@ class ReviewTests(unittest.TestCase):
                 lambda w,r: r.update(noInput=False), lambda w,r: r.update(finished=False),
                 lambda w,r: r.update(version="V0"), lambda w,r: r.update(original="bbbbbbbb"),
                 lambda w,r: r["observed"].pop(1), lambda w,r: r["observed"].reverse(),
-                lambda w,r: r["observed"][1].update(seconds=0.1),
+                lambda w,r: r["observed"][-1].update(seconds=2.1),
                 lambda w,r: r["observed"][1].update(visible=" "),
                 lambda w,r: w.update(demo="aaaaaaaa"), lambda w,r: w.update(flow="X03 · 自动播放 · V1"),
                 lambda w,r: w.update(page="1:2"), lambda w,r: w["steps"][1].update(id="1:2"),
+                lambda w,r: w["steps"][1].update(phase="state"), lambda w,r: w["steps"][0].update(transition="INSTANT"),
                 lambda w,r: w["steps"][1].update(delay=0), lambda w,r: w["steps"][0].update(next="2:3"),
                 lambda w,r: w["steps"][-1].update(next="2:1")]:
             bad = deepcopy(self.request)
