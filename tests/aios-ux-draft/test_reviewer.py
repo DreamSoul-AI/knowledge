@@ -107,6 +107,35 @@ class ReviewTests(unittest.TestCase):
             self.submit()
         self.assertFalse(self.posts)
 
+    def test_walkthrough_and_preview(self):
+        self.request.update(prototype="https://www.figma.com/proto/W/A?node-id=1-2",
+                            recording="https://example.feishu.cn/file/videoA")
+        draft = self.send(self.request)
+        for key in ("prototype", "recording"):
+            self.assertIn(self.request[key], draft["comment"])
+        with self.assertRaises(ValueError):
+            self.submit()
+        self.preview = draft["preview"]
+        self.request["recording"] = "https://example.feishu.cn/file/videoB"
+        with self.assertRaises(ValueError):
+            self.submit()
+        self.assertFalse(self.posts)
+        self.preview = self.send(self.request)["preview"]
+        self.assertIn("已核实", self.submit())
+        self.assertEqual(len(self.posts), 1)
+
+    def test_reject_unshareable_links(self):
+        for key, link in [
+                ("recording", "file:///tmp/movie.mp4"),
+                ("recording", "https://other.feishu.cn/file/movie"),
+                ("recording", "https://example.feishu.cn/file/movie?token=private"),
+                ("recording", "https://example.feishu.cn/file/movie\nmore"),
+                ("prototype", "https://www.figma.com/proto/Other/A?node-id=1-2"),
+                ("prototype", "https://www.figma.com/design/W/A?node-id=1-2")]:
+            with self.subTest(key=key, link=link), self.assertRaises(ValueError):
+                self.send(dict(self.request, **{key: link}))
+        self.assertFalse(self.posts)
+
     def test_confirm_once(self):
         self.assertFalse(self.posts)
         self.assertIn("已核实", self.submit())
