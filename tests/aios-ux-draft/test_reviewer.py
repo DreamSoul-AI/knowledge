@@ -1,10 +1,12 @@
 """Offline tests for the reviewer identity and comment guard."""
+import hashlib
 import json
 import runpy
+import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import patch, Mock
 
 
 class ReviewTests(unittest.TestCase):
@@ -21,7 +23,8 @@ class ReviewTests(unittest.TestCase):
         self.directory_id, self.active = self.target, True
         self.recipient, self.author = self.target, self.sender
         script = Path(__file__).resolve().parents[2] / "skills/product/aios-ux-draft/scripts/review.py"
-        self.send = runpy.run_path(str(script))["handoff"]
+        with patch.object(sys, "path", [str(script.parent)] + sys.path):
+            self.send = runpy.run_path(str(script))["handoff"]
         self.send.__globals__["cli"] = self.fake_cli
         home = patch.object(Path, "home", return_value=self.root)
         home.start()
@@ -61,6 +64,48 @@ class ReviewTests(unittest.TestCase):
 
     def submit(self):
         return self.send(self.request, self.preview, self.root)["status"]
+
+    def fake_team(self):
+        import team_config as team
+        self.team = team
+        self.data = dict(featureTable=self.request["featureTable"], figma=dict(workspaceFileKey="W"),
+                         review=json.loads(self.cfg.read_text()))
+        self.payload = json.dumps(self.data, sort_keys=True, separators=(",", ":")).encode()
+        check = patch.object(team, "EXPECTED", hashlib.sha256(self.payload).hexdigest())
+        check.start()
+        self.addCleanup(check.stop)
+
+    def test_first_use_and_upgrade(self):
+        self.fake_team()
+        self.cfg.write_text('{"reviewer":"Wrong"}')
+        with patch.object(self.team.shutil, "which", return_value="gh"), patch.object(
+                self.team.subprocess, "run", return_value=Mock(returncode=0, stdout=self.payload)) as fetch:
+            self.assertEqual(self.team.resolve(), self.data)
+            self.assertEqual(self.team.resolve(), self.data)
+            fetch.assert_called_once()
+        self.assertEqual(self.send(self.request)["reviewer"], "Reviewer")
+        self.assertFalse(self.posts)
+        self.assertIn("Wrong", self.cfg.read_text())
+
+    def test_no_access_and_connector_import(self):
+        self.fake_team()
+        with patch.object(self.team.shutil, "which", return_value=None), self.assertRaises(ValueError):
+            self.team.resolve()
+        self.assertFalse(self.team.path().exists())
+        self.assertEqual(self.team.install(json.dumps(self.data, indent=2)), self.data)
+        with self.assertRaises(ValueError):
+            self.team.install(b'{}')
+        self.assertEqual(self.team.resolve(), self.data)
+
+    def test_changed_data_blocks_handoff(self):
+        self.fake_team()
+        self.team.install(self.payload)
+        with self.assertRaises(ValueError):
+            self.send(dict(self.request, featureTable=self.request["featureTable"] + "&test=1"))
+        self.team.path().write_text("{}")
+        with self.assertRaises(ValueError):
+            self.submit()
+        self.assertFalse(self.posts)
 
     def test_confirm_once(self):
         self.assertFalse(self.posts)

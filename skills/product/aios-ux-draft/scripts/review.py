@@ -9,6 +9,8 @@ import sys
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
+from team_config import load_team
+
 
 def require(ok, reason):
     if not ok:
@@ -25,7 +27,17 @@ def cli(*args):
     return result
 
 
-def trusted_reviewer():
+def trusted_reviewer(d):
+    team = load_team()
+    if team is not None:
+        require(d["featureTable"] == team["featureTable"] and
+                d["workspaceFileKey"] == team["figma"]["workspaceFileKey"],
+                "原表或工作区与团队配置不一致，已停止")
+        binding = team["review"]
+        return binding["reviewer"], binding["appId"], binding["reviewerOpenId"]
+    require(hashlib.sha256(d["workspaceFileKey"].encode()).hexdigest() !=
+            "e92b2f38871787d38ad658a0498fdf1842e1d9249fe04ab60debf799a6a38f8c",
+            "请先加载团队配置，不能用旧绑定提审")
     # Maintainer-provisioned local binding. Never resolve a recipient from the task.
     path = Path.home() / ".config" / "aios-ux-draft" / "reviewer.json"
     require(path.is_file(), "缺少独立的接手人绑定，请联系项目负责人")
@@ -33,8 +45,8 @@ def trusted_reviewer():
     return cfg["reviewer"], cfg["appId"], cfg["reviewerOpenId"]
 
 
-def verify_recipient():
-    name, app_id, target = trusted_reviewer()
+def verify_recipient(d):
+    name, app_id, target = trusted_reviewer(d)
     require(name.strip() and re.fullmatch(r"cli_[a-zA-Z0-9]+", app_id)
             and re.fullmatch(r"ou_[a-zA-Z0-9]+", target), "接手人绑定不完整")
     directory = cli("contact", "+search-user", "--user-ids", target,
@@ -115,7 +127,7 @@ def handoff(d, confirmed=None, state_dir=None):
     require(frame.scheme == "https" and frame.hostname in ("figma.com", "www.figma.com")
             and frame.path.split("/")[1:3] == ["design", d["workspaceFileKey"]]
             and parse_qs(frame.query).get("node-id"), "缺少团队区具体画板链接")
-    name, app_id, uid = verify_recipient()
+    name, app_id, uid = verify_recipient(d)
     base, table, view = locate(d)
     tag = f"【{d['code']} · UX {d['version']}】"
     text = (f" {tag}{d['name']}，{d['summary']}。制稿人已确认流程，请接手复核。"
@@ -133,7 +145,7 @@ def handoff(d, confirmed=None, state_dir=None):
     require(context.get("app_id") == app_id, "飞书应用与接手人绑定不符，请联系项目负责人")
     sender = context.get("user_open_id")
     require(sender and sender.startswith("ou_") and sender != uid, "禁止提及发送人自己，已停止")
-    binding = json.dumps(["v3.4", d, name, app_id, uid, sender], sort_keys=True)
+    binding = json.dumps(["v3.5.1", d, name, app_id, uid, sender], sort_keys=True)
     preview = hashlib.sha256(binding.encode()).hexdigest()[:20]
     if confirmed is None:
         return {"status": "待制稿人确认，未发送", "preview": preview, "reviewer": name, "comment": "@" + name + text}
@@ -141,7 +153,7 @@ def handoff(d, confirmed=None, state_dir=None):
     prior = existing(d, table, uid, tag)
     if prior:
         return {"status": "已存在，未重复发送", "comment_id": prior}
-    require(verify_recipient() == (name, app_id, uid), "接手人已变，请重新确认")
+    require(verify_recipient(d) == (name, app_id, uid), "接手人已变，请重新确认")
     final = cli(*args, "--dry-run")
     require(final.get("dry_run") and final["data"]["context"] == context
             and final["data"]["api"] == plan["api"] and final["data"]["file_token"] == base,
