@@ -1,4 +1,4 @@
-# AIOS UX drafting · V3.6.0 experimental
+# AIOS UX drafting · V3.6.1 experimental
 
 [中文](README_zh.md) · [Agent instructions](../SKILL.md)
 
@@ -16,7 +16,7 @@ Open **Autoplay** to watch the complete flow hands-free. Use **Design** to inspe
 
 ## Required autoplay and optional recording
 
-Every feature and revision needs its own native Figma flow, including drafts without a Feishu record. The agent must play the final link without input, verify every state and the unchanged originals, and run the [delivery check](autoplay.md). Missing or failed playback blocks delivery and submission. A recording cannot replace autoplay.
+Every feature and revision needs its own native Figma flow, including drafts without a Feishu record. The agent must play the final link without input, verify every state and the unchanged originals, and run the [delivery check](autoplay.md). Missing or failed playback blocks delivery and submission. The link starts the first scene directly. A guided pointer demonstrates actions while the captions and progress bar advance. The final result returns to the directory for replay. Timed slide changes alone do not qualify.
 
 Open the working Figma prototype and the installed [local recorder](../scripts/record.html) in the same desktop Chrome or Edge browser. Choose the presentation tab yourself, walk through the flow, then stop sharing. Review the silent clip and save it locally as MP4 or WebM. Each take lasts up to about three minutes. The recorder does not upload files.
 

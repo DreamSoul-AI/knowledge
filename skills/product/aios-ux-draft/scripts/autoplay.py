@@ -63,29 +63,53 @@ def check_delivery(d):
             "缺有效自动播放步骤")
     ids = [s.get("id") for s in steps]
     sources = [s.get("source") for s in steps]
-    require(all(map(valid_id, ids + sources)) and len(set(ids)) == len(ids) and len(set(sources)) >= 2
-            and set(ids).isdisjoint(sources) and wiring["section"] not in ids + sources
-            and frame["node-id"] == sources[0] and link["node-id"] == link["starting-point-node-id"] == ids[0],
-            "必须独立演示，核对原稿、首帧和播放起点")
+    menu = wiring.get("menu")
+    require(all(map(valid_id, ids + sources + [menu])) and len(set(ids)) == len(ids) and len(set(sources)) >= 2
+            and set(ids).isdisjoint(sources) and wiring["section"] not in ids + sources + [menu]
+            and menu not in ids + sources and frame["node-id"] == sources[0]
+            and link["node-id"] == ids[0] and link["starting-point-node-id"] == menu,
+            "自动播放须直达演示第一帧，Flow 起点须为本版演示目录")
+    checkpoints, scene, seconds = [], 0, 0
+    phases = [s.get("phase") for s in steps]
+    for i, step in enumerate(steps):
+        phase, current = phases[i], step.get("scene")
+        require(phase in ("state", "move", "press", "ripple", "drag") and type(current) is int
+                and (current == scene > 0 or (current == scene + 1 and phase == "state")),
+                "场景或演示动作缺失")
+        scene = current
+        if phase == "state":
+            checkpoints.append((ids[i], seconds))
+        if phase == "press":
+            require(phases[i-1] == "move" and phases[i+1:i+2] in (["ripple"], ["drag"]), "核对按下反馈")
+        if phase == "ripple":
+            require(phases[i-1] == "press", "点击扩散缺少按下动作")
+        following = steps[i+1] if i+1 < len(steps) else None
+        kind = ("DISSOLVE" if not following or following.get("scene") != scene else
+                "INSTANT" if following.get("phase") == "press" or phase == "ripple" else "SMART_ANIMATE")
+        duration = step.get("duration")
+        require(step.get("next") == (ids[i+1] if following else menu)
+                and number(step.get("delay")) and step["delay"] > 0 and step.get("transition") == kind
+                and number(duration) and (duration == 0 if kind == "INSTANT" else duration > 0),
+                "核对定时跳转、动画和返回目录")
+        seconds += step["delay"] + duration
+    require(len(checkpoints) >= 2 and phases[-1] == "state" and steps[-1]["delay"] >= 1
+            and ("drag" in phases or "ripple" in phases), "缺少操作演示或可读结果")
+    checkpoints.append((menu, seconds))
     seen = run.get("observed")
     require(run.get("url") == d["autoplay"] and run.get("version") == version
             and run.get("original") == wiring["original"] and run.get("demo") == wiring["demo"]
             and run.get("noInput") is True
-            and run.get("finished") is True and isinstance(seen, list) and len(seen) == len(steps),
-            "须从本版链接无操作实播至结束，逐帧留证")
-    for i, (step, observation) in enumerate(zip(steps, seen)):
-        require(isinstance(observation, dict) and observation.get("id") == ids[i]
+            and run.get("finished") is True and isinstance(seen, list) and len(seen) == len(checkpoints),
+            "须从本版链接无操作实播至结束，记录业务状态及返回目录")
+    for i, ((node, expected), observation) in enumerate(zip(checkpoints, seen)):
+        require(isinstance(observation, dict) and observation.get("id") == node
                 and isinstance(observation.get("visible"), str) and observation["visible"].strip()
                 and number(observation.get("seconds")) and observation["seconds"] >= 0,
                 "实播顺序或可见结果缺失")
         if i:
-            elapsed = observation["seconds"] - seen[i-1]["seconds"]
-            require(elapsed > 0 and elapsed >= steps[i-1]["delay"] - 1, "实播时间与跳转不符")
-        if i == len(steps) - 1:
-            require("next" not in step and "delay" not in step, "结果帧必须停留")
-        else:
-            require(step.get("next") == ids[i+1] and number(step.get("delay")) and step["delay"] > 0,
-                    "缺少正确的延时跳转")
+            require(observation["seconds"] > seen[i-1]["seconds"], "实播记录顺序有误")
+        if node == menu:
+            require(observation["seconds"] >= expected - max(1, expected * 0.1), "实播时间不足")
     require(len({o["visible"].strip() for o in seen}) > 1, "没有观察到可区分的状态变化")
     return {"status": "自动播放记录核对通过，未发送", "frame": d["frame"],
             "autoplay": d["autoplay"], "steps": len(steps)}
