@@ -1,4 +1,4 @@
-# AIOS UX drafting · V3.5.2 experimental
+# AIOS UX drafting · V3.6.0 experimental
 
 [中文](README_zh.md) · [Agent instructions](../SKILL.md)
 
@@ -12,9 +12,11 @@ $skill-installer Install https://github.com/DreamSoul-AI/knowledge/tree/main/ski
 
 Select the skill and attach a specification, paste text, provide a local file path, share a GitHub or Feishu link, or send a feature ID. With a readable spec you can draft without a Feishu record or ID. For example, send `$aios-ux-draft Draft the account settings flow from docs/accounts.md`. The agent follows the referenced Git revision and separates requested features from background references.
 
-Open the Figma link and walk through the flow. Request changes by naming the step. A missing or ambiguous record leaves the draft available for review. Once the correct Feishu record and comment preview are shown, reply “Confirm” to submit that revision and mention the bound reviewer. Earlier feedback cannot authorize a later comment. Say “review only, no edits” for read-only work.
+Open **Autoplay** to watch the complete flow hands-free. Use **Design** to inspect the source frames. Request changes by naming the step. A missing or ambiguous record leaves the draft available for review. Once the correct Feishu record and comment preview are shown, reply “Confirm” to submit that revision and mention the bound reviewer. Earlier feedback cannot authorize a later comment. Say “review only, no edits” for read-only work.
 
-## Preview and optional recording
+## Required autoplay and optional recording
+
+Every feature and revision needs its own native Figma flow, including drafts without a Feishu record. The agent must play the final link without input, verify every state and the unchanged originals, and run the [delivery check](autoplay.md). Missing or failed playback blocks delivery and submission. A recording cannot replace autoplay.
 
 Open the working Figma prototype and the installed [local recorder](../scripts/record.html) in the same desktop Chrome or Edge browser. Choose the presentation tab yourself, walk through the flow, then stop sharing. Review the silent clip and save it locally as MP4 or WebM. Each take lasts up to about three minutes. The recorder does not upload files.
 
