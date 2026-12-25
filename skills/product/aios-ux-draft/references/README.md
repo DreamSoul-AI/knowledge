@@ -1,4 +1,4 @@
-# AIOS UX drafting · V3.5 experimental
+# AIOS UX drafting · V3.5.1 experimental
 
 [中文](README_zh.md) · [Agent instructions](../SKILL.md)
 
@@ -14,13 +14,21 @@ Select the skill and attach a specification, paste text, provide a local file pa
 
 Open the Figma link and walk through the flow. Request changes by naming the step. A missing or ambiguous record leaves the draft available for review. Once the correct Feishu record and comment preview are shown, reply “Confirm” to submit that revision and mention the bound reviewer. Earlier feedback cannot authorize a later comment. Say “review only, no edits” for read-only work.
 
-## One-time project setup
+## Team setup and updates
+
+Use the same GitHub directory for new installs and updates. Ask Codex to update the existing skill in place, keep local settings and refresh skill discovery. Retire old ZIPs.
+
+On first use, [team_config.py](../scripts/team_config.py) checks the local cache, then tries an authenticated GitHub CLI. If needed, the agent reads only `figma/aios-ux-draft.team.json` on `main` in DreamSoul-AI/design through the GitHub connector and pipes the file contents to `python3 -B scripts/team_config.py --import -`. Connect an account with read access to design or import the same verified file from the maintainer. Team members do not enter IDs manually.
+
+The script checks the content digest and caches the data in `~/.config/aios-ux-draft/team-<digest>.json`. This takes precedence over legacy reviewer.json. A mismatch stops setup without overwriting the file. Maintainers must release the corresponding digest when changing team data. Each user still needs their own Figma permissions and, for table lookup and handoff, Feishu access. Setup sends no messages.
+
+## Manual setup for independent deployments
 
 Use approved project settings or specify a private `aios-ux-draft.local.json` outside the repository. See the [configuration example](README_zh.md). Supply the design reference, repository and feature table as needed. Table lookup and comment submission require Feishu access. Drafting from a document requires access to the source and to Figma. Connect a native Figma editing tool with access to the source page, published components and write access to the team page. No .fig download is required. Keep credentials in the connector.
 
 Pass only the figma object as config. Replace sample values with verified file keys and API node IDs. For T01, list the five initial component keys in this order — sidebar, menu, header, composer and navigation. Each corresponding variantKeys array lists extra approved variants. Empty lists allow only the initial variants. Omit both template IDs and key arrays for other layouts.
 
-## Fixed reviewer
+## Fixed reviewer for independent deployments
 
 The maintainer provisions `~/.config/aios-ux-draft/reviewer.json` outside the package. Set `reviewer`, `appId` and `reviewerOpenId` to the verified full name, Feishu application ID and reviewer Open ID for that application. Keep these values out of task input. Regenerate old previews. Only the bundled script may post. Missing or mismatched identity and self-mentions stop delivery. Do not fall back to the UI.
 
