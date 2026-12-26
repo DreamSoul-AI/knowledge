@@ -12,7 +12,7 @@ The checker compares Markdown ATX headings by hierarchy and order, skipping fenc
 
 Established September 14, 2026. This standard covers technical research, source collection, analysis, and report writing for engineering and related practical work.
 
-Before drafting the outline, locate and read the applicable document standard from the project's documentation entry point, such as its Feishu Document Standard. Apply the relevant naming, heading, layout, table, and figure rules to the outline, report, and source index even when drafting in local Markdown first. Check the deliverables against that same standard. Use this guide when the project has no applicable standard. When uploading or converting the documents, also check how they render on the destination platform.
+Before drafting the outline, locate and read the applicable document standard from the project's documentation entry point, such as its Feishu Document Standard. Apply the relevant naming, heading, layout, table, and figure rules to the outline, report, and source index even when drafting in local Markdown first. Check the deliverables against that same standard. For DreamSoul projects, follow the current request first, then the intended delivery platform. Where both are silent, use the project default in REPO.md before the personal default in USER.md. Git tracking alone does not determine the delivery platform. Use this guide when the project has no applicable standard. When uploading or converting the documents, also check how they render on the destination platform.
 
 Use the standard to explain what a technology or tool is, what problem it solves, how it works, where its implementation or use is limited, and how it might be used in a given setting. Topics include software and tooling, frameworks and platforms, system internals, protocols and interfaces, engineering workflows, technical ecosystems, hardware and software options, and related materials.
 
@@ -283,13 +283,13 @@ For performance or random effects, record repetitions, variation, and aggregatio
 
 ### Organize files as needed
 
-Reuse the existing topic location and naming conventions. With bilingual topic names in DreamSoul, carry the same complete prefix into `[Chinese topic] [English topic] 通用调研 General Search.md` and `[Chinese topic] [English topic] 通用调研大纲 General Search Outline.md`. For example, a topic directory called `技能 Skills` uses `技能 Skills 通用调研 General Search.md`. Honor the user's topic naming and the actual scope of any migration.
+Follow the project’s naming rules and keep the existing topic directory. Under the DreamSoul standard, place the document type before the topic. Keep both names in both languages for a bilingual series. For example, use `通用调研 General Search 技能 Skills.md` and `通用调研 General Search 技能 Skills 大纲 Outline.md`. Append the purpose to the full report name for a dedicated source index. Keep shared index names and migrate old files only within the agreed scope.
 
 ```text
 [Topic]/
-├─ [Topic] General Search.md
-├─ [Topic] General Search Outline.md  # save first and reconcile with final headings
-├─ Source Index.md                   # many sources
+├─ General Search [Topic].md
+├─ General Search [Topic] Outline.md  # save first and reconcile with final headings
+├─ General Search [Topic] Source Index.md  # report-specific, if needed
 ├─ Search Log.md                     # long or complex research or handover
 ├─ Sources/                          # source files retained for a concrete purpose
 └─ Validation/                       # actual verification output
