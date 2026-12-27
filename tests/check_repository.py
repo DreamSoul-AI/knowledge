@@ -27,7 +27,7 @@ def read(root, path):
 
 
 def section(text, start, end):
-    match = re.search(rf"^### {start}\s*$([\s\S]*?)^### {end}\s*$", text, re.MULTILINE)
+    match = re.search(rf"^### (?:（[一二三四五六七八九十]+）)?{re.escape(start)}\s*$([\s\S]*?)^### (?:（[一二三四五六七八九十]+）)?{re.escape(end)}\s*$", text, re.MULTILINE)
     return match.group(1) if match else ""
 
 
@@ -59,7 +59,7 @@ def check_index(root):
             problems.append(f'{name}: skill table must contain every canonical ID exactly once')
 
         development = "Development" if name == "README.md" else "开发"
-        match = re.search(rf"^#### {development}\s*$([\s\S]*?)(?=^#{{1,4}} |\Z)", text, re.MULTILINE)
+        match = re.search(rf"^#### (?:\d+\.\s+)?{re.escape(development)}\s*$([\s\S]*?)(?=^#{{1,4}} |\Z)", text, re.MULTILINE)
         table = []
         if match:
             for line in match.group(1).strip().splitlines():

@@ -12,6 +12,12 @@ Read new or changed material, including comments and replies where configured. M
 
 The handoff includes each remaining obligation, its evidence, completed and outstanding parts, proposed AI/human/review classification, known-task matches and coverage. An empty list with unread sources still requires follow-up. The result does not start work or create tasks by itself; apply any separately authorized task-center writes through that center's normal workflow.
 
+### Today and all open tasks
+
+If you want two views, set `outputs.today_report` and `outputs.all_report` in your private profile to separate local Markdown paths. The agent links to both files, today first, on manual and scheduled runs and when nothing changed. A single report still works.
+
+Both reports link back to the same place to check off each task. The agent verifies that the open tasks selected for today match across both files, including checkbox-only updates. If a file or link fails verification, the agent marks the last verified pair as stale, identifies any unavailable view and keeps the last good checkpoint. A log refresh alone never advances message or comment checkpoints. The command-line helpers return structured data. They do not publish the reports.
+
 ## Use the local helper
 
 Prepare normalized, reviewed input following [the input contract](input-contract.md). From the installed skill directory run:

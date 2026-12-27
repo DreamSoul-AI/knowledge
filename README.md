@@ -139,7 +139,7 @@ Browse complete packages by [records](skills/work/records/README.md), [tasks](sk
 
 ### System
 
-| **Platform** | **Skill** | **Purpose** | **Docs** |
+| Platform | Skill | Purpose | Docs |
 | --- | --- | --- | --- |
 | Windows | [cpu-memory-cleanup](https://github.com/DreamSoul-AI/cpu-memory-cleanup) | Complete skill, runtime and packages maintained in the product repository. [Release](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.2) | [English](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README.md) / [中文](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README_zh.md) |
 | Windows | [disk-cleanup](https://github.com/DreamSoul-AI/disk-cleanup/blob/2a532f15b1ce2dc6bfdf126839500e3d85bdc7b1/skills/disk-cleanup/SKILL.md) | Windows disk inventory and targeted cleanup previews. The scoped Agent CLI is available from source. Release package pending. | [English](<docs/Installation and usage.md#disk-cleanup>) / [中文](docs/安装与使用.md#磁盘清理-disk-cleanup) |
@@ -190,7 +190,7 @@ Source packages are grouped by [code](skills/development/code/README.md), [envir
 | [public-website-deployment](skills/development/deployment/public-website-deployment/SKILL.md) | Deploy and update static sites, manage domains and migrations | [English](skills/development/deployment/public-website-deployment/references/README.md) / [中文](skills/development/deployment/public-website-deployment/references/README_zh.md) |
 | [python-environment](skills/development/environment/python-environment/SKILL.md) | Inspect, prepare and troubleshoot Python environments | [English](skills/development/environment/python-environment/references/README.md) / [中文](skills/development/environment/python-environment/references/README_zh.md) |
 | [repository-setup](skills/development/repository/repository-setup/SKILL.md) | Set up a repository from its purpose through templates, local initialization and a verified first delivery | [English](skills/development/repository/repository-setup/references/README.md) / [中文](skills/development/repository/repository-setup/references/README_zh.md) |
-| [testing](https://github.com/DreamSoul-AI/testing/blob/main/skills/testing/SKILL.md) | Plan and run project tests across Web, APIs, CLI and offline workflows, with evidence and reports (external repository, access required) | [Installation and use](https://github.com/DreamSoul-AI/testing/blob/main/skills/testing/INSTALL.md) |
+| [testing](https://github.com/DreamSoul-AI/testing/blob/main/skills/testing/SKILL.md) | Plan and run project tests across Web, APIs, CLI and offline workflows, with evidence and reports (external repository, access required) | [中文](https://github.com/DreamSoul-AI/testing/blob/main/skills/testing/INSTALL.md) |
 
 ### Management
 
@@ -204,7 +204,7 @@ Source packages are grouped by [code](skills/development/code/README.md), [envir
 
 Standalone CLI helpers and shared resource connectors referenced by skills or used directly.
 
-| **Platform** | **Tool** | **Purpose** | **Docs** |
+| Platform | Tool | Purpose | Docs |
 | --- | --- | --- | --- |
 | Codex / VS Code / Windows | [codex-vscode-windows-notify](tools/codex-vscode-windows-notify/) | Native Windows notifications for Codex turns in VS Code | [English](tools/codex-vscode-windows-notify/README.md) / [中文](tools/codex-vscode-windows-notify/README_zh.md) |
 | Grok Bot | [grok-bot-cli](tools/grok-bot-cli/) | Launch the locally installed upstream CLI | [English](tools/grok-bot-cli/README.md) / [中文](tools/grok-bot-cli/README_zh.md) |
