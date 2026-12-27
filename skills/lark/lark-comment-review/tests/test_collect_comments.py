@@ -167,6 +167,19 @@ class Verification(unittest.TestCase):
         self.assertEqual(row["block_id"], "block-demo")
         self.assertEqual(row["reply_id"], "r2")
 
+    def test_document_keyed_relation_keeps_the_correct_source_anchor(self):
+        for matching_document in (True, False):
+            with self.subTest(matching_document=matching_document):
+                data = fixture()
+                page = data[A]["comments"][""]
+                token = page["file_token"] if matching_document else "another-document"
+                page["items"][0]["relation"] = {
+                    "content_deleted": False,
+                    "relation": json.dumps({"22-" + token: {"positionInfo": {"blockID": "block-demo"}}})}
+                state = self.collect(data)
+                row = comments.search(state, mention="bot-demo")[0]
+                self.assertEqual(row["block_id"], "block-demo" if matching_document else None)
+
     def test_old_root_new_reply_edit_and_window_keep_context(self):
         old = self.collect()
         data = fixture()
