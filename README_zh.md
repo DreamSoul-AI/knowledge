@@ -194,7 +194,7 @@
 | [公开网站部署 public-website-deployment](skills/development/deployment/public-website-deployment/SKILL.md) | 发布和更新静态网站，管理域名及迁移 | [English](skills/development/deployment/public-website-deployment/references/README.md) / [中文](skills/development/deployment/public-website-deployment/references/README_zh.md) |
 | [Python 环境管理与排障 python-environment](skills/development/environment/python-environment/SKILL.md) | 检查、准备与诊断项目环境，优先复用已有环境 | [English](skills/development/environment/python-environment/references/README.md) / [中文](skills/development/environment/python-environment/references/README_zh.md) |
 | [新建仓库 repository-setup](skills/development/repository/repository-setup/SKILL.md) | 按用途选模板，完成本地初始化与首次可验证交付 | [English](skills/development/repository/repository-setup/references/README.md) / [中文](skills/development/repository/repository-setup/references/README_zh.md) |
-| [测试 testing](https://github.com/DreamSoul-AI/testing/blob/main/skills/testing/SKILL.md) | 组织 Web、接口、命令行及离线项目的测试计划、执行取证和报告（外部仓库，需访问权限） | [中文](https://github.com/DreamSoul-AI/testing/blob/main/skills/testing/INSTALL.md) |
+| [测试 testing](https://github.com/DreamSoul-AI/testing/blob/main/skills/testing/SKILL.md) | 组织 Web、接口、命令行及离线项目的测试计划、执行取证和报告（外部仓库，需访问权限） | [English](https://github.com/DreamSoul-AI/testing/blob/main/docs/testing-install.en.md) / [中文](https://github.com/DreamSoul-AI/testing/blob/main/skills/testing/INSTALL.md) |
 
 ### （十五）管理
 
