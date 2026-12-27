@@ -6,6 +6,8 @@ Collect lessons from work logs and feedback, review complex workflows, categoriz
 
 Cross-conversation handoffs start by checking the original thread and any existing review cutoff. Use conversation-review for the relevant public context before diagnosing evolving requirements, corrections, authority or acceptance; reuse unchanged evidence and read later changes. A clear standalone note does not require a full-history scan.
 
+Group feedback by skill and track each independently verifiable change with its own sources and status. For example, correcting message dates and explaining the background to a new reader are separate changes to the same skill. Fixing dates leaves the writing change open. If another board reports the same date error, add its link and reproduction details to the existing date fix.
+
 ## When to Use
 
 - Proactively check when a user names or corrects a skill, a skill/template may need improvement, or execution fails or deviates from expectations. Diagnose before changing rules; normal use with no new evidence can produce zero new entries.

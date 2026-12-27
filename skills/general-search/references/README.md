@@ -2,7 +2,7 @@
 
 [简体中文](README_zh.md) · [General Search Skill](../SKILL.md)
 
-Ask a compatible agent to install the complete [general-search directory](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/work/general-search), including references and scripts. In Codex, try “Use `$general-search` to compare two upload tools when a transfer is interrupted.” Give the audience, constraints and output location. Expect a separate outline first, then a report.
+Ask a compatible agent to install the complete [general-search directory](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/work/information/general-search), including references and scripts. In Codex, try “Use `$general-search` to compare two upload tools when a transfer is interrupted.” Give the audience, constraints and output location. Expect a separate outline first, then a report.
 
 From the skill directory run `python scripts/check_report.py "outline.md" "report.md"`. Add `--feishu` for Feishu formatting and `--json` for structured results. The [checker](../scripts/check_report.py) reads local files only. Exit 0 means no errors, although warnings may remain. Exit 1 means it found errors. Exit 2 indicates an argument or input problem. Inspect the rendered document, evidence and reasoning separately.
 
@@ -12,7 +12,7 @@ The checker compares Markdown ATX headings by hierarchy and order, skipping fenc
 
 Established September 14, 2026. This standard covers technical research, source collection, analysis, and report writing for engineering and related practical work.
 
-Before drafting the outline, locate and read the applicable document standard from the project's documentation entry point, such as its Feishu Document Standard. Apply the relevant naming, heading, layout, table, and figure rules to the outline, report, and source index even when drafting in local Markdown first. Check the deliverables against that same standard. Use this guide when the project has no applicable standard. When uploading or converting the documents, also check how they render on the destination platform.
+Before drafting the outline, locate and read the applicable document standard from the project's documentation entry point, such as its Feishu Document Standard. Apply the relevant naming, heading, layout, table, and figure rules to the outline, report, and source index even when drafting in local Markdown first. Check the deliverables against that same standard. For DreamSoul projects, follow the current request first, then the intended delivery platform. Where both are silent, use the project default in REPO.md before the personal default in USER.md. Git tracking alone does not determine the delivery platform. Use this guide when the project has no applicable standard. When uploading or converting the documents, also check how they render on the destination platform.
 
 Use the standard to explain what a technology or tool is, what problem it solves, how it works, where its implementation or use is limited, and how it might be used in a given setting. Topics include software and tooling, frameworks and platforms, system internals, protocols and interfaces, engineering workflows, technical ecosystems, hardware and software options, and related materials.
 
@@ -283,13 +283,13 @@ For performance or random effects, record repetitions, variation, and aggregatio
 
 ### Organize files as needed
 
-Reuse the existing topic location and naming conventions. With bilingual topic names in DreamSoul, carry the same complete prefix into `[Chinese topic] [English topic] 通用调研 General Search.md` and `[Chinese topic] [English topic] 通用调研大纲 General Search Outline.md`. For example, a topic directory called `技能 Skills` uses `技能 Skills 通用调研 General Search.md`. Honor the user's topic naming and the actual scope of any migration.
+Follow the project’s naming rules and keep the existing topic directory. Under the DreamSoul standard, place the document type before the topic. Keep both names in both languages for a bilingual series. For example, use `通用调研 General Search 技能 Skills.md` and `通用调研 General Search 技能 Skills 大纲 Outline.md`. Append the purpose to the full report name for a dedicated source index. Keep shared index names and migrate old files only within the agreed scope.
 
 ```text
 [Topic]/
-├─ [Topic] General Search.md
-├─ [Topic] General Search Outline.md  # save first and reconcile with final headings
-├─ Source Index.md                   # many sources
+├─ General Search [Topic].md
+├─ General Search [Topic] Outline.md  # save first and reconcile with final headings
+├─ General Search [Topic] Source Index.md  # report-specific, if needed
 ├─ Search Log.md                     # long or complex research or handover
 ├─ Sources/                          # source files retained for a concrete purpose
 └─ Validation/                       # actual verification output
@@ -340,6 +340,6 @@ Give the first draft enough depth to cover the main branches. Run the evidence a
 >
 > Explain concepts in prose, and use editable Mermaid diagrams and justified LaTeX where helpful. Explain how the representations correspond, including symbols, conditions, and evidence. Before delivery, check questions, evidence gaps, heading hierarchy, citations, full references, core reading entries, and required rendering. Include logs and attachments as needed. Ranking papers, downloading PDFs, implementing a solution, and running experiments depend on the task.
 
-## First-draft explanatory depth
+## 10. First-draft explanatory depth
 
 A formal mechanism or comparison report should let readers explain relationships, choose an entry point and recognize limits. Align core terms, relevant bilingual names, fields and diagram nodes; explain whether edges mean actions or relationships. Follow one representative scenario through inputs, state changes, observable results and completion criteria. Compare the main routes under the same assumptions and explain limits that change the choice. Place diagrams beside the relevant prose and choose layouts by the actual relationships, without inventing causality or hierarchy to force a vertical path. Split complex diagrams when useful and check the reading width for side-by-side comparisons. Expand key outline questions that remain mere index entries with direct evidence and explanation, rather than padding length or counting figures.
