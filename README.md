@@ -200,6 +200,12 @@ Source packages are grouped by [code](skills/development/code/README.md), [envir
 | [recruitment-posting](skills/hr/recruitment/recruitment-posting/SKILL.md) | Draft a candidate-facing job posting in the team's current format | [English](skills/hr/recruitment/recruitment-posting/references/README.md) / [中文](skills/hr/recruitment/recruitment-posting/references/README_zh.md) |
 | [recruitment-research](skills/hr/recruitment/recruitment-research/SKILL.md) | Research comparable jobs, compensation and channels with traceable evidence | [English](skills/hr/recruitment/recruitment-research/references/README.md) / [中文](skills/hr/recruitment/recruitment-research/references/README_zh.md) |
 
+### Finance
+
+| Skill | Purpose | Docs |
+| --- | --- | --- |
+| [investment-research](skills/finance/investment-research/SKILL.md) | Screen company evidence, delivery and buyer demand, and prepare targeted diligence questions | [English](skills/finance/investment-research/references/README.md) / [中文](skills/finance/investment-research/references/README_zh.md) |
+
 ## Tools
 
 Standalone CLI helpers and shared resource connectors referenced by skills or used directly.

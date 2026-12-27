@@ -17,6 +17,7 @@ flat host directory.
 | Knowledge installation and updates | [knowledge](knowledge/README.md) |
 | Automation installation | [automation](automation/README.md) |
 | Literature and research planning | [research](research/README.md) |
+| Company investment screening | [finance](finance/README.md) |
 | Google integrations | [google](google/README.md) |
 | Lark authorization | [lark](lark/README.md) |
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "投资调研 investment-research"
+  short_description: "Review company evidence, delivery timelines and buyer demand"
+  default_prompt: "用 $investment-research 做投资初筛，核对客户、交付和付费证据，给出能改变判断的下一步。"
