@@ -2,7 +2,7 @@
 
 [简体中文](README_zh.md) · [General Search Skill](../SKILL.md)
 
-Ask a compatible agent to install the complete [general-search directory](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/work/general-search), including references and scripts. In Codex, try “Use `$general-search` to compare two upload tools when a transfer is interrupted.” Give the audience, constraints and output location. Expect a separate outline first, then a report.
+Ask a compatible agent to install the complete [general-search directory](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/work/information/general-search), including references and scripts. In Codex, try “Use `$general-search` to compare two upload tools when a transfer is interrupted.” Give the audience, constraints and output location. Expect a separate outline first, then a report.
 
 From the skill directory run `python scripts/check_report.py "outline.md" "report.md"`. Add `--feishu` for Feishu formatting and `--json` for structured results. The [checker](../scripts/check_report.py) reads local files only. Exit 0 means no errors, although warnings may remain. Exit 1 means it found errors. Exit 2 indicates an argument or input problem. Inspect the rendered document, evidence and reasoning separately.
 
@@ -340,6 +340,6 @@ Give the first draft enough depth to cover the main branches. Run the evidence a
 >
 > Explain concepts in prose, and use editable Mermaid diagrams and justified LaTeX where helpful. Explain how the representations correspond, including symbols, conditions, and evidence. Before delivery, check questions, evidence gaps, heading hierarchy, citations, full references, core reading entries, and required rendering. Include logs and attachments as needed. Ranking papers, downloading PDFs, implementing a solution, and running experiments depend on the task.
 
-## First-draft explanatory depth
+## 10. First-draft explanatory depth
 
 A formal mechanism or comparison report should let readers explain relationships, choose an entry point and recognize limits. Align core terms, relevant bilingual names, fields and diagram nodes; explain whether edges mean actions or relationships. Follow one representative scenario through inputs, state changes, observable results and completion criteria. Compare the main routes under the same assumptions and explain limits that change the choice. Place diagrams beside the relevant prose and choose layouts by the actual relationships, without inventing causality or hierarchy to force a vertical path. Split complex diagrams when useful and check the reading width for side-by-side comparisons. Expand key outline questions that remain mere index entries with direct evidence and explanation, rather than padding length or counting figures.
