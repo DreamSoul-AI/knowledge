@@ -30,6 +30,7 @@ skills/
   knowledge/        knowledge-install, knowledge-update
   automation/       automation-install
   research/         literature-search, paper-analysis, paper-intake, research-plan
+  finance/          investment-research
   google/           Colab and Antigravity
   lark/             lark-auth-reuse
 ```

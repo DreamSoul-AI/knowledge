@@ -204,6 +204,12 @@
 | [招聘启事 recruitment-posting](skills/hr/recruitment/recruitment-posting/SKILL.md) | 沿用团队现用版式，拟定候选人可读的岗位启事 | [English](skills/hr/recruitment/recruitment-posting/references/README.md) / [中文](skills/hr/recruitment/recruitment-posting/references/README_zh.md) |
 | [招聘调研 recruitment-research](skills/hr/recruitment/recruitment-research/SKILL.md) | 查证可比岗位、公开薪酬和招聘渠道，保留来源 | [English](skills/hr/recruitment/recruitment-research/references/README.md) / [中文](skills/hr/recruitment/recruitment-research/references/README_zh.md) |
 
+### （十六）金融
+
+| 技能 | 用途 | 说明 |
+| --- | --- | --- |
+| [投资调研 investment-research](skills/finance/investment-research/SKILL.md) | 核对公司、交付与付费证据，形成投资初筛和尽调追问 | [English](skills/finance/investment-research/references/README.md) / [中文](skills/finance/investment-research/references/README_zh.md) |
+
 ## 三、工具 Tools
 
 可单独调用或供技能复用的命令行与本地共享资源接入工具。

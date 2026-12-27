@@ -121,7 +121,8 @@
     "lark-comment-review": "skills/lark/lark-comment-review",
     "workspace-maintain": "skills/workspace/workspace-maintain",
     "workspace-maintenance": "skills/workspace/workspace-maintenance",
-    "meeting-background": "skills/meeting/meeting-background"
+    "meeting-background": "skills/meeting/meeting-background",
+    "investment-research": "skills/finance/investment-research"
   },
   "renames": {
     "codex-conversation-management": "conversation-management",
