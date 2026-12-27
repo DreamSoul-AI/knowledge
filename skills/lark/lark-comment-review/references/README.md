@@ -24,6 +24,8 @@ Ask for review or drafts for the specified documents, or explicitly authorize re
 
 See [pagination and recovery](recovery.md). The local [state helper](../scripts/review_state.py) checks saved data; it is not a remote writer or an answer-quality evaluator.
 
+For cross-document collection, follow the [collection guide](collection.md) and run `scripts/collect_comments.py`. Configure the current user's open ID, an authorized document list and optional inclusive Unix-second `since`/`until` limits on each reply's update time. The reader keeps complete comment/reply pages, full matched-thread context, before/after changes and per-document successful snapshots. Failures retain the last good snapshot; `--retry-failed` resumes only failed documents in the same run, while a normal collection refreshes changes. The Agent reviews responsibility before handing reviewed records to the existing todo-collection contract. A record not returned in a later read remains an observation to investigate. The program uses existing read-only lark-cli commands; it neither infers obligations nor writes comments, logs or tasks.
+
 ## Validation and limits
 
 ```text
