@@ -177,6 +177,15 @@ def rows_for_document(adapter, url, solved, max_pages, audit=None):
                     location = json.loads(location)
                 except ValueError:
                     location = {}
+            if not isinstance(location, dict):
+                location = {}
+            positions = [location.get("positionInfo"), relation.get("positionInfo")]
+            positions.extend(value.get("positionInfo") for key, value in location.items()
+                             if key.endswith("-" + page["file_token"]) and isinstance(value, dict))
+            block_ids = {position["blockID"] for position in positions
+                         if isinstance(position, dict) and isinstance(position.get("blockID"), str)
+                         and position["blockID"]}
+            block_id = next(iter(block_ids)) if len(block_ids) == 1 else None
             deleted = relation.get("content_deleted")
             anchor = "deleted" if deleted is True else "valid" if deleted is False else "unknown"
             for reply in replies:
@@ -200,8 +209,7 @@ def rows_for_document(adapter, url, solved, max_pages, audit=None):
                        "relation": relation, "is_whole": card.get("is_whole"),
                        "root_author_id": card.get("user_id"),
                        "root_reply_id": replies[0]["reply_id"] if replies else None,
-                       "block_id": location.get("positionInfo", {}).get("blockID") or
-                                   relation.get("positionInfo", {}).get("blockID")}
+                       "block_id": block_id}
                 rows[(identity, comment_id, row["reply_id"])] = row
     return list(rows.values())
 
