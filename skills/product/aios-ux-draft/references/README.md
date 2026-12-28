@@ -1,4 +1,4 @@
-# AIOS UX drafting · V3.6.1 experimental
+# AIOS UX drafting · V3.7.0 experimental
 
 [中文](README_zh.md) · [Agent instructions](../SKILL.md)
 
@@ -9,6 +9,8 @@ $skill-installer Install https://github.com/DreamSoul-AI/knowledge/tree/main/ski
 ```
 
 ## Try a draft
+
+Explicit interaction and placement requirements take priority. The agent uses existing AIOS flows for missing details, checks the actual frames, corrects mismatches and replays the demo before handoff.
 
 Select the skill and attach a specification, paste text, provide a local file path, share a GitHub or Feishu link, or send a feature ID. With a readable spec you can draft without a Feishu record or ID. For example, send `$aios-ux-draft Draft the account settings flow from docs/accounts.md`. The agent follows the referenced Git revision and separates requested features from background references.
 

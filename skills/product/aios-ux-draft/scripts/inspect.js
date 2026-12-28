@@ -30,7 +30,10 @@ async function inspectAIOS(id, profile, offset = 0) {
     if(n.type==="INSTANCE") {
       const overrides = n.overrides.flatMap(o=>o.overriddenFields.filter(f=>!["name","width","height"].includes(f)));
       if(overrides.length) review.push([n.id,"核对是否仅公开属性",Array.from(new Set(overrides))]);
-      if(n.opacity!==1 || n.rotation!==0) problem(n,"实例旋转或不透明度异常");
+      const main = await n.getMainComponentAsync();
+      if(n.rotation!==0 || !main?.remote || n.opacity!==main.opacity || overrides.includes("opacity"))
+        problem(n,"实例旋转或不透明度异常");
+      else if(n.opacity!==1) review.push([n.id,"核对母件原生透明度",main.key,main.opacity]);
       return;
     }
     if(["COMPONENT","COMPONENT_SET"].includes(n.type)) problem(n,"画板中含母组件");

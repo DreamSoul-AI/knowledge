@@ -32,6 +32,10 @@ class ReviewTests(unittest.TestCase):
             wiring=dict(file="W", page="1:1", version="V1", flow="X01 · 自动播放 · V1",
                         original="abc12345", demo="dd123456", section="2:0", menu="2:9", steps=steps),
             playback=dict(url=url, version="V1", original="abc12345", demo="dd123456", noInput=True, finished=True, observed=observed))
+        self.request["placement"] = dict(original="abc12345",plan=[],reads=[])
+        for n in ("1:2","1:3"):
+            self.request["placement"]["plan"].append(dict(source=n,kind="page",quote="进入工作台",trigger="入口",basis="原稿",observed="已显示",result="工作台",matched=True))
+            self.request["placement"]["reads"].append(dict(source=n,frame=[0,0,1440,949],target=dict(id=n,box=[0,0,1440,949],path=[])))
         self.posts, self.cards = [], []
         self.sender, self.target, self.app = "ou_author", "ou_reviewer", "cli_example"
         self.directory_id, self.active = self.target, True
@@ -151,7 +155,7 @@ class ReviewTests(unittest.TestCase):
 
     def test_local_without_feishu(self):
         data = {k:self.request[k] for k in ("version", "frame", "autoplay", "wiring",
-                                           "playback", "qaPassed", "workspaceFileKey")}
+                                           "playback", "placement", "qaPassed", "workspaceFileKey")}
         check = self.send.__globals__["check_delivery"]
         self.assertEqual(check(data)["steps"], 3)
         with self.assertRaises(ValueError):
@@ -159,7 +163,7 @@ class ReviewTests(unittest.TestCase):
         self.assertFalse(self.posts)
 
     def test_no_fallback(self):
-        for key in ("autoplay", "wiring", "playback", "qaPassed"):
+        for key in ("autoplay", "wiring", "playback", "placement", "qaPassed"):
             bad = dict(self.request, recording="https://example.feishu.cn/file/videoA")
             del bad[key]
             for token in (None, self.preview):
