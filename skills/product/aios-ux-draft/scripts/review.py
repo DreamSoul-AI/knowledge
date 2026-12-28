@@ -136,7 +136,7 @@ def handoff(d, confirmed=None, state_dir=None):
               "kind", "version", "frame", "summary", "tested", "focus")
     for key in fields:
         require(isinstance(d[key], str) and d[key].strip(), "缺少 " + key)
-    require(set(d) <= set(fields) | {"qaPassed", "autoplay", "wiring", "playback", "recording"}, "仅接受稿件字段，禁止覆盖收发人，请按新版重新预览")
+    require(set(d) <= set(fields) | {"qaPassed", "autoplay", "wiring", "playback", "recording", "placement"}, "仅接受稿件字段，禁止覆盖收发人，请按新版重新预览")
     links = review_links(d)
     name, app_id, uid = verify_recipient(d)
     base, table, view = locate(d)
@@ -156,7 +156,7 @@ def handoff(d, confirmed=None, state_dir=None):
     require(context.get("app_id") == app_id, "飞书应用与接手人绑定不符，请联系项目负责人")
     sender = context.get("user_open_id")
     require(sender and sender.startswith("ou_") and sender != uid, "禁止提及发送人自己，已停止")
-    binding = json.dumps(["v3.6.1", d, name, app_id, uid, sender], sort_keys=True)
+    binding = json.dumps(["v3.7.0", d, name, app_id, uid, sender], sort_keys=True)
     preview = hashlib.sha256(binding.encode()).hexdigest()[:20]
     if confirmed is None:
         return {"status": "待制稿人确认，未发送", "preview": preview, "reviewer": name, "comment": "@" + name + text}

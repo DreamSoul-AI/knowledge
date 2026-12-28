@@ -43,7 +43,7 @@ frames 是不含目录的演示外框 ID 顺序数组。cues 与 frames、source
 
 ## 4　先校验，再回复
 
-在本轮私有目录为每项写一份 REQUEST.json。必填 workspaceFileKey、version、frame、autoplay、wiring、playback 和 qaPassed。wiring 直接用 check 返回对象。playback 记录下列字段，禁止从计划自动生成。
+在本轮私有目录为每项写一份 REQUEST.json。必填 workspaceFileKey、version、frame、autoplay、wiring、playback、[placement](placement.md) 和 qaPassed。wiring 直接用 check 返回对象。playback 记录下列字段，禁止从计划自动生成。
 
 | 字段 | 实际来源 |
 |---|---|
