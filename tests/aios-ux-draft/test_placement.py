@@ -95,3 +95,77 @@ class Placement(unittest.TestCase):
         self.p.update(kind="split",quote="并排",side="right")
         self.i["base"]["box"]=[296,67,549,882];self.i["target"]["box"]=[845,67,595,882];self.check()
         self.i["target"]["box"][0]=750;self.block()
+
+class BusinessChecks(unittest.TestCase):
+    def setUp(self):
+        self.w=dict(original="abc12345",steps=[dict(phase="state",source="1:3")])
+        self.p=dict(source="1:3",kind="popover",quote="点输入区左下角的模型按钮，左选本地模型，右选订阅模型。",
+                    trigger="模型按钮",result="打开菜单",basis="文档",observed="菜单展开",matched=True,key="menu",side="top")
+        self.i=dict(source="1:3",frame=[0,0,1440,949],base=dict(id="1:4",box=[0,0,1440,949],path=[0]),
+                    entryHost=dict(id="1:5",box=[488,811,760,120],path=[0,2],key="input",family="消息输入"),
+                    anchor=dict(id="1:7",name="对话模型",box=[501,892,127,28],path=[0,2,1]),
+                    target=dict(id="1:6",box=[501,543,248,258],key="menu",path=[2]))
+    def run_check(self):
+        validate_placement(dict(plan=[self.p],reads=[self.i],original=self.w["original"]),self.w)
+    def test_wrong_corner_even_if_popover_is_aligned(self):
+        self.run_check()
+        self.i["anchor"]["box"][0]=997
+        self.i["target"]["box"][0]=876
+        with self.assertRaisesRegex(ValueError,"左下角"): self.run_check()
+        self.p["quote"]="输入区右下角的模型按钮"
+        self.run_check()
+        self.i["anchor"]["name"]="发送"
+        with self.assertRaisesRegex(ValueError,"模型入口"): self.run_check()
+    def test_wrong_parent_or_missing_read(self):
+        self.i["anchor"]["path"]=[0,1,3]
+        with self.assertRaises(ValueError):self.run_check()
+        del self.i["entryHost"]
+        with self.assertRaises(ValueError):self.run_check()
+    def test_slider_cannot_be_replaced_by_menu(self):
+        self.p["quote"]="点选或拖动六档滑杆"
+        with self.assertRaisesRegex(ValueError,"滑杆"):self.run_check()
+        self.i["control"]=dict(id="1:9",path=[2,1],key="slider",family="六档滑杆",box=[510,560,200,50],
+                               stops=6,events=["ON_CLICK","ON_DRAG"])
+        self.run_check()
+        for reset in [dict(stops=5),dict(events=["ON_CLICK"]),dict(events=["ON_DRAG"]),dict(path=[1,1]),dict(key=None)]:
+            orig=self.i["control"]
+            self.i["control"]=dict(orig,**reset)
+            with self.assertRaises(ValueError):self.run_check()
+            self.i["control"]=orig
+    def test_omitting_or_replacing_control_by_page(self):
+        self.p["kind"]="page"
+        self.i["target"]=dict(id="1:3",path=[],box=self.i["frame"])
+        for q in ("点输入区左下角的模型按钮","点选或拖动六档滑杆","首次选用订阅模型，确认数据使用规则","提示模型切换失败"):
+            self.p["quote"]=q
+            with self.assertRaises(ValueError):self.run_check()
+        self.p["quote"]="隐藏六档滑杆，返回工作台"
+        self.run_check()
+    def test_keep_context(self):
+        self.p.update(quote="保留原草稿",before="1:1")
+        with self.assertRaises(ValueError):self.run_check()
+        self.i.update(before=dict(source="1:1",text=["草稿"]),after=dict(source="1:3",text=["草稿"]))
+        self.run_check()
+        self.i["after"]["text"]=["其他内容"]
+        with self.assertRaises(ValueError):self.run_check()
+    def test_grouping(self):
+        self.w.update(section="2:2",flow="M02 · 自动播放 · V1")
+        for name in ["M02 · M03 · M11","M03 · 流程","M020 · 流程"]:
+            self.i["area"]=dict(id="1:9",name=name)
+            with self.assertRaises(ValueError):self.run_check()
+        self.i["area"]["name"]="M02 · 模型选择 / UX V1"
+        self.run_check()
+    def test_trigger_alone_is_checked(self):
+        self.p.update(quote="展示模型菜单",trigger="点击输入区右上角的模型按钮")
+        with self.assertRaisesRegex(ValueError,"右上角"):self.run_check()
+    def test_confirmation_not_browsing(self):
+        self.p.update(quote="首次选用订阅模型，确认数据使用规则，浏览不弹窗。",kind="modal",mask=False)
+        with self.assertRaisesRegex(ValueError,"订阅数据确认实例"):self.run_check()
+        self.i["target"].update(family="aios/模型与会话/订阅数据确认",props={"处理方":"示例","使用目的":"回复","发送范围":"摘要","同意":"否","记住":"否"})
+        self.run_check()
+        self.p.update(quote="浏览不弹窗。")
+        with self.assertRaises(ValueError):self.run_check()
+    def test_status_hint_not_an_error_screen(self):
+        self.p.update(quote="提示模型切换失败",kind="hint")
+        self.run_check()
+        del self.i["anchor"]
+        with self.assertRaises(ValueError):self.run_check()

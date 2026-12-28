@@ -121,6 +121,8 @@ test("two guided scenes pass the offline handoff check, mid-play link fails", as
     request.placement.plan[1].quote="在对话框内完成修改";
     assert.match(check().stderr,/原文指定对话框/);
     request.placement.plan[1].quote="工作台";
+    assert.match(check().stderr,/原稿须按功能分区/);
+    for(const item of request.placement.reads) item.area={id:"1:9",name:"X01 · 工作台"};
     const result = check();
     assert.equal(result.status,0,result.stderr);
     assert.equal(JSON.parse(result.stdout).steps,10);

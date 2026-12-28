@@ -1,4 +1,6 @@
-# AIOS UX drafting · V3.7.1 experimental
+# AIOS UX drafting · V3.7.2 experimental
+
+Check the actual entry corner, slider stops and wiring, consent dialog and retained text. Keep independent features in separate source sections and repair mismatches before handoff.
 
 [中文](README_zh.md) · [Agent instructions](../SKILL.md)
 
