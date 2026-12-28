@@ -16,6 +16,10 @@ python scripts/update_adoption.py --source <固定来源检出或knowledge-insta
 
 CLI 校验固定 Git 检出的完整 skills 文件清单及正文，或复用 knowledge-install 下载缓存的 commit/哈希回执。引用分支先按 knowledge-install 的 `fixed_ref`、`fetch` 取得固定来源，再传此入口。直接调用 Python `reconcile` 的调用方负责传入已核来源，不能将库调用验收宣称为 CLI 来源验证。
 
+同一固定提交的 Git 来源与持久源码基线使用相同的换行判定：文件清单一致，字节一致或仅 UTF-8 无 NUL 文本的 CRLF/LF 不同。保留旧基线的原始字节，文件增删、正文、编码及二进制变化继续报冲突。下载缓存仍按获取回执逐字节校验。
+
+先核已有同提交基线，再写该包安装。独立包的成功状态逐项保存，失败时按 `partial` 回执接续。若安装已经写入而基线或采用回执保存失败，该项给出 `failed`、`installation_status` 和 `installation_written`，先回读安装与旧成功状态，再复跑剩余项。
+
 现有首次安装记录无需转换。需要多层时，可在采用记录或本轮范围配置中表达：
 
 ```json
