@@ -69,3 +69,5 @@
 研发文档沿 [现有导航](docs/README.md) 按职责定位。`docs/开发 Development/` 保留现行共享资源课题的调研、设计和开发计划入口，历史开发与运行证据分别留在 `docs/开发记录 Development Record/`、`docs/运行记录 Run Record/`。技能与工具的使用资料继续随各自目录维护；不因采用共用条款另套 Search 总目录，也不迁移技能包内容。
 
 本轮按 [Workspace 0f8d1f9](https://github.com/DreamSoul-AI/workspace/tree/0f8d1f9f5664ea817099ba5e52cd1e671f61475d) 局部采用文档目录职责条款，保留其他共用条款的原整版基线及项目专有约定。
+
+- 2026年12月28日适用增量：[Workspace 8439592](https://github.com/DreamSoul-AI/workspace/tree/8439592991174e0c1bab411b7c83f81474b86506)。采用可见个人配置入口与相对链接、私有同步范围保留、本地及远端算力使用边界；仅补已有空白个人模板的可选字段，保留项目专有约定、真实个人配置、原整版基线和其他在途改动。
