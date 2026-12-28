@@ -18,13 +18,16 @@ async function inspectAIOS(id, profile, offset = 0) {
   const problem = (n, reason) => issues.push([n.id,reason]);
   const all = root.findAllWithCriteria({types:["INSTANCE"]});
   if (!all.length) problem(root,"无库实例");
-  const direct = new Map();
+  const direct = new Map(), leftComposers=new Set();
   for (const inst of all) {
     const main = await inst.getMainComponentAsync();
     if (!main?.remote || !main.key) { problem(inst,"本地或无法追溯"); continue; }
     if (!byKey.has(main.key)) byKey.set(main.key,[]);
     byKey.get(main.key).push(inst.id);
     direct.set(inst.id,main.key);
+    if(main.parent?.type==="COMPONENT_SET" && main.parent.name==="aios/模型与会话/消息输入 · 左侧选模" &&
+       main.width===760 && main.height===120 && /^状态=(空白|可发送|执行中|取消请求中|禁用)$/.test(main.name))
+      leftComposers.add(main.key);
   }
   async function surface(n,key) {
     const m=await figma.importComponentByKeyAsync(key);
@@ -111,7 +114,8 @@ async function inspectAIOS(id, profile, offset = 0) {
     const allowed = i => {
       const key = config.t01Keys?.[i];
       if(!key) throw Error("Missing T01 key");
-      return [key,...(config.variantKeys?.[i] || [])];
+      // The additional family is still subject to verifySource for every key.
+      return [key,...(config.variantKeys?.[i] || []),...(i===3 ? leftComposers : [])];
     };
     const slots = [
       ["1","桌面菜单栏",0,32,1440,34,allowed(1)],

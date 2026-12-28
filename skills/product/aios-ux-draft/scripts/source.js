@@ -38,3 +38,20 @@ async function verifySource(keys, proof=[]) {
   }
   return {passed:matches.length===keys.length&&!wanted.size&&!invalid.length,matched:matches.length,sourceIds:matches,missing:[...wanted],invalid,publishedOnly};
 }
+
+// Resolve by exact source family, never by display name in the destination.
+async function readModelAssets() {
+  requireFile(config.sourceFileKey);
+  const page=await figma.getNodeByIdAsync(config.sourcePageId);
+  if(page?.type!=="PAGE") throw Error("缺 AIOS 源页");
+  await figma.setCurrentPageAsync(page);
+  const sets=page.findAllWithCriteria({types:["COMPONENT_SET"]});
+  const entries=[];
+  for (const label of ["消息输入 · 左侧选模","六档滑杆","订阅数据确认","选模指示"]) {
+    const matches=sets.filter(n=>!n.remote && n.name==="aios/模型与会话/"+label);
+    if(matches.length!==1) throw Error("请核实源页组件 "+label);
+    const set=matches[0],status=await set.getPublishStatusAsync();
+    entries.push({label,status,variants:set.children.map(n=>({name:n.name,key:n.key,width:n.width,height:n.height}))});
+  }
+  return entries;
+}

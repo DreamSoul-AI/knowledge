@@ -30,7 +30,15 @@ async function readPlacement(source, ids) {
       path.unshift(parent.itemReverseZIndex ? parent.children.length-1-index : index);
     }
     const main=n.type==="INSTANCE" ? await n.getMainComponentAsync() : null;
-    const out={id,box:box(b),path,key:main?.remote ? main.key : null};
+    const out={id,box:box(b),path,key:main?.remote ? main.key : null,name:n.name};
+    if (main?.remote) {
+      out.family=(main.parent?.type==="COMPONENT_SET"?main.parent:main).name;
+      if (/滑[杆条块]|slider/i.test(out.family)) {
+        const controls=[n,...n.findAll(t=>t.visible && t.opacity!==0)];
+        out.stops=controls.filter(t=>/^档位 [1-9]\d*$/.test(t.name)).length;
+        out.events=[...new Set(controls.flatMap(t=>(t.reactions||[]).map(r=>r.trigger?.type)))];
+      }
+    }
     if(main?.remote && n.componentProperties) {
       const props={};
       for(const [k,v] of Object.entries(n.componentProperties)){
@@ -44,7 +52,32 @@ async function readPlacement(source, ids) {
   }
   await read(source);
   const item={source,frame:box(frame)};
-  for (const role of ["target","base","anchor","mask","host"]) {
+  let area=root.parent;
+  while(area && area.type!=="SECTION" && area.type!=="PAGE") area=area.parent;
+  if(area?.type==="SECTION") item.area={id:area.id,name:area.name};
+  async function snapshot(frameId,nodeId) {
+    const owner=await figma.getNodeByIdAsync(frameId), n=await figma.getNodeByIdAsync(nodeId);
+    if(!n || owner?.type!=="FRAME" || owner===n) throw Error("缺保留内容");
+    let part=n;
+    for(;part&&part!==owner;part=part.parent)
+      if(part.visible===false||part.opacity===0) throw Error("保留内容已隐藏");
+    if(!part) throw Error("保留内容不属于指定画板");
+    while(part && part.type!=="PAGE")part=part.parent;
+    if(part?.id!==page.id)throw Error("保留内容跨页");
+    const strings=[];
+    function collect(t){
+      if(!t.visible || t.opacity===0)return;
+      if(t.type==="TEXT" && t.characters.trim())strings.push(t.characters);
+      else for(const c of t.children||[])collect(c);
+    }
+    collect(n);
+    return {source:frameId,id:nodeId,text:strings};
+  }
+  if(ids.before || ids.after){
+    item.before=await snapshot(ids.before.source,ids.before.id);
+    item.after=await snapshot(source,ids.after);
+  }
+  for (const role of ["target","base","anchor","mask","host","entryHost","control"]) {
     if (ids[role]) item[role]=await read(ids[role]);
   }
   if (!item.target) throw Error("未找到功能承载");

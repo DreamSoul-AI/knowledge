@@ -31,6 +31,8 @@ def check_requirement(spec, source):
     for clause in re.split(r"[，,。；;！!]|而是|改用", q):
         if re.search(r"待定|未指定|尚未确定|由产品决定|(?:弹窗|抽屉|对话框|浮层)还是", clause):
             continue
+        if kind=="modal" and "首次" in q and re.match(r"(?:仅|只)?浏览(?:时)?不弹窗",clause):
+            continue
         for hit in re.finditer(r"上浮弹窗|浮层|弹出菜单|对话框|模态框|确认框|弹窗|抽屉|独立页面|新页面", clause):
             before, word, after = clause[:hit.start()], hit.group(), clause[hit.end():]
             if (re.search(r"(?:关闭|退出|收起|取消|隐藏|返回|离开|来自)(?:当前|该|此|原|这个|重命名|编辑)?$", before)
@@ -95,6 +97,87 @@ def check_parts(spec, target, source):
         check_instance(plan,part)
 
 
+def check_semantics(spec, item, node):
+    """Validate the interaction itself, independently of the chosen template."""
+    kind, source = spec["kind"], spec["source"]
+    q = re.sub(r"\s+", "", spec["quote"])
+    positive = [c for c in re.split(r"[，,。；;！!]|而是|改用", q)
+                if not re.search(r"(?:不(?:再|要)?|禁止|无需|取消|隐藏|移除|收起|关闭|不得|避免|替代|待定|未指定).{0,6}(?:滑[杆块条]|弹窗|模型按钮|确认框)", c)]
+    body = "，".join(positive)
+    if re.search(r"首次(?:选用|使用|切换到|选择)订阅(?:模型)?", body) and re.search(r"数据(?:使用)?规则|订阅授权|授权确认",body):
+        if not re.search(r"直接内嵌|明确内嵌|内联确认|独立页面|抽屉|页内确认|不使用弹窗",q):
+            must(kind=="modal",source+" 首次订阅确认须保留当前会话并使用确认对话框")
+            consent=node("target")
+            must(consent.get("key") and consent.get("family","").endswith("/订阅数据确认") and
+                 all(str(consent.get("props",{}).get(field,"")).strip() for field in
+                     ("处理方","使用目的","发送范围","同意","记住")),source+" 需使用订阅数据确认实例并核对三项说明和两项授权状态")
+    if re.search(r"(?:订阅已失效|自动选模暂不可用|没有可用的本地模型|模型切换失败)",body) and not re.search(r"独立页面|新页面|整页",body):
+        must(kind in ("hint","inline","popover","modal","message"),source+" 异常提示不得替换会话")
+        if kind=="hint":
+            must("host" in item or "anchor" in item,source+" 缺提示所在业务位置")
+            if "host" in item:
+                h=node("host")
+                must(h["path"] and contains(h["box"],node("target")["box"]),source+" 提示脱离所属区域")
+            else:
+                must(spec.get("side") in ("top","bottom","left","right"),source+" 缺提示相对方向")
+    # Distinguish the location of a control from the direction of the floating panel.
+    entry = body+"，"+re.sub(r"\s+","",spec["trigger"])
+    corner = re.search(r"(?:输入区|输入框|消息输入栏|输入栏)(?:域|内|的|中)*([左右])([上下])角",entry)
+    if corner:
+        must(kind!="page",source+" 局部入口不可用整页代替")
+        host, anchor = node("entryHost"), node("anchor")
+        h,a = host["box"],anchor["box"]
+        must(host["path"] and len(anchor["path"])>len(host["path"]) and
+             anchor["path"][:len(host["path"])]==host["path"] and contains(h,a)
+             and a[2]<h[2] and a[3]<h[3] and host.get("key") and
+             re.search(r"消息输入|输入框|composer",host.get("family",""),re.I),
+             source+" 需回读实际输入组件和内部按钮")
+        if re.search(r"模型(?:选择)?(?:入口|按钮)|选模",entry):
+            must(re.search("模型|选模|model",anchor.get("name",""),re.I),source+" 未指向模型入口")
+        for i, sign in enumerate((corner[1],corner[2])):
+            delta=(a[i]+a[i+2]/2)-(h[i]+h[i+2]/2)
+            must(delta*(-1 if sign in "左上" else 1)>0,source+" 入口必须在输入区"+corner[1]+corner[2]+"角")
+    slider = re.search(r"(?:([一二三四五六七八九十\d]+)档)?滑[杆块条]", body)
+    if slider:
+        must(kind!="page",source+" 滑杆不能由页面或选项列表替代")
+        c=node("control") if "control" in item else node("target")
+        target=node("target")
+        must(c["path"][:len(target["path"])]==target["path"] and contains(target["box"],c["box"]) and
+             c.get("key") and re.search(r"滑[杆块条]|slider",c.get("family",""),re.I),
+             source+" 缺真实滑杆实例")
+        count=slider[1]
+        if count:
+            digits="零一二三四五六七八九十"
+            n=int(count) if count.isdigit() else digits.find(count)
+            must(n>1 and c.get("stops")==n,source+" 滑杆档位数与需求不符")
+        if re.search(r"拖动|拖拽|跨档",body) and not re.search("锁定|禁用|不可拖动",body):
+            must("ON_DRAG" in c.get("events",[]),source+" 滑杆未连接拖动交互")
+        if "点选" in body and not re.search("锁定|禁用",body):
+            must("ON_CLICK" in c.get("events",[]),source+" 滑杆未连接点选交互")
+    if re.search(r"(?:保留|不清空).{0,10}(?:历史|聊天记录|对话内容|草稿)",q) and not re.search(r"不保留|无需保留",q):
+        before,after=item.get("before"),item.get("after")
+        must(isinstance(before,dict) and before.get("source") and before.get("source")!=source and before.get("source")==spec.get("before") and
+             before.get("text") and isinstance(after,dict) and after.get("source")==source and
+             before["text"]==after.get("text"),source+" 没有保留原来的历史或草稿")
+
+
+def validate_area(data, wiring):
+    # Standalone node checks precede construction of the demo.
+    if "section" not in wiring:
+        return
+    feature=wiring["flow"].rsplit(" · 自动播放 · ",1)[0].strip()
+    areas=set()
+    for item in data["reads"]:
+        box=item.get("area",{})
+        name=box.get("name","")
+        must(feature and re.fullmatch(r"\d+:\d+",box.get("id","")) and box["id"]!=wiring["section"] and
+             re.match(re.escape(feature)+r"(?:\s|·|｜|/|$)",name) and
+             not re.search(r"(?<![A-Za-z0-9])[A-Z]\d{2}(?![A-Za-z0-9])",re.sub(r"(?:UX\s+)?V\d+(?:\.\d+)*$","",name[len(feature):])),
+             "原稿须按功能分区，不能把多个独立功能平铺在同一区")
+        areas.add(box["id"])
+    must(len(areas)==1,"同一版原稿应归入同一功能区")
+
+
 def validate_placement(data, wiring):
     must(isinstance(data, dict) and data.get("original")==wiring["original"], "原稿缺失或已过期")
     plan, reads = data.get("plan"), data.get("reads")
@@ -120,6 +203,7 @@ def validate_placement(data, wiring):
                  source+" 缺少有效 "+role)
             return n
         target=node("target")
+        check_semantics(spec,item,node)
         t=target["box"]
         if kind=="page":
             must("parts" not in spec and "parts" not in target, "组合不得伪装成整页")
@@ -180,4 +264,5 @@ def validate_placement(data, wiring):
             if "align" in spec:
                 ratio={"start":0,"center":.5,"end":1}.get(spec["align"])
                 must(ratio is not None and abs(t[j]-a[j]+ratio*(t[j+2]-a[j+2]))<=.5, "锚点对齐错误")
+    validate_area(data,wiring)
     must(sources<=covered, "未覆盖播放中的原稿状态")

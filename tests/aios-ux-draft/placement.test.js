@@ -33,3 +33,24 @@ test("only ordered auto layout with two visible published instances is a combina
  group.fills=[{}];await assert.rejects(run,/手绘/);group.fills=[];
  a.getMainComponentAsync=async()=>({key:"fake",remote:false});await assert.rejects(run,/远程实例/);
 });
+
+test("reads the nearest feature area, live slider events and preserved text",async()=>{
+ const box={x:0,y:0,width:1440,height:949}, page={id:"1:1",type:"PAGE"};
+ const section={id:"1:9",type:"SECTION",name:"M03 · 参数设置",parent:page,visible:true};
+ const root={id:"1:2",parent:section,type:"FRAME",absoluteBoundingBox:box,visible:true};
+ const prev={...root,id:"1:3"};
+ const text={id:"1:4",parent:prev,visible:true,type:"TEXT",characters:"draft"};
+ const after={...text,id:"1:5",parent:root};
+ const slider={id:"1:6",type:"INSTANCE",parent:root,visible:true,absoluteBoundingBox:{x:300,y:600,width:340,height:90},
+   getMainComponentAsync:async()=>({key:"v",remote:true,parent:{type:"COMPONENT_SET",name:"六档滑杆"}}),
+   findAll:fn=>Array.from({length:6},(_,i)=>({name:"档位 "+(i+1),visible:true,reactions:[{trigger:{type:i?"ON_CLICK":"ON_DRAG"}}]})).filter(fn)};
+ root.children=[after,slider];prev.children=[text];
+ const fg={fileKey:"W",currentPage:page,getNodeByIdAsync:async id=>[root,prev,text,after,slider].find(n=>n.id===id)};
+ const read=new Function("figma","config",code+"\nreturn readPlacement")(fg,{workspaceFileKey:"W",workspacePageId:"1:1",sourceFileKey:"S",sourcePageId:"3:4"});
+ const run=()=>read(root.id,{target:slider.id,entryHost:slider.id,before:{source:prev.id,id:text.id},after:after.id});
+ const item=await run();
+ assert.equal(item.area.id,section.id);assert.equal(item.target.stops,6);
+ assert.deepEqual(item.target.events,["ON_DRAG","ON_CLICK"]);
+ assert.deepEqual(item.before.text,item.after.text);
+ text.visible=false;await assert.rejects(run,/隐藏/);
+});
