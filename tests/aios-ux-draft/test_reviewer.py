@@ -35,7 +35,7 @@ class ReviewTests(unittest.TestCase):
         self.request["placement"] = dict(original="abc12345",plan=[],reads=[])
         for n in ("1:2","1:3"):
             self.request["placement"]["plan"].append(dict(source=n,kind="page",quote="进入工作台",trigger="入口",basis="原稿",observed="已显示",result="工作台",matched=True))
-            self.request["placement"]["reads"].append(dict(source=n,frame=[0,0,1440,949],target=dict(id=n,box=[0,0,1440,949],path=[])))
+            self.request["placement"]["reads"].append(dict(source=n,area=dict(id="1:9",name="X01 · Sample"),frame=[0,0,1440,949],target=dict(id=n,box=[0,0,1440,949],path=[])))
         self.posts, self.cards = [], []
         self.sender, self.target, self.app = "ou_author", "ou_reviewer", "cli_example"
         self.directory_id, self.active = self.target, True
