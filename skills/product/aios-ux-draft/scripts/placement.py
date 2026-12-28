@@ -59,6 +59,42 @@ def check_requirement(spec, source):
                     must(spec.get("side")==("left" if side[1]=="左" else "right"), source+" 抽屉方向与原文不符")
 
 
+def check_parts(spec, target, source):
+    def check_instance(plan, actual):
+        key = plan.get("key")
+        must(isinstance(key, str) and key and actual.get("key")==key, source+" 承载实例与预选母件不符")
+        if "size" in plan:
+            size=plan["size"]
+            must(isinstance(size,list) and len(size)==2 and nums([0,0]+size) and
+                 nums(actual.get("box")) and all(abs(a-b)<=.5 for a,b in zip(size,actual["box"][2:])),
+                 source+" 固定尺寸与参考母件不符")
+        props = plan.get("props", {})
+        values = actual.get("props", {})
+        must(isinstance(props,dict) and isinstance(values,dict) and all(
+            k in values and type(v) is type(values[k]) and v==values[k] for k,v in props.items()),
+            source+" 公开属性与预期不符")
+    if "parts" not in spec and "parts" not in target:
+        check_instance(spec,target)
+        return
+    parts, actual = spec.get("parts"),target.get("parts")
+    axis = target.get("axis")
+    must(not spec.get("key") and not target.get("key") and isinstance(parts,list) and
+         isinstance(actual,list) and len(actual)==len(parts)>=2 and axis in ("HORIZONTAL","VERTICAL"),
+         source+" 组合项缺失或数量不符")
+    seen=set()
+    i = int(axis=="VERTICAL")
+    end = target["box"][i]
+    for plan,part in zip(parts,actual):
+        must(isinstance(plan,dict) and isinstance(part,dict) and isinstance(part.get("id"),str) and
+             part["id"] and part["id"] not in seen and part["id"]!=target["id"] and
+             isinstance(part.get("path"),list) and part["path"][:-1]==target["path"] and
+             nums(part.get("box")) and contains(target["box"],part["box"]) and part["box"][i]>=end-.5,
+             source+" 组合子项重复、错层、越界或重叠")
+        seen.add(part["id"])
+        end=part["box"][i]+part["box"][i+2]
+        check_instance(plan,part)
+
+
 def validate_placement(data, wiring):
     must(isinstance(data, dict) and data.get("original")==wiring["original"], "原稿缺失或已过期")
     plan, reads = data.get("plan"), data.get("reads")
@@ -86,10 +122,11 @@ def validate_placement(data, wiring):
         target=node("target")
         t=target["box"]
         if kind=="page":
+            must("parts" not in spec and "parts" not in target, "组合不得伪装成整页")
             must(target["id"]==source and t==frame and not target["path"], "页面须对应原稿")
             continue
         must(target["id"]!=source and target["path"] and not contains(t,frame), "局部功能被整页替代")
-        must(spec.get("key") and target.get("key")==spec["key"], "承载实例与预选母件不符")
+        check_parts(spec,target,source)
         if "bounds" in spec:
             must(nums(spec["bounds"]) and all(abs(a-b)<=.5 for a,b in zip(spec["bounds"],t)), "与指定位置或尺寸不符")
         if kind in ("inline","message") or spec.get("inDialog"):

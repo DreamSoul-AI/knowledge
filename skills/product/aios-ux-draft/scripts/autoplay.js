@@ -7,6 +7,8 @@ async function demoPage() {
   const key = figma.fileKey || config.activeFileKey;
   ensureDemo(key && key === config.workspaceFileKey && key !== config.sourceFileKey &&
     figma.currentPage.id === config.workspacePageId, "核对团队工作区和当前页");
+  // Match inspectAIOS even when called in a fresh Figma session.
+  figma.skipInvisibleInstanceChildren = false;
   return figma.currentPage;
 }
 
@@ -54,7 +56,87 @@ function onlyLayer(root, name) {
   return matches[0];
 }
 
-async function autoplayFlow(base, sectionId, frames, version, menuId, cues, mode = "check") {
+
+async function demoBodyCheck(body,source,records) {
+  const page=await demoPage();
+  const root=await demoFrame(body.parent.id,page);
+  const back=onlyLayer(onlyLayer(root,"自动演示导览"),"返回目录");
+  const node=root;
+  const inherited=records;
+  const owners=new Map();
+  async function ownerKey(n) {
+    if(!owners.has(n.id)){
+      const m=await n.getMainComponentAsync();
+      owners.set(n.id,m?.remote?m.key:null);
+    }
+    return owners.get(n.id);
+  }
+  // A visual pointer never sends mouse events. Only retain identical library events.
+  async function passive(child, body, source, edge) {
+    let hidden=false, cursor=child;
+    while(cursor && cursor.id!==body.id){
+      if(cursor.visible===false) hidden=true;
+      cursor=cursor.parent;
+    }
+    if(!cursor) return false;
+    if(!["MOUSE_ENTER","MOUSE_LEAVE","ON_HOVER","ON_CLICK"].includes(edge.trigger.type)
+       || !edge.actions.length || !edge.actions.every(a=>["SET_VARIABLE","CHANGE_TO","OPEN_OVERLAY","NONE"].includes(a.type)
+         || (a.type==="UNSUPPORTED" && edge.trigger.type==="MOUSE_LEAVE")
+         || (hidden && edge.trigger.type==="ON_CLICK" && ["CONDITIONAL","UNSUPPORTED"].includes(a.type)))) return false;
+    let owner=child;
+    while(owner && owner.id!==body.id && owner.type!=="INSTANCE") owner=owner.parent;
+    if(owner?.type!=="INSTANCE" || !(await ownerKey(owner))) return false;
+    if(!inherited.has(source.id)){
+      const records=new Set();
+      for(const n of source.findAll()){
+        if(!n.getInteractionsAsync) continue;
+        const edges=await n.getInteractionsAsync();
+        if(!edges.length) continue;
+        let p=n;
+        while(p && p.id!==source.id && p.type!=="INSTANCE") p=p.parent;
+        const key=p?.type==="INSTANCE"?await ownerKey(p):null;
+        if(key) for(const e of edges) records.add(JSON.stringify([key,n.name,e]));
+      }
+      inherited.set(source.id,records);
+    }
+    return inherited.get(source.id).has(JSON.stringify([await ownerKey(owner),child.name,edge]));
+  }
+    for (const child of node.findAll()) {
+      if (!child.getInteractionsAsync || child.id === back.id) continue;
+      for (const edge of await child.getInteractionsAsync()) {
+        const {trigger, actions}=edge;
+        if(await passive(child,body,source,edge)) continue;
+        ensureDemo(!["AFTER_DELAY","UNSUPPORTED","ON_MEDIA_END","ON_MEDIA_HIT"].includes(trigger.type)
+          && actions.every(a => ["CHANGE_TO","NONE"].includes(a.type)), "检查副本内冲突动作 " + child.id);
+      }
+    }
+}
+
+// Run on consecutive slices of the sources/frames arrays. A changed body invalidates its receipt.
+async function demoBatch(base,frames,offset,count) {
+  const page=await demoPage(), reports=[],records=new Map();
+  ensureDemo(Number.isInteger(offset)&&offset>=0&&Number.isInteger(count)&&count>0&&
+    frames.length===base.sources.length && offset<frames.length,"核对检查范围");
+  for(let i=offset;i<Math.min(offset+count,frames.length);i++){
+    const frame=await demoFrame(frames[i],page),body=onlyLayer(frame,"业务画面");
+    const source=await demoFrame(base.sources[i],page);
+    await demoBodyCheck(body,source,records);
+    reports.push({frame:frame.id,source:source.id,body:body.id,original:base.original,stamp:await bodyStamp(body)});
+  }
+  return reports;
+}
+async function bodyStamp(body){
+  let hash=2166136261;
+  for(const n of [body,...body.findAll()]){
+    const data=JSON.stringify([n.id,n.parent.id,n.name,n.visible,n.x,n.y,n.width,n.height,
+      n.type==="TEXT"?n.characters:null,n.type==="INSTANCE"?n.componentProperties:null,
+      n.getInteractionsAsync?await n.getInteractionsAsync():null]);
+    for(let j=0;j<data.length;j++) hash=Math.imul(hash^data.charCodeAt(j),16777619);
+  }
+  return (hash>>>0).toString(16).padStart(8,"0");
+}
+
+async function autoplayFlow(base, sectionId, frames, version, menuId, cues, mode = "check", reports = null) {
   const page = await demoPage();
   const section = await figma.getNodeByIdAsync(sectionId);
   const flow = section && section.name;
@@ -86,6 +168,8 @@ async function autoplayFlow(base, sectionId, frames, version, menuId, cues, mode
     (build ? related.length === 0 : related.length === 1 && related[0].nodeId === menuId && related[0].name === flow) &&
     !base.flows.some(p => p.name === flow || all.includes(p.nodeId)), "原稿、起点已变或演示重复");
   const nodes = [], clicks = [[play,frames[0]]], points = [];
+  const records=new Map();
+  if(reports) ensureDemo(Array.isArray(reports)&&reports.length===frames.length,"缺分批检查");
   let scene = 0;
   for (let i = 0; i < frames.length; i++) {
     const node = await demoFrame(frames[i], page);
@@ -95,11 +179,17 @@ async function autoplayFlow(base, sectionId, frames, version, menuId, cues, mode
       "每个场景从业务状态开始，按序连续播放");
     scene = cue.scene;
     ensureDemo(node.parent.id === sectionId && source.parent.id !== sectionId &&
-      node.width === source.width && node.height === source.height, "分区或画板尺寸有误");
+      node.width === source.width && node.height >= source.height, "分区或画板尺寸有误");
     const guide = onlyLayer(node,"自动演示导览");
     const pointer = onlyLayer(node,"指针");
     const back = onlyLayer(guide,"返回目录");
     const body = onlyLayer(node,"业务画面");
+    if(body.getSharedPluginData) {
+      const t01 = [body,...body.children].some(n=>n.type==="FRAME" &&
+        n.getSharedPluginData?.("dreamsoul.aios","template")==="T01.v1");
+      ensureDemo(body.x===0 && body.y+source.height===node.height &&
+        (body.y===guide.height || (!t01 && body.y===0)), "导览不能遮挡工作台或裁切产品画面");
+    }
     ensureDemo(node.children.length === 3 && body.type === "FRAME" && body.width === source.width &&
       body.height === source.height && guide.width === node.width && guide.y === 0 &&
       guide.findAll(n => n.type === "TEXT" && n.visible && n.characters.trim()).length >= 4,
@@ -108,11 +198,14 @@ async function autoplayFlow(base, sectionId, frames, version, menuId, cues, mode
     points.push([pointer.x,pointer.y]);
     clicks.push([back,menuId]);
     if (build) ensureDemo(!(await node.getInteractionsAsync()).length, "只可连接无根交互的新副本");
-    for (const child of node.findAll()) {
-      if (!child.getInteractionsAsync || child.id === back.id) continue;
-      for (const {trigger, actions} of await child.getInteractionsAsync()) {
-        ensureDemo(!["AFTER_DELAY","UNSUPPORTED","ON_MEDIA_END","ON_MEDIA_HIT"].includes(trigger.type)
-          && actions.every(a => ["CHANGE_TO","NONE"].includes(a.type)), "检查副本内冲突动作 " + child.id);
+    if(!reports) await demoBodyCheck(body,source,records);
+    else {
+      const receipt=reports[i];
+      ensureDemo(receipt?.frame===node.id && receipt.body===body.id && receipt.source===source.id &&
+        receipt.original===base.original && receipt.stamp===await bodyStamp(body),"副本已变，请重新分批检查");
+      for(const child of [guide,pointer,...guide.findAll(),...pointer.findAll()]){
+        if (!child.getInteractionsAsync || child.id===back.id) continue;
+        ensureDemo(!(await child.getInteractionsAsync()).length,"导览或指针有额外交互");
       }
     }
     nodes.push(node);
@@ -140,6 +233,7 @@ async function autoplayFlow(base, sectionId, frames, version, menuId, cues, mode
     ensureDemo(check.original === before.original && same(others, before.flows) &&
       check.flows.length <= others.length + 1, "原稿或既有 Flow 发生变化，不得覆盖");
     page.flowStartingPoints = [...page.flowStartingPoints.filter(p => p.nodeId !== start.nodeId), start];
+    if(reports) return {pendingReadback:true,flow};
     return await autoplayFlow(base, sectionId, frames, version, menuId, cues);
   }
   const steps = [];

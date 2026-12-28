@@ -9,7 +9,7 @@ const t01Keys = config.t01Keys;
 if (!Array.isArray(t01Keys) || t01Keys.length !== 5 || new Set(t01Keys).size !== 5 ||
     t01Keys.some(k => typeof k !== "string" || !k.trim()) ||
     !config.templateId || !config.templateSectionId) throw Error("Check T01 bindings");
-async function readT01() {
+async function readT01(proof = []) {
   requireFile(config.sourceFileKey);
   const page=await figma.getNodeByIdAsync(config.sourcePageId);
   if(page?.type!=="PAGE" || page.name!=="AIOS 元件库") throw Error("Use the DreamSoul source library");
@@ -26,7 +26,11 @@ async function readT01() {
       const m=await n.getMainComponentAsync();
       if(!m || m.remote || !t01Keys.includes(m.key)) throw Error("Unexpected source "+n.id);
       const family=m.parent.type==="COMPONENT_SET"?m.parent:m;
-      if(!family.name.startsWith("aios/") || await family.getPublishStatusAsync()!=="CURRENT") throw Error("Check publication "+family.id);
+      const state=await family.getPublishStatusAsync();
+      const verified=state==="CHANGED" && proof.some(p=>p.remote===true && p.key===m.key &&
+        p.family===family.key && p.file===config.workspaceFileKey && p.name===family.name &&
+        p.variant===m.name && p.width===m.width && p.height===m.height);
+      if(!family.name.startsWith("aios/") || (state!=="CURRENT" && !verified)) throw Error("Check publication "+family.id);
       slots.push([m.key,...box]);
       return;
     }
