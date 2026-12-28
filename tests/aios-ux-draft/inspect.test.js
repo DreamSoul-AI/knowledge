@@ -26,3 +26,8 @@ test("mismatched opacity, manual overrides and rotation still block",async()=>{
     assert.equal((await inspect(...args)).status,"BLOCK");
   }
 });
+
+test("visual overrides fail even on a linked instance",async()=>{
+  for(const field of ["fills","fontSize","strokes","effects","cornerRadius","itemSpacing"])
+    assert.equal((await inspect(1,1,[{overriddenFields:[field]}])).status,"BLOCK");
+});

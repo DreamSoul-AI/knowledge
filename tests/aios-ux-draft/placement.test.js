@@ -14,3 +14,22 @@ test("reads local bounds, rejects hidden parent, clipping and other screen",asyn
  host.clipsContent=true;host.absoluteBoundingBox={...box,width:900};await assert.rejects(run,/裁切/);
  host.clipsContent=false;host.parent=page;await assert.rejects(run,/不属于/);
 });
+
+test("only ordered auto layout with two visible published instances is a combination",async()=>{
+ const page={id:"1:1",type:"PAGE"},box={x:0,y:0,width:1400,height:900};
+ const root={id:"1:2",type:"FRAME",visible:true,parent:page,absoluteBoundingBox:box};
+ const group={id:"1:3",type:"FRAME",visible:true,opacity:1,rotation:0,parent:root,absoluteBoundingBox:{x:0,y:0,width:200,height:64},
+   layoutMode:"VERTICAL",cornerRadius:0,fills:[],strokes:[],effects:[],itemSpacing:0,
+   getInteractionsAsync:async()=>[],getSharedPluginData:()=>""};
+ const row=(i)=>({id:"1:"+(4+i),type:"INSTANCE",visible:true,opacity:1,parent:group,absoluteBoundingBox:{x:0,y:32*i,width:200,height:32},
+    componentProperties:{"文字#10:1":{value:i?"建议":"附件"}},getMainComponentAsync:async()=>({key:"menu",remote:true})});
+ const a=row(0),b=row(1);root.children=[group];group.children=[a,b];
+ const fg={fileKey:"W",currentPage:page,getNodeByIdAsync:async id=>[root,group,a,b].find(t=>t.id===id)};
+ const read=new Function("figma","config",code+"\nreturn readPlacement")(fg,{workspaceFileKey:"W",workspacePageId:"1:1",sourceFileKey:"S",sourcePageId:"3:4"});
+ const run=()=>read(root.id,{target:group.id});
+ assert.deepEqual((await run()).target.parts.map(p=>p.props["文字"]),["附件","建议"]);
+ a.type="TEXT";await assert.rejects(run,/流式库实例/);a.type="INSTANCE";
+ a.visible=false;await assert.rejects(run,/隐藏/);a.visible=true;
+ group.fills=[{}];await assert.rejects(run,/手绘/);group.fills=[];
+ a.getMainComponentAsync=async()=>({key:"fake",remote:false});await assert.rejects(run,/远程实例/);
+});

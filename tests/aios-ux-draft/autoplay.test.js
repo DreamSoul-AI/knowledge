@@ -37,7 +37,9 @@ async function fixture(long = false) {
   const cues = long ? ["state","move","press","ripple","state","state","move","press","drag","state"]
     .map((phase,i)=>({phase,scene:i<5?1:2,delay:phase==="state"?2:0.04})) : [{phase:"state",scene:1,delay:1},{phase:"drag",scene:1,delay:0.07},{phase:"state",scene:1,delay:3}];
   const go = mode => autoplayFlow(base,section.id,copies,"V1",menu.id,cues,mode);
-  return {base,page,nodes,go,copies,figma};
+  const batch = new Function("figma","config",code+"\nreturn demoBatch")(figma,config);
+  const staged=(mode,reports)=>autoplayFlow(base,section.id,copies,"V1",menu.id,cues,mode,reports);
+  return {base,page,nodes,go,copies,figma,batch,staged};
 }
 
 test("only copies advance, end returns to menu, original clicks and starts survive", async()=>{
@@ -128,4 +130,65 @@ test("two guided scenes pass the offline handoff check, mid-play link fails", as
     fs.unlinkSync(input);
     fs.rmdirSync(temp);
   }
+});
+
+test("baseline uses the same visibility settings as template inspection",async()=>{
+ const {go,figma}=await fixture();
+ figma.skipInvisibleInstanceChildren=true;
+ await go("build");
+ assert.equal(figma.skipInvisibleInstanceChildren,false);
+});
+test("cannot smuggle a new action into the demo",async()=>{
+ const {go,nodes,copies}=await fixture();
+ const body=nodes[copies[0]].children[0];
+ body.edges.push({trigger:{type:"ON_CLICK"},actions:[{type:"OPEN_OVERLAY"}]});
+ await assert.rejects(()=>go("build"),/冲突/);
+});
+
+test("only matching inactive library conditions survive; a changed copy still fails",async()=>{
+ const {nodes,base,go,copies,figma}=await fixture();
+ const edge={id:"832:52",trigger:{type:"ON_CLICK"},actions:[{type:"CONDITIONAL"},{type:"UNSUPPORTED"}]};
+ const add=(parent)=>{const n={id:"button-"+parent.id,name:"置顶操作",type:"INSTANCE",visible:false,parent,
+  getMainComponentAsync:async()=>({key:"row",remote:true}),getInteractionsAsync:async()=>[n.edge],edge,findAll:()=>[]};
+  parent.children.push(n);return n};
+ add(nodes["1:2"]);
+ const hidden=add(nodes[copies[0]].children[0]);
+ const cfg = {workspaceFileKey:"W",workspacePageId:"1:1",sourceFileKey:"S"};
+ const fn=new Function("figma","config",code+"\nreturn demoBaseline")(figma,cfg);
+ Object.assign(base,await fn(base.sources));
+ await go("build");
+ hidden.visible=true;
+ await assert.rejects(()=>go("check"),/冲突/);
+ hidden.visible=false;
+ hidden.edge={...edge,id:"100:101"};
+ await assert.rejects(()=>go("check"),/冲突/);
+});
+
+test("batched demo requires all receipts, fresh copies and a separate readback",async()=>{
+ const {base,batch,staged,copies,nodes}=await fixture();
+ const reports=[...await batch(base,copies,0,2),...await batch(base,copies,2,2)];
+ await assert.rejects(()=>staged("build",reports.slice(1)),/缺分批/);
+ const b=nodes[copies[0]].children[0];
+ b.width++;
+ await assert.rejects(()=>staged("build",reports));
+ b.width--;
+ b.edges.push({trigger:{type:"AFTER_DELAY"},actions:[]});
+ await assert.rejects(()=>staged("build",reports),/副本已变/);
+ b.edges.pop();
+ assert.equal((await staged("build",reports)).pendingReadback,true);
+ assert.equal((await staged("check",reports)).steps.length,3);
+});
+test("T01 guide must sit above the unscaled business frame",async()=>{
+ const {nodes,copies,go}=await fixture();
+ for(const id of copies){
+   const f=nodes[id],body=f.children[0];
+   body.getSharedPluginData=()=>"T01.v1";
+   body.x=0;body.y=0;
+ }
+ await assert.rejects(()=>go("build"),/导览不能/);
+ for(const id of copies){
+   const f=nodes[id];f.height+=f.children[1].height;
+   f.children[0].y=f.children[1].height;
+ }
+ assert.equal((await go("build")).steps.length,3);
 });

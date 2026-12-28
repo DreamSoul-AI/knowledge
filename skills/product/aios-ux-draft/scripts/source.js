@@ -5,20 +5,36 @@ function requireFile(expected) {
       !config.workspacePageId || !config.sourcePageId ||
       config.workspaceFileKey === config.sourceFileKey) throw Error("Verify Figma file and page bindings");
 }
-async function verifySource(keys) {
+// Read the published asset in the destination. Never copy unpublished changes.
+async function publishedProof(keys) {
+  requireFile(config.workspaceFileKey);
+  const result=[];
+  for(const key of new Set(keys)){
+    const m=await figma.importComponentByKeyAsync(key);
+    if(!m?.remote || m.key!==key) throw Error("非线上母件");
+    const family=m.parent?.type==="COMPONENT_SET"?m.parent:m;
+    result.push({file:config.workspaceFileKey,key,remote:m.remote,family:family.key,name:family.name,
+      variant:m.name,width:m.width,height:m.height,properties:Object.keys(family.componentPropertyDefinitions)});
+  }
+  return result;
+}
+async function verifySource(keys, proof=[]) {
   requireFile(config.sourceFileKey);
   if(!Array.isArray(keys)||!keys.length||keys.length>64) throw Error("Expected 1–64 keys");
   const page=await figma.getNodeByIdAsync(config.sourcePageId);
   if(page?.type!=="PAGE") throw Error("AIOS source page unavailable");
   await figma.setCurrentPageAsync(page);
-  const wanted=new Set(keys), matches=[], invalid=[];
+  const wanted=new Set(keys), matches=[], invalid=[], publishedOnly=[];
   for(const n of page.findAllWithCriteria({types:["COMPONENT"]})){
     if(n.remote||!wanted.has(n.key)) continue;
     const family=n.parent.type==="COMPONENT_SET"?n.parent:n;
     if(!family.name.startsWith("aios/")) continue;
     const state=await family.getPublishStatusAsync();
-    if(state!=="CURRENT") invalid.push([n.id,state]);
+    if(state==="CHANGED" && proof.some(p=>p.remote===true && p.key===n.key &&
+      p.family===family.key && p.file===config.workspaceFileKey && p.name===family.name &&
+      p.variant===n.name && p.width===n.width && p.height===n.height)) publishedOnly.push(n.id);
+    else if(state!=="CURRENT") invalid.push([n.id,state]);
     matches.push(n.id);wanted.delete(n.key);
   }
-  return {passed:matches.length===keys.length&&!wanted.size&&!invalid.length,matched:matches.length,sourceIds:matches,missing:[...wanted],invalid};
+  return {passed:matches.length===keys.length&&!wanted.size&&!invalid.length,matched:matches.length,sourceIds:matches,missing:[...wanted],invalid,publishedOnly};
 }
