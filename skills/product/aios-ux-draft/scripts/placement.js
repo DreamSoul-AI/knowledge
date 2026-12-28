@@ -30,7 +30,17 @@ async function readPlacement(source, ids) {
       path.unshift(parent.itemReverseZIndex ? parent.children.length-1-index : index);
     }
     const main=n.type==="INSTANCE" ? await n.getMainComponentAsync() : null;
-    return {id,box:box(b),path,key:main?.remote ? main.key : null};
+    const out={id,box:box(b),path,key:main?.remote ? main.key : null};
+    if(main?.remote && n.componentProperties) {
+      const props={};
+      for(const [k,v] of Object.entries(n.componentProperties)){
+        const label=k.split("#")[0];
+        if(Object.hasOwnProperty.call(props,label)) throw Error("公开属性名不唯一 "+label);
+        props[label]=v.value;
+      }
+      out.props=props;
+    }
+    return out;
   }
   await read(source);
   const item={source,frame:box(frame)};
@@ -38,5 +48,23 @@ async function readPlacement(source, ids) {
     if (ids[role]) item[role]=await read(ids[role]);
   }
   if (!item.target) throw Error("未找到功能承载");
+  if(item.target.id!==source && !item.target.key){
+    const group=await figma.getNodeByIdAsync(item.target.id);
+    if(!group || group.type!=="FRAME" || !["VERTICAL","HORIZONTAL"].includes(group.layoutMode) ||
+       group.children.length<2 || group.rotation!==0 || group.opacity!==1 ||
+       group.itemSpacing<0 || (await group.getInteractionsAsync()).length)
+      throw Error("组合必须是无交互的自动布局，至少包含两个库实例");
+    const surface=group.getSharedPluginData("dreamsoul.aios","surface");
+    if(!surface && (group.cornerRadius!==0 || group.fills.length || group.strokes.length || group.effects.length))
+      throw Error("禁止手绘组合表面");
+    item.target.parts=[];
+    for(const child of group.children){
+      if(child.type!=="INSTANCE" || child.layoutPositioning==="ABSOLUTE") throw Error("组合仅接受流式库实例");
+      const part=await read(child.id);
+      if(!part.key) throw Error("组合项未关联远程实例");
+      item.target.parts.push(part);
+    }
+    item.target.axis=group.layoutMode;
+  }
   return item;
 }

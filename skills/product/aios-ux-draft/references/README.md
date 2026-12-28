@@ -1,4 +1,4 @@
-# AIOS UX drafting · V3.7.0 experimental
+# AIOS UX drafting · V3.7.1 experimental
 
 [中文](README_zh.md) · [Agent instructions](../SKILL.md)
 
@@ -9,6 +9,8 @@ $skill-installer Install https://github.com/DreamSoul-AI/knowledge/tree/main/ski
 ```
 
 ## Try a draft
+
+Use an existing published component first. If a complete pattern is unavailable, compose existing instances in Auto Layout, preserve their styles and verify the published sources. Do not draw replacement controls.
 
 Explicit interaction and placement requirements take priority. The agent uses existing AIOS flows for missing details, checks the actual frames, corrects mismatches and replays the demo before handoff.
 
