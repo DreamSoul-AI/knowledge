@@ -80,6 +80,40 @@ def selection_target(record, selection, roots):
     return roots[0] if len(roots) == 1 else None
 
 
+def source_bytes_equal(left, right):
+    """Allow only CRLF/LF conversion in UTF-8 text, retaining exact binary identity."""
+    if left == right:
+        return True
+    try:
+        if b'\x00' in left or b'\x00' in right:
+            return False
+        return left.decode('utf-8').replace('\r\n', '\n') == right.decode('utf-8').replace('\r\n', '\n')
+    except UnicodeDecodeError:
+        return False
+
+
+def same_source_package(left, right):
+    before, after = updater.inventory(left), updater.inventory(right)
+    return before.keys() == after.keys() and all(
+        before[name] == after[name] or source_bytes_equal(
+            (left / name).read_bytes(), (right / name).read_bytes())
+        for name in before)
+
+
+def save_source_baseline(incoming, baseline):
+    if not baseline.exists():
+        baseline.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix='baseline-', dir=baseline.parent) as temp:
+            staged = Path(temp) / 'snapshot'
+            shutil.copytree(incoming, staged)
+            if updater.inventory(staged) != updater.inventory(incoming):
+                raise ValueError('Staged baseline readback mismatch')
+            if not baseline.exists():
+                staged.rename(baseline)
+    if not same_source_package(baseline, incoming):
+        raise ValueError('Saved baseline changed')
+
+
 def verify_source(source, revision):
     """Accept a fixed Git tree or knowledge-install's verified download receipt."""
     source = Path(source).resolve()
@@ -99,9 +133,9 @@ def verify_source(source, revision):
         raise ValueError('Source skills differ from fixed tree inventory')
     for name in expected:
         raw = subprocess.check_output(['git', '-C', str(source), 'show', revision + ':' + name])
-        # Checkouts may convert line endings; compare using the package updater's text rules.
+        # Use the same limited line-ending rule as durable source baselines.
         data = (source / name).read_bytes()
-        if data != raw and data.replace(b'\r\n', b'\n') != raw.replace(b'\r\n', b'\n'):
+        if not source_bytes_equal(data, raw):
             raise ValueError('Source differs from fixed Git tree: ' + name)
 
 
@@ -260,6 +294,14 @@ def reconcile(source, revision, record, state_dir, work_dir, apply=False, base_s
             base = base if (base / 'SKILL.md').is_file() else None
             if base is None and base_source and (catalogue.previous_package(base_source, name, rules) / 'SKILL.md').is_file():
                 base = catalogue.previous_package(base_source, name, rules)
+            relative = Path(hashlib_key(key)) / name / revision
+            baseline_dir = state_dir / 'baselines' / relative
+            try:
+                if baseline_dir.exists() and not same_source_package(baseline_dir, incoming):
+                    raise ValueError('Saved baseline changed')
+            except (OSError, ValueError) as error:
+                item.update(status='conflict', reason=str(error), baseline=relative.as_posix())
+                continue
             prepared = None
             with tempfile.TemporaryDirectory(prefix='adoption-', dir=work_dir) as temp:
                 staging = Path(temp)
@@ -361,25 +403,29 @@ def reconcile(source, revision, record, state_dir, work_dir, apply=False, base_s
                         if old.relative_to(root).as_posix() not in bundled_names:
                             shutil.move(str(old), str(backup / ('retired-' + old.name)))
                     item['status'] = 'updated' if current_hash is not None else 'installed'
+                # Persist each completed item so partial failures resume from real baselines.
+                try:
+                    save_source_baseline(incoming, baseline_dir)
+                    candidate_layer = dict(next_layer)
+                    # Formatting retention is relative to the preserved baseline,
+                    # not the line endings of whichever transport was used today.
+                    candidate_layer[name] = {'revision': revision, 'baseline': relative.as_posix(),
+                                            'retained_local': updater.inventory(target) != updater.inventory(baseline_dir)}
+                    for old_name in list(candidate_layer):
+                        if old_name != name and catalogue.canonical(old_name, source, rules) == name:
+                            candidate_layer.pop(old_name)
+                    candidate_state = json.loads(json.dumps(next_state))
+                    candidate_state['layers'][key] = candidate_layer
+                    save_if_changed(receipt_path, candidate_state)
+                except (OSError, ValueError) as error:
+                    item.update(installation_status=item['status'], installation_written=changes,
+                                status='failed', reason=str(error))
+                    continue
+                next_layer, next_state = candidate_layer, candidate_state
                 for old, original in old_packages:
                     if old.relative_to(root).as_posix() in bundled_names:
                         bundle_proofs[name] = {'old': original, 'new': full}
                         item['bundled_cleanup'] = 'parent-update'
-                # Persist each completed item so partial failures resume from real baselines.
-                relative = Path(hashlib_key(key)) / name / revision
-                baseline_dir = state_dir / 'baselines' / relative
-                if not baseline_dir.exists():
-                    baseline_dir.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copytree(incoming, baseline_dir)
-                elif updater.inventory(baseline_dir) != updater.inventory(incoming):
-                    raise ValueError('Saved baseline changed')
-                next_layer[name] = {'revision': revision, 'baseline': relative.as_posix(),
-                                    'retained_local': updater.inventory(target) != updater.inventory(incoming)}
-                for old_name in list(next_layer):
-                    if old_name != name and catalogue.canonical(old_name, source, rules) == name:
-                        next_layer.pop(old_name)
-                next_state['layers'][key] = next_layer
-                save_if_changed(receipt_path, next_state)
     incomplete = {'conflict', 'failed', 'needs-permission', 'missing-source', 'missing-installer', 'legacy-references-pending', 'dependency-pending'}
     has_incomplete_items = any(item['status'] in incomplete for layer in result['layers'] for item in layer['items'])
     result['status'] = 'partial' if 'scope_status' in result or has_incomplete_items else 'complete'

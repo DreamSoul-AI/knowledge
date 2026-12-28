@@ -13,6 +13,8 @@ Install the entire knowledge-update directory. It works independently and is als
 
 Report source and installed versions, preserved changes, exclusions, conflicts/failures, verification and reload requirements. File updates, runner discovery and actual invocation are separate observations.
 
+For the same pinned commit, Git sources and saved source baselines accept CRLF/LF differences only in UTF-8 text without NUL bytes, while preserving the saved bytes. Download receipts remain byte-exact. Baseline conflicts are checked before writing that package. A partial result retains completed items; failures saving state after an installation report `installation_status` and `installation_written` so the next run can inspect and resume safely. See the [adoption procedure](adoption.md).
+
 For a directory already selected and pinned, the optional [helper](../scripts/update_package.py) accepts `--current`, `--base`, `--incoming` and an external `--work-dir`. It previews by default; add `--apply` to update. It preserves extra local files and cleanly mergeable text changes, and reports overlaps without changing that package. Source selection, semantic decisions and runtime verification remain the Agent's responsibility.
 
 Personal skills may use a confirmed username branch while common skills retain their own release sources. Pin each adopted item's commit: inherited common files on a personal branch are not a reason to downgrade them. Do not merge personal skills into common branches by default. A personal branch retains the repository's visibility, and a review-only draft is not an installed or released skill.

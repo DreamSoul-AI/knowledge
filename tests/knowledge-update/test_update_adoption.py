@@ -3,6 +3,7 @@ import importlib.util
 import json
 from pathlib import Path
 import shutil
+import subprocess
 import tempfile
 import unittest
 from types import SimpleNamespace
@@ -487,6 +488,168 @@ class AdoptionTests(unittest.TestCase):
         before=self.snapshot(parent)
         self.assertEqual(self.run_update()['status'],'partial')
         self.assertEqual(self.snapshot(parent),before)
+
+
+    def baseline_path(self, name):
+        return self.state / 'baselines' / api.hashlib_key(str(self.user.resolve())) / name / REV
+
+    def check_line_ending_baseline(self, initial, subsequent):
+        self.record['selection'] = {'mode': 'selected', 'skills': ['stable-name']}
+        self.record['layers'][0]['adopted'] = []
+        source = self.new / 'skills/stable-name'
+        for path in source.rglob('*'):
+            if path.is_file():
+                path.write_bytes(path.read_bytes().replace(b'\r\n', b'\n').replace(b'\n', initial))
+        self.assertEqual(self.run_update()['status'], 'complete')
+        before_state, before_install = self.snapshot(self.state), self.snapshot(self.user)
+        for path in source.rglob('*'):
+            if path.is_file():
+                path.write_bytes(path.read_bytes().replace(b'\r\n', b'\n').replace(b'\n', subsequent))
+        result = self.run_update()
+        self.assertEqual(result['status'], 'complete', result)
+        self.assertEqual(self.snapshot(self.state), before_state)
+        self.assertEqual(self.snapshot(self.user), before_install)
+
+    def test_lf_source_accepts_crlf_saved_baseline_without_rewriting_it(self):
+        self.check_line_ending_baseline(b'\r\n', b'\n')
+
+    def test_crlf_source_accepts_lf_saved_baseline_without_rewriting_it(self):
+        self.check_line_ending_baseline(b'\n', b'\r\n')
+
+    def test_invalid_baseline_reports_partial_and_resumes_completed_packages(self):
+        self.record['selection'] = {'mode': 'selected', 'skills': ['new-addition', 'stable-name']}
+        self.record['layers'][0]['adopted'] = []
+        self.seed('stable-name')
+        baseline = self.baseline_path('stable-name')
+        shutil.copytree(self.new / 'skills/stable-name', baseline)
+        (baseline / 'references/data.txt').write_bytes(b'actually different body')
+        original_target, original_baseline = self.snapshot(self.user), self.snapshot(baseline)
+        self.assertEqual(self.run_update(False)['status'], 'partial')
+        self.assertEqual(self.snapshot(self.user), original_target)
+        self.assertEqual(self.snapshot(baseline), original_baseline)
+        result = self.run_update()
+        self.assertEqual(result['status'], 'partial', result)
+        items = {i['skill']: i for i in result['layers'][0]['items']}
+        self.assertEqual(items['new-addition']['status'], 'installed')
+        self.assertEqual(items['stable-name']['status'], 'conflict')
+        self.assertIn('Saved baseline changed', items['stable-name']['reason'])
+        self.assertEqual(self.snapshot(self.user / 'stable-name'),
+                         {k.removeprefix('stable-name/'): v for k, v in original_target.items()})
+        self.assertEqual(self.snapshot(baseline), original_baseline)
+        saved = json.loads((self.state / 'adoption-update.json').read_text())
+        self.assertEqual(set(saved['layers'][str(self.user.resolve())]), {'new-addition'})
+        completed = self.snapshot(self.user / 'new-addition')
+        (baseline / 'references/data.txt').write_bytes((self.new / 'skills/stable-name/references/data.txt').read_bytes())
+        again = self.run_update()
+        self.assertEqual(again['status'], 'complete', again)
+        self.assertEqual(next(i for i in again['layers'][0]['items'] if i['skill'] == 'new-addition')['status'], 'unchanged')
+        self.assertEqual(self.snapshot(self.user / 'new-addition'), completed)
+
+
+    def test_source_identity_rejects_body_encoding_and_binary_changes(self):
+        for left, right in [(b'text\n', b'changed\r\n'),
+                            (b'\x00data\n', b'\x00data\r\n'),
+                            (b'\xffdata\n', b'\xffdata\r\n'),
+                            (b'text\n', b'\xef\xbb\xbftext\n')]:
+            with self.subTest(left=left):
+                self.assertFalse(api.source_bytes_equal(left, right))
+        self.assertTrue(api.source_bytes_equal(b'\x00raw', b'\x00raw'))
+        self.assertTrue(api.source_bytes_equal(b'UTF-8 text\r\n', b'UTF-8 text\n'))
+        left = self.new / 'skills/stable-name'
+        right = self.root / 'package-copy'
+        shutil.copytree(left, right)
+        (right / 'extra.txt').write_bytes(b'extra')
+        self.assertFalse(api.same_source_package(left, right))
+        (right / 'extra.txt').unlink()
+        (right / 'references/data.txt').unlink()
+        self.assertFalse(api.same_source_package(left, right))
+
+    def test_fixed_git_crlf_and_lf_download_receipt_use_source_identity(self):
+        def git(*args):
+            return subprocess.check_output(['git', '-C', str(self.new), *args], stderr=subprocess.DEVNULL)
+        binary = self.new / 'skills/stable-name/binary.dat'
+        binary.write_bytes(b'\x00image\r\n')
+        for path in (self.new / 'skills').rglob('*'):
+            if path.is_file() and path != binary:
+                path.write_bytes(path.read_bytes().replace(b'\r\n', b'\n'))
+        git('init', '-q')
+        git('-c', 'core.autocrlf=false', 'add', 'skills')
+        git('-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid',
+            'commit', '-qm', 'Pinned source fixture')
+        revision = git('rev-parse', 'HEAD').decode().strip()
+        for path in (self.new / 'skills').rglob('*'):
+            if path.is_file() and path != binary:
+                path.write_bytes(path.read_bytes().replace(b'\r\n', b'\n').replace(b'\n', b'\r\n'))
+        api.verify_source(self.new, revision)
+        cache = self.root / 'cache'
+        shutil.copytree(self.new / 'skills', cache / 'skills')
+        for path in (cache / 'skills').rglob('*'):
+            if path.is_file() and path.name != 'binary.dat':
+                path.write_bytes(path.read_bytes().replace(b'\r\n', b'\n'))
+        cache.with_suffix('.json').write_text(json.dumps({'commit': revision, 'files': api.updater.inventory(cache)}))
+        api.verify_source(cache, revision)
+        # A download receipt stays byte-exact even for a text-only transport change.
+        cached_skill = cache / 'skills/stable-name/SKILL.md'
+        cached_skill.write_bytes(cached_skill.read_bytes().replace(b'\n', b'\r\n'))
+        with self.assertRaisesRegex(ValueError, 'download receipt'):
+            api.verify_source(cache, revision)
+        binary.write_bytes(b'\x00image\n')
+        with self.assertRaisesRegex(ValueError, 'fixed Git tree'):
+            api.verify_source(self.new, revision)
+
+    def test_receipt_failure_after_write_reports_actual_installation_and_recovers(self):
+        self.record['selection'] = {'mode': 'selected', 'skills': ['new-addition', 'stable-name']}
+        self.record['layers'][0]['adopted'] = []
+        self.seed('stable-name')
+        real_save = api.save_if_changed
+        def fail_second_receipt(path, value):
+            if 'stable-name' in value['layers'].get(str(self.user.resolve()), {}):
+                raise OSError('injected receipt write failure')
+            real_save(path, value)
+        with patch.object(api, 'save_if_changed', side_effect=fail_second_receipt):
+            result = self.run_update()
+        self.assertEqual(result['status'], 'partial')
+        items = {i['skill']: i for i in result['layers'][0]['items']}
+        self.assertEqual(items['new-addition']['status'], 'installed')
+        self.assertEqual(items['stable-name']['status'], 'failed')
+        self.assertEqual(items['stable-name']['installation_status'], 'updated')
+        self.assertTrue(items['stable-name']['installation_written'])
+        saved = json.loads((self.state / 'adoption-update.json').read_text())
+        self.assertEqual(set(saved['layers'][str(self.user.resolve())]), {'new-addition'})
+        before = self.snapshot(self.user)
+        again = self.run_update()
+        self.assertEqual(again['status'], 'complete')
+        self.assertTrue(all(i['status'] == 'unchanged' for i in again['layers'][0]['items']))
+        self.assertEqual(self.snapshot(self.user), before)
+
+
+    def test_interrupted_baseline_copy_does_not_poison_retry(self):
+        self.record['selection'] = {'mode': 'selected', 'skills': ['stable-name']}
+        self.record['layers'][0]['adopted'] = []
+        self.seed('stable-name')
+        original_copy = api.shutil.copytree
+        def interrupted_copy(source, target, *args, **kwargs):
+            target = Path(target)
+            if target.name == 'snapshot' and target.parent.name.startswith('baseline-'):
+                target.mkdir()
+                shutil.copy2(Path(source) / 'SKILL.md', target / 'SKILL.md')
+                raise OSError('injected interrupted baseline copy')
+            return original_copy(source, target, *args, **kwargs)
+        with patch.object(api.shutil, 'copytree', side_effect=interrupted_copy):
+            result = self.run_update()
+        self.assertEqual(result['status'], 'partial')
+        item = result['layers'][0]['items'][0]
+        self.assertEqual(item['status'], 'failed')
+        self.assertTrue(item['installation_written'])
+        self.assertEqual(item['installation_status'], 'updated')
+        self.assertFalse(self.baseline_path('stable-name').exists())
+        self.assertEqual(list(self.baseline_path('stable-name').parent.glob('baseline-*')), [])
+        installed = self.snapshot(self.user)
+        again = self.run_update()
+        self.assertEqual(again['status'], 'complete')
+        self.assertEqual(again['layers'][0]['items'][0]['status'], 'unchanged')
+        self.assertEqual(self.snapshot(self.user), installed)
+        self.assertTrue(api.same_source_package(self.baseline_path('stable-name'), self.new / 'skills/stable-name'))
 
 
 if __name__=='__main__': unittest.main()
