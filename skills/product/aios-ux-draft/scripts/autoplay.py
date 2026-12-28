@@ -4,6 +4,7 @@ import re
 from urllib.parse import parse_qs, urlsplit
 
 from team_config import load_team
+from placement import validate_placement
 
 
 def require(ok, reason):
@@ -69,6 +70,7 @@ def check_delivery(d):
             and menu not in ids + sources and frame["node-id"] == sources[0]
             and link["node-id"] == ids[0] and link["starting-point-node-id"] == menu,
             "自动播放须直达演示第一帧，Flow 起点须为本版演示目录")
+    validate_placement(d.get("placement"), wiring)
     checkpoints, scene, seconds = [], 0, 0
     phases = [s.get("phase") for s in steps]
     for i, step in enumerate(steps):

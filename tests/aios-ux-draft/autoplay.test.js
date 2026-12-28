@@ -111,6 +111,14 @@ test("two guided scenes pass the offline handoff check, mid-play link fails", as
       {encoding:"utf8",env:{...process.env,HOME:temp,USERPROFILE:temp}});
   }
   try {
+    assert.match(check().stderr,/承载检查/);
+    const states=[...new Set(wiring.steps.filter(s=>s.phase==="state").map(s=>s.source))];
+    request.placement={original:wiring.original,
+      plan:states.map(source=>({source,quote:"工作台",kind:"page",trigger:"打开",basis:"fixture",result:"显示",observed:"工作台",matched:true})),
+      reads:states.map(source=>({source,frame:[0,0,1440,949],target:{id:source,box:[0,0,1440,949],path:[]}}))};
+    request.placement.plan[1].quote="在对话框内完成修改";
+    assert.match(check().stderr,/原文指定对话框/);
+    request.placement.plan[1].quote="工作台";
     const result = check();
     assert.equal(result.status,0,result.stderr);
     assert.equal(JSON.parse(result.stdout).steps,10);
