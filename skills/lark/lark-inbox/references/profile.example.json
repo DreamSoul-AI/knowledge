@@ -1,0 +1,37 @@
+{
+  "schema": "lark-inbox-profile/v1",
+  "account_id": "<your-user-open-id>",
+  "timezone": "Asia/Shanghai",
+  "sources": [
+    {
+      "id": "work-comments",
+      "kind": "comments",
+      "reader": "comments",
+      "object_ref": "https://example.feishu.cn/docx/<document-token>",
+      "enabled": false
+    },
+    {
+      "id": "work-chat",
+      "kind": "chat",
+      "reader": "im",
+      "object_ref": "<authorized-chat-id>",
+      "enabled": false,
+      "start_at": "2026-01-01T00:00:00+08:00"
+    },
+    {
+      "id": "reference-document",
+      "kind": "document",
+      "reader": "document",
+      "object_ref": "https://example.feishu.cn/docx/<document-token>",
+      "enabled": false
+    },
+    {
+      "id": "work-base",
+      "kind": "base",
+      "reader": "agent",
+      "object_ref": "https://example.feishu.cn/base/<base-token>",
+      "enabled": false,
+      "scope": {"table_id": "<authorized-table-id>", "view_id": "<authorized-view-id>"}
+    }
+  ]
+}

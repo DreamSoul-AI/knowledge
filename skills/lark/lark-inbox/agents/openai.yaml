@@ -1,0 +1,4 @@
+interface:
+  display_name: "飞书收件箱 lark-inbox"
+  short_description: "统一归集飞书来源新增与变化，形成可追溯收件箱并衔接待办处理"
+  default_prompt: "用 $lark-inbox 按我的来源配置收取飞书新增信息，生成收件箱并把明确行动交给待办收集。"
