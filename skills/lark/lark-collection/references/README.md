@@ -1,4 +1,4 @@
-# lark-inbox
+# lark-collection
 
 [中文](README_zh.md) · [Skill](../SKILL.md)
 
@@ -8,7 +8,7 @@ Collect explicitly configured Lark sources into one local Markdown inbox, retain
 
 Use Python 3.9+ and its standard library. Live collection uses an existing lark-cli and the relevant Lark domain skills. Comments reuse the complete lark-comment-review package; authentication follows lark-auth-reuse and the existing platform login. Both are registered internal dependencies. Prepare them alongside this package when copying manually.
 
-Install the complete `skills/lark/lark-inbox` directory from the supplied review checkout or a verified fixed release under `lark-inbox`. Give its actual directory to knowledge-install or skill-installer, preview changes and preserve customization. An unpublished candidate is usable from its supplied checkout; do not assume it already exists on main. Copying SKILL.md alone is incomplete.
+Install the complete `skills/lark/lark-collection` directory from the supplied review checkout or a verified fixed release under `lark-collection`. Give its actual directory to knowledge-install or skill-installer, preview changes and preserve customization. An unpublished candidate is usable from its supplied checkout; do not assume it already exists on main. Copying SKILL.md alone is incomplete.
 
 ## Configure and collect
 
@@ -47,3 +47,7 @@ Read original context and replies before extracting an obligation. Follow todo-c
 Run `python -B -m unittest discover -s tests -v` from this package root. Tests exercise intake, adapters, replay/changes, scope isolation and persistence failures. Report live access, semantic extraction, host invocation, scheduling and business writes only when verified.
 
 Intake reads Lark and saves local results. For recurring operation, use automation-install with a confirmed time and target, then verify deployment. This package does not create schedules or expand resource access.
+
+## Continuing an existing installation
+
+Knowledge update maps the retired ID `lark-inbox` to `lark-collection`; only one formal package is distributed. Preview migration and preserve customization, reusing existing profile/snapshot/report paths rather than creating empty state. Persistent schemas `lark-inbox-profile/v1` and `lark-inbox-state/v1` and script filenames remain compatible. Renaming does not change local read/archive status, source scope or opaque cursors, or authorize business/schedule changes.

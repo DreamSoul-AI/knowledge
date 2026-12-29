@@ -1,9 +1,9 @@
 ---
-name: lark-inbox
+name: lark-collection
 description: Collect new and changed information from explicitly configured Lark sources into a traceable local inbox, preserve read status and per-source checkpoints, and hand reviewed actions to todo-collection. Use for a unified Feishu inbox, recurring information intake, or consolidating messages, comments and documents without treating every item as a task.
 ---
 
-# 飞书收件箱 lark-inbox
+# 飞书信息收集 lark-collection
 
 把使用者指定的飞书信息收进一个可回看的本地入口。保留普通通知、资料和讨论，收到明确行动时再交 `todo-collection` 判读责任及对账。原业务对话继续负责实际处理。
 
@@ -42,6 +42,8 @@ python -B scripts/inbox.py ingest --profile /path/to/private/profile.json --batc
 逐项读上下文：普通资料留收件箱；明确义务按 `todo-collection` 现有输入合同生成已判读观察，保留原来源、责任人、动作、后续决定及原文入口，与旧待办核重后交原汇总或日志写入者。收件条目 ID 用于溯源，实际任务中心 ID 沿原中心核对。
 
 转 Codex 对话时复用已有获准接收接口，核目标及实际接收回读。收件成功即可交本地报告，排队回执不能代替已收到。自动执行来信、改飞书已读、发消息、派任务和修改日志沿各自授权办理。
+
+旧ID `lark-inbox` 的安装按现有更新器改名迁接；原profile、snapshot、游标和本地已读状态继续使用，内部schema和脚本名不因技能命名调整而重建。
 
 ## 四、测试与采用
 
