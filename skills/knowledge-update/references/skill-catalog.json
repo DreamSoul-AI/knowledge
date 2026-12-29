@@ -119,6 +119,7 @@
     "feature-design": "skills/product/feature-design",
     "product-analysis": "skills/product/product-analysis",
     "lark-comment-review": "skills/lark/lark-comment-review",
+    "lark-inbox": "skills/lark/lark-inbox",
     "workspace-maintain": "skills/workspace/workspace-maintain",
     "workspace-maintenance": "skills/workspace/workspace-maintenance",
     "meeting-background": "skills/meeting/meeting-background",
@@ -162,6 +163,10 @@
     }
   ],
   "skill_dependencies": {
+    "lark-inbox": [
+      "lark-comment-review",
+      "lark-auth-reuse"
+    ],
     "conversation-archive": [
       "conversation-review"
     ],

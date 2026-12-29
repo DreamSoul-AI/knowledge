@@ -31,6 +31,8 @@ python -m unittest discover -s tests -v
 
 可选的带版本撤回记录只撤回明确取消的来源依据，不与完成或空增量页混同。今日选择单独输出 `log_handover`；仅选做不补勾，实际进展另需依据，并按接收日志的配置解释。已有手改及未选事项由获授权的日志写入者保留。上述输出是本地交接建议，不直接写日志或派工。
 
+交接前，将新决定与缓存未完义务反向对账。同评论内未受影响的交付继续保留，从旧 checkpoint 接续时先重放已确认决定。判责先看原生 @ 身份及完整回复，再区分每个交付阶段的责任人。见 [决定对账](input-contract.md#后续决定与既有义务) 和 [结构化责任判读](message-coverage.md#structured-mentions-and-responsibility)，沿用原已审字段与脚本。
+
 安装时保留整个包，包括 `scripts/`、`tests/` 和 `references/`。[技能正文](../SKILL.md) · [English](README.md)。
 
 即时通讯、工作留言板、文档评论与通知按四类配置分别核覆盖。按 [消息覆盖合同](message-coverage.md) 运行 `scripts/prepare_sources.py`，保留已审快照的消息身份、来源和断点，缺读或通知原件未定位均留下缺口。它不读取真实消息、不自动判断责任、不派工。[合成例子](message-example.json) 故意保留两项未读来源，不能报告成全量覆盖。

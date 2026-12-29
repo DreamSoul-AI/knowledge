@@ -133,6 +133,7 @@
 | --- | --- | --- |
 | [飞书授权复用 lark-auth-reuse](skills/lark/lark-auth-reuse/SKILL.md) | 复用对话间已有飞书授权，诊断执行身份差异 | [English](skills/lark/lark-auth-reuse/references/README.md) / [中文](skills/lark/lark-auth-reuse/references/README_zh.md) |
 | [飞书评论审阅与回复 lark-comment-review](skills/lark/lark-comment-review/SKILL.md) | 读完整评论串、对照正文拟回复，按明确授权原位回写并核验状态 | [English](skills/lark/lark-comment-review/references/README.md) / [中文](skills/lark/lark-comment-review/references/README_zh.md) |
+| [飞书收件箱 lark-inbox](skills/lark/lark-inbox/SKILL.md) | 汇集配置的飞书信息、变化和未处理项，保存本地已读与逐源断点，将明确行动交待办收集 | [English](skills/lark/lark-inbox/references/README.md) / [中文](skills/lark/lark-inbox/references/README_zh.md) |
 
 ### （十）Grok
 

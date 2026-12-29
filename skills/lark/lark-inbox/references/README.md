@@ -1,0 +1,49 @@
+# lark-inbox
+
+[中文](README_zh.md) · [Skill](../SKILL.md)
+
+Collect explicitly configured Lark sources into one local Markdown inbox, retaining new and changed information, unhandled items and per-source checkpoints. Keep notices and reference material as information; pass reviewed obligations to the existing todo-collection workflow.
+
+## Requirements and installation
+
+Use Python 3.9+ and its standard library. Live collection uses an existing lark-cli and the relevant Lark domain skills. Comments reuse the complete lark-comment-review package; authentication follows lark-auth-reuse and the existing platform login. Both are registered internal dependencies. Prepare them alongside this package when copying manually.
+
+Install the complete `skills/lark/lark-inbox` directory from the supplied review checkout or a verified fixed release under `lark-inbox`. Give its actual directory to knowledge-install or skill-installer, preview changes and preserve customization. An unpublished candidate is usable from its supplied checkout; do not assume it already exists on main. Copying SKILL.md alone is incomplete.
+
+## Configure and collect
+
+Copy the [blank example](profile.example.json) into the existing personal configuration directory. Fill the current user's open ID, exact objects and authorized scope before enabling sources, then link it from USER or its configuration index. Example sources start disabled. Keep real values, credentials, content and state in their appropriate private locations.
+
+Run from the package root, replacing example paths:
+
+```text
+python -B scripts/collect_inbox.py --profile /path/to/profile.json --snapshot /path/to/inbox.json --report /path/to/inbox.md --work-dir /path/to/intake-work
+```
+
+The script verifies user identity and reads only enabled sources. Native read-only adapters cover `comments`, `im` and `document`. Use existing domain skills for Base, calendar, meetings, mail or approvals and provide their batches with `--batches /path/to/batches.json`. The [source reader guide](source-readers.md) describes supported paths and fields. A unified input format is separate from native automation and live verification of each type.
+
+See the [batch and reviewed Todo handoff contract](batches.md) for the import shape and responsibility boundary. Already collected batches can also be ingested offline:
+
+```text
+python -B scripts/inbox.py ingest --profile /path/to/profile.json --batch /path/to/batches.json --snapshot /path/to/inbox.json --report /path/to/inbox.md
+```
+
+## Read and hand over
+
+Open inbox.md for changes, unhandled information and gaps. Reuse inbox.json and the same output paths. Replaying unchanged input should add nothing; edits and new replies remain detectable. Failed or incomplete reads preserve accepted information and checkpoints.
+
+Mark locally using the entire stable `id` from the snapshot as one argument:
+
+```text
+python -B scripts/inbox.py mark --snapshot /path/to/inbox.json --report /path/to/inbox.md --ids '<item-id>' --status read
+```
+
+Use `unread` or `archived` for other local states. Remote read receipts, resolved comments and completed work remain separate.
+
+Read original context and replies before extracting an obligation. Follow todo-collection's reviewed-input contract, preserve original references and stable record identities, and reconcile against existing obligations. Ordinary information stays in the inbox. Conversation delivery or business dispatch uses its own authorization and receiving-side verification.
+
+## Validation and operation
+
+Run `python -B -m unittest discover -s tests -v` from this package root. Tests exercise intake, adapters, replay/changes, scope isolation and persistence failures. Report live access, semantic extraction, host invocation, scheduling and business writes only when verified.
+
+Intake reads Lark and saves local results. For recurring operation, use automation-install with a confirmed time and target, then verify deployment. This package does not create schedules or expand resource access.

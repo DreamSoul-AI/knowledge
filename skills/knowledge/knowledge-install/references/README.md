@@ -37,6 +37,10 @@ Choose `--knowledge-only` to skip Workspace explicitly; `--workspace` is then op
 
 ## Preserve and report
 
+General-workspace navigation is installed at `docs/资料入口.md` and `docs/目录映射.json`, with optional cloud mappings at `docs/云端资料映射.json`. Treat the old project `.workspace/repo` only as an explicit migration source: compare existing destinations, retain customization and recovery copies, then switch the entry. New installs and retries do not create the old directory.
+
+When an adoption record has moved to the tool's native state location, add `--record <current-adoption-record.json>`. The installer checks its repository and declared layer against `--skills-dir`, and reuses its selection/exclusions by default. Keep the original record, state receipts and baselines authoritative; installation receipts in the work directory do not replace them. Subsequent knowledge-update runs use explicit `--record` and `--state-dir` paths and an independent `--work-dir`. Verify actual files and locks in the executing host; identical path strings do not establish visibility across hosts.
+
 Existing skill packages are left intact, with differences referred to knowledge-update. Template comparison, conflicts, backup and readback reuse the formal updater; USER and unrelated project files remain local. A cache mismatch is rejected. `adoption.json` records adopted items and incomplete layers; successful template baselines survive a later installation failure. Save the adoption record in the workspace's existing private configuration and keep its path available to later updates. It records the chosen catalog scope and installation root. Keep private caches, backups and receipts local.
 
 Report tools/runtime setup, platform accounts/resource access, shared-resource links and scheduling as separate follow-up work. This entry does not install global tool packages, copy credentials, register Heartbeat, enable private Git synchronization or distribute rules to other repositories. Copying skills is not proof of runtime readiness or host discovery.

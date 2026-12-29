@@ -50,6 +50,20 @@ class WithdrawalAndSelection(unittest.TestCase):
   d=data([self.withdrawn()]);a=m.reconcile(d)
   b=m.reconcile(self.advance(d,a['next_state'],[item('x')]))
   self.assertFalse(b['candidates']);self.assertEqual(b['coverage'][0]['gap'],'revision_regression')
+ def test_later_decision_retires_one_shared_comment_obligation_on_old_checkpoint(self):
+  d=data([item('materials-review',kind='human'),item('market-trial-review',kind='human')])
+  old=m.reconcile(d)['next_state']
+  decision=dict(self.withdrawn('materials-review'),disposition='human',remaining='decision',
+                withdrawal_basis='fixture:later confirmed meeting decision cancels materials only')
+  update=self.advance(d,old,[decision]);a=m.reconcile(update)
+  self.assertEqual([v['obligation_id'] for v in a['candidates']],['market-trial-review'])
+  self.assertEqual(a['suppressed'][0]['reason'],'obligation_withdrawn')
+  self.assertEqual(a,m.reconcile(update))
+  unchanged=m.reconcile(self.advance(d,a['next_state'],[]))
+  self.assertEqual(a['next_state'],unchanged['next_state'])
+  stale=m.reconcile(self.advance(d,a['next_state'],[item('materials-review',kind='human')]))
+  self.assertEqual(stale['coverage'][0]['gap'],'revision_regression')
+  self.assertEqual([v['obligation_id'] for v in stale['candidates']],['market-trial-review'])
  def test_reopening_requires_higher_revision_and_explicit_basis(self):
   d=data([self.withdrawn()]);a=m.reconcile(d)
   b=m.reconcile(self.advance(d,a['next_state'],[dict(item('x'),revision=3)]));self.assertFalse(b['candidates'])
