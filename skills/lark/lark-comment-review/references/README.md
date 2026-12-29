@@ -33,3 +33,7 @@ python -B -m unittest discover -s tests -v
 ```
 
 Run from the package root. The synthetic tests cover pagination, edited context and unknown receipt recovery. Historical snapshot replay, live API pagination and real business writes are distinct evidence levels. Local test success does not verify automatic host discovery, answer accuracy or network fault recovery. No schedule, global scan or automatic task dispatch is configured.
+
+## Downstream conversation delivery
+
+Collection/review does not establish automatic conversation delivery. Follow the [integration preflight and recovery steps](conversation-handoff.md) to locate the original application, authorized route and receiving interface. Without the actual application adapter, authorized route and reliable receipt lookup, retain local review material; do not start listeners, dispatches or schedules.

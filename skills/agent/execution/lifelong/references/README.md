@@ -6,6 +6,8 @@ Follow the [skill instructions](../SKILL.md) when the same lead conversation sho
 
 Continue toward the complete outcome for the current scope. Replan when repeated small steps do not close the critical gap. Reviewing lessons after a pause or cleared goal does not authorize restarting the work or mode.
 
+When asked to finish quickly, reuse still-valid acceptance evidence and limit checks to the current change before delivering the real result. Do not add scaffolding or repeated independent reviews for a small wording change. Retain necessary evidence for external inputs, persistence, installation and external writes; expand verification only for a new failure, change or unresolved risk.
+
 ## Installation
 
 Install lifelong together with [goal-setting](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/goal-setting) and [multi-agent](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/multi-agent) in the same skills directory using the host's usual installation procedure. Those public entries also work when you are reading only the standalone lifelong package.
