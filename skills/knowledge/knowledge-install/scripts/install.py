@@ -17,6 +17,12 @@ import urllib.request
 import zipfile
 
 HERE = Path(__file__).resolve().parent
+NAVIGATION = {'.workspace/repo/资料入口.md': 'docs/资料入口.md',
+              '.workspace/repo/目录映射.json': 'docs/目录映射.json'}
+
+
+class NavigationConflict(ValueError):
+    pass
 
 
 def fingerprint(root):
@@ -111,6 +117,15 @@ def fetch(repository, commit, destination, private=False):
     return destination
 
 
+def navigation_content(raw, legacy_entry=False):
+    text = raw.decode('utf-8-sig')
+    for old, new in NAVIGATION.items():
+        text = text.replace(old, new)
+    if legacy_entry:
+        text = re.sub(r'(\]\(<?)\.\./\.\./', r'\1../', text)
+    return (b'\xef\xbb\xbf' if raw.startswith(b'\xef\xbb\xbf') else b'') + text.encode('utf-8')
+
+
 def workspace_incoming(source, target_type, stage, current, base):
     # Same template mapping as Workspace #124; actual private contents are fetched at runtime.
     template = source / 'templates' / ('general-workspace' if target_type == 'general' else 'software-engineering')
@@ -118,13 +133,23 @@ def workspace_incoming(source, target_type, stage, current, base):
              'REPO.md': template / 'REPO.template.md', 'USER.template.md': source / 'USER.template.md',
              'USER.example.md': source / 'USER.example.md'}
     if target_type == 'general':
-        files['.workspace/repo/资料入口.md'] = template / '资料入口.template.md'
+        files['docs/资料入口.md'] = template / '资料入口.template.md'
+        mapping = template / '目录映射.example.json'
+        if mapping.is_file():
+            files['docs/目录映射.json'] = mapping
         files['管理/公司方向.md'] = source / '管理/公司方向.md'
+    # Copy the data tree before adding any generated navigation parents.
+    shutil.copytree(source / '资料', stage / '资料')
     for name, origin in files.items():
         dest = stage / name
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(origin, dest)
-    shutil.copytree(source / '资料', stage / '资料')
+        if name in ('AGENTS.md', 'REPO.md', 'docs/资料入口.md'):
+            raw = dest.read_bytes()
+            legacy = name == 'docs/资料入口.md' and (b'.workspace/repo/' in raw or re.search(rb'\]\(<?\.\./\.\./', raw))
+            dest.write_bytes(navigation_content(raw, bool(legacy)))
+    if target_type == 'general' and not (stage / 'docs/目录映射.json').exists():
+        save(stage / 'docs/目录映射.json', {'说明': '该固定来源未提供映射示例，按实际目录填写。路径相对工作区根目录。', 'files': []})
     existing = (current / '.gitignore').read_bytes() if (current / '.gitignore').is_file() else b''
     text = existing.decode('utf-8-sig')
     extra = [x for x in (source / 'templates/general-workspace/.gitignore.example').read_text('utf-8').splitlines()
@@ -134,6 +159,74 @@ def workspace_incoming(source, target_type, stage, current, base):
     (stage / '.gitignore').write_bytes(existing + addition.encode())
     if existing and not (base / '.gitignore').exists():
         (base / '.gitignore').write_bytes(existing)
+
+
+def prepare_navigation(updater, stage, current, base, temporary, work):
+    """Project legacy navigation through the existing three-way updater, off target."""
+    canonical, comparison = temporary / 'canonical', temporary / 'comparison-base'
+    shutil.copytree(stage, canonical)
+    shutil.copytree(base, comparison)
+    migrated = []
+    for index, (old, new) in enumerate(NAVIGATION.items()):
+        previous, target = current / old, current / new
+        if not previous.exists() or not (stage / new).is_file():
+            continue
+        if not previous.is_file() or (target.exists() and not target.is_file()):
+            raise NavigationConflict('Navigation file/directory conflict: ' + old)
+        old_bytes = navigation_content(previous.read_bytes(), True) if old.endswith('.md') else previous.read_bytes()
+        if target.exists():
+            target_bytes = navigation_content(target.read_bytes()) if old.endswith('.md') else target.read_bytes()
+            if target_bytes.decode('utf-8-sig').replace('\r\n', '\n') != old_bytes.decode('utf-8-sig').replace('\r\n', '\n'):
+                raise NavigationConflict('Old and new navigation differ; retain both for review: ' + new)
+        merge = temporary / ('navigation-' + str(index))
+        installed, incoming, prior = [merge / name for name in ('current', 'incoming', 'base')]
+        for folder in (installed, incoming, prior):
+            folder.mkdir(parents=True)
+        (installed / 'entry').write_bytes(old_bytes)
+        shutil.copy2(stage / new, incoming / 'entry')
+        old_base = base / old
+        if old_base.is_file():
+            (prior / 'entry').write_bytes(navigation_content(old_base.read_bytes(), True) if old.endswith('.md') else old_base.read_bytes())
+        plan = updater.update_package(installed, incoming, prior, True, work / 'workspace-backups/navigation-merge')
+        if plan['status'] not in ('updated', 'unchanged'):
+            raise NavigationConflict('Legacy navigation needs a reviewed merge: ' + new)
+        if new.endswith('.json'):
+            json.loads((installed / 'entry').read_text('utf-8-sig'))
+        shutil.copy2(installed / 'entry', stage / new)
+        # Only these reviewed relocations may retire the old path. Keep original baselines.
+        dest = comparison / old
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(previous, dest)
+        new_base = comparison / new
+        if target.exists() and old_base.is_file():
+            new_base.parent.mkdir(parents=True, exist_ok=True)
+            new_base.write_bytes(navigation_content(old_base.read_bytes(), True) if old.endswith('.md') else old_base.read_bytes())
+        elif new_base.exists():
+            new_base.unlink()
+        migrated.append({'previous_path': old, 'path': new})
+    return comparison, canonical, migrated
+
+
+def adoption_input(args, skills):
+    path = getattr(args, 'record', None)
+    if not path:
+        return None, None, None
+    path = Path(path).resolve()
+    raw = path.read_bytes()
+    record = json.loads(raw.decode('utf-8-sig'))
+    repository = record.get('repository') or record.get('versions', {}).get('knowledge', {}).get('repository')
+    if repository != args.knowledge_repo:
+        raise ValueError('Adoption record belongs to a different Knowledge repository')
+    layers = record.get('layers')
+    if layers is None:
+        layers = [{'path': record['skills_dir'], 'adopted': [item['skill'] for item in record.get('knowledge', [])
+                                                         if item.get('status') in (None, 'adopted')]}]
+    matches = [layer for layer in layers if Path(layer['path']).resolve() == skills]
+    if len(matches) != 1:
+        raise ValueError('--skills-dir must identify one existing adoption layer')
+    if record.get('selection', {}).get('mode', 'adopted') not in ('all', 'selected', 'adopted'):
+        raise ValueError('Unknown adoption selection mode')
+    return path, raw, (record, matches[0])
 
 
 def select_packages(source, catalog, requested, catalog_api=None):
@@ -164,6 +257,9 @@ def install(args):
     for target in [skills] + ([workspace] if workspace else []):
         if work == target or work in target.parents or target in work.parents:
             raise ValueError('Work directory and installation targets must be separate')
+    record_path, record_bytes, adopted = adoption_input(args, skills)
+    if record_path in [work / name for name in ('result.json', 'targets.json', 'sources.lock.json', 'installer.stdout', 'installer.stderr')]:
+        raise ValueError('Adoption record overlaps installer output')
     home = Path(os.environ.get('CODEX_HOME', str(Path.home() / '.codex')))
     installer = Path(args.installer).resolve() if args.installer else home / 'skills/.system/skill-installer/scripts/install-skill-from-github.py'
     if not installer.is_file() or not (installer.parent / 'github_utils.py').is_file():
@@ -205,8 +301,35 @@ def install(args):
         # Older pinned releases predate the shared catalog; preserve their selection behavior.
         catalog = {p.name: p for p in (knowledge / 'skills').iterdir()
                    if p.is_dir() and (p / 'SKILL.md').is_file() and p.name != 'code-architecture-analysis'}
-    names = sorted(catalog) if args.all_skills else args.skills or ['workspace-sync', 'knowledge-update']
-    catalog, names = select_packages(knowledge, catalog, names, catalog_api if catalog_helper.is_file() else None)
+    exclusions, outside_catalog, overrides = set(), [], set()
+    if adopted:
+        record, layer = adopted
+        selection = record.get('selection') or {'mode': 'adopted'}
+        exclusions = set(selection.get('exclusions', []))
+        if catalog_helper.is_file() and hasattr(catalog_api, 'canonical'):
+            rules = catalog_api.manifest(knowledge)
+            exclusions = {catalog_api.canonical(name, knowledge, rules) for name in exclusions}
+        overrides = set(record.get('source_overrides', {}))
+        if not args.all_skills and args.skills is None:
+            target = selection.get('path') or record.get('skills_dir')
+            selected_layer = Path(target).resolve() == skills if target else len(record.get('layers', [layer])) == 1
+            mode = selection.get('mode', 'adopted') if selected_layer else 'adopted'
+            names = sorted(catalog) if mode == 'all' else selection.get('skills', []) if mode == 'selected' else layer.get('adopted', [])
+            outside_catalog = sorted(set(names) - set(catalog))
+            names = [name for name in names if name in catalog and name not in exclusions]
+        else:
+            names = sorted(catalog) if args.all_skills else args.skills
+            if args.skills and set(names) & exclusions:
+                raise ValueError('Explicit skill selection conflicts with the adoption exclusions')
+            names = [name for name in names if name not in exclusions]
+    else:
+        names = sorted(catalog) if args.all_skills else args.skills or ['workspace-sync', 'knowledge-update']
+    if names:
+        catalog, names = select_packages(knowledge, catalog, names, catalog_api if catalog_helper.is_file() else None)
+    if set(names) & exclusions:
+        raise ValueError('Selected skill dependency is excluded by the adoption record')
+    if record_path and record_path.read_bytes() != record_bytes:
+        raise ValueError('Adoption record changed during preparation; repeat with the latest record')
     result = {'mode': 'apply' if args.apply else 'preview', 'versions': pins, 'catalog': sorted(catalog),
               'selected': names, 'excluded': sorted(set(catalog) - set(names)), 'knowledge': [],
               'workspace': {'status': 'not-selected'}, 'runtime_installed': False, 'scheduler_enabled': False,
@@ -214,6 +337,10 @@ def install(args):
                             'Reuse or configure platform accounts and resource access separately.',
                             'Automation definitions do not register or enable schedules.',
                             'Verify host discovery/reload separately; later updates use workspace-sync and knowledge-update.']}
+    if adopted:
+        result['adoption_record'] = {'path': str(record_path), 'status': 'preserved',
+                                     'layer': str(skills), 'selection': record.get('selection') or {'mode': 'adopted'},
+                                     'outside_catalog_preserved': outside_catalog}
     fixed_url = f'https://github.com/{args.knowledge_repo}/tree/{pins["knowledge"]["commit"]}'
     result['tools'] = [{'id': p.name, 'status': 'not-installed', 'guide': fixed_url + '/tools/' + p.name}
                        for p in sorted((knowledge / 'tools').glob('*')) if p.is_dir() and (p / 'README.md').is_file()]
@@ -237,28 +364,50 @@ def install(args):
                 stage.mkdir(); empty.mkdir()
                 base = work / 'workspace-base'
                 base.mkdir(exist_ok=True)
+                if workspace.exists():
+                    updater.inventory(updater.io_path(workspace))
+                updater.inventory(updater.io_path(base))
                 workspace_incoming(updater.io_path(private), args.target_type, updater.io_path(stage),
                                    updater.io_path(workspace), updater.io_path(base))
+                comparison, canonical, migrations = prepare_navigation(updater, stage, workspace, base, Path(temp), work)
                 current = workspace if workspace.exists() else empty
-                preview = updater.update_package(current, stage, base, work_dir=work / 'workspace-backups')
+                preview = updater.update_package(current, stage, comparison, work_dir=work / 'workspace-backups')
+                if record_path and record_path.is_relative_to(workspace):
+                    relative_record = record_path.relative_to(workspace).as_posix()
+                    if any(item['path'] == relative_record and item['status'] in ('replace', 'remove', 'merge') for item in preview['files']):
+                        raise NavigationConflict('Workspace template would overwrite the adoption record; retain the original record')
                 result['workspace'] = preview
                 if args.apply and preview['status'] not in ('conflict', 'failed'):
                     workspace.mkdir(parents=True, exist_ok=True)
-                    result['workspace'] = updater.update_package(workspace, stage, base, True, work / 'workspace-backups')
+                    result['workspace'] = updater.update_package(workspace, stage, comparison, True, work / 'workspace-backups')
                     if result['workspace']['status'] in ('updated', 'unchanged'):
-                        for p in stage.rglob('*'):
+                        for p in canonical.rglob('*'):
                             if p.is_file():
-                                dest = base / p.relative_to(stage)
+                                dest = base / p.relative_to(canonical)
                                 dest.parent.mkdir(parents=True, exist_ok=True)
                                 if not dest.exists() or dest.read_bytes() != p.read_bytes():
                                     shutil.copy2(p, dest)
+                        if migrations:
+                            for relative in ('.workspace/repo', '.workspace'):
+                                try:
+                                    (workspace / relative).rmdir()
+                                except OSError:
+                                    pass
+                result['workspace']['navigation'] = {'paths': list(NAVIGATION.values()) if args.target_type == 'general' else [],
+                                                       'migrations': migrations,
+                                                       'legacy_directory_remaining': (workspace / '.workspace').exists()}
+        except NavigationConflict as error:
+            result['workspace'] = {'status': 'conflict', 'reason': str(error),
+                                   'resume': 'Retain both navigation versions and their original baseline; review the specific merge.'}
         except (OSError, ValueError, subprocess.SubprocessError) as error:
             result['workspace'] = {'status': 'unavailable', 'reason': str(error),
                                    'resume': 'Keep this work directory; verify the Workspace repository/read permission and repeat. Knowledge need not be reinstalled.'}
     missing = []
     for name in names:
         target = skills / name
-        if target.exists():
+        if name in overrides:
+            status = 'source-override-preserved' if target.exists() else 'source-override-pending'
+        elif target.exists():
             status = 'unchanged' if fingerprint(target) == fingerprint(catalog[name]) else 'existing-preserved'
         else:
             missing.append(name)
@@ -278,10 +427,10 @@ def install(args):
                 item['status'] = 'installed' if target.is_dir() and fingerprint(target) == fingerprint(catalog[item['skill']]) else 'failed'
         if p.returncode and not any(x['status'] == 'failed' for x in result['knowledge']):
             result['installer_warning'] = 'Installer returned nonzero; verified complete packages are retained; inspect installer.stderr'
-    problem = result['workspace']['status'] in ('unavailable', 'failed', 'conflict') or any(x['status'] == 'failed' for x in result['knowledge'])
+    problem = result['workspace']['status'] in ('unavailable', 'failed', 'conflict') or any(x['status'] in ('failed', 'source-override-pending') for x in result['knowledge'])
     result['status'] = ('partial' if problem else 'complete') if args.apply else ('preview-partial' if problem else 'preview-ready')
     save(work / 'result.json', result)
-    if args.apply:
+    if args.apply and not adopted:
         adopted = [{'skill': x['skill'], 'status': 'adopted' if x['status'] in ('installed', 'unchanged') else x['status']}
                    for x in result['knowledge']]
         workspace_status = result['workspace']['status']
@@ -296,6 +445,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--skills-dir', required=True)
     parser.add_argument('--work-dir', required=True)
+    parser.add_argument('--record', help='Read an existing adoption record, preserving its layers, source overrides and state')
     parser.add_argument('--workspace')
     parser.add_argument('--knowledge-only', action='store_true')
     parser.add_argument('--target-type', choices=['general', 'engineering'], default='general')
