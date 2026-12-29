@@ -23,6 +23,21 @@ Every record has nonempty `id`, `source_ref`, `created_at`, `modified_at` and, n
 
 For an outstanding/completed/withdrawn obligation, attach `obligation` using the existing input-contract item fields, except `record_id` and `source_ref` come from the message wrapper. Require a reviewed `signal` (`explicit_assignment`, `self_commitment`, `reviewed_obligation`) and nonempty `responsibility_basis`. Preserve the author, explicit executor, assignment evidence, completed part and remaining deliverable during extraction. A signal label or free text basis is not a semantic verifier: the Agent still reads the original and follows the user's configured signals.
 
+### Structured mentions and responsibility
+
+Inspect native structured mentions before flattening message text. For example, a Feishu comment may carry `content.elements[].type="person"` and `person.user_id` separately from its text runs. Retain the native ID, surrounding action, author and reply relationship in the authorized source snapshot. Resolve that ID using the configured account/person mapping. A display name, an `@` string or the message author alone cannot establish the executor. Preserve the reviewed finding and its source locator in the existing `responsibility_basis` and `identity_basis` fields. The wrapper retains the finding, not raw rich-text elements, and performs no identity lookup or semantic assignment.
+
+| Evidence in the complete thread | Reviewed handling |
+| --- | --- |
+| Another person writes their own TODO, or is only notified or quoted | Keep the author and mention identity distinct. Do not create the current user's implementation obligation from that evidence alone |
+| A reply explicitly assigns an action to a native person ID | Attribute that action to the verified assignee. Keep a separate review or decision promised by the current user |
+| Someone forwards the request or reports a handoff | Record the completed transfer stage. Confirm who still owes the final delivery before changing that obligation's owner or status |
+| An obligation is clear but the person mapping or assignment remains uncertain | Use `disposition="review"` and state the missing evidence. If no obligation is established, retain metadata with the unresolved/exclusion basis and report the responsibility gap |
+
+Read later replies for a valid change of assignment, cancellation or delivery. Apply a confirmed decision to the exact obligation under the [existing withdrawal contract](input-contract.md#后续决定与既有义务). Keep other deliverables from the same discussion. These are source-review decisions before the JSON helper runs, not automatic parsing based on keywords or the presence of a person element.
+
+### Other reviewed records
+
 Non-obligations use `obligation:null` and nonempty `exclusion_basis`, such as only sharing material, another person's self-assignment, or no confirmed responsibility. They remain metadata without a task candidate. Notifications additionally require `resolved_original_ref` and never accept an obligation; use a separately read original source to establish any candidate. Unresolved originals are gaps, including search-zero cases. Do not fabricate an empty successful page for an unresolved notification.
 
 Explicit shared matter/obligation IDs merge original and manually reposted board evidence, preserving both source references. Similar titles alone do not establish shared IDs. For an edited record, keep the same record/obligation identity and increase its revision. If an edit changes the deliverable identity itself, explicitly withdraw the old obligation and record the new one; do not silently remap a record and leave the old candidate alive.

@@ -17,3 +17,5 @@ For a complex batch, see [run records and the read-only planner](run-record.md).
 ## Validation limits
 
 Offline planning and isolated behavior cases do not verify real Feishu writes, recipient access, messages, native Goals or stopped processes. Unexecuted external operations stay unexecuted. Do not create live messages or cloud documents merely to demonstrate the workflow.
+
+When receiving component reports, reuse the work-summary check for material identity, scope, cutoff and gaps, and fill only real increments. Preserve a missing transcript as a gap for that item while consolidating unrelated verified results. Verbatim archiving and cloud distribution retain their own requirements and authorization.

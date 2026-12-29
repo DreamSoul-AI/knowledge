@@ -17,3 +17,5 @@ A request to “wrap up” means finishing the remaining actions already authori
 Only combine conversations when requested, and retain each conversation's results, remaining work, pause decision and next entry. One finished conversation does not make every conversation complete. Report unavailable sources and unknown running states honestly.
 
 Summaries, messages, logs, archives and releases are used when the current task needs them, not as mandatory closeout steps. This skill provides no background execution, reminders or additional publication authority.
+
+When handing off existing summaries or conversation material, use the lightweight work-summary check to identify the actual source, scope, cutoff and gaps. Reuse valid material without another form, and keep run records distinct from verbatim archives.

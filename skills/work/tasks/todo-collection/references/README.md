@@ -31,6 +31,8 @@ The helper reconciles extracted records; source access and semantic extraction h
 
 The optional revisioned withdrawal record suppresses cancelled source evidence without confusing it with completion or an empty page. An explicit daily selection produces a separate `log_handover`; selection alone does not check a log item. Actual progress needs separate evidence and the receiving log's configured interpretation. Existing log edits and unselected items are preserved by its authorized writer. These are local handover suggestions, not log writes or task execution.
 
+Compare new decisions with cached open obligations before handing them over. Retain unaffected deliverables from the same comment, and replay confirmed decisions when resuming an older checkpoint. For assignments, inspect native mention IDs and complete replies before deciding who owes each stage. The [decision contract](input-contract.md#后续决定与既有义务) and [responsibility guidance](message-coverage.md#structured-mentions-and-responsibility) reuse the existing reviewed fields and helpers.
+
 Install this complete package, including `scripts/`, `tests/` and `references/`. [Skill instructions](../SKILL.md) · [中文](README_zh.md).
 
 For separately configured IM, work-message boards, document comments and notifications, use the [message coverage contract](message-coverage.md) and `scripts/prepare_sources.py`. It checks reviewed snapshots, retains source metadata/checkpoints and reports missing or unresolved reads. It performs no live message retrieval, semantic extraction or dispatch. The [synthetic example](message-example.json) deliberately has two unread sources and must not be reported as complete coverage.
