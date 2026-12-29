@@ -1,4 +1,4 @@
-# 飞书收件箱 lark-inbox
+# 飞书信息收集 lark-collection
 
 [English](README.md) · [技能入口](../SKILL.md)
 
@@ -8,7 +8,7 @@
 
 使用 Python 3.9+ 标准库。真实飞书收取依赖既有 lark-cli 和相应领域技能。评论读取复用完整 lark-comment-review 包，认证沿 lark-auth-reuse 和平台已有登录处理，知识目录登记这两个内部依赖。独立复制本包时也准备它们，禁止只复制 SKILL.md。
 
-从实际审阅检出或已发布固定版本选择 `skills/lark/lark-inbox` 完整目录，以 `lark-inbox` 为安装名。向现有 knowledge-install / skill-installer 指定实际完整包，先预览并保留定制。候选尚未发布时直接从交付检出试用，不猜 main 已有此包。
+从实际审阅检出或已发布固定版本选择 `skills/lark/lark-collection` 完整目录，以 `lark-collection` 为安装名。向现有 knowledge-install / skill-installer 指定实际完整包，先预览并保留定制。候选尚未发布时直接从交付检出试用，不猜 main 已有此包。
 
 ## 二、配置和第一次收件
 
@@ -45,3 +45,7 @@ python -B scripts/inbox.py mark --snapshot /path/to/inbox.json --report /path/to
 技能根运行 `python -B -m unittest discover -s tests -v`。本地测试覆盖归并、适配、重复变化、范围隔离和保存失败；真实访问、语义提取、宿主调用、定时自然唤醒及业务写入按实际回执报告。
 
 收件只读飞书并写本地结果。周期收取沿 automation-install 确认时间、承载和目标后部署；本包不自行创建调度或开放资源。
+
+## 五、从旧安装接续
+
+原安装ID `lark-inbox` 通过Knowledge更新目录的改名映射迁到 `lark-collection`，仅保留一个正式包。先预览并保留本地定制，沿原profile/snapshot/report及其断点继续，不重建空状态。持久schema `lark-inbox-profile/v1`、`lark-inbox-state/v1` 与现有脚本名保持兼容；名称改变不改变已读/归档状态、来源scope或opaque游标，也不授权改业务或定时。

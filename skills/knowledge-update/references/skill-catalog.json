@@ -119,11 +119,11 @@
     "feature-design": "skills/product/feature-design",
     "product-analysis": "skills/product/product-analysis",
     "lark-comment-review": "skills/lark/lark-comment-review",
-    "lark-inbox": "skills/lark/lark-inbox",
     "workspace-maintain": "skills/workspace/workspace-maintain",
     "workspace-maintenance": "skills/workspace/workspace-maintenance",
     "meeting-background": "skills/meeting/meeting-background",
-    "investment-research": "skills/finance/investment-research"
+    "investment-research": "skills/finance/investment-research",
+    "lark-collection": "skills/lark/lark-collection"
   },
   "renames": {
     "codex-conversation-management": "conversation-management",
@@ -142,11 +142,13 @@
     "product-usability-test": "product-trial",
     "product-trial-collection": "product-trial",
     "product-trial-analysis": "product-analysis",
-    "workspace-maintain": "workspace-maintenance"
+    "workspace-maintain": "workspace-maintenance",
+    "lark-inbox": "lark-collection"
   },
   "historical_paths": {
     "product-trial-collection": "skills/product-usability-test/product-trial-collection",
-    "product-trial-analysis": "skills/product-usability-test/product-trial-analysis"
+    "product-trial-analysis": "skills/product-usability-test/product-trial-analysis",
+    "lark-inbox": "skills/lark/lark-inbox"
   },
   "bundled_migrations": [
     {
@@ -163,10 +165,6 @@
     }
   ],
   "skill_dependencies": {
-    "lark-inbox": [
-      "lark-comment-review",
-      "lark-auth-reuse"
-    ],
     "conversation-archive": [
       "conversation-review"
     ],
@@ -176,6 +174,10 @@
     "workspace-maintenance": [
       "workspace-sync",
       "knowledge-update"
+    ],
+    "lark-collection": [
+      "lark-comment-review",
+      "lark-auth-reuse"
     ]
   }
 }

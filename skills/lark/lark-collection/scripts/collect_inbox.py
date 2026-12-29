@@ -122,7 +122,7 @@ def comment_module():
     # Installed leaf packages share a parent; classified source packages do too.
     script_dir = package / "scripts"
     if not (script_dir / "collect_comments.py").is_file():
-        raise ValueError("complete lark-comment-review dependency not installed alongside lark-inbox")
+        raise ValueError("complete lark-comment-review dependency not installed alongside lark-collection")
     sys.path.insert(0, str(script_dir))
     try:
         spec = importlib.util.spec_from_file_location("inbox_comment_reader", script_dir / "collect_comments.py")
@@ -235,7 +235,7 @@ def main():
     ap = argparse.ArgumentParser()
     for name in ["profile", "snapshot", "report"]: ap.add_argument("--" + name, required=True)
     ap.add_argument("--batches")
-    ap.add_argument("--work-dir", default=".tmp/lark-inbox")
+    ap.add_argument("--work-dir", default=".tmp/lark-collection")
     args = ap.parse_args()
     paths = [args.profile, args.snapshot, args.report] + ([args.batches] if args.batches else [])
     inbox.ensure_distinct_paths(*paths)
