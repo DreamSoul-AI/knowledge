@@ -36,4 +36,4 @@ Run from the package root. The synthetic tests cover pagination, edited context 
 
 ## Downstream conversation delivery
 
-Collection/review does not establish automatic conversation delivery. Follow the [integration preflight and recovery steps](conversation-handoff.md) to locate the original application, authorized route and receiving interface. Without the actual application adapter, authorized route and reliable receipt lookup, retain local review material; do not start listeners, dispatches or schedules.
+Collection/review does not establish automatic conversation delivery. Follow the [integration preflight and recovery steps](conversation-handoff.md) to locate the original application, authorized route and receiving interface. The original prototype has an existing queue bridge. Reuse it with an authorized source-to-target route and receiving-side readback; a successful enqueue is not a delivery receipt. Until that route is confirmed, retain local review material.
