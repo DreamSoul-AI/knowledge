@@ -4,6 +4,8 @@
 
 ## 入口与范围
 
+采用记录与运行态从现行 USER／个人配置的显式入口读取，不生成项目 `.workspace`。已有状态迁到工具原生根时，`--record` 指向原记录，`--state-dir` 指向成套迁接的采用回执／baselines／backups，`--work-dir` 保持独立；保留安装层、来源版本、选择／排除、原始基线字节及恢复引用。先核旧新内容和相对位置，再做同源预览；记录存在但旧基线或更新回执缺失时先恢复，不把空 layers 或空目录当成首次采用。Windows 原生状态根示例为 `%LOCALAPPDATA%/DreamSoul/Knowledge Update/<projectId>`，跨宿主可见性按实际执行环境验证，不由路径相同推定。
+
 首次安装的 `adoption.json` 现在保留 `selection.mode: all` 或 `selected`。旧采用记录没有此字段时按 `adopted` 处理。已有完整记录可直接用。历史记录中有可信的全量采用确认时，将范围和实际目标补到现有采用记录。`selection.exclusions` 排除项持续生效。
 
 可使用 [update_adoption.py](../scripts/update_adoption.py) 编排一个固定来源和已声明安装层。它复用现有 knowledge-install 的固定来源缓存、[主要清单及正式映射](skill-catalog.json)、knowledge-update 的三方包比较，以及既有 skill-installer 的完整包校验与复制，不另作下载器或文本合并器。
