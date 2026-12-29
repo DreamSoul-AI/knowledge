@@ -71,3 +71,5 @@
 本轮按 [Workspace 0f8d1f9](https://github.com/DreamSoul-AI/workspace/tree/0f8d1f9f5664ea817099ba5e52cd1e671f61475d) 局部采用文档目录职责条款，保留其他共用条款的原整版基线及项目专有约定。
 
 - 2026年12月28日适用增量：[Workspace 8439592](https://github.com/DreamSoul-AI/workspace/tree/8439592991174e0c1bab411b7c83f81474b86506)。采用可见个人配置入口与相对链接、私有同步范围保留、本地及远端算力使用边界；仅补已有空白个人模板的可选字段，保留项目专有约定、真实个人配置、原整版基线和其他在途改动。
+
+- 2026年12月30日适用增量：[Workspace 72a4b94](https://github.com/DreamSoul-AI/workspace/tree/72a4b9404524e91be031d806a15e3dc0b701ef40)。采用可见 docs 资料导航、原生工具或显式配置的独立运行态入口与旧基线/游标/恢复依据接续；项目 `.workspace` 不再作为默认或回退写入位置，不整包另造隐藏状态树。保留项目专有布局、个人配置、历史证据及原整版基线；本次仅规则适配，不自动迁移资料或修改调度。
