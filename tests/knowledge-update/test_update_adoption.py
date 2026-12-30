@@ -1,6 +1,7 @@
 """Adjacent synthetic sources and real isolated filesystem writes; no live installations."""
 import importlib.util
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -650,6 +651,125 @@ class AdoptionTests(unittest.TestCase):
         self.assertEqual(again['layers'][0]['items'][0]['status'], 'unchanged')
         self.assertEqual(self.snapshot(self.user), installed)
         self.assertTrue(api.same_source_package(self.baseline_path('stable-name'), self.new / 'skills/stable-name'))
+
+
+    @unittest.skipUnless(os.name == 'nt', 'Windows extended-path integration')
+    def test_deep_backup_and_state_keep_existing_layer_identity(self):
+        self.record['selection'] = {'mode': 'selected', 'skills': ['stable-name']}
+        self.record['layers'][0]['adopted'] = ['stable-name']
+        self.user = self.root.joinpath(*(['installation-root-' + 'x' * 28] * 5))
+        self.record['layers'][0]['path'] = str(self.user)
+        installed = api.updater.io_path(self.user / 'stable-name')
+        shutil.copytree(self.old / 'skills/stable-name', installed)
+        local = installed / '__pycache__' / ('cache-' + 'x' * 70 + '.pyc')
+        local.parent.mkdir()
+        local.write_bytes(b'preserved local cache')
+        self.state = self.root.joinpath(*(['virtualized-state-' + 's' * 30] * 6))
+        self.addCleanup(lambda: shutil.rmtree(api.updater.io_path(self.root), ignore_errors=True))
+        self.assertGreater(len(str(self.state)), 260)
+        self.assertGreater(len(str(local)), 260)
+        result = self.run_update()
+        self.assertEqual(result['status'], 'complete', result)
+        item = result['layers'][0]['items'][0]
+        backup = api.updater.io_path(Path(item['backup'])) / 'stable-name'
+        self.assertEqual((backup / '__pycache__' / local.name).read_bytes(), b'preserved local cache')
+        self.assertEqual(local.read_bytes(), b'preserved local cache')
+        receipt = api.updater.io_path(self.state / 'adoption-update.json')
+        state_before = receipt.read_bytes()
+        saved = json.loads(state_before)
+        self.assertEqual(list(saved['layers']), [str(self.user.resolve())])
+        self.assertEqual(self.run_update()['status'], 'complete')
+        self.assertEqual(receipt.read_bytes(), state_before)
+        self.assertFalse((self.root / '.workspace').exists())
+
+    @unittest.skipUnless(os.name == 'nt', 'Windows path aliases')
+    def test_extended_path_alias_cannot_bypass_overlap(self):
+        self.state = api.updater.io_path(self.user / 'state')
+        with self.assertRaisesRegex(ValueError, 'must be separate'):
+            self.run_update()
+        self.assertFalse(self.state.exists())
+
+    def test_extended_staging_keeps_bundled_child_exclusion(self):
+        installed = self.seed('stable-name')
+        child = installed / 'nested-child'
+        child.mkdir()
+        (child / 'SKILL.md').write_text('child remains separate')
+        destination = self.root / 'stage'
+        api.stage_package(installed, destination, None,
+                          [{'parent': 'stable-name', 'path': 'nested-child'}])
+        self.assertTrue((destination / 'SKILL.md').is_file())
+        self.assertFalse((destination / 'nested-child').exists())
+        self.assertTrue((child / 'SKILL.md').is_file())
+
+    def test_receipt_busy_replace_retries_and_preserves_concurrent_edit(self):
+        target = self.root / 'receipt.json'
+        target.write_text('original', encoding='utf-8')
+        actual_replace = api.os.replace
+        calls = []
+        def busy_once(source, dest):
+            calls.append(dest)
+            if len(calls) == 1:
+                error = OSError('injected busy handle'); error.winerror = 32
+                raise error
+            return actual_replace(source, dest)
+        with patch.object(api.os, 'replace', side_effect=busy_once), patch.object(api.updater.time, 'sleep'):
+            api.save_if_changed(target, {'revision': REV})
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(json.loads(target.read_text()), {'revision': REV})
+        def edited_while_busy(source, dest):
+            Path(dest).write_text('other writer', encoding='utf-8')
+            error = OSError('injected busy handle'); error.winerror = 5
+            raise error
+        with patch.object(api.os, 'replace', side_effect=edited_while_busy), patch.object(api.updater.time, 'sleep'):
+            with self.assertRaisesRegex(RuntimeError, 'Concurrent change'):
+                api.save_if_changed(target, {'revision': 'new'})
+        self.assertEqual(target.read_text(), 'other writer')
+        self.assertEqual(list(self.root.glob('receipt.json.pending-*')), [])
+
+    def test_receipt_busy_replace_exhaustion_reports_partial_and_resumes(self):
+        self.record['layers'] = self.record['layers'][:1]
+        self.record['selection'] = {'mode': 'selected', 'skills': ['new-addition', 'stable-name']}
+        self.record['layers'][0]['adopted'] = []
+        self.seed('stable-name')
+        actual_replace = api.os.replace
+        calls = []
+        def busy_second_receipt(source, dest):
+            if (Path(dest).name == 'adoption-update.json'
+                    and 'stable-name' in json.loads(Path(source).read_text())['layers'].get(str(self.user.resolve()), {})):
+                calls.append(dest)
+                error = OSError('injected busy handle'); error.winerror = 5
+                raise error
+            return actual_replace(source, dest)
+        with patch.object(api.os, 'replace', side_effect=busy_second_receipt), patch.object(api.updater.time, 'sleep'):
+            result = self.run_update()
+        self.assertEqual(len(calls), 4)
+        self.assertEqual(result['status'], 'partial', result)
+        items = {x['skill']: x for x in result['layers'][0]['items']}
+        self.assertEqual(items['new-addition']['status'], 'installed')
+        self.assertEqual(items['stable-name']['status'], 'failed')
+        self.assertTrue(items['stable-name']['installation_written'])
+        before = self.snapshot(self.user)
+        self.assertEqual(self.run_update()['status'], 'complete')
+        self.assertEqual(self.snapshot(self.user), before)
+
+    def test_backup_copy_failure_reports_no_target_write_and_resumes(self):
+        self.record['selection'] = {'mode': 'selected', 'skills': ['stable-name']}
+        self.record['layers'][0]['adopted'] = ['stable-name']
+        self.seed('stable-name')
+        before = self.snapshot(self.user)
+        actual_copy = api.copy_tree
+        def fail_backup(source, dest, **kwargs):
+            if 'backups' in Path(dest).parts:
+                raise OSError('injected backup I/O failure')
+            return actual_copy(source, dest, **kwargs)
+        with patch.object(api, 'copy_tree', side_effect=fail_backup):
+            result = self.run_update()
+        self.assertEqual(result['status'], 'partial', result)
+        item = result['layers'][0]['items'][0]
+        self.assertEqual(item['status'], 'failed')
+        self.assertFalse(item['installation_written'])
+        self.assertEqual(self.snapshot(self.user), before)
+        self.assertEqual(self.run_update()['status'], 'complete')
 
 
 if __name__=='__main__': unittest.main()

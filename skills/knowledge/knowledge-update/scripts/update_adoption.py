@@ -36,14 +36,21 @@ updater = load_module('adoption_package_updater', HERE / 'update_package.py')
 catalogue = load_module('adoption_catalog', HERE / 'catalog.py')
 
 
+def copy_tree(source, target, **kwargs):
+    return shutil.copytree(updater.io_path(Path(source).resolve()),
+                           updater.io_path(Path(target).resolve()), **kwargs)
+
+
 def save_if_changed(path, value):
+    path = updater.io_path(Path(path).resolve())
     raw = (json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
     if not path.exists() or path.read_bytes() != raw:
         path.parent.mkdir(parents=True, exist_ok=True)
+        original = updater.digest(path) if path.exists() else None
         pending = path.with_name(path.name + '.pending-' + uuid.uuid4().hex)
         try:
             pending.write_bytes(raw)
-            os.replace(pending, path)
+            updater.replace_staged(pending, path, original, hashlib.sha256(raw).hexdigest())
         finally:
             if pending.exists():
                 pending.unlink()
@@ -105,7 +112,7 @@ def save_source_baseline(incoming, baseline):
         baseline.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(prefix='baseline-', dir=baseline.parent) as temp:
             staged = Path(temp) / 'snapshot'
-            shutil.copytree(incoming, staged)
+            copy_tree(incoming, staged)
             if updater.inventory(staged) != updater.inventory(incoming):
                 raise ValueError('Staged baseline readback mismatch')
             if not baseline.exists():
@@ -143,7 +150,8 @@ def stage_package(installed, destination, baseline, bundles):
     """Copy a package and leave separately migrated children out of both sides."""
     children = {entry['path'] for entry in bundles if entry['parent'] == installed.name}
     def copy(source, target):
-        shutil.copytree(source, target, ignore=lambda path, names: children if Path(path) == source else ())
+        source = updater.io_path(Path(source).resolve())
+        copy_tree(source, target, ignore=lambda path, names: children if Path(path) == source else ())
     copy(installed, destination)
     if not children or not baseline:
         return baseline
@@ -165,18 +173,23 @@ def reconcile(source, revision, record, state_dir, work_dir, apply=False, base_s
     primary = catalogue.primary_catalog(source, rules)
     layers = authorized_paths(record)
     roots = [Path(layer['path']).resolve() for layer in layers]
-    if len(set(roots)) != len(roots):
+    io_roots = [updater.io_path(root) for root in roots]
+    if len(set(io_roots)) != len(roots):
         raise ValueError('Duplicate layer path')
     for root in roots:
+        io_root = updater.io_path(root)
         for other in [source, state_dir, work_dir] + ([base_source] if base_source else []):
-            if updater.within(root, other) or updater.within(other, root):
+            io_other = updater.io_path(other)
+            if updater.within(io_root, io_other) or updater.within(io_other, io_root):
                 raise ValueError('Source, state, work and installation roots must be separate')
-        if any(updater.within(root, other) for other in roots if other != root):
+        if any(updater.within(io_root, other) for other in io_roots if other != io_root):
             raise ValueError('Nested skill layers are ambiguous')
-        if root.exists():
-            updater.inventory(root)  # Refuse linked/reparse descendants before any write.
-    if updater.within(work_dir, state_dir) or updater.within(state_dir, work_dir):
+        if io_root.exists():
+            updater.inventory(io_root)  # Refuse linked/reparse descendants before any write.
+    io_state, io_work = updater.io_path(state_dir), updater.io_path(work_dir)
+    if updater.within(io_work, io_state) or updater.within(io_state, io_work):
         raise ValueError('Work and durable state directories must be separate')
+    state_dir, work_dir = io_state, io_work
     selection = record.get('selection') or {'mode': 'adopted'}
     mode = selection.get('mode', 'adopted')
     if mode not in ('all', 'selected', 'adopted'):
@@ -205,15 +218,16 @@ def reconcile(source, revision, record, state_dir, work_dir, apply=False, base_s
         for name in layer.get('adopted', []):
             catalogue.canonical(name, source, rules)
     work_dir.mkdir(parents=True, exist_ok=True)
-    for layer, root in zip(layers, roots):
-        key = str(root)
+    for layer, logical_root in zip(layers, roots):
+        key = str(logical_root)
+        root = updater.io_path(logical_root)
         keep_legacy = set(layer.get('keep_legacy', []))
         layer_state = state['layers'].get(key, {})
         next_layer = dict(layer_state)
         known = {catalogue.canonical(name, source, rules)
                  for name in set(layer.get('adopted', [])) | layer_state.keys()}
         wanted = known
-        if root == target_root:
+        if logical_root == target_root:
             if mode == 'all':
                 compatibility = rules['compatibility_entries'] + list(rules['renames'])
                 wanted = set(primary) | {name for name in known if name in compatibility}
@@ -333,7 +347,7 @@ def reconcile(source, revision, record, state_dir, work_dir, apply=False, base_s
                     if merge['status'] not in ('updated', 'unchanged') or identity(migrated) != name:
                         item.update(status='conflict', reason='Legacy customization needs resolution', detail=merge); break
                     if prepared is None:
-                        prepared = staging / name; shutil.copytree(migrated, prepared)
+                        prepared = staging / name; copy_tree(migrated, prepared)
                     else:
                         # Combine both layers of customization against the new source, never pick one whole side.
                         merge = updater.update_package(prepared, migrated, incoming, True, staging / 'merge')
@@ -342,7 +356,7 @@ def reconcile(source, revision, record, state_dir, work_dir, apply=False, base_s
                 if item.get('status') == 'conflict':
                     continue
                 if prepared is None:
-                    prepared = staging / name; shutil.copytree(incoming, prepared)
+                    prepared = staging / name; copy_tree(incoming, prepared)
                 full = updater.inventory(prepared)
                 if not set(updater.inventory(incoming)).issubset(full) or identity(prepared) != name:
                     item.update(status='conflict', reason='Prepared package incomplete'); continue
@@ -363,14 +377,19 @@ def reconcile(source, revision, record, state_dir, work_dir, apply=False, base_s
                     item.update(status='conflict', reason='Concurrent installation change'); continue
                 if changes:
                     backup = state_dir / 'backups' / uuid.uuid4().hex
-                    backup.mkdir(parents=True)
-                    for old, _ in old_packages:
-                        shutil.copytree(old, backup / old.relative_to(root).as_posix().replace('/', '__'))
-                    if target.exists(): shutil.copytree(target, backup / name)
-                    item['backup'] = str(backup)
+                    item['backup'] = updater.display_path(backup)
+                    try:
+                        backup.mkdir(parents=True)
+                        for old, _ in old_packages:
+                            copy_tree(old, backup / old.relative_to(root).as_posix().replace('/', '__'))
+                        if target.exists(): copy_tree(target, backup / name)
+                    except OSError as error:
+                        item.update(status='failed', reason=str(error), installation_written=False,
+                                    installation_status='unchanged' if current_hash is not None else 'missing')
+                        continue
                     if target.exists():
                         # Desired stage already includes preserved local content. Compare to a frozen current baseline.
-                        frozen = staging / 'target-base'; shutil.copytree(target, frozen)
+                        frozen = staging / 'target-base'; copy_tree(target, frozen)
                         if updater.inventory(frozen) != current_hash or updater.inventory(target) != current_hash:
                             item.update(status='conflict', reason='Concurrent change before package write'); continue
                         write = updater.update_package(target, prepared, frozen, True, staging / 'write')
@@ -417,7 +436,7 @@ def reconcile(source, revision, record, state_dir, work_dir, apply=False, base_s
                     candidate_state = json.loads(json.dumps(next_state))
                     candidate_state['layers'][key] = candidate_layer
                     save_if_changed(receipt_path, candidate_state)
-                except (OSError, ValueError) as error:
+                except (OSError, ValueError, RuntimeError) as error:
                     item.update(installation_status=item['status'], installation_written=changes,
                                 status='failed', reason=str(error))
                     continue
