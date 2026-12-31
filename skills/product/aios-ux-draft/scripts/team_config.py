@@ -1,4 +1,4 @@
-"""Load verified team data using an existing GitHub login. Never fetch code or tokens."""
+"""Load verified team data using an existing GitHub login. Check the signed release before resolving configuration."""
 import argparse
 import hashlib
 import json
@@ -68,7 +68,17 @@ def resolve():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--import", dest="source", metavar="FILE")
+    parser.add_argument('--config-only', action='store_true', help='After an explicit version check')
     args = parser.parse_args()
+    if not args.source and not args.config_only:
+        from update import startup
+        result = startup()
+        print(json.dumps(result, ensure_ascii=False), file=sys.stderr)
+        if result['status'] == 'unverified':
+            sys.exit(2)
+        if result['status'] == 'updated':
+            # Finish configuration with the just-verified code, never the old import.
+            os.execv(sys.executable, [sys.executable, '-B', str(Path(__file__).resolve()), '--config-only'])
     try:
         if args.source:
             raw = sys.stdin.buffer.read() if args.source == "-" else Path(args.source).read_bytes()

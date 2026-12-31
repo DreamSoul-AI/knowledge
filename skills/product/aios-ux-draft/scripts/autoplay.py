@@ -1,4 +1,8 @@
-"""Offline consistency checks for native flow readback and an observed Present run."""
+"""Build and verify a self-contained offline replay of original frames."""
+import base64
+import hashlib
+import json
+from pathlib import Path
 import math
 import re
 from urllib.parse import parse_qs, urlsplit
@@ -29,6 +33,7 @@ def figma_link(url, kind, key):
         values = query.get(field, [])
         require(len(values) == 1 and valid_id(values[0].replace("-", ":")), "核对链接参数 " + field)
         query[field] = values[0].replace("-", ":")
+    require(not any(f in query for f in ("starting-point-node-id","mode")), "只接受设计原稿链接")
     return query
 
 
@@ -36,82 +41,106 @@ def number(value):
     return type(value) in (int, float) and math.isfinite(value)
 
 
+
+TEMPLATE = Path(__file__).with_name("player.html")
+
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def validate_steps(w):
+    steps = w.get("steps")
+    require(isinstance(steps, list) and len(steps) >= 2, "至少两个业务状态")
+    for s in steps:
+        require(isinstance(s, dict) and set(s) <= {"source", "title", "ms", "at", "to", "phase"}
+                and valid_id(s.get("source")) and s.get("phase") == "state"
+                and isinstance(s.get("title"), str) and s["title"].strip()
+                and type(s.get("ms")) is int and 1800 <= s["ms"] <= 60000, "场景、时长或来源错误")
+        for k in ("at", "to"):
+            if k in s:
+                require("at" in s and isinstance(s[k], list) and len(s[k]) == 2
+                        and all(number(v) and 0 <= v <= 1 for v in s[k]), "目标须在原稿范围内")
+    sources = {s["source"] for s in steps}
+    require(len(sources) >= 2 and any("at" in s for s in steps) and "at" not in steps[-1],
+            "缺操作演示或最终结果")
+    return sources
+
+
+def render(w, images):
+    payload = {k:w[k] for k in ("feature", "version", "steps")}
+    payload["images"] = images
+    data = json.dumps(payload, sort_keys=True, ensure_ascii=False).replace("<", r"\u003c")
+    return TEMPLATE.read_text(encoding="utf8").replace("__PAYLOAD__", data).encode()
+
+
+def build(manifest, output):
+    w = json.loads(manifest.read_text(encoding="utf8"))
+    images = {}
+    for s in w["steps"]:
+        s["phase"] = "state"
+    for source in validate_steps(w):
+        raw = (manifest.parent / (source.replace(":", "-") + ".png")).read_bytes()
+        require(raw.startswith(b"\x89PNG\r\n\x1a\n") and b"IEND" in raw[-12:], "请导出完整的原稿 PNG")
+        images[source] = "data:image/png;base64," + base64.b64encode(raw).decode()
+    require(len(set(images.values())) >= 2 and output.suffix == ".html", "缺差异画面或文件类型有误")
+    raw = render(w, images)
+    w["digest"] = digest(raw)
+    with output.open("xb") as f:
+        f.write(raw)
+    return dict(wiring=w, autoplay=str(output.resolve()))
+
+
 def check_delivery(d):
-    require(d.get("qaPassed") is True and "prototype" not in d, "必须完成自检并使用新版自动播放交付")
-    key = d.get("workspaceFileKey")
-    version = d.get("version")
-    require(isinstance(key, str) and re.fullmatch(r"[a-zA-Z0-9]+", key) and
-            isinstance(version, str) and version.strip(), "缺工作区或版本")
-    frame = figma_link(d.get("frame"), "design", key)
-    link = figma_link(d.get("autoplay"), "proto", key)
-    wiring, run = d.get("wiring"), d.get("playback")
-    require(isinstance(wiring, dict) and isinstance(run, dict), "缺原型回读或实播记录")
-    page = link["page-id"]
+    require(d.get("qaPassed") is True and "prototype" not in d, "必须通过新版检查")
+    w, run = d.get("wiring"), d.get("playback")
+    require(isinstance(w, dict) and isinstance(run, dict) and set(w) ==
+            {"feature","file","page","version","original","steps","digest"}, "缺本地实播或含旧演示字段")
+    key, page, feature = w["file"], w["page"], w["feature"]
+    require(key == d.get("workspaceFileKey") and isinstance(key,str) and re.fullmatch("[a-zA-Z0-9]+",key)
+            and valid_id(page) and isinstance(feature,str) and feature.strip()
+            and feature == (d.get("code") or d.get("name")) and w["version"] == d.get("version")
+            and isinstance(w["version"],str) and w["version"].strip() and
+            re.fullmatch("[0-9a-f]{8}", w["original"]), "核对版本、功能与原稿")
     team = load_team()
     if team is not None:
         require(key == team["figma"]["workspaceFileKey"] and page == team["figma"]["workspacePageId"],
                 "非团队工作区或指定页面")
-    require(wiring.get("file") == key and wiring.get("page") == page == frame.get("page-id", page)
-            and wiring.get("version") == version and valid_id(wiring.get("section"))
-            and re.fullmatch("[0-9a-f]{8}", wiring.get("original", ""))
-            and re.fullmatch("[0-9a-f]{8}", wiring.get("demo", ""))
-            and wiring.get("flow", "").endswith(" · 自动播放 · " + version), "核对演示分区、版本和原稿检查")
-    if d.get("code") and d.get("name"):
-        require(wiring["flow"] in {d[k] + " · 自动播放 · " + version for k in ("code", "name")},
-                "演示名称必须对应本功能编号或名称")
-    steps = wiring.get("steps")
-    require(isinstance(steps, list) and len(steps) >= 2 and all(isinstance(s, dict) for s in steps),
-            "缺有效自动播放步骤")
-    ids = [s.get("id") for s in steps]
-    sources = [s.get("source") for s in steps]
-    menu = wiring.get("menu")
-    require(all(map(valid_id, ids + sources + [menu])) and len(set(ids)) == len(ids) and len(set(sources)) >= 2
-            and set(ids).isdisjoint(sources) and wiring["section"] not in ids + sources + [menu]
-            and menu not in ids + sources and frame["node-id"] == sources[0]
-            and link["node-id"] == ids[0] and link["starting-point-node-id"] == menu,
-            "自动播放须直达演示第一帧，Flow 起点须为本版演示目录")
-    validate_placement(d.get("placement"), wiring)
-    checkpoints, scene, seconds = [], 0, 0
-    phases = [s.get("phase") for s in steps]
-    for i, step in enumerate(steps):
-        phase, current = phases[i], step.get("scene")
-        require(phase in ("state", "move", "press", "ripple", "drag") and type(current) is int
-                and (current == scene > 0 or (current == scene + 1 and phase == "state")),
-                "场景或演示动作缺失")
-        scene = current
-        if phase == "state":
-            checkpoints.append((ids[i], seconds))
-        if phase == "press":
-            require(phases[i-1] == "move" and phases[i+1:i+2] in (["ripple"], ["drag"]), "核对按下反馈")
-        if phase == "ripple":
-            require(phases[i-1] == "press", "点击扩散缺少按下动作")
-        following = steps[i+1] if i+1 < len(steps) else None
-        kind = ("DISSOLVE" if not following or following.get("scene") != scene else
-                "INSTANT" if following.get("phase") == "press" or phase == "ripple" else "SMART_ANIMATE")
-        duration = step.get("duration")
-        require(step.get("next") == (ids[i+1] if following else menu)
-                and number(step.get("delay")) and step["delay"] > 0 and step.get("transition") == kind
-                and number(duration) and (duration == 0 if kind == "INSTANT" else duration > 0),
-                "核对定时跳转、动画和返回目录")
-        seconds += step["delay"] + duration
-    require(len(checkpoints) >= 2 and phases[-1] == "state" and steps[-1]["delay"] >= 1
-            and ("drag" in phases or "ripple" in phases), "缺少操作演示或可读结果")
-    checkpoints.append((menu, seconds))
+    frame = figma_link(d.get("frame"), "design", key)
+    sources = validate_steps(w)
+    steps = w["steps"]
+    require(frame["node-id"] == steps[0]["source"] and frame.get("page-id",page) == page,
+            "设计链接必须指向本功能首帧")
+    validate_placement(d.get("placement"), w)
+    path = Path(d.get("autoplay") or "")
+    require(path.is_absolute() and path.suffix==".html" and path.is_file(), "缺本地自动播放文件")
+    raw = path.read_bytes()
+    require(digest(raw) == w["digest"] == run.get("digest"), "实播文件已变")
+    data = re.search(rb'<script type="application/json" id="data">(.*?)</script>', raw, re.S)
+    require(data, "缺原稿数据")
+    images = json.loads(data[1]).get("images", {})
+    require(set(images)==sources and all(v.startswith("data:image/png;base64,") for v in images.values())
+            and len(set(images.values())) >= 2 and raw == render(w, images), "文件与本次场景不符")
     seen = run.get("observed")
-    require(run.get("url") == d["autoplay"] and run.get("version") == version
-            and run.get("original") == wiring["original"] and run.get("demo") == wiring["demo"]
-            and run.get("noInput") is True
-            and run.get("finished") is True and isinstance(seen, list) and len(seen) == len(checkpoints),
-            "须从本版链接无操作实播至结束，记录业务状态及返回目录")
-    for i, ((node, expected), observation) in enumerate(zip(checkpoints, seen)):
-        require(isinstance(observation, dict) and observation.get("id") == node
-                and isinstance(observation.get("visible"), str) and observation["visible"].strip()
-                and number(observation.get("seconds")) and observation["seconds"] >= 0,
-                "实播顺序或可见结果缺失")
-        if i:
-            require(observation["seconds"] > seen[i-1]["seconds"], "实播记录顺序有误")
-        if node == menu:
-            require(observation["seconds"] >= expected - max(1, expected * 0.1), "实播时间不足")
-    require(len({o["visible"].strip() for o in seen}) > 1, "没有观察到可区分的状态变化")
-    return {"status": "自动播放记录核对通过，未发送", "frame": d["frame"],
-            "autoplay": d["autoplay"], "steps": len(steps)}
+    require(run.get("noInput") is True and run.get("finished") is True and run.get("original")==w["original"]
+            and run.get("version")==w["version"] and isinstance(seen,list) and len(seen)==len(steps)+1,
+            "缺无操作实播记录或版本不符")
+    elapsed = 0
+    for i, sid in enumerate([s["source"] for s in steps]+["menu"]):
+        o = seen[i]
+        require(isinstance(o,dict) and o.get("id")==sid and number(o.get("seconds")) and
+                o["seconds"] >= elapsed - 0.25 and (not i or o["seconds"]>seen[i-1]["seconds"])
+                and isinstance(o.get("visible"),str) and o["visible"].strip(), "核对实播顺序、时间和可见结果")
+        if i<len(steps):
+            elapsed += steps[i]["ms"]/1000
+    require(len({o["visible"].strip() for o in seen[:-1]})>1, "缺可见业务变化")
+    return dict(status="本地自动播放记录核对通过，未发送",frame=d["frame"],steps=len(steps))
+
+
+if __name__ == "__main__":
+    import argparse
+    p=argparse.ArgumentParser()
+    p.add_argument("manifest",type=Path)
+    p.add_argument("output",type=Path)
+    args=p.parse_args()
+    print(json.dumps(build(args.manifest,args.output),ensure_ascii=False))
