@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'">
+<title>AIOS · 自动播放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5fb;color:#152746;font:16px/1.5 system-ui}
+header{padding:14px 4vw;background:white;display:flex;align-items:center;gap:18px}strong{color:#245ce3}
+progress{width:18vw;margin-left:auto;accent-color:#245ce3}
+main{height:calc(100dvh - 82px);display:grid;place-items:center}
+figure{margin:0;position:relative;overflow:hidden;border-radius:9px;box-shadow:0 6px 30px #112a5718}
+img{max-width:96vw;max-height:calc(100dvh - 108px);display:block}
+i{position:absolute;width:18px;height:18px;border-radius:50%;transform:translate(-50%,-50%);background:#2259f4;border:2px solid white;box-shadow:0 1px 6px #18386e88}
+i.press{scale:.82}i.ripple:after{content:"";position:absolute;inset:-3px;border:2px solid #2864ff;border-radius:50%;animation:ring .52s forwards}
+@keyframes ring{to{transform:scale(3.8);opacity:0}}
+section{background:white;border-radius:20px;max-height:85vh;overflow:auto;padding:28px;width:min(540px,94vw)}
+button{border:0;background:#235ce5;color:white;border-radius:10px;padding:12px 20px;font:inherit;cursor:pointer}
+</style>
+<header><strong></strong><span></span><progress></progress></header>
+<main><figure><img alt="原稿"><i hidden></i></figure><section hidden><h2>流程回顾</h2><button>▶ 自动播放全部</button><ol></ol></section></main>
+<script type="application/json" id="data">__PAYLOAD__</script>
+<script>
+"use strict";
+const q=s=>document.querySelector(s), {steps,images,feature,version}=JSON.parse(q("#data").textContent);
+const pointer=q("i"), screenImage=q("img"), menu=q("section"), stage=q("figure");
+q("strong").textContent="AIOS   /   "+feature+"   ·   "+version;
+q("progress").max=steps.length;
+for(const s of steps){const li=document.createElement("li");li.textContent=s.title;q("ol").append(li)}
+const sleep=t=>new Promise(ok=>setTimeout(ok,t));
+function point(a){pointer.style.left=(a[0]*100)+"%";pointer.style.top=(a[1]*100)+"%"}
+async function play(){
+ menu.hidden=true;stage.hidden=false;pointer.hidden=true;pointer.style.transition="none";point([.5,.55]);
+ for(const [idx,s] of steps.entries()){
+  pointer.className="";pointer.hidden=true;screenImage.src=images[s.source];await screenImage.decode();
+  q("span").textContent=(idx+1)+" / "+steps.length+"　"+s.title;q("progress").value=idx+1;
+  if(s.at){
+   pointer.hidden=false;await sleep(80);pointer.style.transition="left .44s ease,top .44s ease";point(s.at);
+   await sleep(480);pointer.className="press";await sleep(140);
+   if(s.to){point(s.to);await sleep(500)}
+   pointer.className="ripple";await sleep(s.ms-(s.to?1200:700));
+  }else await sleep(s.ms);
+ }
+ stage.hidden=true;menu.hidden=false;q("span").textContent="已播放完成";
+}
+function start(){play().catch(()=>{q("span").textContent="画面加载失败，请重新导出";stage.hidden=true})}
+q("button").onclick=start;start();
+</script></html>

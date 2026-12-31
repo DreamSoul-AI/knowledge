@@ -54,7 +54,19 @@ async function readPlacement(source, ids) {
   const item={source,frame:box(frame)};
   let area=root.parent;
   while(area && area.type!=="SECTION" && area.type!=="PAGE") area=area.parent;
-  if(area?.type==="SECTION") item.area={id:area.id,name:area.name};
+  if(area?.type==="SECTION"){
+    item.area={id:area.id,name:area.name};
+    item.chain=[];
+    for(let a=area;a&&a.type==="SECTION";a=a.parent){
+      const row={id:a.id,name:a.name};
+      if(a.parent.type==="SECTION"){
+        row.siblings=a.parent.children.filter(c=>c.type==="SECTION"&&!/自动播放|演示副本|autoplay/i.test(c.name))
+          .map(c=>({name:c.name,x:c.x,width:c.width}));
+      }
+      item.chain.unshift(row);
+    }
+    item.roots=page.children.filter(c=>c.type==="SECTION").map(c=>c.name);
+  }
   async function snapshot(frameId,nodeId) {
     const owner=await figma.getNodeByIdAsync(frameId), n=await figma.getNodeByIdAsync(nodeId);
     if(!n || owner?.type!=="FRAME" || owner===n) throw Error("缺保留内容");

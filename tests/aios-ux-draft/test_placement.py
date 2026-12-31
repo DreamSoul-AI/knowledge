@@ -148,11 +148,14 @@ class BusinessChecks(unittest.TestCase):
         self.i["after"]["text"]=["其他内容"]
         with self.assertRaises(ValueError):self.run_check()
     def test_grouping(self):
-        self.w.update(section="2:2",flow="M02 · 自动播放 · V1")
+        self.w.update(feature="M02")
+        self.i.update(roots=["M"],chain=[dict(name="M",id="1:5"),
+            dict(id="1:9",name="M02 · 模型选择 / UX V1",siblings=[dict(name="M02",x=0,width=100)])])
         for name in ["M02 · M03 · M11","M03 · 流程","M020 · 流程"]:
+            self.i["chain"][-1]["name"]=name
             self.i["area"]=dict(id="1:9",name=name)
             with self.assertRaises(ValueError):self.run_check()
-        self.i["area"]["name"]="M02 · 模型选择 / UX V1"
+        self.i["chain"][-1]["name"]=self.i["area"]["name"]="M02 · 模型选择 / UX V1"
         self.run_check()
     def test_trigger_alone_is_checked(self):
         self.p.update(quote="展示模型菜单",trigger="点击输入区右上角的模型按钮")
