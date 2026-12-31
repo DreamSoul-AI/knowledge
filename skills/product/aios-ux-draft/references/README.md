@@ -1,6 +1,6 @@
-# AIOS UX drafting · V4.2.1 experimental
+# AIOS UX drafting · V4.3.0 experimental
 
-Check the actual entry corner, slider stops and wiring, consent dialog and retained text. Group by letter, sort numerically and update matching original frames in place. Keep replay files out of Figma and comments and repair mismatches before handoff.
+Check the actual entry corner, slider stops and wiring, consent dialog and retained text. Scan the team page before writing. Reuse sections across the selected module, nest subfeatures and sort by number. Preserve old demos and ask only about ambiguous conflicts. Replay generation, archive and submission check the module and source frames. V4.2.1 checks for this signed release at startup. Keep replay files out of Figma and comments and repair mismatches before handoff.
 
 [中文](README_zh.md) · [Agent instructions](../SKILL.md)
 

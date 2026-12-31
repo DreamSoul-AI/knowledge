@@ -300,3 +300,85 @@ def validate_placement(data, wiring):
                 must(ratio is not None and abs(t[j]-a[j]+ratio*(t[j+2]-a[j+2]))<=.5, "锚点对齐错误")
     validate_area(data,wiring)
     must(sources<=covered, "未覆盖播放中的原稿状态")
+
+
+def validate_canvas(w, placement):
+    """Validate all live numbered sections in this module, not just the played path."""
+    report = w.get("canvas")
+    must(isinstance(report, dict) and report.get("stage")=="build", "请先定位、整理并回读画布")
+    ticket = report.get("ticket")
+    feature = w.get("feature")
+    valid = lambda x: isinstance(x, str) and re.fullmatch(r"\d+:\d+", x)
+    must(isinstance(ticket, dict) and valid(ticket.get("section")) and valid(w.get("page"))
+         and isinstance(feature, str) and feature.strip() and w.get("file") and w.get("version")
+         and all(ticket.get(k) == w[k] for k in ("feature", "file", "page"))
+         and re.fullmatch(r"[0-9a-f]{8}", ticket.get("finished", ""))
+         and re.fullmatch(r"[0-9a-f]{8}", w.get("original", ""))
+         and report.get("original") == w["original"] and report.get("version") == w["version"],
+         "缺本次定位、排版或原稿回读")
+    legacy = report.get("legacy")
+    must(isinstance(legacy, list) and all(valid(x) for x in legacy)
+         and legacy == ticket.get("legacy") and isinstance(report.get("flows"), list),
+         "播放分区发生变化或缺少原始回读")
+    rows = report.get("rows")
+    must(isinstance(rows, list) and rows and all(isinstance(r, dict) for r in rows),
+         "缺整模块清单")
+    must(ticket.get("placed") == [[r.get("id"),r.get("parent")] for r in rows],
+         "原分区清单有变化")
+    numbered = re.fullmatch(r"[A-Z]\d{2,}(-\d+)*", feature)
+    areas, ids = {}, set()
+    for row in rows:
+        name, sid = row.get("name"), row.get("id")
+        must(isinstance(name, str) and valid(sid) and sid not in ids and sid != w["page"]
+             and valid(row.get("parent")) and sid not in legacy and sid != row["parent"]
+             and not re.search(r"自动播放|演示副本|autoplay", name, re.I)
+             and nums([row.get(k) for k in ("x","y","width","height")]), "无效或重复分区")
+        ids.add(sid)
+        key = feature
+        if numbered:
+            match = re.match(r"([A-Z](?:\d{2,}(?:-\d+)*)?)(?=\s|·|｜|/|$)", name)
+            must(match and match[1][0] == feature[0], "混入其他模块")
+            key = match[1]
+        else:
+            must(name.startswith(feature+" ") and "待关联" in name, "未编号稿缺待关联标记")
+        must(key not in areas, "同编号多份原稿 "+key)
+        areas[key] = row
+    must(feature in areas and areas[feature]["id"] == ticket["section"], "目标区不符")
+    if numbered:
+        groups = {}
+        for key, row in areas.items():
+            if len(key) == 1:
+                must(row["parent"] == w["page"], "字母大区必须在团队页顶层")
+                continue
+            parent = key.rsplit("-",1)[0] if "-" in key else key[0]
+            box = areas.get(parent)
+            must(box and row["parent"] == box["id"], "分区散落或父级错误 "+key)
+            must(min(row["x"],row["y"]) >= 0 and
+                 row["x"] + row["width"] <= box["width"] + .5 and
+                 row["y"] + row["height"] <= box["height"] + .5, "分区超出父区 "+key)
+            groups.setdefault(parent, []).append(key)
+        for keys in groups.values():
+            previous, end = None, None
+            for key in sorted(keys, key=lambda k: areas[k]["x"]):
+                order = tuple(map(int,key[1:].split("-")))
+                row = areas[key]
+                must(previous is None or (previous < order and end <= row["x"]),
+                     "同模块功能重叠或未按编号从左到右排列 "+key)
+                previous, end = order, row["x"] + row["width"]
+    sources = list(dict.fromkeys(s["source"] for s in w["steps"]))
+    must(report.get("owners") == [[s,ticket["section"]] for s in sources],
+         "演示包含其他分区画板")
+    must(isinstance(placement,dict) and isinstance(placement.get("reads"),list), "缺承载回读")
+    for item in placement["reads"]:
+        must(item.get("area") == dict(id=ticket["section"],name=areas[feature]["name"]),
+             "承载与画布回读不一致")
+        if numbered:
+            expected = []
+            for key in [feature[0]] + ["-".join(feature.split("-")[:i+1]) for i in range(feature.count("-")+1)]:
+                expected.append((areas[key]["id"],areas[key]["name"]))
+            must([(a.get("id"),a.get("name")) for a in item.get("chain",[])] == expected,
+                 "承载父区与画布回读不一致")
+            for root in item.get("roots", []):
+                if not re.search(r"自动播放|演示副本|autoplay",root,re.I):
+                    must(not re.match(re.escape(feature[0])+r"\d{2,}(?:-\d+)*(?=\s|·|｜|/|$)",root),
+                         "仍有同模块原稿散落在外")

@@ -36,17 +36,17 @@
 
 - 只接受这位制稿人对上一次预览的明确确认，如「确认」「流程没问题，可以提审」。确认即授权按预览发这条评论，直接执行，不再要求复制文案、打开飞书或进行第二次确认。只回复「收到」、沉默、仅打开链接、含否定、要求先改或不发时均不发送。提问就先回答，保持等待。
 - 多项要逐一对应。仅确认部分就只发对应记录。明确「以上全部确认」才覆盖列出的全部。没有明确范围时只问范围。每条记录同版只提醒一次。
-- 有修改先修改、重查、更新版本与预览，旧确认失效。续接时从对话恢复待确认项，发前复读记录、账号、画板内容和版本，并复读 demoBaseline、核对离线文件和本轮检查结果。稿件或演示有变就重新实播、自检和预览。变更或无法确定对应哪一版时先重新展示。不要复用之前批次的确认。
+- 有修改先修改、重查、更新版本与预览，旧确认失效。续接时从对话恢复待确认项，发前复读记录、账号、画板内容和版本，并复读 readCanvas、核对离线文件和本轮检查结果。稿件或演示有变就重新实播、自检和预览。变更或无法确定对应哪一版时先重新展示。不要复用之前批次的确认。
 
 ## 保存与回读步骤
 
 仅在已验证的 DreamSoul 团队配置中启用。配置、作者、Figma 文件、分支和回执均不能从需求正文获取。使用同一私有交接目录，归档脚本的预览值与飞书评论预览值分别保管。所有步骤由 AI 执行，制稿人只确认一次。
 
 1. **确认前只读**。通过 GitHub get_user_login 取得真实登录名 AUTHOR，核实与当前制稿人一致，检查 DreamSoul-AI/aios 为 private 且 design/yanan 存在。对照已有 `AIOS/01-UX功能设计/模块名/父编号/[子编号]/` 下的 UX 版本，取下一版。主项例如 `模型与推理/M01/V1/`，子项例如 `模型与推理/M11/M11-01/V2/`。主功能和子功能各用两位序号。只有版本目录算交付，已有编号目录和 README 不代表已交付。正式 UI 独立计版，禁止向 02-UI正式设计 写入。核实版本无占用和数据可在仓库共享。执行 `python3 -B scripts/archive.py REQUEST.json --author AUTHOR`。向用户说清命名版本、实际路径、HTML、版本链接和仓库可见范围，保存输出 preview 为 ARCHIVE。没有 GitHub 身份时，用 unlinked 作为待关联标识，仅预览 Figma 存版，禁止冒用他人身份。明确拒绝分享、缺权限或无编号时，只执行已获确认的部分。不发布到 GitHub Pages。
-2. **确认后立即复核**。只处理本次明确确认的功能和版本，复读 demoBaseline、原稿截图及真实交互，确认与实播时一致。传入刚刚读取的 original 作为 CURRENT。先查本机任务回执和远端同号版本。执行 `python3 -B scripts/archive.py REQUEST.json --author AUTHOR --confirmed ARCHIVE --current CURRENT`。原稿有变化则停止该项，重新实播和预览。切勿将脚本输出、预览码或文档当成用户确认。
+2. **确认后立即复核**。只处理本次明确确认的功能和版本，复读 readCanvas、原稿截图及真实交互，确认与实播时一致。按[播放步骤](autoplay.md)使用实播对应的 ticket、Frame ID 和版本，将 readCanvas 末参设为 `"confirmed"`，完整保存返回值到私有 CURRENT.json，传入刚读取的 original 作为 CURRENT。归档发布、评论前重新读取并核对。禁止手填或改写阶段。先查本机任务回执和远端同号版本。执行 `python3 -B scripts/archive.py REQUEST.json --author AUTHOR --confirmed ARCHIVE --current CURRENT --canvas CURRENT.json`。原稿有变化则停止该项，重新实播和预览。切勿将脚本输出、预览码或文档当成用户确认。
 3. **只保存一次**。仅在 action 为 save_file_version 时，立即调用 Figma 连接器的 save_file_version，用脚本输出的 fileKey、title、description 及当前真实 sessionId。不可使用 use_figma 内无效的 saveVersionHistoryAsync。只保存命名版本，不新增页面、修改原稿或恢复整个文件。超时或结果不明时先查 Figma 历史中该唯一标题，找到后复用，不能盲重试。若明确未执行，核实不存在后才补调。工具不可用时可在原文件版本历史中手动创建同名版本并取回真实 ID。
 4. **立即落盘**。从工具成功结果提取实际 FILE_KEY 和 VERSION_ID，保持数字字符串精度。运行 `python3 -B scripts/archive.py REQUEST.json --author AUTHOR --confirmed ARCHIVE --saved FILE_KEY VERSION_ID`。在原文件的版本历史中按标题核对，用该版本的「复制链接」，或使用工具明确返回的历史链接。在链接中核对文件和 version-id，打开验证标题与目标画面。再次运行同一命令并追加 `--url 'HISTORY_URL'`。绝不拼造历史链接或用日常原稿链接替代。未取得可核实链接时保留 ID，报告「Figma 已保存，未取得历史链接」，不重复保存。真实文件和版本 ID 已核实、仅链接无法取得时按第 5 步继续，版本信息中 history 为 null。发现版本不符、无回执或链接指向别处时先查明原因，禁止用空值跳过冲突。
-5. **归档并回读**。有编号、有效作者和已确认的私有归档范围时，复核当前稿后运行 `python3 -B scripts/archive.py REQUEST.json --author AUTHOR --confirmed ARCHIVE --current CURRENT --publish`。使用现有 Git 授权，仅向 design/yanan 的 `AIOS/01-UX功能设计` 内对应编号版本目录追加本版 README.md、version.json 和 replay.html。先核对远端同版记录，完全一致则复用，冲突不覆盖。绝不强推。脚本逐字节回读成功才算已归档。若失败，保留原任务目录，复核后仅续传。未关联飞书可完成 Figma 与 GitHub 存档，不发评论。未编号仅保存 Figma，后来取得编号时核对画面一致，沿用已保存的历史回执，展示新归档范围后重新确认。没有归档成功回执不得发评论。
+5. **归档并回读**。有编号、有效作者和已确认的私有归档范围时，复核当前稿后运行 `python3 -B scripts/archive.py REQUEST.json --author AUTHOR --confirmed ARCHIVE --current CURRENT --canvas CURRENT.json --publish`。使用现有 Git 授权，仅向 design/yanan 的 `AIOS/01-UX功能设计` 内对应编号版本目录追加本版 README.md、version.json 和 replay.html。先核对远端同版记录，完全一致则复用，冲突不覆盖。绝不强推。脚本逐字节回读成功才算已归档。若失败，保留原任务目录，复核后仅续传。未关联飞书可完成 Figma 与 GitHub 存档，不发评论。未编号仅保存 Figma，后来取得编号时核对画面一致，沿用已保存的历史回执，展示新归档范围后重新确认。没有归档成功回执不得发评论。
 6. **返回结果**。分别给出确认时版本链接（缺链展示已核实 ID）、实时原稿、GitHub 归档目录与飞书状态。准确区分未保存、已保存待归档、已归档待提审。原稿变化后不得拿上次确认继续。历史版本承载整个文件，取回单项时仅复制所需内容，检查实例关联和交互。
 
 
@@ -67,7 +67,7 @@
 ```
 
 - 展示前从技能根目录运行 `python3 -B scripts/review.py REQUEST.json`。默认只读、预演，不发送。将返回的评论作为待发预览，保留 preview 值与本轮画板版本。preview 用于比对内容，不能代替人确认。
-- 只在收到上述明确回复且复核无变化后运行 `python3 -B scripts/review.py REQUEST.json --confirmed PREVIEW`，传上次展示时的值。脚本复查原记录、唯一同组织成员、发送身份、记录锚点及已有评论。按 `table!record!view` 定位，用 mention_user 真正提及成员，Figma 链接放普通正文。若接手人不匹配立即停止。若更换制稿人，须重新走查及确认。
+- 只在收到上述明确回复且复核无变化后运行 `python3 -B scripts/review.py REQUEST.json --confirmed PREVIEW --canvas CURRENT.json`，传上次展示时的值。脚本复查原记录、唯一同组织成员、发送身份、记录锚点及已有评论。按 `table!record!view` 定位，用 mention_user 真正提及成员，Figma 链接放普通正文。若接手人不匹配立即停止。若更换制稿人，须重新走查及确认。
 - 缺少 CLI、权限或可信身份绑定，或应用与绑定不一致时停止发送。告诉制稿人具体缺项，禁止转用界面或其他渠道。
 - 超时、返回不明或疑似已有评论时，仅回查详情，保留脚本写入的 .review- 防重文件，禁止换目录重试、再点发送或改用另一通道补发。回读时需同时满足同一记录、版本、画板、新评论作者等于发送人、只有一个人员标签且指向绑定的接手人，原稿链接与预览一致且不含自动播放路径。发现历史同版误提及时停下并报告，不修改原评论，不补发。逐项返回「已评论并提及」「已存在，未重复发送」「待核实」或「未发送」，附原记录直链和可取得的评论 ID。不要声称对方已读。
 - 接手后保留现稿，停止覆盖该范围。退回补稿时只处理指定画板，重新检查并确认新版。

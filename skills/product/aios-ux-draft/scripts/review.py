@@ -10,7 +10,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from team_config import load_team
-from autoplay import check_delivery
+from autoplay import confirm_canvas, check_delivery
 from archive import archived
 
 
@@ -198,9 +198,12 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--confirmed", metavar="PREVIEW")
     mode.add_argument("--check-only", action="store_true", help="只核对交付记录，不连接飞书")
+    parser.add_argument("--canvas",type=Path)
     opts = parser.parse_args()
     try:
         request = json.loads(opts.request.read_text(encoding="utf-8"))
+        if opts.confirmed:
+            confirm_canvas(request,opts.canvas)
         result = check_delivery(request) if opts.check_only else handoff(
             request, opts.confirmed, opts.request.resolve().parent)
     except (KeyError, ValueError, TypeError, IndexError, AttributeError, OSError, subprocess.SubprocessError) as exc:

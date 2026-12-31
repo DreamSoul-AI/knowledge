@@ -26,21 +26,28 @@ class ReviewTests(unittest.TestCase):
         steps = [dict(source="1:2",title="Open",ms=2000,at=[.4,.8]),
                  dict(source="1:3",title="Saved",ms=3000)]
         manifest = self.root/"draft.json"
-        manifest.write_text(json.dumps(dict(file="W",page="1:1",version="V1",feature="M01",
-                                             original="abc12345",steps=steps)))
-        for name in ("1-2","1-3"):
-            (self.root/(name+".png")).write_bytes(b"\x89PNG\r\n\x1a\n"+name.encode()+b"IEND")
-        self.request.update(autoplay.build(manifest, self.root/"replay.html"))
-        observed = [dict(id="1:2",seconds=0,visible="entry"),dict(id="1:3",seconds=2,visible="saved"),
-                    dict(id="menu",seconds=5.3,visible="menu")]
-        self.request["playback"]=dict(version="V1",original="abc12345",digest=self.request["wiring"]["digest"],
-                                      noInput=True,finished=True,observed=observed)
         self.request["placement"] = dict(original="abc12345",plan=[],reads=[])
         for n in ("1:2","1:3"):
             self.request["placement"]["plan"].append(dict(source=n,kind="page",quote="进入工作台",trigger="入口",basis="原稿",observed="已显示",result="工作台",matched=True))
             self.request["placement"]["reads"].append(dict(source=n,area=dict(id="1:9",name="M01 · Sample"),
                 roots=["M"],chain=[dict(name="M",id="1:8"),dict(id="1:9",name="M01 · Sample",
                 siblings=[dict(name="M01 · Sample",x=0,width=1440)])],frame=[0,0,1440,949],target=dict(id=n,box=[0,0,1440,949],path=[])))
+        rows=[dict(id="1:8",parent="1:1",name="M",x=0,y=0,width=1600,height=1500),
+              dict(id="1:9",parent="1:8",name="M01 · Sample",x=0,y=0,width=1440,height=1100)]
+        ticket=dict(feature="M01",file="W",page="1:1",section="1:9",legacy=[],finished="1234abcd",
+                    placed=[[r["id"],r["parent"]] for r in rows])
+        canvas=dict(stage="build",ticket=ticket,version="V1",original="abc12345",owners=[["1:2","1:9"],["1:3","1:9"]],
+                    rows=rows,legacy=[],flows=[])
+        self.build, self.manifest=autoplay.build, manifest
+        manifest.write_text(json.dumps(dict(file="W",page="1:1",version="V1",feature="M01",
+                                             original="abc12345",steps=steps,canvas=canvas,placement=self.request["placement"])))
+        for name in ("1-2","1-3"):
+            (self.root/(name+".png")).write_bytes(b"\x89PNG\r\n\x1a\n"+name.encode()+b"IEND")
+        self.request.update(autoplay.build(manifest, self.root/"replay.html"))
+        observed = [dict(id="1:2",seconds=0,visible="entry"),dict(id="1:3",seconds=2,visible="saved"),
+                    dict(id="menu",seconds=5.3,visible="menu")]
+        self.request["playback"]=dict(version="V1",original="abc12345",digest=self.request["wiring"]["digest"],
+                                      canvas=dict(canvas,stage="played"),noInput=True,finished=True,observed=observed)
         self.posts, self.cards = [], []
         self.sender, self.target, self.app = "ou_author", "ou_reviewer", "cli_example"
         self.directory_id, self.active = self.target, True
@@ -60,6 +67,62 @@ class ReviewTests(unittest.TestCase):
                    branch=archive.BRANCH,path=archive.feature_dir("M01")+"/V1",draft=archive.fingerprint(self.request))
         self.receipt=archive.state_path(self.root,self.request)
         archive.write_state(self.receipt,state,new=True)
+
+    def test_canvas_required_before_html_and_handoff(self):
+        for change in ("missing","new-replay","wrong-owner","wrong-parent","duplicate","scattered",
+                       "wrong-page","old-original","no-placement","not-finished","wrong-order","overlap"):
+            with self.subTest(change=change):
+                data=json.loads(self.manifest.read_text())
+                r=data["canvas"]
+                rows=r["rows"]
+                if change=="missing": del data["canvas"]
+                if change=="new-replay": r["legacy"].append("1:90")
+                if change=="wrong-owner": r["owners"][0][1]="1:12"
+                if change=="wrong-parent": rows[1]["parent"]="1:1"
+                if change=="duplicate": rows.append(dict(rows[1],id="1:10"))
+                if change=="scattered": rows.append(dict(rows[1],id="1:10",name="M02",parent="1:1"))
+                if change=="wrong-page": r["ticket"]["page"]="1:2"
+                if change=="old-original": r["original"]="bbbbbbbb"
+                if change=="not-finished": del r["ticket"]["finished"]
+                if change=="no-placement": del data["placement"]
+                if change in ("wrong-order","overlap"):
+                    rows[0]["width"]=4000
+                    rows[1]["x"]=1550 if change=="wrong-order" else 0
+                    rows.append(dict(rows[1],id="1:10",name="M02",x=0))
+                r["ticket"]["placed"]=[[row["id"],row["parent"]] for row in rows]
+                path=self.root/"bad.json"
+                path.write_text(json.dumps(data))
+                with self.assertRaises(ValueError):
+                    self.build(path,self.root/"bad.html")
+                self.assertFalse((self.root/"bad.html").exists())
+                bad=deepcopy(self.request)
+                bad["wiring"]["canvas"]=data.get("canvas")
+                bad["playback"]["canvas"]=dict(r,stage="played")
+                bad["placement"]=data.get("placement")
+                with self.assertRaises(ValueError):
+                    self.archive.plan(bad,"author")
+                with self.assertRaises(ValueError):
+                    self.send(bad)
+                self.assertFalse(self.posts)
+
+    def test_second_readback_required(self):
+        del self.request["playback"]["canvas"]
+        with self.assertRaises(ValueError):
+            self.archive.plan(self.request,"author")
+        with self.assertRaises(ValueError):
+            self.submit()
+        self.assertFalse(self.posts)
+
+    def test_confirm_needs_separate_canvas(self):
+        verify=self.archive.confirm_canvas
+        report=self.root/"latest.json"
+        for value in [None, self.request["playback"]["canvas"], self.request["wiring"]["canvas"],
+                      dict(self.request["wiring"]["canvas"],stage="confirmed",original="ffff0000")]:
+            report.write_text(json.dumps(value))
+            with self.assertRaises(ValueError):
+                verify(self.request,report)
+        report.write_text(json.dumps(dict(self.request["wiring"]["canvas"],stage="confirmed")))
+        verify(self.request,report)
 
     def test_receipt_required(self):
         self.receipt.unlink()

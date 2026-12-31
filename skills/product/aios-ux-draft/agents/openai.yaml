@@ -1,6 +1,6 @@
 interface:
-  display_name: "AIOS 高保真首稿与提审 · V4.2.1 实验版"
-  short_description: "按功能文档或编号起稿，核对弹窗和浮层位置，逐项实播自检并私交本地自动播放文件，确认后保存 Figma 历史版本，归档到 GitHub 并在飞书原记录提审。负责人可按需备份 Workspace"
+  display_name: "AIOS 高保真首稿与提审 · V4.3.0 实验版"
+  short_description: "按功能文档或编号定位并整理同模块设计稿，核对弹窗和浮层位置，逐项实播自检并私交本地自动播放文件，确认后保存 Figma 历史版本，归档到 GitHub 并在飞书原记录提审。负责人可按需备份 Workspace"
   default_prompt: "用 $aios-ux-draft 根据我提供的功能说明或编号，在 Figma 画第一版高保真 UX。"
 policy:
   allow_implicit_invocation: true
