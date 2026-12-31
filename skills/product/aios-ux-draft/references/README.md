@@ -1,6 +1,6 @@
-# AIOS UX drafting · V3.7.2 experimental
+# AIOS UX drafting · V4.2.1 experimental
 
-Check the actual entry corner, slider stops and wiring, consent dialog and retained text. Keep independent features in separate source sections and repair mismatches before handoff.
+Check the actual entry corner, slider stops and wiring, consent dialog and retained text. Group by letter, sort numerically and update matching original frames in place. Keep replay files out of Figma and comments and repair mismatches before handoff.
 
 [中文](README_zh.md) · [Agent instructions](../SKILL.md)
 
@@ -20,17 +20,23 @@ Select the skill and attach a specification, paste text, provide a local file pa
 
 Open **Autoplay** to watch the complete flow hands-free. Use **Design** to inspect the source frames. Request changes by naming the step. A missing or ambiguous record leaves the draft available for review. Once the correct Feishu record and comment preview are shown, reply “Confirm” to submit that revision and mention the bound reviewer. Earlier feedback cannot authorize a later comment. Say “review only, no edits” for read-only work.
 
+After explicit confirmation, save a named Figma version. Archive the verified version ID, a version link when available and the approved HTML only under `AIOS/01-UX功能设计` on the private AIOS design branch before sending any approved Feishu comment. Repository readers can see the archive. See [handoff](review.md).
+
 ## Required autoplay and optional recording
 
-Every feature and revision needs its own native Figma flow, including drafts without a Feishu record. The agent must play the final link without input, verify every state and the unchanged originals, and run the [delivery check](autoplay.md). Missing or failed playback blocks delivery and submission. The link starts the first scene directly. A guided pointer demonstrates actions while the captions and progress bar advance. The final result returns to the directory for replay. Timed slide changes alone do not qualify.
+Every feature and revision needs a private offline HTML replay built from verified original frames, including drafts without a Feishu record. The agent must play the final file without input, verify every state and the unchanged originals, and run the [delivery check](autoplay.md). Missing or failed playback blocks delivery and submission. The file starts the first scene directly. A guided pointer demonstrates actions while the captions and progress bar advance. The final result returns to the directory for replay. Timed slide changes alone do not qualify.
 
-Open the working Figma prototype and the installed [local recorder](../scripts/record.html) in the same desktop Chrome or Edge browser. Choose the presentation tab yourself, walk through the flow, then stop sharing. Review the silent clip and save it locally as MP4 or WebM. Each take lasts up to about three minutes. The recorder does not upload files.
+Open the local replay and the installed [local recorder](../scripts/record.html) in the same desktop Chrome or Edge browser. Choose the presentation tab yourself, walk through the flow, then stop sharing. Review the silent clip and save it locally as MP4 or WebM. Each take lasts up to about three minutes. The recorder does not upload files.
 
 To include a video, give Codex a team Feishu file link accessible to the reviewer. Check the updated comment preview before confirming. Skip recording unless a video is explicitly required for this delivery.
 
+The owner can explicitly request a [Workspace backup](backup.md). Routine delivery never exports a .fig or schedules backups.
+
 ## Team setup and updates
 
-Use the same GitHub directory for new installs and updates. Ask Codex to update the existing skill in place, keep local settings and refresh skill discovery. Retire old ZIPs.
+From V4.2.1 onward the [Knowledge directory](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/product/aios-ux-draft) is the only installation and signed update source. Private UX archives stay in the existing private repository. Keep credentials and project data out of Knowledge.
+
+Migrate earlier installations once. Stage the complete skill directory from a verified main commit. From an existing signed installation run `python3 -B scripts/update.py --from-dir <staged-skill>`. For V3.7.2 or V4.0.1 use the verified staged updater with `--from-dir <staged-skill> --install <old-installation>`. Preserve user settings, reload the instructions and run `python3 -B scripts/update.py --check-only`. Updates verify release signatures using OpenSSH and back up the prior installation before replacement.
 
 On first use, [team_config.py](../scripts/team_config.py) checks the local cache, then tries an authenticated GitHub CLI. If needed, the agent reads only `figma/aios-ux-draft.team.json` on `main` in DreamSoul-AI/design through the GitHub connector and pipes the file contents to `python3 -B scripts/team_config.py --import -`. Connect an account with read access to design or import the same verified file from the maintainer. Team members do not enter IDs manually.
 
@@ -48,4 +54,4 @@ The maintainer provisions `~/.config/aios-ux-draft/reviewer.json` outside the pa
 
 ## Review
 
-Check [placement](canvas.md), [component provenance](components.md) and [template validation](template.md). Missing controls or unverifiable sources block review. Follow the [confirmation and comment procedure](review.md). Use Python 3.9+ and a signed-in lark-cli with comment permission. Configure featureTable with the table and view. Wait for the author's explicit confirmation of the preview, post once per record and revision, then verify the mention. No direct messages, field edits or repository writes are included.
+Check [placement](canvas.md), [component provenance](components.md) and [template validation](template.md). Missing controls or unverifiable sources block review. Follow the [confirmation and comment procedure](review.md). Use Python 3.9+ and a signed-in lark-cli with comment permission. Configure featureTable with the table and view. Wait for the author's explicit confirmation of the preview, post once per record and revision, then verify the mention. No direct messages or field edits. The only repository writes are approved private archives.

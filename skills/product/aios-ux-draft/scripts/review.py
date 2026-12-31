@@ -11,6 +11,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from team_config import load_team
 from autoplay import check_delivery
+from archive import archived
 
 
 def require(ok, reason):
@@ -85,7 +86,7 @@ def locate(d):
 
 def review_links(d):
     check_delivery(d)
-    links = "\n自动播放 " + d["autoplay"]
+    links = ""
     if "recording" in d:
         raw = d["recording"]
         host = urlsplit(d["featureTable"]).hostname
@@ -119,7 +120,7 @@ def existing(d, table, uid, tag, sender=None):
             mentions = [(e.get("person") or {}).get("user_id") for e in elements
                         if e.get("type") == "person" or e.get("person")]
             require(tag in body and d["frame"] in body and mentions == [uid]
-                    and all(d[k] in body for k in ("autoplay", "recording") if k in d)
+                    and d["autoplay"] not in body and ("recording" not in d or d["recording"] in body)
                     and r.get("user_id") and r["user_id"] != uid
                     and (sender is None or r["user_id"] == sender),
                     "同版评论的作者、画板或唯一提及不符，核查原记录，禁止重发")
@@ -143,6 +144,7 @@ def handoff(d, confirmed=None, state_dir=None):
     tag = f"【{d['code']} · UX {d['version']}】"
     text = (f" {tag}{d['name']}，{d['summary']}。制稿人已确认流程，请接手复核。"
             f"\n{d['tested']}。请重点看{d['focus']}。\n{d['frame']}{links}")
+    require(d["autoplay"] not in text and not re.search(r"(?i)(?:file://|/proto/|\.html\b|/(?:Users|home|private|tmp)/)", text), "评论禁止附带播放文件或私有路径")
     parts = [{"type": "mention_user", "mention_user": uid}, {"type": "text", "text": text}]
     args = ["drive", "+add-comment", "--doc", d["featureTable"], "--block-id",
             "!".join([table, d["record"], view]), "--content", json.dumps(parts, ensure_ascii=False)]
@@ -156,11 +158,13 @@ def handoff(d, confirmed=None, state_dir=None):
     require(context.get("app_id") == app_id, "飞书应用与接手人绑定不符，请联系项目负责人")
     sender = context.get("user_open_id")
     require(sender and sender.startswith("ou_") and sender != uid, "禁止提及发送人自己，已停止")
-    binding = json.dumps(["v3.7.2", d, name, app_id, uid, sender], sort_keys=True)
+    binding = json.dumps(["v4.0.1", d, name, app_id, uid, sender], sort_keys=True)
     preview = hashlib.sha256(binding.encode()).hexdigest()[:20]
     if confirmed is None:
         return {"status": "待制稿人确认，未发送", "preview": preview, "reviewer": name, "comment": "@" + name + text}
     require(confirmed == preview, "内容、对象或账号变化，需重新确认")
+    require(state_dir is not None, "缺少本次交接目录")
+    archived(d,state_dir)
     prior = existing(d, table, uid, tag)
     if prior:
         return {"status": "已存在，未重复发送", "comment_id": prior}

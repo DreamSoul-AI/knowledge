@@ -37,6 +37,8 @@ test("only ordered auto layout with two visible published instances is a combina
 test("reads the nearest feature area, live slider events and preserved text",async()=>{
  const box={x:0,y:0,width:1440,height:949}, page={id:"1:1",type:"PAGE"};
  const section={id:"1:9",type:"SECTION",name:"M03 · 参数设置",parent:page,visible:true};
+ const area={id:"1:8",type:"SECTION",name:"M",parent:page,children:[section]};
+ section.parent=area;page.children=[area];
  const root={id:"1:2",parent:section,type:"FRAME",absoluteBoundingBox:box,visible:true};
  const prev={...root,id:"1:3"};
  const text={id:"1:4",parent:prev,visible:true,type:"TEXT",characters:"draft"};
@@ -49,6 +51,7 @@ test("reads the nearest feature area, live slider events and preserved text",asy
  const read=new Function("figma","config",code+"\nreturn readPlacement")(fg,{workspaceFileKey:"W",workspacePageId:"1:1",sourceFileKey:"S",sourcePageId:"3:4"});
  const run=()=>read(root.id,{target:slider.id,entryHost:slider.id,before:{source:prev.id,id:text.id},after:after.id});
  const item=await run();
+ assert.deepEqual(item.chain.map(c=>c.id),[area.id,section.id]);
  assert.equal(item.area.id,section.id);assert.equal(item.target.stops,6);
  assert.deepEqual(item.target.events,["ON_DRAG","ON_CLICK"]);
  assert.deepEqual(item.before.text,item.after.text);

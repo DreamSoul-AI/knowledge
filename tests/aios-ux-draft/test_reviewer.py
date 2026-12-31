@@ -16,26 +16,31 @@ class ReviewTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         self.request = dict(featureTable="https://example.feishu.cn/base/B?table=tblT&view=vewV",
-                            workspaceFileKey="W", record="recR", code="X01", name="Sample",
+                            workspaceFileKey="W", record="recR", code="M01", name="Sample",
                             kind="Feature", version="V1", frame="https://www.figma.com/design/W/A?node-id=1-2",
                             summary="Draft", tested="Autoplay", focus="Entry", qaPassed=True)
-        url = "https://www.figma.com/proto/W/A?page-id=1%3A1&node-id=2-1&starting-point-node-id=2%3A9"
-        steps = [dict(id="2:1", source="1:2", scene=1, phase="state", delay=1, next="2:2",
-                      transition="SMART_ANIMATE", duration=0.25),
-                 dict(id="2:2", source="1:2", scene=1, phase="drag", delay=0.07, next="2:3",
-                      transition="SMART_ANIMATE", duration=0.3),
-                 dict(id="2:3", source="1:3", scene=1, phase="state", delay=3, next="2:9",
-                      transition="DISSOLVE", duration=0.35)]
-        observed = [dict(id="2:1", seconds=0, visible="entry"), dict(id="2:3", seconds=2, visible="saved"),
-                    dict(id="2:9", seconds=5.3, visible="menu")]
-        self.request.update(autoplay=url,
-            wiring=dict(file="W", page="1:1", version="V1", flow="X01 · 自动播放 · V1",
-                        original="abc12345", demo="dd123456", section="2:0", menu="2:9", steps=steps),
-            playback=dict(url=url, version="V1", original="abc12345", demo="dd123456", noInput=True, finished=True, observed=observed))
+        scripts = Path(__file__).resolve().parents[2]/"skills/product/aios-ux-draft/scripts"
+        with patch.object(sys, "path", [str(scripts)] + sys.path):
+            import autoplay, archive
+        self.archive = archive
+        steps = [dict(source="1:2",title="Open",ms=2000,at=[.4,.8]),
+                 dict(source="1:3",title="Saved",ms=3000)]
+        manifest = self.root/"draft.json"
+        manifest.write_text(json.dumps(dict(file="W",page="1:1",version="V1",feature="M01",
+                                             original="abc12345",steps=steps)))
+        for name in ("1-2","1-3"):
+            (self.root/(name+".png")).write_bytes(b"\x89PNG\r\n\x1a\n"+name.encode()+b"IEND")
+        self.request.update(autoplay.build(manifest, self.root/"replay.html"))
+        observed = [dict(id="1:2",seconds=0,visible="entry"),dict(id="1:3",seconds=2,visible="saved"),
+                    dict(id="menu",seconds=5.3,visible="menu")]
+        self.request["playback"]=dict(version="V1",original="abc12345",digest=self.request["wiring"]["digest"],
+                                      noInput=True,finished=True,observed=observed)
         self.request["placement"] = dict(original="abc12345",plan=[],reads=[])
         for n in ("1:2","1:3"):
             self.request["placement"]["plan"].append(dict(source=n,kind="page",quote="进入工作台",trigger="入口",basis="原稿",observed="已显示",result="工作台",matched=True))
-            self.request["placement"]["reads"].append(dict(source=n,area=dict(id="1:9",name="X01 · Sample"),frame=[0,0,1440,949],target=dict(id=n,box=[0,0,1440,949],path=[])))
+            self.request["placement"]["reads"].append(dict(source=n,area=dict(id="1:9",name="M01 · Sample"),
+                roots=["M"],chain=[dict(name="M",id="1:8"),dict(id="1:9",name="M01 · Sample",
+                siblings=[dict(name="M01 · Sample",x=0,width=1440)])],frame=[0,0,1440,949],target=dict(id=n,box=[0,0,1440,949],path=[])))
         self.posts, self.cards = [], []
         self.sender, self.target, self.app = "ou_author", "ou_reviewer", "cli_example"
         self.directory_id, self.active = self.target, True
@@ -51,6 +56,24 @@ class ReviewTests(unittest.TestCase):
         self.cfg.parent.mkdir(parents=True)
         self.cfg.write_text(json.dumps(dict(reviewer="Reviewer", appId=self.app, reviewerOpenId=self.target)))
         self.preview = self.send(self.request)["preview"]
+        state=dict(file="W",code="M01",version="V1",versionId="123",commit="a"*40,
+                   branch=archive.BRANCH,path=archive.feature_dir("M01")+"/V1",draft=archive.fingerprint(self.request))
+        self.receipt=archive.state_path(self.root,self.request)
+        archive.write_state(self.receipt,state,new=True)
+
+    def test_receipt_required(self):
+        self.receipt.unlink()
+        with self.assertRaises(ValueError):
+            self.submit()
+        self.assertFalse(self.posts)
+
+    def test_mismatched_history(self):
+        receipt=json.loads(self.receipt.read_bytes())
+        receipt["history"]="https://www.figma.com/design/W/A?version-id=222"
+        self.archive.write_state(self.receipt,receipt)
+        with self.assertRaises(ValueError):
+            self.submit()
+        self.assertFalse(self.posts)
 
     def fake_cli(self, *args):
         op = args[1]
@@ -60,7 +83,7 @@ class ReviewTests(unittest.TestCase):
                                                             is_activated=self.active, is_cross_tenant=False)]))
         if op == "+record-list":
             return dict(data=dict(has_more=False, record_id_list=["recR"], fields=["功能编号","功能","记录类型"],
-                                  data=[["X01", "Sample", ["Feature"]]]))
+                                  data=[["M01", "Sample", ["Feature"]]]))
         if op == "+list-comments":
             return dict(data=dict(has_more=False, items=self.cards))
         self.assertEqual(op, "+add-comment")
@@ -128,8 +151,8 @@ class ReviewTests(unittest.TestCase):
     def test_walkthrough_and_preview(self):
         self.request.update(recording="https://example.feishu.cn/file/videoA")
         draft = self.send(self.request)
-        for key in ("autoplay", "recording"):
-            self.assertIn(self.request[key], draft["comment"])
+        self.assertNotIn(self.request["autoplay"],draft["comment"])
+        self.assertIn(self.request["recording"],draft["comment"])
         with self.assertRaises(ValueError):
             self.submit()
         self.preview = draft["preview"]
@@ -154,10 +177,10 @@ class ReviewTests(unittest.TestCase):
         self.assertFalse(self.posts)
 
     def test_local_without_feishu(self):
-        data = {k:self.request[k] for k in ("version", "frame", "autoplay", "wiring",
+        data = {k:self.request[k] for k in ("version", "code", "frame", "autoplay", "wiring",
                                            "playback", "placement", "qaPassed", "workspaceFileKey")}
         check = self.send.__globals__["check_delivery"]
-        self.assertEqual(check(data)["steps"], 3)
+        self.assertEqual(check(data)["steps"], 2)
         with self.assertRaises(ValueError):
             check(dict(data, playback={}))
         self.assertFalse(self.posts)
@@ -171,6 +194,12 @@ class ReviewTests(unittest.TestCase):
                     self.send(bad, token, self.root)
         with self.assertRaises(ValueError):
             self.send(dict(self.request, prototype=self.request["autoplay"]))
+        self.assertFalse(self.posts)
+
+    def test_modified_html(self):
+        Path(self.request["autoplay"]).write_text("<html>different</html>")
+        with self.assertRaises(ValueError):
+            self.submit()
         self.assertFalse(self.posts)
 
     def test_wrong_flow(self):
@@ -192,9 +221,9 @@ class ReviewTests(unittest.TestCase):
                 lambda w,r: r["observed"][-1].update(seconds=2.1),
                 lambda w,r: r["observed"][1].update(visible=" "),
                 lambda w,r: w.update(demo="aaaaaaaa"), lambda w,r: w.update(flow="X03 · 自动播放 · V1"),
-                lambda w,r: w.update(page="1:2"), lambda w,r: w["steps"][1].update(id="1:2"),
-                lambda w,r: w["steps"][1].update(phase="state"), lambda w,r: w["steps"][0].update(transition="INSTANT"),
-                lambda w,r: w["steps"][1].update(delay=0), lambda w,r: w["steps"][0].update(next="2:3"),
+                lambda w,r: w.update(page="bad"), lambda w,r: w["steps"][1].update(id="1:2"),
+                lambda w,r: w["steps"][1].update(phase="drag"), lambda w,r: w["steps"][0].update(transition="INSTANT"),
+                lambda w,r: w["steps"][1].update(ms=0), lambda w,r: w["steps"][0].update(at=[2,1]),
                 lambda w,r: w["steps"][-1].update(next="2:1")]:
             bad = deepcopy(self.request)
             mutate(bad["wiring"], bad["playback"])
@@ -208,10 +237,10 @@ class ReviewTests(unittest.TestCase):
             self.submit()
         self.assertFalse(self.posts)
 
-    def test_missing_autoplay_in_comment(self):
+    def test_private_autoplay_in_comment(self):
         self.submit()
         text = self.cards[0]["reply_list"]["replies"][0]["content"]["elements"][1]["text_run"]
-        text["text"] = text["text"].replace(self.request["autoplay"], "")
+        text["text"] += self.request["autoplay"]
         with self.assertRaises(ValueError):
             self.submit()
         self.assertEqual(len(self.posts), 1)
