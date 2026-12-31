@@ -10,7 +10,7 @@ import tempfile
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 
-from autoplay import check_delivery, require
+from autoplay import confirm_canvas, check_delivery, require
 from team_config import load_team
 
 BRANCH = "design/yanan"
@@ -232,6 +232,7 @@ if __name__=="__main__":
     p.add_argument("--author",required=True)
     p.add_argument("--confirmed")
     p.add_argument("--current")
+    p.add_argument("--canvas",type=Path)
     mode=p.add_mutually_exclusive_group()
     mode.add_argument("--saved",nargs=2,metavar=("FILE_KEY","VERSION_ID"))
     mode.add_argument("--publish",action="store_true")
@@ -239,6 +240,8 @@ if __name__=="__main__":
     a=p.parse_args()
     try:
         d=json.loads(a.request.read_bytes())
+        if (a.confirmed or a.publish) and not a.saved:
+            confirm_canvas(d,a.canvas)
         args=(d,a.request.resolve().parent,a.author,a.confirmed)
         if a.saved:
             result=record(*args,*a.saved,a.url)

@@ -51,7 +51,11 @@ function checkT01(m) {
     JSON.stringify(m.slots)!==JSON.stringify(expected) || m.labels.length!==2) throw Error("Source differs from T01.v1; review before drafting");
 }
 
-async function placeT01(manifest, sectionId, name, x, y) {
+async function placeT01(manifest, ticket, name, x, y) {
+  const sectionId=ticket?.section;
+  if(!sectionId || ticket.file!==config.workspaceFileKey || ticket.page!==config.workspacePageId ||
+      !ticket.placed?.some(pair=>pair[0]===sectionId) || !(name?.startsWith(ticket.feature+".") || name?.startsWith(ticket.feature+" ")))
+    throw Error("先定位本次功能区，再写入首帧");
   requireFile(config.workspaceFileKey);
   checkT01(manifest);
   const sec=await figma.getNodeByIdAsync(sectionId);
@@ -61,6 +65,8 @@ async function placeT01(manifest, sectionId, name, x, y) {
   if(!p || p.id!==config.workspacePageId) throw Error("Use AIOS Workspace team design page only");
   await figma.setCurrentPageAsync(p);
   function checkSpace(){
+    checkTicket(ticket);
+    if(draftOwner({parent:sec})!==sectionId)throw Error("先核对本次原稿所属功能区");
     if(x<0||y<0||x+1440>sec.width||y+949>sec.height ||
        sec.children.some(c=>c.name===name || (c.x<x+1440&&c.x+c.width>x&&c.y<y+949&&c.y+c.height>y)))
       throw Error("Duplicate or insufficient space. Recheck the destination.");

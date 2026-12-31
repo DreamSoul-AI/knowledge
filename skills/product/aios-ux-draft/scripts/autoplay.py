@@ -8,7 +8,7 @@ import re
 from urllib.parse import parse_qs, urlsplit
 
 from team_config import load_team
-from placement import validate_placement
+from placement import validate_placement, validate_canvas
 
 
 def require(ok, reason):
@@ -79,7 +79,11 @@ def build(manifest, output):
     images = {}
     for s in w["steps"]:
         s["phase"] = "state"
-    for source in validate_steps(w):
+    sources = validate_steps(w)
+    placement = w.pop("placement", None)
+    validate_canvas(w, placement)
+    validate_placement(placement, w)
+    for source in sources:
         raw = (manifest.parent / (source.replace(":", "-") + ".png")).read_bytes()
         require(raw.startswith(b"\x89PNG\r\n\x1a\n") and b"IEND" in raw[-12:], "请导出完整的原稿 PNG")
         images[source] = "data:image/png;base64," + base64.b64encode(raw).decode()
@@ -88,14 +92,21 @@ def build(manifest, output):
     w["digest"] = digest(raw)
     with output.open("xb") as f:
         f.write(raw)
-    return dict(wiring=w, autoplay=str(output.resolve()))
+    return dict(wiring=w, placement=placement, autoplay=str(output.resolve()))
+
+
+def confirm_canvas(request, path):
+    require(path and path.is_file(), "确认后须从 Figma 重新回读画布")
+    current = json.loads(path.read_bytes())
+    require(current == dict(request["wiring"]["canvas"], stage="confirmed"),
+            "画布、原稿或交互有变化，请复核后重新预览")
 
 
 def check_delivery(d):
     require(d.get("qaPassed") is True and "prototype" not in d, "必须通过新版检查")
     w, run = d.get("wiring"), d.get("playback")
     require(isinstance(w, dict) and isinstance(run, dict) and set(w) ==
-            {"feature","file","page","version","original","steps","digest"}, "缺本地实播或含旧演示字段")
+            {"feature","file","page","version","original","steps","digest","canvas"}, "缺本地实播或含旧演示字段")
     key, page, feature = w["file"], w["page"], w["feature"]
     require(key == d.get("workspaceFileKey") and isinstance(key,str) and re.fullmatch("[a-zA-Z0-9]+",key)
             and valid_id(page) and isinstance(feature,str) and feature.strip()
@@ -111,6 +122,8 @@ def check_delivery(d):
     steps = w["steps"]
     require(frame["node-id"] == steps[0]["source"] and frame.get("page-id",page) == page,
             "设计链接必须指向本功能首帧")
+    validate_canvas(w, d.get("placement"))
+    require(run.get("canvas") == dict(w["canvas"], stage="played"), "实播后请重新回读画布，变化后需重新检查")
     validate_placement(d.get("placement"), w)
     path = Path(d.get("autoplay") or "")
     require(path.is_absolute() and path.suffix==".html" and path.is_file(), "缺本地自动播放文件")
@@ -134,7 +147,7 @@ def check_delivery(d):
         if i<len(steps):
             elapsed += steps[i]["ms"]/1000
     require(len({o["visible"].strip() for o in seen[:-1]})>1, "缺可见业务变化")
-    return dict(status="本地自动播放记录核对通过，未发送",frame=d["frame"],steps=len(steps))
+    return dict(status="本地自动播放记录核对通过，未发送",frame=d["frame"],steps=len(steps),legacyReplayIds=w["canvas"]["legacy"])
 
 
 if __name__ == "__main__":
