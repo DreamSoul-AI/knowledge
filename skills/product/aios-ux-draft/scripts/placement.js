@@ -53,7 +53,13 @@ async function readPlacement(source, ids) {
   await read(source);
   const item={source,frame:box(frame)};
   let area=root.parent;
-  while(area && area.type!=="SECTION" && area.type!=="PAGE") area=area.parent;
+  while(area && area.type!=="PAGE"){
+    if(area.type==="SECTION"){
+      if(/^历史原型|自动播放|演示副本|autoplay/i.test(area.name))throw Error("不能交付演示或历史原型");
+      if(/^[A-Z](?:\d{2,}(?:-\d+)*)?(?=\s|·|｜|\/|$)/.test(area.name)||area.name.includes("待关联"))break;
+    }
+    area=area.parent;
+  }
   if(area?.type==="SECTION"){
     item.area={id:area.id,name:area.name};
     item.chain=[];
