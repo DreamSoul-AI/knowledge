@@ -162,19 +162,53 @@ def check_semantics(spec, item, node):
 
 
 def validate_area(data, wiring):
-    # Standalone node checks precede construction of the demo.
-    if "section" not in wiring:
-        return
-    feature=wiring["flow"].rsplit(" · 自动播放 · ",1)[0].strip()
+    feature=wiring.get("feature")
+    if not feature:
+        return  # Preliminary geometry checks. check_delivery always requires a feature.
+    numbered=re.fullmatch(r"[A-Z]\d{2,}(-\d+)*",feature)
+    parts=feature.split("-")
+    expected=[feature[0]]+["-".join(parts[:i+1]) for i in range(len(parts))]
+
+    def head(name):
+        if re.search(r"自动播放|演示副本|autoplay",name,re.I):
+            return ""
+        m=re.match(r"([A-Z](?:\d{2,}(?:-\d+)*)?)(?=\s|·|｜|/|$)",name)
+        return m[1] if m else ""
+
     areas=set()
     for item in data["reads"]:
         box=item.get("area",{})
-        name=box.get("name","")
-        must(feature and re.fullmatch(r"\d+:\d+",box.get("id","")) and box["id"]!=wiring["section"] and
-             re.match(re.escape(feature)+r"(?:\s|·|｜|/|$)",name) and
-             not re.search(r"(?<![A-Za-z0-9])[A-Z]\d{2}(?![A-Za-z0-9])",re.sub(r"(?:UX\s+)?V\d+(?:\.\d+)*$","",name[len(feature):])),
-             "原稿须按功能分区，不能把多个独立功能平铺在同一区")
+        title=box.get("name","")
+        must(re.fullmatch(r"\d+:\d+",box.get("id","")) and
+             re.match(re.escape(feature)+r"(?:\s|·|｜|/|$)",title) and
+             not re.search(r"自动播放|演示副本|autoplay",title,re.I), "缺同编号原稿区")
         areas.add(box["id"])
+        if not numbered:
+            must("待关联" in title,"无编号稿需标注待关联")
+            continue
+        chain=item.get("chain",[])
+        must([head(a["name"]) for a in chain]==expected and chain[-1]["id"]==box["id"]
+             and chain[-1]["name"]==title, "须按字母大区、父功能、完整编号逐层归位")
+        roots=[head(n) for n in item.get("roots",[])]
+        must(roots.count(feature[0])==1 and feature not in roots,"大区重复或存在散落同编号原稿")
+        for a,key in zip(chain,expected):
+            rest=re.sub(r"(?:UX\s*)?V\d+(?:\.\d+)*$","",a["name"][len(key):])
+            must(not re.search(r"(?:^|[\s·｜/])[A-Z]\d{2,}(?=[\s·｜/-]|$)",rest),"禁止同区混排多个编号")
+            if key==feature[0]:
+                continue
+            prev=None
+            matched=0
+            for sib in sorted(a["siblings"],key=lambda n:n["x"]):
+                token=head(sib["name"])
+                if not token or len(token)<2:
+                    continue
+                matched+=int(token==key)
+                must(token[0]==feature[0] and (token.rsplit("-",1)[0] if "-" in token else token[0]) ==
+                     (key.rsplit("-",1)[0] if "-" in key else key[0]), "功能放错父区")
+                order=tuple(map(int,token[1:].split("-")))
+                must(prev is None or (prev[0]<order and prev[1]<=sib["x"]), "有同号副本、逆序或重叠")
+                prev=(order,sib["x"]+sib["width"])
+            must(matched==1,"同编号只保留一份")
     must(len(areas)==1,"同一版原稿应归入同一功能区")
 
 
