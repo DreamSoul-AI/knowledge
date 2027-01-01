@@ -39,4 +39,4 @@ description: 持续巡检已交办的 Agent、会话或任务，核对实际进�
 
 ## 五、用 JavaScript 工具做原生巡检
 
-需要对实时置顶对话做有断点的批量读取或逐目标更新时，使用随包的 JavaScript 模块。先读[Code Mode 用法与接口边界](references/code-mode.md)，按当前已授权范围运行；读取、送达、Agent 开工和业务验收是不同状态。任何发送都必须使用真实授权，并保留回读和去重记录。不要把 Dashboard 服务依赖混作独立包能力。
+需要对实时置顶对话做有断点的批量读取或逐目标更新时，使用巡检适配器和同版 `conversation-management` 的公共读发模块。两个完整包须在同一技能根下，缺少依赖先停止该路径。先读[Code Mode 用法与接口边界](references/code-mode.md)，按当前已授权范围运行；读取、送达、Agent 开工和业务验收是不同状态。任何发送都必须使用真实授权，并保留回读和去重记录。不要把 Dashboard 服务依赖混作独立包能力。

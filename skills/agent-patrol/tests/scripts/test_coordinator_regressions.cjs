@@ -1,3 +1,4 @@
+const mockJournal = require('./mock_journal.js');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {inspectTargets, dispatchBatch, localJournal, dispatchExplicitCodeMode} = require('../../scripts/agent_coordinator.js');
@@ -57,7 +58,7 @@ test('F5 unread gap blocks only its target and never claims or sends to it',asyn
 });
 test('F6 absent receipt and turn IDs cannot confirm delivery or start',async()=>{
  const {context,batch}=plan([{target_key:'local:work',selected:true,status:'idle'}]);
- const result=await dispatchBatch({mcp__codex_app__read_thread:async()=>reply({thread:host('work'),turns:[{items:[msg('old')]}]}),mcp__codex_app__send_message_to_thread:async()=>reply({accepted:true})},context,batch,{mode:'send'});
+ const result=await dispatchBatch({mcp__codex_app__read_thread:async()=>reply({thread:host('work'),turns:[{items:[msg('old')]}]}),mcp__codex_app__send_message_to_thread:async()=>reply({accepted:true})},context,batch,{mode:'send',journal:mockJournal()});
  assert.equal(result.assignments[0].status,'accepted_by_tool');assert.equal(result.assignments[0].delivery_status,'unconfirmed');
  assert.equal(result.assignments[0].observed_turn_id,undefined);
 });

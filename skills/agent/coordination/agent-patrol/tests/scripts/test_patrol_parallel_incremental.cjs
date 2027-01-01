@@ -1,3 +1,4 @@
+const mockJournal = require('./mock_journal.js');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -245,7 +246,11 @@ function codeModeCacheHarness() {
     throw new Error(`unexpected Code Mode exec command: ${cmd.slice(0, 160)}`);
   };
   const source = fs.readFileSync(require.resolve('../../scripts/agent_coordinator.js'), 'utf8');
-  const sandbox = {module: {exports: {}}, console};
+  const commonPath = Object.keys(require.cache).find(key => key.endsWith('conversation_batch.js'));
+  assert.strictEqual(inspectTargets, require(commonPath).inspectTargets);
+  const common = {exports: {}};
+  vm.runInNewContext(fs.readFileSync(commonPath, 'utf8'), {module: common}, {timeout: 1000});
+  const sandbox = {module: {exports: {}, conversationBatch: common.exports}, console};
   vm.runInNewContext(source, sandbox, {timeout: 1000});
   assert.equal(vm.runInNewContext('typeof Buffer + "/" + typeof require', sandbox), 'undefined/undefined');
   return {coordinator: sandbox.module.exports, files, setFailPath: value => { failPath = value; }, exec};
@@ -437,7 +442,7 @@ test('fast targets send, confirm and update while another target is still being 
         ? [{type: 'userMessage', id: 'receipt', content: [{type: 'text', text: `[dashboard-task:task-${threadId}|stage:stage]`}]}] : []));
     },
     async mcp__codex_app__send_message_to_thread({threadId}) { sent.add(threadId); return reply({accepted: true}); },
-  }, context, batch, {mode: 'send', onUpdate: async (row) => {
+  }, context, batch, {mode: 'send', journal: mockJournal(), onUpdate: async (row) => {
     if (row.target_key === 'local:fast' && row.status === 'accepted_by_tool') {
       assert.equal(released, false);
       assert.ok(reads.get('fast') >= 2, 'readback must precede the completed update');
@@ -501,7 +506,7 @@ test('a failed live check blocks only that target and never sends to it', async 
       return reply(page(threadId, 1, []));
     },
     async mcp__codex_app__send_message_to_thread({threadId}) { sent.push(threadId); return reply({accepted: true}); },
-  }, context, batch, {mode: 'send'});
+  }, context, batch, {mode: 'send', journal: mockJournal()});
   assert.deepEqual(sent, ['good']);
   assert.equal(final.assignments[0].status, 'blocked');
   assert.equal(final.assignments[1].status, 'accepted_by_tool');
@@ -513,7 +518,7 @@ test('one blocked projection does not serialize other targets completed updates'
   const run = dispatchBatch({
     async mcp__codex_app__read_thread({threadId}) { return reply(page(threadId, 1, [])); },
     async mcp__codex_app__send_message_to_thread() { return reply({accepted: true}); },
-  }, context, batch, {mode: 'send', onUpdate: async (row) => {
+  }, context, batch, {mode: 'send', journal: mockJournal(), onUpdate: async (row) => {
     if (row.target_key === 'local:a') { aEntered.resolve(); await release.promise; }
     if (row.target_key === 'local:b') bEntered.resolve();
   }});

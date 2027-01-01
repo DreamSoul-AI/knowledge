@@ -29,3 +29,5 @@ $skill-installer
 - [归属与分区整理](organization.md)
 - [委派与回报约定](delegation.md)
 - [宿主原生工具说明](native-tools.md)
+
+[显式目标批次](explicit-batch.md)使用本包的公共读发模块。只读指定范围，默认预览，获准发送沿用既有派发台账。置顶选集、周期与接续策略留给 agent-patrol。

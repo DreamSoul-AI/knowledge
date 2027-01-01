@@ -1,4 +1,6 @@
 import json
+import subprocess
+import sys
 from pathlib import Path
 import tempfile
 import unittest
@@ -15,6 +17,26 @@ class AgentDispatchStateTests(unittest.TestCase):
 
     def tearDown(self):
         self.temp.cleanup()
+
+    def test_original_cli_and_common_cli_resume_one_store(self):
+        patrol = Path(__file__).resolve().parents[2]
+        base = patrol.parent
+        if base.name == "coordination":
+            base = base.parents[1] / "conversation"
+        common = base / "conversation-management"
+        request = self.store.with_name("request.json")
+        request.write_text(json.dumps({"items": [self.item]}), encoding="utf-8")
+        def call(directory):
+            result = subprocess.check_output([
+                sys.executable, "-I", "-B", "-X", "utf8", str(directory / "scripts/agent_dispatch_state.py"),
+                "--store", str(self.store), "claim", "--input", str(request)])
+            return json.loads(result)["items"][0]
+        self.assertTrue(call(patrol)["claimed"])
+        before = self.store.read_bytes()
+        repeated = call(common)
+        self.assertFalse(repeated["claimed"])
+        self.assertEqual(repeated["status"], "pending")
+        self.assertEqual(self.store.read_bytes(), before)
 
     def test_claim_and_finish_prevent_replay(self):
         first = claim(self.store, [self.item])

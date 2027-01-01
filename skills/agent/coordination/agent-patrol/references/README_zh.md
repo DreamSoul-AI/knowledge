@@ -14,3 +14,5 @@
 
 - [每轮巡检操作与覆盖自检](sweep.md)：从同一台账定范围，检查漏项与读取缺口。
 - [Code Mode 用法与接口边界](code-mode.md)：使用随包 JavaScript 模块，区分读取、发送和业务验收。
+
+使用批量协调器须在同一技能根并列放置同版完整 conversation-management 包。按[加载说明](code-mode.md)先注入公共模块。保留原断点和同一派发台账，缺依赖时停止。

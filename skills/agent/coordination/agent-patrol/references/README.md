@@ -14,3 +14,5 @@ Ask your Agent to install the complete package into its local skills directory, 
 
 - [Run a patrol sweep and check coverage](sweep.md): freeze the scope from the register and detect missing or unreadable targets.
 - [Code Mode usage and adapter boundaries](code-mode.md): use the bundled JavaScript modules and distinguish reads, sends, and business acceptance.
+
+For the batch coordinator, install the matching complete conversation-management package beside agent-patrol. Load its exports first in Code Mode as shown in [the adapter guide](code-mode.md). Keep existing checkpoints and the same dispatch journal. A missing dependency stops the adapter.

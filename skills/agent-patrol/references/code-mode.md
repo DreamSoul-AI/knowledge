@@ -1,12 +1,12 @@
 # Code Mode 用法与接口边界
 
-此包提供增量原生置顶读取、显式目标读取、批次校验与派发保护。协调器在宿主的 V8 Code Mode 中运行，不能依赖 Node.js 全局对象；本地 JavaScript 测试使用 Node.js。缓存文件由 `exec_command` 调用 PowerShell/.NET 写入；持久派发台账是另一条独立路径，由随包 Python 标准库脚本维护。当前实际验收环境是 Windows、PowerShell、Node.js v24.20.0 和 Python 3.13.9；其他系统、较旧版本及完整跨平台 shell 适配未验证。`exec_command` 的 PowerShell 命令适配不能直接假定在任意宿主可用。
+此包提供增量原生置顶读取、显式目标读取、批次校验与派发保护。协调器在宿主的 V8 Code Mode 中运行，不能依赖 Node.js 全局对象；本地 JavaScript 测试使用 Node.js。缓存文件由 `exec_command` 调用 PowerShell/.NET 写入；持久派发台账是另一条独立路径，由同版 conversation-management 的 Python 标准库脚本维护，旧脚本路径保留转接。当前实际验收环境是 Windows、PowerShell、Node.js v24.20.0 和 Python 3.13.9；其他系统、较旧版本及完整跨平台 shell 适配未验证。`exec_command` 的 PowerShell 命令适配不能直接假定在任意宿主可用。
 
-完整安装时保留 `skills/agent-patrol/` 内的 `scripts/`、`references/`、`agents/` 与 `tests/`。把 `SKILL_DIR` 指向本机完整安装目录、`PROJECT_DIR` 指向本轮获准工作的仓库/目录；不要把缓存或派发台账写到只读技能目录。配置示例见 [config.example.json](config.example.json)。
+批量协调器需要同一技能根并列的完整 `conversation-management` 和 `agent-patrol`，两包来自同一已核版本。旧 V8 加载片段须先注入公共导出，缺依赖停止，不能改走 Dashboard 或重建空台账。原生置顶选择和发送前的置顶复核仍由巡检负责。完整安装时保留 `skills/agent-patrol/` 内的 `scripts/`、`references/`、`agents/` 与 `tests/`。把 `SKILL_DIR` 指向本机完整安装目录、`PROJECT_DIR` 指向本轮获准工作的仓库/目录；不要把缓存或派发台账写到只读技能目录。配置示例见 [config.example.json](config.example.json)。
 
 ## 加载模块并读取实时置顶
 
-下面是可复制的 Code Mode 起步示例。按实际位置替换两个路径；排除列表只放本轮明确排除的目标键。首轮会读取范围内会话，后续必须复用同一缓存目录，不能每轮重置。
+下面是可复制的 Code Mode 起步示例。按实际位置替换路径，沿用经确认的原缓存和派发目录；排除列表只放本轮明确排除的目标键。首轮会读取范围内会话，后续必须复用同一缓存目录，不能每轮重置。
 
 ```javascript
 const SKILL_DIR = 'C:/path/to/skills/agent-patrol';
@@ -14,15 +14,18 @@ const PROJECT_DIR = 'C:/path/to/authorized-project';
 const cacheDirectory = PROJECT_DIR + '/.tmp/agent-patrol/incremental';
 const psQuote = value => `'${value.replaceAll("'", "''")}'`;
 
-const loaded = await tools.exec_command({
-  cmd: `Get-Content -Raw -Encoding utf8 -LiteralPath ${psQuote(SKILL_DIR + '/scripts/agent_coordinator.js')}`,
-  workdir: PROJECT_DIR,
-  max_output_tokens: 30000,
-});
-if (loaded.exit_code !== 0) throw new Error(loaded.output);
-const moduleRecord = {exports: {}};
-new Function('module', loaded.output)(moduleRecord);
-const coordinator = moduleRecord.exports;
+async function loadReviewed(path, conversationBatch) {
+  const loaded = await tools.exec_command({
+    cmd: 'Get-Content -Raw -Encoding utf8 -LiteralPath ' + psQuote(path),
+    workdir: PROJECT_DIR, max_output_tokens: 30000,
+  });
+  if (loaded.exit_code !== 0) throw new Error(loaded.output);
+  const record = {exports: {}, conversationBatch};
+  new Function('module', loaded.output)(record);
+  return record.exports;
+}
+const common = await loadReviewed(SKILL_DIR + '/../conversation-management/scripts/conversation_batch.js');
+const coordinator = await loadReviewed(SKILL_DIR + '/scripts/agent_coordinator.js', common);
 
 const context = await coordinator.runIncrementalCodeMode(tools, {
   repo: PROJECT_DIR,
@@ -37,6 +40,8 @@ const context = await coordinator.runIncrementalCodeMode(tools, {
 `runIncrementalCodeMode` calls the host's `mcp__codex_app__list_threads` and `mcp__codex_app__read_thread`, and fetches current pinned membership on every round. The cache is a continuation checkpoint, not a frozen target list: newly pinned targets join the next round; removed targets leave the active scope, while their checkpoint is retained and already running work is not cancelled. Re-pinned targets can resume the retained checkpoint. Target and assignment totals are not capped at the concurrency setting; calls drain the full supplied batch while concurrent requests remain bounded (maximum 32). Exclusions come from the caller's local configuration; do not add a personal blacklist to the shared skill. The adapter requests `limit: 50`, but that argument describes the recent-thread list: a real call with `limit: 1` returned 19 pinned keys and 19 pinned metadata rows. Determine usable scope from the pinned section's returned keys and one-to-one valid metadata, not by comparing its count with `limit`. Missing, duplicate or malformed entries are recorded as scope issues and skipped individually; other verified targets can continue. Synthetic tests process a complete 52-entry response. The real host evidence covers 19/19 returned pinned entries, not a host roster larger than 50, so the package does not claim that the host's list response is untruncated for every possible roster size. It writes context/checkpoints only under `cacheDirectory`, skips unchanged bodies only when the host supplies a matching update stamp, preserves pagination gaps, and stops on identity or version mismatch.
 
 `runIncrementalCodeMode` runs in the host's V8 Code Mode and must not assume Node globals such as `Buffer` or `require`. Cache names use bounded host/thread path components. UTF-8 JSON is encoded in pure JavaScript and written through `exec_command` using PowerShell/.NET `System.IO.File`; each target is written to a temporary file and moved into place so later rounds can replace it. Results distinguish `read_complete` from `persistence_complete`; overall `complete` is true only when both are true. The aggregate receipt is serialized in its final successful state, so the returned object and committed `context.json` agree. A target write failure is attached to that target and does not prevent other checkpoints from being saved; an aggregate write failure is returned separately and leaves the previous aggregate round in place. Local Node tests exercise the coordinator without `Buffer` or `require` and simulate host file operations, but they do not prove an actual Code Mode cache write.
+
+历史读取/缓存实测属于下文列出的旧版本。本次抽取后的宿主加载、真实读取和发送均需另验。新接入显式读发可只用对话管理包。巡检上下文仍由本适配器派发，发送前重查置顶身份。暂停目标先沿原配置排除，必要时传 pausedKeys，不能将 notLoaded 资格视为业务恢复授权。发送使用原台账的绝对 stateDirectory，示例位置仅作示意。旧 schema、标记、回执、检查点和待核状态原位复用，不改名、清空或重复建账。
 
 ## Dry-run one explicit assignment
 
@@ -104,7 +109,7 @@ The host adapter uses the Code Mode tool names `mcp__codex_app__list_threads`, `
 
 ## Local unloaded conversation continuation
 
-The standalone coordinator preserves native `notLoaded` as `host_state`; its generic `status` remains `unknown`. It never relabels it as `idle`. A separate `resume_eligibility` projection may qualify a **local** unloaded conversation only when its identity/version match, public context is continuous and complete, no pending cursor or active flag remains, and the latest turn is explicitly `completed` with an explicit empty `error` and valid start/completion timestamps. Remote unloaded conversations, actual unknown/paused/error runtime states, missing terminal metadata, and incomplete public context remain blocked. Eligibility is evidence for the dispatch guard, not task authorization or business completion.
+The patrol adapter with the common module preserves native `notLoaded` as `host_state`; its generic `status` remains `unknown`. It never relabels it as `idle`. A separate `resume_eligibility` projection may qualify a **local** unloaded conversation only when its identity/version match, public context is continuous and complete, no pending cursor or active flag remains, and the latest turn is explicitly `completed` with an explicit empty `error` and valid start/completion timestamps. Remote unloaded conversations, actual unknown/paused/error runtime states, missing terminal metadata, and incomplete public context remain blocked. Eligibility is evidence for the dispatch guard, not task authorization or business completion.
 
 An unchanged unloaded cache still requests fresh latest-turn metadata. Completing a carried pagination scan also refreshes that terminal evidence. `observed_updated_at` and `observed_latest_turn` describe separately observed metadata; they do not certify body continuity. On a page failure, the raw observed `host_state` survives, current public excerpts are cleared, and previous trusted excerpts are retained only under `last_verified_evidence`. A historical page is never substituted for a latest-turn observation. A blocked/read-failed target produces its own outcome without preventing independent valid targets from proceeding.
 
@@ -114,11 +119,11 @@ Validated anchors and pending scans also retain `checkpoint.pagination_checked`.
 
 Sending a qualified unloaded continuation requires the existing durable journal and the same genuine current authorization used by ordinary sends. The coordinator checks identity, version, latest turn and duplicate marker before claiming; after a successful claim it re-reads immediately before sending. New/active turns, changed versions, changed identity or new markers prevent the send. A claimed pre-send failure remains `needs_reconcile` with `send_not_attempted: true`; it is not automatically unlocked. A send with unknown outcome also remains `needs_reconcile`, and the journal prevents a repeat send. Reconcile only through the existing explicit recovery contract and verified evidence; an old completed turn returned after sending cannot establish a new stage starting.
 
-These are separate host reads and send operations, without an atomic host compare-and-send primitive. The final read narrows the race; it cannot eliminate a host-side change after that read. Pure mock tests prove guard behavior, not real host scheduling or completion. This extension applies to the self-contained coordinator path below; it does not add unloaded continuation to the legacy Dashboard `runPatrol` path.
+These are separate host reads and send operations, without an atomic host compare-and-send primitive. The final read narrows the race; it cannot eliminate a host-side change after that read. Pure mock tests prove guard behavior, not real host scheduling or completion. This extension applies to the paired coordinator path; it does not add unloaded continuation to the legacy Dashboard `runPatrol` path.
 
 ## Dashboard-only compatibility boundary
 
-The legacy `dispatchCodeMode` / `runPatrol` integration also expects Dashboard `scripts/patrol_scope.py`, `patrol_coverage`, `patrol_report`, `sync`, and `serve_dashboard` components. Those Dashboard service files are not bundled here. Do not use that path as the standalone skill entry. The self-contained path is `inspectTargets` / `runIncrementalCodeMode` followed by `dispatchExplicitCodeMode` for a real explicit-target context.
+The legacy `dispatchCodeMode` / `runPatrol` integration also expects Dashboard `scripts/patrol_scope.py`, `patrol_coverage`, `patrol_report`, `sync`, and `serve_dashboard` components. Those Dashboard service files are not bundled here. Do not use that path as the standalone skill entry. The Dashboard-free path with both packages is `inspectTargets` / `runIncrementalCodeMode` followed by `dispatchExplicitCodeMode` for a real explicit-target context.
 
 ## Re-run package tests
 
@@ -126,7 +131,7 @@ From this skill directory, run:
 
 ```powershell
 node --test --test-reporter=tap tests/scripts/*.cjs tests/web/*.cjs
-python -B -m unittest tests.scripts.test_agent_dispatch_state tests.scripts.test_dispatch_recovery -v
+python -B -m unittest discover -s tests/scripts -p '*.py' -v
 ```
 
-The standalone Node suite is run in the package's local Node runtime; its Code Mode persistence case evaluates the coordinator in a separate V8 context without `Buffer` or `require` and simulates the host file tool contract. The package contains two self-contained Python test modules for the separate local dispatch journal. Dashboard's five service-dependent Python integration tests are intentionally not copied into this package and are not included in its standalone claims.
+The paired Node suite is run in the package's local Node runtime; its Code Mode persistence case evaluates the coordinator in a separate V8 context without `Buffer` or `require` and simulates the host file tool contract. The package contains two self-contained Python test modules for the separate local dispatch journal. Dashboard's five service-dependent Python integration tests are intentionally not copied into this package and are not included in its standalone claims.
