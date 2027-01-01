@@ -57,3 +57,5 @@ python -B scripts/inbox.py mark --snapshot /path/to/inbox.json --report /path/to
 只接新评论时可选`route.created_at_or_after`，填用户确认的含边界、带时区ISO创建时间起点。旧评论后改不算新；字段存在但空／非法阻止该路由，记录缺创建时间留gap。省略保留原行为，关闭示例空起点须确认后填，仅匹配明确配置的选择器。
 
 可配`text_markers: ["@AI", "@agent"]`直接匹配文字，忽略大小写并支持全角＠，无需机器人；排除email、@aider和@agentic。旧mention_id兼容，两者配置时取任一命中。命中只是收件候选，原创建起点、授权、目标和未知回执门禁保持。
+
+profile可选`attention_markers: ["@AI", "@agent"]`，没配路由或目标也会在报告原条旁标明文字命中；共用路由匹配规则，忽略大小写、支持全角＠并排除email与长词误命中。快照保留报告配置供mark重绘，ID、范围、游标与阅读状态不变；提示不创建投递或授权执行。旧profile省略字段保持原行为。
