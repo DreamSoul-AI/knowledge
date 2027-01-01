@@ -70,6 +70,7 @@ See [the source layout](skills/README.md) for category paths and installation. C
 | Skill | Purpose | Docs |
 | --- | --- | --- |
 | [lifelong](skills/agent/execution/lifelong/SKILL.md) | Continue and verify work across turns with native Goals and a fixed native sub-agent | [English](skills/agent/execution/lifelong/references/README.md) / [中文](skills/agent/execution/lifelong/references/README_zh.md) |
+| [speedup](skills/agent/execution/speedup/SKILL.md) | Choose the shortest credible delivery path and reuse valid evidence on request | [English](skills/agent/execution/speedup/references/README.md) / [中文](skills/agent/execution/speedup/references/README_zh.md) |
 
 #### Experiment
 
@@ -157,7 +158,7 @@ See [skill ownership and local variants](docs/Skill%20source%20ownership.md) for
 | [feature-design](skills/product/feature-design/SKILL.md) | Design user flows and acceptance criteria, write editable Figma prototypes and verify the result | [English](skills/product/feature-design/references/README.md) / [中文](skills/product/feature-design/references/README_zh.md) |
 | [product-analysis](skills/product/product-analysis/SKILL.md) | Analyze existing trial evidence, product mechanisms and design tradeoffs | [English](skills/product/product-analysis/references/README.md) / [中文](skills/product/product-analysis/references/README_zh.md) |
 | [product-search](skills/product/product-search/SKILL.md) | Find competitors and alternatives by task, product or channel and verify access routes | [English](skills/product/product-search/references/README.md) / [中文](skills/product/product-search/references/README_zh.md) |
-| [product-trial](skills/product/product-trial/SKILL.md) | Try products from acquisition and setup through actual use, artifact retrieval and follow-up checks | [English](skills/product/product-trial/references/README.md) / [中文](skills/product/product-trial/references/README_zh.md) |
+| [product-trial](skills/product/product-trial/SKILL.md) | Try products through setup, actual use and follow-up checks; measure interaction effort when requested | [English](skills/product/product-trial/references/README.md) / [中文](skills/product/product-trial/references/README_zh.md) |
 
 ### Design
 

@@ -7,6 +7,8 @@ description: Collect new and changed information from explicitly configured Lark
 
 把使用者指定的飞书信息收进一个可回看的本地入口。保留普通通知、资料和讨论，收到明确行动时再交 `todo-collection` 判读责任及对账。原业务对话继续负责实际处理。
 
+首次或配置不完整时，先按[首次配置与接续](references/onboarding.md)自查，再给有限来源、用途和输出建议，只问关键缺项；已有配置直接复用，不机械重问。
+
 ## 一、接入来源
 
 先读当前项目规则及 USER 的配置入口，复用已有账号、来源清单、输出位置和授权。首次接入从[空白配置例](references/profile.example.json)建立自己的 profile；填写当前用户的 `account_id` 和明确资源后才启用来源。配置放既有个人目录，从 USER 或配置索引链接进入，真实值与正文留本机。
@@ -40,6 +42,8 @@ python -B scripts/inbox.py ingest --profile /path/to/private/profile.json --batc
 每轮给可点的收件报告、本次新增／变更、未处理信息和逐源缺口，无新增也检查上次未处理。需要标为本地已读时，用快照中的完整稳定 `id` 调用 `scripts/inbox.py mark --snapshot ... --report ... --ids ... --status read`，`unread`、`archived` 同理。
 
 逐项读上下文：普通资料留收件箱；明确义务按 `todo-collection` 现有输入合同生成已判读观察，保留原来源、责任人、动作、后续决定及原文入口，与旧待办核重后交原汇总或日志写入者。收件条目 ID 用于溯源，实际任务中心 ID 沿原中心核对。
+
+需要定向转对话时，先读[关闭的路由候选与回执接续](references/routing.md)。`scripts/route_inbox.py`只生成本地计划并登记凭据，不提供sender；未配目标或缺授权保留gap，inflight／unknown先回读不重发。
 
 转 Codex 对话时复用已有获准接收接口，核目标及实际接收回读。收件成功即可交本地报告，排队回执不能代替已收到。自动执行来信、改飞书已读、发消息、派任务和修改日志沿各自授权办理。
 

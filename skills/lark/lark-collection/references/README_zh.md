@@ -49,3 +49,7 @@ python -B scripts/inbox.py mark --snapshot /path/to/inbox.json --report /path/to
 ## 五、从旧安装接续
 
 原安装ID `lark-inbox` 通过Knowledge更新目录的改名映射迁到 `lark-collection`，仅保留一个正式包。先预览并保留本地定制，沿原profile/snapshot/report及其断点继续，不重建空状态。持久schema `lark-inbox-profile/v1`、`lark-inbox-state/v1` 与现有脚本名保持兼容；名称改变不改变已读/归档状态、来源scope或opaque游标，也不授权改业务或定时。
+
+首次配置先看[配置与接续](onboarding.md)：先自查、建议最小范围，只问关键缺项；既有配置复用。
+
+可选[定向路由工作流](routing.md)及[关闭的例子](routing.example.json)只提供本地计划和回执账，仍需确认原生发送／回读入口与来源到目标授权；未知不自动重发。

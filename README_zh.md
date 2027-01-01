@@ -74,6 +74,7 @@
 | 技能 | 用途 | 说明 |
 | --- | --- | --- |
 | [永生模式 lifelong](skills/agent/execution/lifelong/SKILL.md) | 让同一主对话用 Goals 和固定原生子代理持续接续并验收 | [English](skills/agent/execution/lifelong/references/README.md) / [中文](skills/agent/execution/lifelong/references/README_zh.md) |
+| [speedup](skills/agent/execution/speedup/SKILL.md) | 按需选择最短可信交付路径，复用有效证据并减少重复 | [English](skills/agent/execution/speedup/references/README.md) / [中文](skills/agent/execution/speedup/references/README_zh.md) |
 
 #### 3. 实验
 
@@ -161,7 +162,7 @@
 | [产品功能设计 feature-design](skills/product/feature-design/SKILL.md) | 设计用户流程、状态和验收条件，写入可编辑 Figma 原型并回读 | [English](skills/product/feature-design/references/README.md) / [中文](skills/product/feature-design/references/README_zh.md) |
 | [产品分析 product-analysis](skills/product/product-analysis/SKILL.md) | 分析已有试用材料、产品机制与设计取舍，形成有依据的研究结论 | [English](skills/product/product-analysis/references/README.md) / [中文](skills/product/product-analysis/references/README_zh.md) |
 | [产品发现 product-search](skills/product/product-search/SKILL.md) | 从需求、产品或渠道发现竞品与替代方案，核实来源和获取入口 | [English](skills/product/product-search/references/README.md) / [中文](skills/product/product-search/references/README_zh.md) |
-| [产品试用 product-trial](skills/product/product-trial/SKILL.md) | 从获取安装到实际使用、取回产物和独立补测，交付体验报告和证据 | [English](skills/product/product-trial/references/README.md) / [中文](skills/product/product-trial/references/README_zh.md) |
+| [产品试用 product-trial](skills/product/product-trial/SKILL.md) | 从获取安装到实际使用与独立补测，交付报告和产物；按需测量交互操作成本 | [English](skills/product/product-trial/references/README.md) / [中文](skills/product/product-trial/references/README_zh.md) |
 
 ### （十三）设计
 
