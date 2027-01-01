@@ -55,3 +55,5 @@ Knowledge update maps the retired ID `lark-inbox` to `lark-collection`; only one
 For first use, see [configuration and continuation](onboarding.md). Inspect existing settings first, recommend a bounded scope, and ask only blocking questions; reuse working profiles.
 
 Optional [routing workflow](routing.md) and [disabled example](routing.example.json) provide local plans and receipt bookkeeping only. A confirmed native host sender/readback and explicit source-to-target authorization are still required; unknown outcomes never auto-retry.
+
+An optional route `created_at_or_after` is an inclusive ISO timestamp with timezone. Compare original creation time only: later edits of older comments do not qualify. A present empty/invalid bound blocks that route; a matching record with missing/invalid creation time remains a gap. Omitting the field preserves historical unread routing. The disabled example leaves it blank until the user confirms a boundary; never infer a Codex mention from literal text.

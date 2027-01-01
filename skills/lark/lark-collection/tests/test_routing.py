@@ -72,6 +72,50 @@ class RoutingTests(unittest.TestCase):
         received = self.update(unknown["journal"], "received", key, "later-target-readback")
         self.assertEqual(len(self.update(received["journal"])["ready_ids"]), 1)
 
+    def test_creation_boundary_before_exact_after_and_old_edit(self):
+        self.routes["routes"][0]["created_at_or_after"] = "2027-01-01T09:00:00+08:00"
+        row = self.snapshot["items"][0]
+        for created, count in [("2027-01-01T00:59:59Z", 0),
+                               ("2027-01-01T01:00:00Z", 1),
+                               ("2027-01-01T01:00:01Z", 1)]:
+            with self.subTest(created=created):
+                row["created_at"] = created
+                row["updated_at"] = "2027-01-02T01:00:00Z"
+                row["version"] = 99
+                self.assertEqual(len(self.update()["ready_ids"]), count)
+
+    def test_invalid_boundary_and_missing_record_time_fail_closed(self):
+        route = self.routes["routes"][0]
+        for value in ("", None, "invalid", "2027-01-01T09:00:00"):
+            with self.subTest(boundary=value):
+                route["created_at_or_after"] = value
+                result = self.update()
+                self.assertEqual(result["ready_ids"], [])
+                self.assertIn("invalid_created_at_or_after", result["gaps"])
+        route["created_at_or_after"] = "2027-01-01T01:00:00Z"
+        for value in (None, "", "bad", "2027-01-01T02:00:00"):
+            with self.subTest(record=value):
+                self.snapshot["items"][0]["created_at"] = value
+                result = self.update()
+                self.assertEqual(result["ready_ids"], [])
+                self.assertIn("record_created_at_missing_or_invalid", result["gaps"])
+        del route["created_at_or_after"]
+        self.assertEqual(len(self.update()["ready_ids"]), 1)
+
+    def test_boundary_rechecks_pending_and_preserves_unknown(self):
+        row = self.snapshot["items"][0]
+        row["created_at"] = "2027-01-01T01:00:00Z"
+        first = self.update(); key = first["ready_ids"][0]
+        self.routes["routes"][0]["created_at_or_after"] = "2027-01-02T01:00:00Z"
+        with self.assertRaises(ValueError):
+            self.update(first["journal"], "begin", key)
+        self.routes["routes"][0]["created_at_or_after"] = row["created_at"]
+        begun = self.update(first["journal"], "begin", key)
+        unknown = self.update(begun["journal"], "unknown", key, "timeout-example")
+        row["updated_at"] = "2027-01-03T01:00:00Z"
+        row["version"] = 3
+        self.assertEqual(self.update(unknown["journal"])["ready_ids"], [])
+
     def test_cli_local_only_and_rejects_path_overlap(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

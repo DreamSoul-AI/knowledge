@@ -43,12 +43,27 @@ def plan(profile, snapshot, routing):
         if sid not in covered:
             gaps.append("source_not_covered")
             continue
+        created_start = None
+        if "created_at_or_after" in route:
+            try:
+                created_start = inbox._time(route["created_at_or_after"])
+            except (ValueError, TypeError):
+                gaps.append("invalid_created_at_or_after")
+                continue
         for row in snapshot.get("items", []):
             if (row.get("source_id") != sid or row.get("scope_key") != scope
                 or row.get("stale") or row.get("local_status") != "unread"
                 or row.get("source_status") != "active"
                 or route["mention_id"] not in row.get("mentions", [])):
                 continue
+            if created_start is not None:
+                try:
+                    created = inbox._time(row.get("created_at"))
+                except (ValueError, TypeError):
+                    gaps.append("record_created_at_missing_or_invalid")
+                    continue
+                if created < created_start:
+                    continue
             if row.get("id") != inbox._json([scope, row.get("record_id")]):
                 raise ValueError("record_scope_identity_mismatch")
             # Account/object/window, record, actual revision/content and target define a delivery.
