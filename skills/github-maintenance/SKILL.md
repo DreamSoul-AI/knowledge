@@ -15,6 +15,8 @@ description: 维护指定 GitHub 仓库及本地检出，批量同步、定位�
 
 按范围有界并发查询。固定版本副本可复用，局部失败只续做受影响仓库。状态、内容、测试和远端写入各保留回执，不能用请求成功代替实际结果。
 
+需要持久断点和失败接续的 GitHub 对象只读核验时，使用随包 `python scripts/maintenance_scan.py --config CONFIG.json --output TASK_OUTPUT --cutoff ISO_WITH_TIMEZONE --previous-receipt PREVIOUS.json`，按[稳定读取与断点](references/stable-read.md)准备明确仓库和既有回执。首次无基线才用 `--since` 显式初始化。它只发 GET、保存本地逐对象清单，不执行合并、关闭、改名或删除；不能把读取成功当成业务验收完成。相同范围和截止复跑仅补失败读取，保留成功类别的断点；范围或身份不符时停下核对，不清空重扫。真实动作仍沿本技能的逐项授权与收尾流程。
+
 随包同步脚本使用 `node scripts/sync-and-scan.cjs --organization=OWNER --repo-root=LOCAL_REPOS --work-dir=TASK_OUTPUT --repos=repo-a,repo-b --snapshot=full --python=PYTHON_EXECUTABLE`。`full` 导出固定提交的完整仓库文件，代码维护在该副本定位后到隔离 Git worktree 修改。只查文档时用 `--snapshot=docs`。省略仓库清单会扫描组织全部未归档仓库，按本轮范围选用。`--retry-failed` 仅用于同轮接续。脚本复用 Git、GitHub CLI、Node 和 Python 标准库。
 
 ## 二、定位问题并完成修复
