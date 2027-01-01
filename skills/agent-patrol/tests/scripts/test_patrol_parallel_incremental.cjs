@@ -419,7 +419,7 @@ test('empty pinned scope is an observed empty round; missing metadata is isolate
 
 function plan(ids) {
   const context = {schema: 'dashboard-agent-context/v1', round_id: 'round', selection_revision: 0,
-    conversations: ids.map((id) => ({target_key: `local:${id}`, selected: true, status: 'idle'}))};
+    conversations: ids.map((id) => ({target_key: `local:${id}`, selected: true, updated_at: 1, status: 'idle'}))};
   const batch = {schema: 'dashboard-agent-dispatch/v1', batch_id: 'parallel', round_id: 'round', selection_revision: 0,
     authorization: {user_approved: true, source_message_ref: 'synthetic current user turn',
       quote: '请把这些合成任务派发给指定目标', approved_targets: ids.map((id) => `local:${id}`)},

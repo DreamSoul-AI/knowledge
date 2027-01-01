@@ -138,7 +138,10 @@ async function readTarget(tools, target, previous, {pageLimit = 32} = {}, observ
   const metadata = previous ? parse(await tools.mcp__codex_app__read_thread({...args, includeTurns: false})) : null;
   if (metadata && keyFor(metadata.thread) !== target.target_key) throw new Error("读取身份不匹配");
   const live = metadata?.thread;
-  if (live) observeThread(observed, live);
+  if (live) {
+    observeThread(observed, live);
+    if (!validSourceVersion(live.updatedAt)) throw new Error("缺少有效来源版本");
+  }
   const trustedBody = live?.status?.type !== "notLoaded" || previous?.body_pagination_checked === true ||
     previous?.checkpoint?.pagination_checked === true;
   if (previous?.complete && trustedBody && !previous.checkpoint?.pending && validSourceVersion(live?.updatedAt) &&
@@ -168,6 +171,7 @@ async function readTarget(tools, target, previous, {pageLimit = 32} = {}, observ
   const pending = previous?.checkpoint?.pending;
   let scan = trustedBody && pending && (pending.queue?.length || pending.turnCursor) && pending.stamp === live?.updatedAt ? JSON.parse(JSON.stringify(pending)) : null;
   let head, stamp, queue, turnCursor, entries;
+  let history = scan?.history ?? previous?.checkpoint?.history ?? null;
   let requests = 0;
   let unversionedPages = scan?.unversionedPages === true;
   let thread = live;
@@ -184,9 +188,14 @@ async function readTarget(tools, target, previous, {pageLimit = 32} = {}, observ
     observeThread(observed, thread, latestTurnMetadata(data));
     latestTurn = latestTurnMetadata(data);
     stamp = thread.updatedAt;
+    if (!validSourceVersion(stamp)) throw new Error("缺少有效来源版本");
     queue = chronologicalTurns(data).reverse().map(t => ({id: t.id,
       items: (t.items ?? []).map(publicItem), nextItemCursor: t.nextItemCursor ?? null}));
     turnCursor = data.page?.nextCursor ?? null;
+    // Initial reads cover only the requested recent turns. The older cursor is
+    // evidence for a separate review, never an instruction to fetch all history.
+    if (!prior) history = {complete: !turnCursor && data.page?.hasMore === false,
+      older_cursor: turnCursor, source_version: stamp ?? null};
     entries = [];
     head = null;
   }
@@ -268,7 +277,8 @@ async function readTarget(tools, target, previous, {pageLimit = 32} = {}, observ
   const lastAssistant = entries.find(x => x.type !== "user") ?? previous?.last_assistant_msg ?? previous?.last_verified_evidence?.last_assistant_msg ?? null;
   const checkpoint = complete ? {anchor: head, pagination_checked: true} : {...(trustedBody ? previous?.checkpoint ?? {} : {}),
     pagination_checked: true,
-    ...(queue.length || turnCursor ? {pending: {head, stamp, queue, turnCursor, entries, unversionedPages, latestTurn}} : {pending: null})};
+    ...(queue.length || turnCursor ? {pending: {head, stamp, queue, turnCursor, entries, unversionedPages, latestTurn, history}} : {pending: null})};
+  checkpoint.history = history ?? {complete: false, older_cursor: null, source_version: null};
   return {target_key: target.target_key, title: thread?.title, selected: true,
     status: ["active", "idle"].includes(state) ? state : "unknown", host_state: state,
     updated_at: complete ? stamp : previous?.updated_at ?? null, latest_turn_id: head?.turn ?? null, latest_item_id: head?.item ?? null,
@@ -308,12 +318,16 @@ async function inspectTargets(tools, targets, options = {}) {
         host_state: observed.host_state ?? null, observed_updated_at: observed.updated_at ?? null,
         observed_latest_turn: observed.latest_turn ?? null,
         last_observed_host_state: prior?.host_state ?? null, latest_turn: null,
-        latest_turn_id: null, latest_item_id: null, body_pagination_checked: false, resume_eligibility: null,
+        latest_turn_id: null, latest_item_id: null, body_pagination_checked: false,
+        resume_eligibility: observed.host_state && !validSourceVersion(observed.updated_at) ? {eligible: false} : null,
         snippets: [], last_user_msg: null, last_assistant_msg: null, reused: false, result: "gap",
         last_verified_evidence: prior?.complete ? {updated_at: prior.updated_at,
           last_user_msg: prior.last_user_msg, last_assistant_msg: prior.last_assistant_msg} : prior?.last_verified_evidence ?? null,
         reason: `读取失败：${String(error.message ?? error).slice(0, 220)}`};
     }
+    // Preserve the legacy complete flag for requested-window and checkpoint consumers.
+    row.window_complete = row.complete === true;
+    row.history_complete = row.window_complete && row.checkpoint?.history?.complete === true;
     if (observed.paused || target.paused === true || target.manual_hold === true ||
         options.pausedKeys?.includes(target.target_key)) row.paused = true;
     if (options.onUpdate) {
@@ -322,6 +336,8 @@ async function inspectTargets(tools, targets, options = {}) {
     return row;
   }, options.concurrency ?? 6);
   return {schema: "dashboard-agent-context/v1", source: "explicit-targets",
+    window_complete: conversations.every(row => row.window_complete),
+    history_complete: conversations.every(row => row.history_complete),
     round_id: `explicit-${new Date().toISOString()}`, checked_at: new Date().toISOString(),
     selection_revision: 0, scope_revision: 0, selected_count: conversations.length,
     status_covered: conversations.filter((row) => row.status !== "unknown").length, conversations};
@@ -388,7 +404,9 @@ function liveDispatchGuard(data, row, inspected, idleOnly) {
   const canResume = row.resume_required && resumeEligibility(data.thread, turn, true).eligible;
   if ((!["active", "idle"].includes(state) && !canResume) || (idleOnly && state !== "idle" && !canResume))
     return {status: "blocked", live_status: state, reason: "目标仍在运行或状态不可派发"};
-  if (inspected?.updated_at != null && data.thread.updatedAt !== inspected.updated_at)
+  if (!validSourceVersion(inspected?.updated_at) || !validSourceVersion(data.thread.updatedAt))
+    return {status: "blocked", live_status: state, reason: "缺少有效的快照或实时来源版本"};
+  if (data.thread.updatedAt !== inspected.updated_at)
     return {status: "stale_context", live_status: state, reason: "目标有新消息，请补读后重新决策"};
   if (row.resume_required && (!completedTurn(turn) || turn.id !== inspected.latest_turn?.id ||
       !noActiveFlags(data.thread.status)))
@@ -531,9 +549,12 @@ async function localJournal(tools, {
   const store = `${stateDirectory}/dispatch.json`;
   const directory = stateDirectory;
   const quote = (value) => `'${value.replaceAll("'", "''")}'`;
-  const created = await tools.exec_command({cmd: `New-Item -ItemType Directory -Force -Path ${quote(directory)} | Out-Null`,
+  if (stateDirectory.split(/[\\/]/).some(part => part.toLowerCase() === ".workspace"))
+    throw new Error("不可使用已退役台账目录");
+  const existing = await tools.exec_command({cmd: "Test-Path -LiteralPath " + quote(store) + " -PathType Leaf",
     workdir: repo, max_output_tokens: 1000});
-  if (created.exit_code !== 0) throw new Error(created.output);
+  if (existing.exit_code !== 0 || existing.output.trim().toLowerCase() !== "true")
+    throw new Error("缺少原持久派发台账，请先核实原位置，首次使用须单独获准初始化");
   const journalCall = async (action, data) => {
     const request = `${directory}/request-${Date.now()}-${Math.random().toString(36).slice(2)}.json`;
     await tools.apply_patch(`*** Begin Patch\n*** Add File: ${request}\n+${JSON.stringify(data)}\n*** End Patch`);

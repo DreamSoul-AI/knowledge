@@ -155,6 +155,8 @@ async function inspectPinned(tools, {excludeKeys = [], ...options} = {}) {
   const conversations = [...context.conversations, ...placeholders];
   return {...context, conversations, selected_count: conversations.length,
     status_covered: conversations.filter(row => row.status !== "unknown").length,
+    window_complete: !issues.length && conversations.every(row => row.window_complete === true),
+    history_complete: !issues.length && conversations.length > 0 && conversations.every(row => row.history_complete === true),
     retained_checkpoints, scope_source: "live-pinned", scope_complete: issues.length === 0,
     scope_issues: issues, excluded_keys: excluded};
 }

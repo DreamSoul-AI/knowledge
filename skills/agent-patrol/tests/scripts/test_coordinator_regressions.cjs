@@ -8,7 +8,7 @@ const host = (id, stamp=1, state='idle') => ({id,kind:'codex',hostId:'local',upd
 const msg = id => ({id,type:'agentMessage',phase:'final_answer',text:id});
 const page = (id,stamp,items,extra={}) => ({thread:host(id,stamp),page:{order:'newest_first'},turns:[{id:'turn',items,...extra}]});
 function plan(rows) {
- const context={schema:'dashboard-agent-context/v1',source:'explicit-targets',round_id:'round',selection_revision:0,conversations:rows};
+ const context={schema:'dashboard-agent-context/v1',source:'explicit-targets',round_id:'round',selection_revision:0,conversations:rows.map(r=>({updated_at:1,...r}))};
  const assignments=rows.map(r=>({target_key:r.target_key,task_key:r.target_key.split(':')[1],stage_id:'stage',prompt:'Synthetic authorized work'}));
  const batch={schema:'dashboard-agent-dispatch/v1',round_id:'round',selection_revision:0,batch_id:'batch',assignments,
  authorization:{user_approved:true,source_message_ref:'synthetic current user turn',quote:'Synthetic approval of isolated tests',approved_targets:rows.map(r=>r.target_key)}};
@@ -102,7 +102,7 @@ test('F8 explicit reader never promotes an unversioned mixed-page anchor',async(
 });
 function transport({failCleanup='throw',failCommand=false}={}) {
  let commands=0;
- return {async exec_command({cmd}){if(cmd.startsWith('New-Item'))return {exit_code:0,output:''};commands++;if(failCommand)return {exit_code:1,output:'primary command failure'};return {exit_code:0,output:JSON.stringify(cmd.includes(' claim ')?{items:[{marker:'[dashboard-task:work|stage:stage]',claimed:true}]}:{updated:1})};},async apply_patch(patch){if(patch.includes('Delete File')){if(failCleanup==='throw')throw new Error('cleanup synthetic failure');return {isError:true};}return {};},get commands(){return commands;}};
+ return {async exec_command({cmd}){if(cmd.startsWith('Test-Path'))return {exit_code:0,output:'True'};commands++;if(failCommand)return {exit_code:1,output:'primary command failure'};return {exit_code:0,output:JSON.stringify(cmd.includes(' claim ')?{items:[{marker:'[dashboard-task:work|stage:stage]',claimed:true}]}:{updated:1})};},async apply_patch(patch){if(patch.includes('Delete File')){if(failCleanup==='throw')throw new Error('cleanup synthetic failure');return {isError:true};}return {};},get commands(){return commands;}};
 }
 for(const kind of ['throw','isError'])test(`F9 ${kind} cleanup cannot mask successful claim/finish`,async()=>{
  const tools=transport({failCleanup:kind});const journal=await localJournal(tools,{repo:'X:/mock',python:'python'});

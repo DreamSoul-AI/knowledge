@@ -13,4 +13,5 @@ if __name__ == "__main__":
 else:
     _journal = runpy.run_path(str(script))
     JournalError = _journal["JournalError"]
+    initialize = _journal["initialize"]
     claim, finish, reconcile = (_journal[name] for name in ("claim", "finish", "reconcile"))

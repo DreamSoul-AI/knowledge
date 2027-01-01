@@ -20,7 +20,10 @@ class JournalError(ValueError):
 
 @contextmanager
 def locked(path):
-    path.parent.mkdir(parents=True, exist_ok=True)
+    if any(part.casefold() == ".workspace" for part in (*path.parts, *path.resolve().parts)):
+        raise JournalError("不可在已退役目录使用派发台账")
+    if not path.parent.is_dir():
+        raise JournalError("缺少原派发台账目录，请先核实原位置")
     lock = path.with_suffix(path.suffix + ".lock")
     try:
         lock.mkdir()
@@ -35,14 +38,37 @@ def locked(path):
 def read_journal(path):
     try:
         raw = path.read_bytes()
-    except FileNotFoundError:
-        return {"schema": 1, "records": {}}
+    except FileNotFoundError as error:
+        raise JournalError("缺少原派发台账，请先核实原位置") from error
     if len(raw) > MAX_BYTES:
         raise JournalError("本机派发台账超过大小上限")
     data = json.loads(raw.decode("utf-8"))
     if data.get("schema") != 1 or not isinstance(data.get("records"), dict):
         raise JournalError("本机派发台账结构无效")
     return data
+
+
+def initialize(path, approval):
+    """A separate, explicitly authorized first use. Never reset an existing store."""
+    if (not isinstance(approval, dict) or approval.get("authorize_initialize") is not True
+            or approval.get("first_use") is not True
+            or not path.is_absolute() or approval.get("store") != str(path)
+            or any(not isinstance(approval.get(key), str) or not 8 <= len(approval[key].strip()) <= 1000
+                   for key in ("source_message_ref", "quote"))):
+        raise JournalError("首次建账需明确授权、原消息定位、原话与准确绝对路径")
+    if any(part.casefold() == ".workspace" for part in (*path.parts, *path.resolve().parts)):
+        raise JournalError("不可在已退役目录使用派发台账")
+    if os.path.lexists(path):
+        raise JournalError("派发台账已存在，不得重新初始化")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with locked(path):
+        origin = {key: approval[key] for key in ("source_message_ref", "quote", "store")}
+        origin["created_at"] = datetime.now(timezone.utc).isoformat()
+        with path.open("x", encoding="utf-8") as stream:
+            json.dump({"schema": 1, "records": {}, "initialized": origin}, stream, ensure_ascii=False)
+            stream.flush()
+            os.fsync(stream.fileno())
+    return {"status": "initialized", "store": str(path)}
 
 
 def write_journal(path, data):
@@ -153,11 +179,14 @@ def reconcile(path, items):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--store", type=Path, required=True)
-    parser.add_argument("action", choices=("claim", "finish", "reconcile"))
+    parser.add_argument("action", choices=("initialize", "claim", "finish", "reconcile"))
     parser.add_argument("--input", type=Path, required=True)
     args = parser.parse_args()
     payload = json.loads(args.input.read_text(encoding="utf-8"))
-    result = {"claim": claim, "finish": finish, "reconcile": reconcile}[args.action](args.store, payload.get("items"))
+    if args.action == "initialize":
+        result = initialize(args.store, payload)
+    else:
+        result = {"claim": claim, "finish": finish, "reconcile": reconcile}[args.action](args.store, payload.get("items"))
     print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
 
 

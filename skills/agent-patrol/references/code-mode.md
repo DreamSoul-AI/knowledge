@@ -135,3 +135,17 @@ python -B -m unittest discover -s tests/scripts -p '*.py' -v
 ```
 
 The paired Node suite is run in the package's local Node runtime; its Code Mode persistence case evaluates the coordinator in a separate V8 context without `Buffer` or `require` and simulates the host file tool contract. The package contains two self-contained Python test modules for the separate local dispatch journal. Dashboard's five service-dependent Python integration tests are intentionally not copied into this package and are not included in its standalone claims.
+
+## 版本、读取窗口与首次建账
+
+所有目标的初读和派发前回读都须有一致的有限非负数 updatedAt。缺版本、负值或版本变化须补读，不能据旧公开文本认领任务。
+
+首次只取最近窗口，补足窗口内消息页。complete 和 window_complete 仅表示当前请求窗口或到原锚点的增量连续读完。history_complete 单列历史是否已核到底，旧缓存没有此依据时按未证实处理。checkpoint.history 的 older_cursor 和 source_version 保存初始窗口前的已知缺口，与本轮未读完的 checkpoint.pending 分开。无明确末页证据时不推断全历史覆盖。版本变化后旧游标只作历史定位，不能直接用于新版。需完整历史时按获准范围另走 conversation-review。
+
+常规接续要求原 dispatch.json 已存在。缺文件、锁冲突、读取失败或原状态位置不明时停止，先核原路径及备份。旧 schema 1 原位可用，不因升级重建。只有已确认从未使用过此范围的台账且明确获准首次建账，才单独用已核脚本执行：
+
+```powershell
+python -B -X utf8 $journalScript --store $absoluteStore initialize --input $firstUseApproval
+```
+
+首次授权 JSON 必须含 authorize_initialize 和 first_use 两个布尔真值、与 --store 对应的本机规范绝对路径 store、非空且不少于八个字符的 source_message_ref 和 quote。原话和定位只保留在获准的本机状态，不入共享包。初始化不会发送、覆盖旧账或授权业务。手动核对已保存的来源后，才按本轮授权继续。不得因路径遗失改用新空账。
