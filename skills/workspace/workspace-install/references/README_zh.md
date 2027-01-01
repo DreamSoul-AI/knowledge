@@ -1,5 +1,7 @@
 # 工作区安装 workspace-install
 
+Workspace首装默认最小入口含workspace-maintenance、workspace-sync、knowledge-update，覆盖项目检查、资料／模板同步及技能工具更新；显式选装／全装和已有采用记录仍沿原范围，不默认全量。
+
 第一次准备 Workspace 的专门入口，执行仍调用 knowledge-install。默认通用或研发模板加两个必要更新技能，不默认全量安装。已有工作区同步请用 workspace-sync；只装 Knowledge 或整套首装请直接用 knowledge-install。
 
 ## 没有本地 Workspace，也没有 knowledge-install
