@@ -143,8 +143,8 @@ Browse complete packages by [records](skills/work/records/README.md), [tasks](sk
 
 | Platform | Skill | Purpose | Docs |
 | --- | --- | --- | --- |
-| Windows | [cpu-memory-cleanup](https://github.com/DreamSoul-AI/cpu-memory-cleanup) | Complete skill, runtime and packages maintained in the product repository. [Release](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.2) | [English](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README.md) / [中文](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README_zh.md) |
-| Windows | [disk-cleanup](https://github.com/DreamSoul-AI/disk-cleanup/blob/2a532f15b1ce2dc6bfdf126839500e3d85bdc7b1/skills/disk-cleanup/SKILL.md) | Windows disk inventory and targeted cleanup previews. The scoped Agent CLI is available from source. Release package pending. | [English](<docs/Installation and usage.md#disk-cleanup>) / [中文](docs/安装与使用.md#磁盘清理-disk-cleanup) |
+| Windows | [cpu-memory-cleanup](https://github.com/DreamSoul-AI/cpu-memory-cleanup) | Read local memory/processes and perform explicitly authorized working-set maintenance. Product-owned skill/runtime; released CLI remains available. [MCP candidate and adoption](<docs/Installation and usage.md#cpu-memory-cleanup>). [Release](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.2) | [English](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README.md) / [中文](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README_zh.md) |
+| Windows | [disk-cleanup](https://github.com/DreamSoul-AI/disk-cleanup/blob/6ea591b35d64a9681a39647832009f2f1ecb7d5e/skills/disk-cleanup/SKILL.md) | Product-owned disk inventory and scoped CLI. The repaired three-tool MCP candidate awaits same-version review, product integration and release. | [English](tools/disk-cleanup/README.md) / [中文](tools/disk-cleanup/README_zh.md) |
 
 See [skill ownership and local variants](docs/Skill%20source%20ownership.md) for external product-repo skills and retired legacy names.
 
@@ -217,7 +217,7 @@ Standalone CLI helpers and shared resource connectors referenced by skills or us
 | Codex / VS Code / Windows | [codex-vscode-windows-notify](tools/codex-vscode-windows-notify/) | Native Windows notifications for Codex turns in VS Code | [English](tools/codex-vscode-windows-notify/README.md) / [中文](tools/codex-vscode-windows-notify/README_zh.md) |
 | Grok Bot | [grok-bot-cli](tools/grok-bot-cli/) | Launch the locally installed upstream CLI | [English](tools/grok-bot-cli/README.md) / [中文](tools/grok-bot-cli/README_zh.md) |
 | Local filesystem | [shared-repository-resources](tools/shared-repository-resources/) | Reuse configurable directory resources; new examples use `shared/` storage and `.shared/` entries | [English](tools/shared-repository-resources/README.md) / [中文](tools/shared-repository-resources/README_zh.md) |
-| Windows | [disk-cleanup](https://github.com/DreamSoul-AI/disk-cleanup/blob/2a532f15b1ce2dc6bfdf126839500e3d85bdc7b1/README.md#使用) | Inspect disk usage and review cleanup candidates. Source setup is available. | [English](<docs/Installation and usage.md#disk-cleanup>) / [中文](docs/安装与使用.md#磁盘清理-disk-cleanup) |
+| Windows | [disk-cleanup](tools/disk-cleanup/) | External source CLI and scoped MCP candidate guidance; no bundled runtime or automatic host setup. | [English](tools/disk-cleanup/README.md) / [中文](tools/disk-cleanup/README_zh.md) |
 | Xiaomi Notes | [xiaomi-note](tools/xiaomi-note/) | Manage monthly checklists and quick notes with Xiaomi Cloud sync | [English](tools/xiaomi-note/README.md) / [中文](tools/xiaomi-note/README_zh.md) |
 
 ## Automations
