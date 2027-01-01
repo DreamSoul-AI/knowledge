@@ -147,7 +147,7 @@
 
 | 平台 | 技能 | 用途 | 说明 |
 | --- | --- | --- | --- |
-| Windows | [CPU 内存清理 cpu-memory-cleanup](https://github.com/DreamSoul-AI/cpu-memory-cleanup) | 产品仓独立维护完整技能、安装包与程序。[发布版](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.2) | [English](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README.md) / [中文](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README_zh.md) |
+| Windows | [CPU 内存清理 cpu-memory-cleanup](https://github.com/DreamSoul-AI/cpu-memory-cleanup) | 读取真实内存／进程，明确授权后整理工作集。产品仓维护完整技能和程序；正式CLI保留。[MCP候选与采用边界](docs/安装与使用.md#cpu-内存清理-cpu-memory-cleanup)。[发布版](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.2) | [English](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README.md) / [中文](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README_zh.md) |
 | Windows | [磁盘清理 disk-cleanup](https://github.com/DreamSoul-AI/disk-cleanup/blob/2a532f15b1ce2dc6bfdf126839500e3d85bdc7b1/skills/disk-cleanup/SKILL.md) | 盘点 Windows 磁盘并预览指定清理项。定向 Agent CLI 已开放源码，正式安装包待发布。 | [English](<docs/Installation and usage.md#disk-cleanup>) / [中文](docs/安装与使用.md#磁盘清理-disk-cleanup) |
 
 外部产品仓技能及旧名迁移来源见[技能来源与本机变体](docs/Skill%20source%20ownership.md)。

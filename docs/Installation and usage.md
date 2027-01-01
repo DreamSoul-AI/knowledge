@@ -57,6 +57,18 @@ conversation-archive requires the complete conversation-review package beside it
 
 Install any skill by its directory, then invoke it with a role name from the workspace that contains your recruiting materials. Point its project instructions or recruiting index to your current template, approved public company introduction and role documents. Cloud documents require an available connector and access. Publishing skills does not publish job postings.
 
+## CPU Memory Cleanup
+
+The [product repository](https://github.com/DreamSoul-AI/cpu-memory-cleanup) owns the full Skill, Rust runtime, installers and platform limits. Keep the [released v0.5.2](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.2) CLI and its product installation guides. That release does not contain MCP; its existing assets and hashes must not be reused as MCP artifacts. Knowledge does not copy the service or silently replace external runtimes through its skill catalog.
+
+Product [PR #68](https://github.com/DreamSoul-AI/cpu-memory-cleanup/pull/68) contains the 0.5.3 development candidate; read the [fixed candidate MCP guide](<https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/74981d21a8c1c300e579066790327f4b2be66e10/docs/agent-skill/MCP.md>). This is not a released main installation guide. Protocol and isolated installation acceptance are not host registration or adoption by all users.
+
+For an authorized candidate evaluation, use both the product portable runtime and Skill package: the instruction ZIP does not contain the EXE. Follow the product `install-mcp.ps1` with an explicit `-ExecutablePath` and a new `-InstallDirectory`; verify `--tool-info` reports `mcp.transport=stdio`, the actual version/build_id and hash. Reject a runtime without MCP. The installer refuses to overwrite an existing directory and emits an `mcp.json` candidate without editing host configuration.
+
+Default `["--mcp"]` exposes only `memory_status`, `memory_targets` and `memory_result`. Ordinary reads have `output_dir=null` and create no run record; result lookup is for explicitly saved results only. Maintenance requires actual per-task authorization, opt-in `--allow-maintenance` and per-call `confirmed=true`; flags do not grant permission. Preserve process identity checks and partial outcomes, never broaden cleanup or auto-retry. The CLI remains available. MCP currently serializes requests, without in-progress cancellation or cross-instance locking; it is not a new resource scheduler.
+
+Before switching discovery/install links, the product owner must supply the final merged revision, release tag, public portable/Skill assets and matching checksums. Reinstall from those actual release assets using the product workflow and check the existing CLI. Then, only with authorization, merge host configuration while retaining other services and verify discovery/read-only calls from the host itself. Source integration, public-asset installation, host registration and maintenance authorization are separate gates. Until those gates pass, retain the released CLI and never replace the old v0.5.2 artifacts with an unpublished candidate.
+
 ## Disk Cleanup
 
 Use Disk Cleanup on Windows with Python 3.10 or later. Follow the product repository’s [source installation and CLI guide](https://github.com/DreamSoul-AI/disk-cleanup/blob/2a532f15b1ce2dc6bfdf126839500e3d85bdc7b1/README.md#使用) (Chinese). For Agent use, start from its [disk-cleanup skill](https://github.com/DreamSoul-AI/disk-cleanup/blob/2a532f15b1ce2dc6bfdf126839500e3d85bdc7b1/skills/disk-cleanup/SKILL.md) (Chinese). These links point to the same public development snapshot.
