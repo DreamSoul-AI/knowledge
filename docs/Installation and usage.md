@@ -57,11 +57,31 @@ conversation-archive requires the complete conversation-review package beside it
 
 Install any skill by its directory, then invoke it with a role name from the workspace that contains your recruiting materials. Point its project instructions or recruiting index to your current template, approved public company introduction and role documents. Cloud documents require an available connector and access. Publishing skills does not publish job postings.
 
+## CPU Memory Cleanup
+
+The [product repository](https://github.com/DreamSoul-AI/cpu-memory-cleanup) owns the full Skill, Rust runtime, installers and platform limits. Keep the [released v0.5.2](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.2) CLI and its product installation guides. That release does not contain MCP; its existing assets and hashes must not be reused as MCP artifacts. Knowledge does not copy the service or silently replace external runtimes through its skill catalog.
+
+Product [PR #68](https://github.com/DreamSoul-AI/cpu-memory-cleanup/pull/68) merged the repaired 0.5.3 source into `dev` at `54e86f8848146bf1ceffb1f69b442538ef7a5ad9`; read the [fixed candidate MCP guide](<https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/d81153e933b005f9a9f564d95f53ef0b34b0fbe4/docs/agent-skill/MCP.md>). The repaired Skill ZIP includes `THIRD_PARTY_NOTICES.txt`, and its installer checks required files before creating the destination; use the matching [candidate package identities](<https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/d81153e933b005f9a9f564d95f53ef0b34b0fbe4/docs/agent-skill/Knowledge采用候选.md>). The MCP version is not yet an official Release; public-asset installation and host registration remain pending.
+
+For an authorized candidate evaluation, use both the product portable runtime and Skill package: the instruction ZIP does not contain the EXE. Follow the product `install-mcp.ps1` with an explicit `-ExecutablePath` and a new `-InstallDirectory`; verify `--tool-info` reports `mcp.transport=stdio`, the actual version/build_id and hash. Reject a runtime without MCP. The installer refuses to overwrite an existing directory and emits an `mcp.json` candidate without editing host configuration.
+
+Default `["--mcp"]` exposes only `memory_status`, `memory_targets` and `memory_result`. Ordinary reads have `output_dir=null` and create no run record; result lookup is for explicitly saved results only. Maintenance requires actual per-task authorization, opt-in `--allow-maintenance` and per-call `confirmed=true`; flags do not grant permission. Preserve process identity checks and partial outcomes, never broaden cleanup or auto-retry. The CLI remains available. MCP currently serializes requests, without in-progress cancellation or cross-instance locking; it is not a new resource scheduler.
+
+Before switching discovery/install links, the product owner must supply the final merged revision, release tag, public portable/Skill assets and matching checksums. Reinstall from those actual release assets using the product workflow and check the existing CLI. Then, only with authorization, merge host configuration while retaining other services and verify discovery/read-only calls from the host itself. Source integration, public-asset installation, host registration and maintenance authorization are separate gates. Until those gates pass, retain the released CLI and never replace the old v0.5.2 artifacts with an unpublished candidate.
+
 ## Disk Cleanup
 
 Use Disk Cleanup on Windows with Python 3.10 or later. Follow the product repository’s [source installation and CLI guide](https://github.com/DreamSoul-AI/disk-cleanup/blob/2a532f15b1ce2dc6bfdf126839500e3d85bdc7b1/README.md#使用) (Chinese). For Agent use, start from its [disk-cleanup skill](https://github.com/DreamSoul-AI/disk-cleanup/blob/2a532f15b1ce2dc6bfdf126839500e3d85bdc7b1/skills/disk-cleanup/SKILL.md) (Chinese). These links point to the same public development snapshot.
 
 The [scoped Agent CLI guide](https://github.com/DreamSoul-AI/disk-cleanup/blob/2a532f15b1ce2dc6bfdf126839500e3d85bdc7b1/README.md#agent-按名单清理) covers `scan-scope`, `preview-targets` and `apply-plan`. Inspect the preview and obtain separate authorization for the identified files before applying the plan. The CLI is available from source. A formal installation package is pending. See the [product release page](https://github.com/DreamSoul-AI/disk-cleanup/releases) for availability.
+
+### Scoped MCP candidate
+
+Use the [thin discovery and evaluation guide](../tools/disk-cleanup/README.md) for the candidate in product [PR #16](https://github.com/DreamSoul-AI/disk-cleanup/pull/16), pinned to `6ea591b35d64a9681a39647832009f2f1ecb7d5e`. Its [complete Skill](https://github.com/DreamSoul-AI/disk-cleanup/blob/6ea591b35d64a9681a39647832009f2f1ecb7d5e/skills/disk-cleanup/SKILL.md) and [MCP source setup](<https://github.com/DreamSoul-AI/disk-cleanup/blob/6ea591b35d64a9681a39647832009f2f1ecb7d5e/docs/MCP%20使用说明.md>) remain product-owned. The product maintainer is continuing integration of this repaired candidate, with same-version review by the main coordinator. CI success does not establish product adoption. No official release package is available.
+
+The three tools are `get_capabilities`, `scan_scope` and `read_report`. Scanning reads an authorized scope and writes receipts to an explicitly configured independent state directory, so `scan_scope` is not read-only. Save a client-generated `operation_id` before calling; reuse it with the original parameters to recover the historical result without rescanning. Keep unknown, partial and missing-report outcomes visible. Cleanup, migration and command passthrough are outside this MCP surface.
+
+Knowledge keeps this entry outside its installable Skill catalog, so `all` does not install the candidate. Authorized source evaluation follows the fixed product guide; an official package requires the product release and matching checksums. Host registration requires separate authorization and real host discovery/call validation. The earlier CLI snapshot remains a separate source setup route.
 
 ## Design
 
