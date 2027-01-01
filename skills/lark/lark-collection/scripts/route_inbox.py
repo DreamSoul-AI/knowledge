@@ -4,8 +4,30 @@ import copy
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import inbox
+
+
+def selectors(route):
+    mention = route.get("mention_id")
+    if mention is not None and not isinstance(mention, str):
+        raise ValueError("invalid_mention_id")
+    markers = route.get("text_markers", [])
+    if not isinstance(markers, list):
+        raise ValueError("invalid_text_markers")
+    patterns = []
+    for marker in markers:
+        if not isinstance(marker, str):
+            raise ValueError("invalid_text_markers")
+        marker = marker.replace("＠", "@")
+        if not re.fullmatch(r"@[A-Za-z][A-Za-z0-9_-]*", marker):
+            raise ValueError("invalid_text_markers")
+        patterns.append(re.compile(r"(?<![A-Za-z0-9_.%+@-])" + re.escape(marker)
+                                   + r"(?![A-Za-z0-9_-]|\.[A-Za-z0-9])", re.IGNORECASE))
+    if not (mention and mention.strip()) and not patterns:
+        raise ValueError("route_selector_missing")
+    return mention, patterns
 
 
 def plan(profile, snapshot, routing):
@@ -27,11 +49,16 @@ def plan(profile, snapshot, routing):
             continue
         sid = route.get("source_id")
         source = sources.get(sid)
-        required = ("scope_key", "mention_id", "target_thread_id", "authorization_ref")
+        required = ("scope_key", "target_thread_id", "authorization_ref")
         if route.get("authorized") is not True or any(
             not isinstance(route.get(k), str) or not route[k].strip() for k in required
         ):
             gaps.append("route_authorization_or_target_missing")
+            continue
+        try:
+            mention, patterns = selectors(route)
+        except ValueError as error:
+            gaps.append(str(error))
             continue
         if not source or source.get("enabled") is not True or source.get("authorized") is False:
             gaps.append("source_disabled_or_missing")
@@ -54,7 +81,8 @@ def plan(profile, snapshot, routing):
             if (row.get("source_id") != sid or row.get("scope_key") != scope
                 or row.get("stale") or row.get("local_status") != "unread"
                 or row.get("source_status") != "active"
-                or route["mention_id"] not in row.get("mentions", [])):
+                or not ((mention and mention in row.get("mentions", []))
+                        or any(p.search(row.get("text", "").replace("＠", "@")) for p in patterns))):
                 continue
             if created_start is not None:
                 try:
