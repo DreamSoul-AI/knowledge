@@ -43,6 +43,8 @@ python -B scripts/inbox.py ingest --profile /path/to/private/profile.json --batc
 
 逐项读上下文：普通资料留收件箱；明确义务按 `todo-collection` 现有输入合同生成已判读观察，保留原来源、责任人、动作、后续决定及原文入口，与旧待办核重后交原汇总或日志写入者。收件条目 ID 用于溯源，实际任务中心 ID 沿原中心核对。
 
+需要定向转对话时，先读[关闭的路由候选与回执接续](references/routing.md)。`scripts/route_inbox.py`只生成本地计划并登记凭据，不提供sender；未配目标或缺授权保留gap，inflight／unknown先回读不重发。
+
 转 Codex 对话时复用已有获准接收接口，核目标及实际接收回读。收件成功即可交本地报告，排队回执不能代替已收到。自动执行来信、改飞书已读、发消息、派任务和修改日志沿各自授权办理。
 
 旧ID `lark-inbox` 的安装按现有更新器改名迁接；原profile、snapshot、游标和本地已读状态继续使用，内部schema和脚本名不因技能命名调整而重建。
