@@ -121,6 +121,37 @@ def save_source_baseline(incoming, baseline):
         raise ValueError('Saved baseline changed')
 
 
+def blob_batches(entries, max_count=512, max_bytes=4 * 1024 * 1024):
+    """Bound Git output per process. A larger single file travels alone."""
+    batch, total = [], 0
+    for entry in entries:
+        size = entry[2]
+        if batch and (len(batch) >= max_count or total + size > max_bytes):
+            yield batch
+            batch, total = [], 0
+        batch.append(entry)
+        total += size
+    if batch:
+        yield batch
+
+
+def framed_blobs(batch, output):
+    """Use the pinned tree's exact headers and lengths, never line-split payloads."""
+    offset = 0
+    for name, oid, size in batch:
+        header = oid + b' blob ' + str(size).encode('ascii') + b'\n'
+        if not output.startswith(header, offset):
+            raise ValueError('Missing or unexpected Git blob header: ' + name)
+        start = offset + len(header)
+        end = start + size
+        if output[end:end + 1] != b'\n':
+            raise ValueError('Invalid Git blob boundary: ' + name)
+        yield name, output[start:end]
+        offset = end + 1
+    if offset != len(output):
+        raise ValueError('Trailing Git batch data')
+
+
 def verify_source(source, revision):
     """Accept a fixed Git tree or knowledge-install's verified download receipt."""
     source = Path(source).resolve()
@@ -133,17 +164,31 @@ def verify_source(source, revision):
     head = subprocess.run(['git', '-C', str(source), 'rev-parse', 'HEAD'], capture_output=True, text=True)
     if head.returncode or head.stdout.strip() != revision:
         raise ValueError('Source must be the fixed Git checkout or verified knowledge-install cache')
-    files = subprocess.check_output(['git', '-C', str(source), 'ls-tree', '-r', '--name-only', '-z', revision, '--', 'skills']).decode().split('\0')
-    expected = set(filter(None, files))
-    actual = {'skills/' + name for name in updater.inventory(source / 'skills')}
-    if expected != actual:
+    git = ['git', '-C', str(source)]
+    env = dict(os.environ, GIT_NO_REPLACE_OBJECTS='1', GIT_NO_LAZY_FETCH='1')
+    tree = subprocess.check_output(
+        [*git, 'ls-tree', '-r', '-l', '-z', revision, '--', 'skills'], env=env)
+    entries = []
+    for record in tree.split(b'\0'):
+        if not record:
+            continue
+        meta, path = record.split(b'\t', 1)
+        mode, kind, oid, length = meta.split()
+        if mode not in (b'100644', b'100755') or kind != b'blob' or not length.isdigit():
+            raise ValueError('Expected regular Git source file: ' + path.decode())
+        entries.append((path.decode(), oid, int(length)))
+    expected = {name for name, _, _ in entries}
+    actual = {'skills/' + name for name in updater.inventory(updater.io_path(source / 'skills'))}
+    if expected != actual or len(entries) != len(expected):
         raise ValueError('Source skills differ from fixed tree inventory')
-    for name in expected:
-        raw = subprocess.check_output(['git', '-C', str(source), 'show', revision + ':' + name])
-        # Use the same limited line-ending rule as durable source baselines.
-        data = (source / name).read_bytes()
-        if not source_bytes_equal(data, raw):
-            raise ValueError('Source differs from fixed Git tree: ' + name)
+    for batch in blob_batches(entries):
+        output = subprocess.check_output(
+            [*git, 'cat-file', '--batch'], env=env,
+            input=b''.join(oid + b'\n' for _, oid, _ in batch))
+        for name, raw in framed_blobs(batch, output):
+            data = updater.io_path(source / name).read_bytes()
+            if not source_bytes_equal(data, raw):
+                raise ValueError('Source differs from fixed Git tree: ' + name)
 
 
 def stage_package(installed, destination, baseline, bundles):
