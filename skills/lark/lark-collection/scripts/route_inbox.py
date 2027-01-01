@@ -4,7 +4,6 @@ import copy
 import hashlib
 import json
 import os
-import re
 from pathlib import Path
 import inbox
 
@@ -14,17 +13,7 @@ def selectors(route):
     if mention is not None and not isinstance(mention, str):
         raise ValueError("invalid_mention_id")
     markers = route.get("text_markers", [])
-    if not isinstance(markers, list):
-        raise ValueError("invalid_text_markers")
-    patterns = []
-    for marker in markers:
-        if not isinstance(marker, str):
-            raise ValueError("invalid_text_markers")
-        marker = marker.replace("＠", "@")
-        if not re.fullmatch(r"@[A-Za-z][A-Za-z0-9_-]*", marker):
-            raise ValueError("invalid_text_markers")
-        patterns.append(re.compile(r"(?<![A-Za-z0-9_.%+@-])" + re.escape(marker)
-                                   + r"(?![A-Za-z0-9_-]|\.[A-Za-z0-9])", re.IGNORECASE))
+    patterns = inbox.compile_text_markers(markers)
     if not (mention and mention.strip()) and not patterns:
         raise ValueError("route_selector_missing")
     return mention, patterns

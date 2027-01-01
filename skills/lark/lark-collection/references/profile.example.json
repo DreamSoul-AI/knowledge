@@ -31,7 +31,14 @@
       "reader": "agent",
       "object_ref": "https://example.feishu.cn/base/<base-token>",
       "enabled": false,
-      "scope": {"table_id": "<authorized-table-id>", "view_id": "<authorized-view-id>"}
+      "scope": {
+        "table_id": "<authorized-table-id>",
+        "view_id": "<authorized-view-id>"
+      }
     }
+  ],
+  "attention_markers": [
+    "@AI",
+    "@agent"
   ]
 }

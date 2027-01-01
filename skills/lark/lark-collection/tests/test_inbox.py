@@ -43,6 +43,46 @@ def batch(sid="board", rows=None, **fields):
     return result
 
 
+class AttentionReport(unittest.TestCase):
+    def test_old_profile_report_unchanged(self):
+        result = m.reconcile(profile(), None, [batch(rows=[record(text="@AI review")])], NOW)
+        self.assertNotIn("attention_markers", result)
+        self.assertNotIn("文字关注", m.render_report(result))
+
+    def test_literal_report_without_target_and_false_positives(self):
+        p = profile(); p["attention_markers"] = ["@AI", "@agent"]
+        for text, count in [("请＠aI核对", 1), ("@AGENT review", 1),
+                            ("name@AI.com", 0), ("@aider @agentic @agent-extra", 0)]:
+            with self.subTest(text=text):
+                result = m.reconcile(p, None, [batch(rows=[record(text=text)])], NOW)
+                self.assertEqual(m.render_report(result).count("文字关注"), count)
+                self.assertNotIn("deliveries", result)
+                self.assertEqual(result["items"][0]["local_status"], "unread")
+
+    def test_marker_change_preserves_core_state(self):
+        p = profile(); batches = [batch(rows=[record(text="@AI review")])]
+        old = m.reconcile(p, None, batches, NOW)
+        p["attention_markers"] = ["@AI"]
+        new = m.reconcile(p, old["next_state"], batches, NOW)
+        self.assertEqual(old["next_state"], new["next_state"])
+        self.assertEqual(new["changes"], {"new": [], "updated": []})
+        with self.assertRaises(ValueError):
+            m.reconcile({**p, "attention_markers": [".*"]}, None, batches, NOW)
+
+    def test_mark_redraw_retains_attention_configuration_and_cursor(self):
+        p = profile(); p["attention_markers"] = ["@AI"]
+        with tempfile.TemporaryDirectory() as temp:
+            snapshot, report = Path(temp)/"inbox.json", Path(temp)/"report.md"
+            original = m.ingest(p, [batch(rows=[record(text="@AI review")])], snapshot, report, NOW)
+            item = original["items"][0]["id"]
+            marked = m.mark(snapshot, report, [item], "read")
+            self.assertEqual(marked["attention_markers"], ["@AI"])
+            self.assertIn("文字关注", report.read_text("utf-8"))
+            self.assertEqual(marked["next_state"]["sources"], original["next_state"]["sources"])
+            self.assertEqual(marked["items"][0]["id"], item)
+            self.assertEqual(marked["items"][0]["local_status"], "read")
+
+
 class Reconciliation(unittest.TestCase):
     def test_normal_replay_and_input_immutability(self):
         p, b = profile(), [batch()]
