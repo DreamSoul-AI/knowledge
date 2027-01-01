@@ -101,3 +101,5 @@ Common development uses `dev` for integration and `main` for published versions.
 **Shared resources across repositories**: the [tool](../tools/shared-repository-resources/README.md) now accepts arbitrary directory resource names and per-repository mappings. A research profile is an optional example. Agent-level discovery and migration orchestration remain candidates; no separate skill has been added. See the [current plan](<../docs/开发 Development/开发计划 Development Plan 多仓库共享资源接入.md>) for remaining work and adoption boundaries.
 
 </details>
+
+- [2027-01-01 工作区维护预算与项目配置](<开发记录 Development Record/2027-01-01 工作区维护预算与项目配置.md>)：规则链、预算自动维护、项目TOML与首次采用接线。

@@ -330,6 +330,11 @@ trial-reader-preferences.local.md
 !/skills/workspace/workspace-sync/scripts/
 !/skills/workspace/workspace-sync/scripts/feishu_pull_queue.py
 !/skills/workspace/workspace-sync/scripts/reconcile_existing_docx.py
+!/skills/workspace/workspace-maintenance/scripts/
+/skills/workspace/workspace-maintenance/scripts/*
+!/skills/workspace/workspace-maintenance/scripts/check_agents_budget.py
+!/skills/workspace/workspace-maintenance/scripts/check_codex_config.py
+!/skills/workspace/workspace-maintenance/scripts/manage_agents_budget.py
 
 !skills/lark/lark-comment-review/scripts/
 !skills/lark/lark-comment-review/scripts/*.py

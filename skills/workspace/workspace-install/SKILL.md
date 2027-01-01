@@ -5,6 +5,8 @@ description: 第一次准备 Workspace，选择通用或研发模板并接续缺
 
 # 工作区安装 workspace-install
 
+Workspace首装默认最小技能入口为`workspace-maintenance`、`workspace-sync`、`knowledge-update`，首次即覆盖项目检查、资料／模板同步及技能工具更新；显式选装／全装和已有采用记录仍沿原选择，不扩大为默认全量。
+
 只聚焦第一次准备 Workspace。先确认目标、通用／研发类型及已有内容；已有工作区只需同步时使用 workspace-sync。用户同时要求全部 Knowledge 的整套首装时直接交 knowledge-install，不把工作区首次准备默认扩大为全量技能安装。
 
 读取实际可用的 knowledge-install 完整技能，调用其现有模板和首装流程；默认只接 workspace-sync、knowledge-update 两个必要更新入口。若尚未安装，从公开 Knowledge 的同一固定正式版本用宿主已有 skill-installer 补齐完整 `skills/knowledge-install`，无需先有私有 Workspace 检出。具体启动和原命令见[使用说明](references/README_zh.md)，不写第二套模板生成器或安装器。
