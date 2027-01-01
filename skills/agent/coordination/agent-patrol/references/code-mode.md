@@ -2,7 +2,7 @@
 
 此包提供增量原生置顶读取、显式目标读取、批次校验与派发保护。协调器在宿主的 V8 Code Mode 中运行，不能依赖 Node.js 全局对象；本地 JavaScript 测试使用 Node.js。缓存文件由 `exec_command` 调用 PowerShell/.NET 写入；持久派发台账是另一条独立路径，由同版 conversation-management 的 Python 标准库脚本维护，旧脚本路径保留转接。当前实际验收环境是 Windows、PowerShell、Node.js v24.20.0 和 Python 3.13.9；其他系统、较旧版本及完整跨平台 shell 适配未验证。`exec_command` 的 PowerShell 命令适配不能直接假定在任意宿主可用。
 
-批量协调器需要同一技能根并列的完整 `conversation-management` 和 `agent-patrol`，两包来自同一已核版本。旧 V8 加载片段须先注入公共导出，缺依赖停止，不能改走 Dashboard 或重建空台账。原生置顶选择和发送前的置顶复核仍由巡检负责。完整安装时保留 `skills/agent-patrol/` 内的 `scripts/`、`references/`、`agents/` 与 `tests/`。把 `SKILL_DIR` 指向本机完整安装目录、`PROJECT_DIR` 指向本轮获准工作的仓库/目录；不要把缓存或派发台账写到只读技能目录。配置示例见 [config.example.json](config.example.json)。
+通过同版 knowledge-install 单选 agent-patrol 时，由 skill_dependencies 先选 conversation-management。单选后者不会加装巡检。手动复制和旧部署须核两包齐备、来自同版，保留已配置的原缓存和原台账。批量协调器需要同一技能根并列的完整 `conversation-management` 和 `agent-patrol`，两包来自同一已核版本。旧 V8 加载片段须先注入公共导出，缺依赖停止，不能改走 Dashboard 或重建空台账。原生置顶选择和发送前的置顶复核仍由巡检负责。完整安装时保留 `skills/agent-patrol/` 内的 `scripts/`、`references/`、`agents/` 与 `tests/`。把 `SKILL_DIR` 指向本机完整安装目录、`PROJECT_DIR` 指向本轮获准工作的仓库/目录；不要把缓存或派发台账写到只读技能目录。配置示例见 [config.example.json](config.example.json)。
 
 ## 加载模块并读取实时置顶
 

@@ -8,7 +8,7 @@
 
 ## 安装与使用
 
-请当前 Agent 把完整的 `skills/agent-patrol/` 目录安装到其本机技能目录，也可手动复制整个目录。识别后，请它用 `agent-patrol` 巡检指定的已授权事项，推进下一项能完整验收的工作。
+通过同版 knowledge-install 选取 `agent-patrol` 时，技能清单会先解析 `conversation-management`。手动采用时，将同版两个完整包并列复制到同一技能根。识别后，请它用 `agent-patrol` 巡检指定的已授权事项，推进下一项能完整验收的工作。
 
 [技能入口](../SKILL.md) · [运行方式与防重](runtime.md) · [状态证据与断点](evidence.md) · [English](README.md)
 

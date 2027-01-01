@@ -166,6 +166,9 @@
     }
   ],
   "skill_dependencies": {
+    "agent-patrol": [
+      "conversation-management"
+    ],
     "conversation-archive": [
       "conversation-review"
     ],

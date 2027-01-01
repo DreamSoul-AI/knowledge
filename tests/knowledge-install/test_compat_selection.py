@@ -49,3 +49,21 @@ class CompatibilityPreviewTests(unittest.TestCase):
         self.manifest.write_text(json.dumps(self.rules), encoding='utf-8')
         with self.assertRaisesRegex(ValueError, 'distinct'):
             self.preview(skills=['old-name'])
+
+    def test_published_patrol_selects_only_its_common_module_first(self):
+        source = fixture.REPO
+        helper = source / 'skills/knowledge-update/scripts/catalog.py'
+        spec = importlib.util.spec_from_file_location('published_catalog', helper)
+        api = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(api)
+        packages = api.primary_catalog(source)
+        common, patrol = 'conversation-management', 'agent-patrol'
+        for requested, expected in (([patrol], [common, patrol]), ([common], [common]),
+                                    ([patrol, common], [common, patrol])):
+            _, selected = fixture.entry.select_packages(source, packages, requested, api)
+            self.assertEqual(selected, expected)
+        self.assertTrue((packages[common] / 'scripts/conversation_batch.js').is_file())
+        self.assertTrue((packages[common] / 'scripts/agent_dispatch_state.py').is_file())
+        self.assertTrue((packages[patrol] / 'scripts/agent_coordinator.js').is_file())
+        with self.assertRaisesRegex(ValueError, 'distinct'):
+            fixture.entry.select_packages(source, {patrol: packages[patrol]}, [patrol], api)
