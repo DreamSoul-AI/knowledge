@@ -24,6 +24,8 @@ For free exploration use the [role guide](../role-sampling.md) with public inter
 
 Report before use, before follow-up checks and at delivery. Include event IDs, outputs, coverage denominator and gaps. Respect authorization for installation, registration, payment, sending, deletion and permission changes. Protect private material and do not publish automatically.
 
+When asked to measure interaction effort, add one summary line per feature for clicks, distinct controls, input method and character count, messages sent in the product, human takeovers, retries, elapsed time and evidence. Follow the [interaction recording guide](interaction-recording.md): agree the start and completion criteria first, reuse event IDs, distinguish Browser Use web actions from Computer Use desktop actions without double-counting handoffs, and preserve initial attempts separately from follow-up checks. Missing evidence remains unknown; tool calls are not clicks and a download notification does not establish delivery. These measurements are optional for ordinary trials.
+
 Run independently for known products. Use `$product-search` for discovery. When analysis is requested too, deliver the trial report before `$product-analysis`. Respect review stops even after additional checks. Resume with confirmed evidence without repeating trials. See [report handoff](report-handoff.md).
 
 ## Reader preferences
