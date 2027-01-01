@@ -53,3 +53,5 @@ python -B scripts/inbox.py mark --snapshot /path/to/inbox.json --report /path/to
 首次配置先看[配置与接续](onboarding.md)：先自查、建议最小范围，只问关键缺项；既有配置复用。
 
 可选[定向路由工作流](routing.md)及[关闭的例子](routing.example.json)只提供本地计划和回执账，仍需确认原生发送／回读入口与来源到目标授权；未知不自动重发。
+
+只接新评论时可选`route.created_at_or_after`，填用户确认的含边界、带时区ISO创建时间起点。旧评论后改不算新；字段存在但空／非法阻止该路由，记录缺创建时间留gap。省略保留原行为，关闭示例空起点须确认后填，不靠Codex字面串判提及。
