@@ -18,6 +18,7 @@
 | 飞书信息收集（原收件箱首版） | [用途与执行](../skills/lark/lark-collection/SKILL.md) · [实际验证及未测范围](<运行记录 Run Record/2026-12-29 飞书收件箱首版验证.md>) |
 | 收集配置与执行核验 | [首次引导、独立speedup、批次核验与局部性能证据](<开发记录 Development Record/2027-01-01 收集配置与执行核验接入.md>) |
 | 产品试用交互记录 | [按需使用与原例](../skills/product/product-trial/references/interaction-recording.md) · [改动及验证边界](<开发记录 Development Record/2027-01-01 产品试用交互记录.md>) |
+| GitHub 维护稳定读取 | [接入步骤](<开发记录 Development Record/2027-01-01 GitHub维护稳定读取接入.md>) · [验证结果](<运行记录 Run Record/2027-01-01 GitHub维护稳定读取验证.md>) · [随包运行入口](../skills/github-maintenance/references/stable-read.md) |
 | 共享资源接入候选 | [范围与开发计划](<开发 Development/开发计划 Development Plan 多仓库共享资源接入.md>) |
 | 实际运行证据 | [运行记录](<运行记录 Run Record/>) |
 | 变更说明 | [开发记录](<开发记录 Development Record/>) |
