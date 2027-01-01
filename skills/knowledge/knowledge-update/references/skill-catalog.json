@@ -123,7 +123,8 @@
     "workspace-maintenance": "skills/workspace/workspace-maintenance",
     "meeting-background": "skills/meeting/meeting-background",
     "investment-research": "skills/finance/investment-research",
-    "lark-collection": "skills/lark/lark-collection"
+    "lark-collection": "skills/lark/lark-collection",
+    "speedup": "skills/agent/execution/speedup"
   },
   "renames": {
     "codex-conversation-management": "conversation-management",

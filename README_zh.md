@@ -74,6 +74,7 @@
 | 技能 | 用途 | 说明 |
 | --- | --- | --- |
 | [永生模式 lifelong](skills/agent/execution/lifelong/SKILL.md) | 让同一主对话用 Goals 和固定原生子代理持续接续并验收 | [English](skills/agent/execution/lifelong/references/README.md) / [中文](skills/agent/execution/lifelong/references/README_zh.md) |
+| [speedup](skills/agent/execution/speedup/SKILL.md) | 按需选择最短可信交付路径，复用有效证据并减少重复 | [English](skills/agent/execution/speedup/references/README.md) / [中文](skills/agent/execution/speedup/references/README_zh.md) |
 
 #### 3. 实验
 

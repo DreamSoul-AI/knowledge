@@ -70,6 +70,7 @@ See [the source layout](skills/README.md) for category paths and installation. C
 | Skill | Purpose | Docs |
 | --- | --- | --- |
 | [lifelong](skills/agent/execution/lifelong/SKILL.md) | Continue and verify work across turns with native Goals and a fixed native sub-agent | [English](skills/agent/execution/lifelong/references/README.md) / [中文](skills/agent/execution/lifelong/references/README_zh.md) |
+| [speedup](skills/agent/execution/speedup/SKILL.md) | Choose the shortest credible delivery path and reuse valid evidence on request | [English](skills/agent/execution/speedup/references/README.md) / [中文](skills/agent/execution/speedup/references/README_zh.md) |
 
 #### Experiment
 

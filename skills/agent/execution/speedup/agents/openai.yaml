@@ -1,0 +1,4 @@
+interface:
+  display_name: "加快交付 Speedup"
+  short_description: "减少无收益重复，保留完整交付与可信验收"
+  default_prompt: "使用 $speedup 为当前任务选择最短可信交付路径，复用仍有效的证据并保留必要验证。"
