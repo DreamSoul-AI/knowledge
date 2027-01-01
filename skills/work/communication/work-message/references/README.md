@@ -95,3 +95,5 @@ Use related board context, the recipient’s required action and confirmed timin
 Keep links in the sentences where resources are mentioned. For a batch with independently saved approved and prepared CLI dry runs, [verify boards, account and content before sending](board-publication-check.md#一轮核对多板待写请求).
 
 For structured summaries and board routing, see [offline preview](offline-preview.md).
+
+For drafting or sending on the user’s behalf, read the [shared AI-delegation guidance](ai-delegated-messages.md). Distinguish unsent AI drafts, human manual sending and authorized AI sending; label only the latter visibly, preserve authorship and natural tone, and never invent personal experience or approval.
