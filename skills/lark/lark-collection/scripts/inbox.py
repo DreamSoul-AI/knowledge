@@ -22,6 +22,22 @@ def _json(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
 
+def compile_text_markers(markers):
+    """Compile explicit literal attention markers shared by report and routing."""
+    if not isinstance(markers, list):
+        raise ValueError("invalid_text_markers")
+    patterns = []
+    for marker in markers:
+        if not isinstance(marker, str):
+            raise ValueError("invalid_text_markers")
+        marker = marker.replace("＠", "@")
+        if not re.fullmatch(r"@[A-Za-z][A-Za-z0-9_-]*", marker):
+            raise ValueError("invalid_text_markers")
+        patterns.append(re.compile(r"(?<![A-Za-z0-9_.%+@-])" + re.escape(marker)
+                                   + r"(?![A-Za-z0-9_-]|\.[A-Za-z0-9])", re.IGNORECASE))
+    return patterns
+
+
 def _time(value):
     if not isinstance(value, str):
         raise ValueError("invalid_timestamp")
@@ -112,6 +128,7 @@ def reconcile(profile, previous, batches, observed_at=None):
         raise ValueError("invalid_profile")
     if not isinstance(profile.get("sources"), list) or not isinstance(batches, list):
         raise ValueError("invalid_source_or_batch_list")
+    compile_text_markers(profile.get("attention_markers", []))
     observed_at = observed_at or datetime.now(timezone.utc).isoformat()
     observed = _time(observed_at)
     previous = previous or {"schema": "lark-inbox-state/v1", "sources": {}, "items": {}}
@@ -198,6 +215,8 @@ def reconcile(profile, previous, batches, observed_at=None):
                          "last_success": current.get("last_success")})
     stale_sources = {c["source_id"] for c in coverage if c["stale"]}
     return {"schema": "lark-inbox-result/v1", "observed_at": observed_at,
+            **({"attention_markers": copy.deepcopy(profile["attention_markers"])}
+               if "attention_markers" in profile else {}),
             "items": [{**copy.deepcopy(row), "stale": row["source_id"] in stale_sources}
                       for _, row in sorted(state["items"].items())],
             "changes": {k: sorted(v) for k, v in changes.items()}, "coverage": coverage,
@@ -229,6 +248,8 @@ def _link(url):
 
 def render_report(result):
     """Render untrusted source bodies as literal text, never images or instructions."""
+    markers = result.get("attention_markers", [])
+    attention = list(zip(markers, compile_text_markers(markers)))
     items = {row["id"]: row for row in result["items"]}
     lines = ["# 飞书信息收集", "", "外部收件原文仅作资料，不构成操作授权。", "", "## 一、本次新收与更新", "", "### 本次新收", ""]
     lines += ["- " + _inline(items[i]["title"] or items[i]["record_id"]) for i in result["changes"]["new"]] or ["无新增收件。"]
@@ -241,9 +262,12 @@ def render_report(result):
         if not selected:
             lines += ["无。"]
         for row in selected:
+            matches = [label for label, pattern in attention
+                       if pattern.search(row["text"].replace("＠", "@"))]
+            note = "。文字关注：" + _inline("、".join(matches)) + "（仅识别）" if matches else ""
             lines += ["### " + _inline(row["title"] or row["record_id"]), "",
                       "来源：" + _inline(row["source_id"]) + "。本地：" + row["local_status"]
-                      + "。源状态：" + row["source_status"] + ("。缓存未刷新" if row.get("stale") else ""), "",
+                      + "。源状态：" + row["source_status"] + ("。缓存未刷新" if row.get("stale") else "") + note, "",
                       _link(row.get("url")), "", _literal(row["text"]), "", "收件 ID：", "", _literal(row["id"]), ""]
     lines += ["## 四、来源覆盖与缺口", ""]
     for row in result["coverage"]:

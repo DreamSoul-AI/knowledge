@@ -39,6 +39,8 @@ python -B scripts/inbox.py ingest --profile /path/to/private/profile.json --batc
 
 ## 三、阅读与待办交接
 
+可在profile配置`attention_markers`（如`["@AI", "@agent"]`），普通报告会在原条旁标出字面命中，无需机器人或投递目标；仅识别，不创建投递或执行，原阅读状态与断点不变。
+
 每轮给可点的收件报告、本次新增／变更、未处理信息和逐源缺口，无新增也检查上次未处理。需要标为本地已读时，用快照中的完整稳定 `id` 调用 `scripts/inbox.py mark --snapshot ... --report ... --ids ... --status read`，`unread`、`archived` 同理。
 
 逐项读上下文：普通资料留收件箱；明确义务按 `todo-collection` 现有输入合同生成已判读观察，保留原来源、责任人、动作、后续决定及原文入口，与旧待办核重后交原汇总或日志写入者。收件条目 ID 用于溯源，实际任务中心 ID 沿原中心核对。
