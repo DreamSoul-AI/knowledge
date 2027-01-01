@@ -7,10 +7,13 @@
       "authorized": false,
       "source_id": "work-comments",
       "scope_key": "<copy exact scope_key from the confirmed source>",
-      "mention_id": "<confirmed structured mention identity>",
       "target_thread_id": "<confirmed existing target>",
       "authorization_ref": "<existing approval evidence>",
-      "created_at_or_after": ""
+      "created_at_or_after": "",
+      "text_markers": [
+        "@AI",
+        "@agent"
+      ]
     }
   ]
 }

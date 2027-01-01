@@ -72,6 +72,50 @@ class RoutingTests(unittest.TestCase):
         received = self.update(unknown["journal"], "received", key, "later-target-readback")
         self.assertEqual(len(self.update(received["journal"])["ready_ids"]), 1)
 
+    def test_text_markers_without_any_bot_identity(self):
+        route = self.routes["routes"][0]
+        route.pop("mention_id")
+        route["text_markers"] = ["@AI", "@agent"]
+        row = self.snapshot["items"][0]
+        row["mentions"] = []
+        for text in ("@AI 请看", "请@ai处理", "＠AGENT：核对", "(@Agent)", "@AI."):
+            with self.subTest(text=text):
+                row["text"] = text
+                self.assertEqual(len(self.update()["ready_ids"]), 1)
+        for text in ("Codex", "AI", "@aider", "@agentic", "@agent-extra", "user@AI.com", "user＠agent.com", "x+@AI", "@@AI"):
+            with self.subTest(text=text):
+                row["text"] = text
+                self.assertEqual(self.update()["ready_ids"], [])
+
+    def test_text_selector_invalid_and_original_mention_compatible(self):
+        route = self.routes["routes"][0]
+        self.assertEqual(len(self.update()["ready_ids"]), 1)
+        route["text_markers"] = ["@AI"]
+        self.assertEqual(len(self.update()["ready_ids"]), 1)
+        route.pop("mention_id")
+        for markers in ([], "@AI", [""], [None], ["AI"], ["@AI.*"]):
+            with self.subTest(markers=markers):
+                route["text_markers"] = markers
+                self.assertEqual(self.update()["ready_ids"], [])
+                self.assertTrue(self.update()["gaps"])
+
+    def test_text_marker_retains_creation_authorization_and_unknown_gates(self):
+        route = self.routes["routes"][0]
+        route.pop("mention_id"); route["text_markers"] = ["@AI"]
+        row = self.snapshot["items"][0]; row["text"] = "@AI review"; row["mentions"] = []
+        route["created_at_or_after"] = "2027-01-01T01:00:00Z"
+        row["created_at"] = "2026-12-31T01:00:00Z"
+        self.assertEqual(self.update()["ready_ids"], [])
+        row["created_at"] = route["created_at_or_after"]
+        route["authorized"] = False
+        self.assertEqual(self.update()["ready_ids"], [])
+        route["authorized"] = True
+        first = self.update(); key = first["ready_ids"][0]
+        begun = self.update(first["journal"], "begin", key)
+        unknown = self.update(begun["journal"], "unknown", key, "timeout-example")
+        row["text"] = "@agent changed"; route["text_markers"].append("@agent")
+        self.assertEqual(self.update(unknown["journal"])["ready_ids"], [])
+
     def test_creation_boundary_before_exact_after_and_old_edit(self):
         self.routes["routes"][0]["created_at_or_after"] = "2027-01-01T09:00:00+08:00"
         row = self.snapshot["items"][0]
