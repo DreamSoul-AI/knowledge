@@ -75,6 +75,14 @@ Use Disk Cleanup on Windows with Python 3.10 or later. Follow the product reposi
 
 The [scoped Agent CLI guide](https://github.com/DreamSoul-AI/disk-cleanup/blob/2a532f15b1ce2dc6bfdf126839500e3d85bdc7b1/README.md#agent-按名单清理) covers `scan-scope`, `preview-targets` and `apply-plan`. Inspect the preview and obtain separate authorization for the identified files before applying the plan. The CLI is available from source. A formal installation package is pending. See the [product release page](https://github.com/DreamSoul-AI/disk-cleanup/releases) for availability.
 
+### Scoped MCP candidate
+
+Use the [thin discovery and evaluation guide](../tools/disk-cleanup/README.md) for the candidate in product [PR #16](https://github.com/DreamSoul-AI/disk-cleanup/pull/16), pinned to `af715f0af4b3078a27bd84ad5edcd350e23b5e3a`. Its [complete Skill](https://github.com/DreamSoul-AI/disk-cleanup/blob/af715f0af4b3078a27bd84ad5edcd350e23b5e3a/skills/disk-cleanup/SKILL.md) and [MCP source setup](<https://github.com/DreamSoul-AI/disk-cleanup/blob/af715f0af4b3078a27bd84ad5edcd350e23b5e3a/docs/MCP%20使用说明.md>) remain product-owned. This candidate awaits affected Owner approval of its public API/contract and product integration; CI success does not replace that review, and an author cannot approve their own PR. No official release package is available.
+
+The three tools are `get_capabilities`, `scan_scope` and `read_report`. Scanning reads an authorized scope and writes receipts to an explicitly configured independent state directory, so `scan_scope` is not read-only. Save a client-generated `operation_id` before calling; reuse it with the original parameters to recover the historical result without rescanning. Keep unknown, partial and missing-report outcomes visible. Cleanup, migration and command passthrough are outside this MCP surface.
+
+Knowledge keeps this entry outside its installable Skill catalog, so `all` does not install the candidate. Authorized source evaluation follows the fixed product guide; an official package requires the product release and matching checksums. Host registration requires separate authorization and real host discovery/call validation. The earlier CLI snapshot remains a separate source setup route.
+
 ## Design
 
 The complete workflow and translation manuals are maintained in the Figma repository; knowledge provides discovery and installation links without a second maintained copy.
