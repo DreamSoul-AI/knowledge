@@ -7,6 +7,8 @@ description: Collect new and changed information from explicitly configured Lark
 
 把使用者指定的飞书信息收进一个可回看的本地入口。保留普通通知、资料和讨论，收到明确行动时再交 `todo-collection` 判读责任及对账。原业务对话继续负责实际处理。
 
+首次或配置不完整时，先按[首次配置与接续](references/onboarding.md)自查，再给有限来源、用途和输出建议，只问关键缺项；已有配置直接复用，不机械重问。
+
 ## 一、接入来源
 
 先读当前项目规则及 USER 的配置入口，复用已有账号、来源清单、输出位置和授权。首次接入从[空白配置例](references/profile.example.json)建立自己的 profile；填写当前用户的 `account_id` 和明确资源后才启用来源。配置放既有个人目录，从 USER 或配置索引链接进入，真实值与正文留本机。

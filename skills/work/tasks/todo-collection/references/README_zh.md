@@ -42,3 +42,5 @@ python -m unittest discover -s tests -v
 兼容现有 `personal-todo-collection-profile/v1`，不改原配置；`--refer` 只指定本轮显式预览。未声明读取模式默认 `metadata_only`，不跟随索引/来源路径或启用未配置项。入口优先级、个人与项目限制冲突及私有预览留存见来源合同。
 
 经原生类型与排除依据审定的非义务系统事件可明确保留未知作者，见 [受限消息合同](message-coverage.md#native-system-events-with-unknown-authors)；普通作者、身份、时间与失败页要求不放宽。
+
+首次配置先看[配置与接续](onboarding.md)：先自查、建议最小范围，只问关键缺项；既有配置复用。
