@@ -51,3 +51,7 @@ Intake reads Lark and saves local results. For recurring operation, use automati
 ## Continuing an existing installation
 
 Knowledge update maps the retired ID `lark-inbox` to `lark-collection`; only one formal package is distributed. Preview migration and preserve customization, reusing existing profile/snapshot/report paths rather than creating empty state. Persistent schemas `lark-inbox-profile/v1` and `lark-inbox-state/v1` and script filenames remain compatible. Renaming does not change local read/archive status, source scope or opaque cursors, or authorize business/schedule changes.
+
+For first use, see [configuration and continuation](onboarding.md). Inspect existing settings first, recommend a bounded scope, and ask only blocking questions; reuse working profiles.
+
+Optional [routing workflow](routing.md) and [disabled example](routing.example.json) provide local plans and receipt bookkeeping only. A confirmed native host sender/readback and explicit source-to-target authorization are still required; unknown outcomes never auto-retry.

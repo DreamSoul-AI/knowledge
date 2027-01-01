@@ -565,11 +565,34 @@ class AdoptionTests(unittest.TestCase):
         (right / 'references/data.txt').unlink()
         self.assertFalse(api.same_source_package(left, right))
 
+    def test_raw_blob_frames_reject_missing_wrong_or_truncated_objects(self):
+        oid = b'a' * 40
+        payload = b'\x00\n\t\xff\n'
+        batch = [('skills/space name', oid, len(payload)), ('skills/empty', oid, 0)]
+        header = oid + b' blob 5\n'
+        frame = header + payload + b'\n' + oid + b' blob 0\n\n'
+        self.assertEqual(list(api.framed_blobs(batch, frame)),
+                         [('skills/space name', payload), ('skills/empty', b'')])
+        for broken in (oid + b' missing\n', b'b' + frame[1:], frame[:-1], frame + b'\n',
+                       frame.replace(b'blob 5', b'blob 4'), frame.replace(b'blob', b'tree'),
+                       frame.replace(payload + b'\n', payload + b'X')):
+            with self.subTest(broken=broken), self.assertRaises(ValueError):
+                list(api.framed_blobs(batch, broken))
+
+    def test_blob_batches_keep_all_paths_with_bounded_groups(self):
+        entries = [(str(i), b'a' * 40, size) for i, size in enumerate([2, 1, 0, 8, 2, 3])]
+        batches = list(api.blob_batches(entries, max_count=2, max_bytes=4))
+        self.assertEqual([len(b) for b in batches], [2, 1, 1, 1, 1])
+        self.assertEqual([entry for batch in batches for entry in batch], entries)
+
     def test_fixed_git_crlf_and_lf_download_receipt_use_source_identity(self):
         def git(*args):
             return subprocess.check_output(['git', '-C', str(self.new), *args], stderr=subprocess.DEVNULL)
         binary = self.new / 'skills/stable-name/binary.dat'
         binary.write_bytes(b'\x00image\r\n')
+        named = self.new / 'skills/new-addition/示例 with spaces.txt'
+        named.write_bytes(b'raw $Format:%H$\n')
+        (named.parent / '.gitattributes').write_bytes(b'*.txt export-ignore export-subst\n')
         for path in (self.new / 'skills').rglob('*'):
             if path.is_file() and path != binary:
                 path.write_bytes(path.read_bytes().replace(b'\r\n', b'\n'))
@@ -594,6 +617,14 @@ class AdoptionTests(unittest.TestCase):
         cached_skill.write_bytes(cached_skill.read_bytes().replace(b'\n', b'\r\n'))
         with self.assertRaisesRegex(ValueError, 'download receipt'):
             api.verify_source(cache, revision)
+        saved = named.read_bytes()
+        named.write_bytes(b'different\n')
+        with self.assertRaisesRegex(ValueError, 'fixed Git tree'):
+            api.verify_source(self.new, revision)
+        named.unlink()
+        with self.assertRaisesRegex(ValueError, 'inventory'):
+            api.verify_source(self.new, revision)
+        named.write_bytes(saved)
         binary.write_bytes(b'\x00image\n')
         with self.assertRaisesRegex(ValueError, 'fixed Git tree'):
             api.verify_source(self.new, revision)

@@ -7,6 +7,8 @@ description: Collect and reconcile outstanding obligations from authorized logs,
 
 Collect obligations without maintaining the daily log's date, formatting, archive, or checkboxes. Those belong to the existing log workflow. Collection does not authorize execution, task creation, publication, or decisions on the user's behalf.
 
+For first use or incomplete configuration, follow [onboarding](references/onboarding.md): inspect existing settings, recommend a bounded purpose/source/output, and ask only blocking questions. Reuse valid existing profiles without a questionnaire.
+
 ## Read the configured scope
 
 For a user-maintained source list, semantic aliases/references and an existing index entrance, read [source resolution](references/source-list.md). Resolve only explicit configured targets; a candidate Base may be metadata-only, and neither aliases nor a URL authorize record reads or dispatch.

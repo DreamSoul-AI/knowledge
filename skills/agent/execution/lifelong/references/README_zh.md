@@ -19,3 +19,5 @@
 3. **查验收**。用 [goal-setting](https://github.com/DreamSoul-AI/knowledge/blob/420c2edc480d938364b2526659710ef7398b89c8/skills/goal-setting/references/README_zh.md) 选择或修订下一目标，用 [multi-agent](https://github.com/DreamSoul-AI/knowledge/blob/420c2edc480d938364b2526659710ef7398b89c8/skills/multi-agent/references/README_zh.md) 分工和独立复验。有限任务整体验收通过后收束。采用[交叉验收](continuous-run.md#交叉验收接续)时，主对话收到退回也要亲自修正并交原搭档复验，双方都确认同一版整体通过才可签收。
 
 验收后由主对话更新同一份记录，写清当前工作、下一目标和历史证据。已有合适的 Markdown 就复用。长期工作暂无可执行事项时，记下恢复条件。用户暂停时停止新派工。Heartbeat 和 Cron 仅按既有授权用于[接续与兜底](codex-continuation.md)。
+
+需要单独梳理加快路径时可按需调用 `speedup`；未安装仍沿上述快速请求处理，不作为每个任务的前置条件。

@@ -195,6 +195,7 @@ skills/automation-install/scripts/*
 !/skills/workspace-sync/scripts/feishu_pull_queue.py
 
 !/skills/workspace-sync/scripts/reconcile_existing_docx.py
+!/skills/workspace-sync/scripts/verify_workspace_sync.py
 
 # Workspace local configuration and system metadata.
 USER.md

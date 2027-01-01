@@ -42,3 +42,5 @@ Per-user source lists, confirmed semantic references and existing index hints us
 Existing personal-todo-collection-profile/v1 profiles are accepted in memory; use --refer for an explicit preview without editing the user file. Unspecified access remains metadata_only, and referenced paths are not opened. Follow the source-list guide for current instruction/USER/project precedence and private output handling.
 
 Reviewed native system events may retain an explicitly unknown author without becoming obligations; see the narrowly scoped [message contract](message-coverage.md#native-system-events-with-unknown-authors). Normal author, identity, timestamp and page-failure checks remain unchanged.
+
+For first use, see [configuration and continuation](onboarding.md). Inspect existing settings first, recommend a bounded scope, and ask only blocking questions; reuse working profiles.
