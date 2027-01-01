@@ -6,13 +6,13 @@
 
 ## 一、候选与来源
 
-产品 [PR #16](https://github.com/DreamSoul-AI/disk-cleanup/pull/16)承接固定候选 `af715f0af4b3078a27bd84ad5edcd350e23b5e3a`：
+产品 [PR #16](https://github.com/DreamSoul-AI/disk-cleanup/pull/16)承接固定候选 `6ea591b35d64a9681a39647832009f2f1ecb7d5e`：
 
-- [产品完整 Skill](https://github.com/DreamSoul-AI/disk-cleanup/blob/af715f0af4b3078a27bd84ad5edcd350e23b5e3a/skills/disk-cleanup/SKILL.md)
-- [MCP 源码启动与调用合同](<https://github.com/DreamSoul-AI/disk-cleanup/blob/af715f0af4b3078a27bd84ad5edcd350e23b5e3a/docs/MCP%20使用说明.md>)
+- [产品完整 Skill](https://github.com/DreamSoul-AI/disk-cleanup/blob/6ea591b35d64a9681a39647832009f2f1ecb7d5e/skills/disk-cleanup/SKILL.md)
+- [MCP 源码启动与调用合同](<https://github.com/DreamSoul-AI/disk-cleanup/blob/6ea591b35d64a9681a39647832009f2f1ecb7d5e/docs/MCP%20使用说明.md>)
 - [产品发布页](https://github.com/DreamSoul-AI/disk-cleanup/releases)，后续正式附件与校验摘要以此为准
 
-候选已 Ready for review，公共 API／Contract 等待受影响 Owner 正式批准，再集成到产品分支。CI 和隔离协议／wheel 检查可从 PR 回看；PR 作者不能自批。目前没有官方 MCP Release 包。[原 CLI 源码入口](../../docs/安装与使用.md#磁盘清理-disk-cleanup)继续沿原范围使用，与本候选评估分开。
+修复候选已 Ready for review，产品负责人直接接续集成，由主协调做同版独立复核；CI 和隔离协议／wheel 证据可从 PR 回看。目前没有官方 MCP Release 包。[原 CLI 源码入口](../../docs/安装与使用.md#磁盘清理-disk-cleanup)继续沿原范围使用，与本候选评估分开。
 
 ## 二、沿产品合同评估
 

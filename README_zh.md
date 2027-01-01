@@ -148,7 +148,7 @@
 | 平台 | 技能 | 用途 | 说明 |
 | --- | --- | --- | --- |
 | Windows | [CPU 内存清理 cpu-memory-cleanup](https://github.com/DreamSoul-AI/cpu-memory-cleanup) | 读取真实内存／进程，明确授权后整理工作集。产品仓维护完整技能和程序；正式CLI保留。[MCP候选与采用边界](docs/安装与使用.md#cpu-内存清理-cpu-memory-cleanup)。[发布版](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.2) | [English](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README.md) / [中文](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README_zh.md) |
-| Windows | [磁盘清理 disk-cleanup](https://github.com/DreamSoul-AI/disk-cleanup/blob/af715f0af4b3078a27bd84ad5edcd350e23b5e3a/skills/disk-cleanup/SKILL.md) | 产品仓维护磁盘盘点和定向 CLI；三工具 MCP 候选待 Owner 评审与正式发布。 | [English](tools/disk-cleanup/README.md) / [中文](tools/disk-cleanup/README_zh.md) |
+| Windows | [磁盘清理 disk-cleanup](https://github.com/DreamSoul-AI/disk-cleanup/blob/6ea591b35d64a9681a39647832009f2f1ecb7d5e/skills/disk-cleanup/SKILL.md) | 产品仓维护磁盘盘点和定向 CLI；三工具 MCP 修复候选待同版复核、产品集成与正式发布。 | [English](tools/disk-cleanup/README.md) / [中文](tools/disk-cleanup/README_zh.md) |
 
 外部产品仓技能及旧名迁移来源见[技能来源与本机变体](docs/Skill%20source%20ownership.md)。
 

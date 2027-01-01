@@ -144,7 +144,7 @@ Browse complete packages by [records](skills/work/records/README.md), [tasks](sk
 | Platform | Skill | Purpose | Docs |
 | --- | --- | --- | --- |
 | Windows | [cpu-memory-cleanup](https://github.com/DreamSoul-AI/cpu-memory-cleanup) | Read local memory/processes and perform explicitly authorized working-set maintenance. Product-owned skill/runtime; released CLI remains available. [MCP candidate and adoption](<docs/Installation and usage.md#cpu-memory-cleanup>). [Release](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.2) | [English](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README.md) / [中文](https://github.com/DreamSoul-AI/cpu-memory-cleanup/blob/main/docs/agent-skill/README_zh.md) |
-| Windows | [disk-cleanup](https://github.com/DreamSoul-AI/disk-cleanup/blob/af715f0af4b3078a27bd84ad5edcd350e23b5e3a/skills/disk-cleanup/SKILL.md) | Product-owned disk inventory and scoped CLI. The three-tool MCP candidate awaits Owner review and release. | [English](tools/disk-cleanup/README.md) / [中文](tools/disk-cleanup/README_zh.md) |
+| Windows | [disk-cleanup](https://github.com/DreamSoul-AI/disk-cleanup/blob/6ea591b35d64a9681a39647832009f2f1ecb7d5e/skills/disk-cleanup/SKILL.md) | Product-owned disk inventory and scoped CLI. The repaired three-tool MCP candidate awaits same-version review, product integration and release. | [English](tools/disk-cleanup/README.md) / [中文](tools/disk-cleanup/README_zh.md) |
 
 See [skill ownership and local variants](docs/Skill%20source%20ownership.md) for external product-repo skills and retired legacy names.
 

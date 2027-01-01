@@ -6,13 +6,13 @@ Find the product-owned disk inventory tools and evaluate the scoped MCP candidat
 
 ## Candidate and source
 
-Product [PR #16](https://github.com/DreamSoul-AI/disk-cleanup/pull/16) tracks the candidate pinned to `af715f0af4b3078a27bd84ad5edcd350e23b5e3a`:
+Product [PR #16](https://github.com/DreamSoul-AI/disk-cleanup/pull/16) tracks the candidate pinned to `6ea591b35d64a9681a39647832009f2f1ecb7d5e`:
 
-- [Complete product Skill](https://github.com/DreamSoul-AI/disk-cleanup/blob/af715f0af4b3078a27bd84ad5edcd350e23b5e3a/skills/disk-cleanup/SKILL.md)
-- [MCP source setup and calling contract](<https://github.com/DreamSoul-AI/disk-cleanup/blob/af715f0af4b3078a27bd84ad5edcd350e23b5e3a/docs/MCP%20使用说明.md>) (Chinese)
+- [Complete product Skill](https://github.com/DreamSoul-AI/disk-cleanup/blob/6ea591b35d64a9681a39647832009f2f1ecb7d5e/skills/disk-cleanup/SKILL.md)
+- [MCP source setup and calling contract](<https://github.com/DreamSoul-AI/disk-cleanup/blob/6ea591b35d64a9681a39647832009f2f1ecb7d5e/docs/MCP%20使用说明.md>) (Chinese)
 - [Product release page](https://github.com/DreamSoul-AI/disk-cleanup/releases), for future official assets and checksums
 
-The candidate is Ready for review, awaiting affected Owner approval of the public API/contract and integration into the product branches. Its CI and isolated protocol/wheel checks are available in the PR; an author cannot approve their own PR. There is no official MCP release package. Keep the [existing CLI source route](<../../docs/Installation and usage.md#disk-cleanup>) separate from candidate evaluation.
+The repaired candidate is Ready for review. The product maintainer is continuing integration, with same-version review by the main coordinator; its CI and isolated protocol/wheel evidence are available in the PR. There is no official MCP release package. Keep the [existing CLI source route](<../../docs/Installation and usage.md#disk-cleanup>) separate from candidate evaluation.
 
 ## Evaluate within the product contract
 
