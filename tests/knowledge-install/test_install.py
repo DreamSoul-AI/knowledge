@@ -26,7 +26,7 @@ class FirstInstallTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         self.source = self.root / 'source'
-        for name in ('knowledge-update', 'workspace-sync'):
+        for name in ('knowledge-update', 'workspace-sync', 'workspace-maintenance'):
             target = self.source / 'skills' / name
             target.mkdir(parents=True)
             (target / 'SKILL.md').write_text('# synthetic ' + name, encoding='utf-8')
@@ -123,6 +123,18 @@ class FirstInstallTests(unittest.TestCase):
                 self.assertEqual(Path(receipt['skills_dir']), dest)
                 self.assertEqual(set(receipt['selection']['skills']), {p.name for p in dest.iterdir()})
 
+    def test_minimal_workspace_bootstrap_preserves_other_selection_modes(self):
+        cases = [({}, {'workspace-maintenance', 'workspace-sync', 'knowledge-update'}),
+                 ({'knowledge_only': True}, {'workspace-sync', 'knowledge-update'}),
+                 ({'skills': ['knowledge-update']}, {'knowledge-update'}),
+                 ({'all_skills': True}, {'workspace-maintenance', 'workspace-sync', 'knowledge-update'})]
+        for options, expected in cases:
+            with self.subTest(options=options), patch.object(entry, 'fetch', side_effect=self.fetch):
+                result = entry.install(self.args(**options))
+                self.assertEqual(set(result['selected']), expected)
+                self.assertFalse(result['scheduler_enabled'])
+                self.assertFalse((self.root / 'skills').exists())
+
     def test_permission_failure_does_not_block_public_first_install(self):
         with patch.object(entry, 'fetch', side_effect=self.fetch), patch.object(entry.subprocess, 'run', side_effect=self.external_install):
             result = entry.install(self.args(apply=True))
@@ -138,6 +150,7 @@ class FirstInstallTests(unittest.TestCase):
             result=entry.install(self.args(knowledge_only=True,apply=True))
         self.assertEqual(result['status'],'complete')
         self.assertEqual({p.name for p in (self.root/'skills').iterdir()},{'workspace-sync','knowledge-update'})
+        self.assertNotIn('workspace-maintenance', result['selected'])
 
     def test_installer_uses_mapped_source_path_but_flat_destination(self):
         scripts = self.source / 'skills/knowledge-update/scripts'
@@ -302,7 +315,7 @@ class FirstInstallTests(unittest.TestCase):
         before = entry.fingerprint(native)
         with patch.object(entry, 'fetch', side_effect=self.fetch), patch.object(entry.subprocess, 'run', side_effect=self.external_install):
             result = entry.install(self.args(record=str(record), apply=True, knowledge_only=True))
-        self.assertEqual(result['selected'], ['knowledge-update'])
+        self.assertEqual(result['selected'], ['knowledge-update', 'workspace-maintenance'])
         self.assertEqual(result['adoption_record']['path'], str(record))
         self.assertEqual(result['adoption_record']['selection'], value['selection'])
         self.assertEqual(entry.fingerprint(native), before)

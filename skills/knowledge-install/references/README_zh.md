@@ -20,7 +20,7 @@ python <现有skill-installer目录>/scripts/install-skill-from-github.py --repo
 
 ## 同一入口预览与应用
 
-需要 Python 3.10+、网络和现有安装器。Workspace 有权限时复用 GitHub CLI 既有身份；没有权限不要为了公共安装重复登录或复制令牌。路径由本人选择，建议工作目录较短且与目标互不包含。默认两项更新技能；明确全量选 `--all-skills`，或用 `--skills learn work-summary` 选装。
+需要 Python 3.10+、网络和现有安装器。Workspace 有权限时复用 GitHub CLI 既有身份；没有权限不要为了公共安装重复登录或复制令牌。路径由本人选择，建议工作目录较短且与目标互不包含。Workspace首装默认最小入口为workspace-maintenance、workspace-sync和knowledge-update，分别承接项目检查、资料／模板同步及技能工具更新；仅装Knowledge仍沿原两项workspace-sync／knowledge-update。明确全量选 `--all-skills`，或用 `--skills learn work-summary` 选装。
 
 ```text
 python <本技能目录>/scripts/install.py --skills-dir <宿主实际技能目录> --workspace <新工作区目录> --work-dir <本轮外部工作目录> --target-type general --all-skills

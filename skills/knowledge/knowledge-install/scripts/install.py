@@ -323,7 +323,10 @@ def install(args):
                 raise ValueError('Explicit skill selection conflicts with the adoption exclusions')
             names = [name for name in names if name not in exclusions]
     else:
-        names = sorted(catalog) if args.all_skills else args.skills or ['workspace-sync', 'knowledge-update']
+        default_names = ['workspace-sync', 'knowledge-update']
+        if not args.knowledge_only:
+            default_names.insert(0, 'workspace-maintenance')
+        names = sorted(catalog) if args.all_skills else args.skills or default_names
     if names:
         catalog, names = select_packages(knowledge, catalog, names, catalog_api if catalog_helper.is_file() else None)
     if set(names) & exclusions:

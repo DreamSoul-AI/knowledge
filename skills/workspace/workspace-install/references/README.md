@@ -1,5 +1,7 @@
 # workspace-install
 
+Workspace first setup defaults to the minimal entry set workspace-maintenance, workspace-sync and knowledge-update: project checks, materials/template synchronization and skill/tool updates. Explicit selected/all choices and existing adoption records retain their meanings; this is not an all-skills default.
+
 A thin entry for the first Workspace preparation. It calls the existing knowledge-install template/first-adoption flow, defaulting to general or engineering templates and the two necessary update skills. Existing-workspace synchronization uses workspace-sync; Knowledge-only or full combined first setup can call knowledge-install directly.
 
 No local Workspace checkout or installed knowledge-install is required to start. Use the host's existing installer to fetch only the missing complete dependency from a pinned public source:

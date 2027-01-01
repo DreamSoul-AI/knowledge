@@ -27,7 +27,7 @@ python <this-skill>/scripts/install.py --skills-dir <actual-host-skills-director
 python <this-skill>/scripts/install.py --skills-dir <actual-host-skills-directory> --workspace <new-workspace> --work-dir <same-work-directory> --target-type general --all-skills --apply
 ```
 
-Use `engineering` for a software/research repository. Default selection is workspace-sync and knowledge-update; choose `--all-skills` explicitly or `--skills learn work-summary`. The full catalog is derived from primary SKILL.md directories in the pinned source, excluding legacy compatibility entries. It does not include external Figma packages, plugins or personal branches.
+Use `engineering` for a software/research repository. Workspace first setup defaults to workspace-maintenance, workspace-sync and knowledge-update, covering project checks, material/template synchronization and skill/tool updates. Knowledge-only setup keeps workspace-sync and knowledge-update; choose `--all-skills` explicitly or `--skills learn work-summary`. The full catalog is derived from primary SKILL.md directories in the pinned source, excluding legacy compatibility entries. It does not include external Figma packages, plugins or personal branches.
 
 Preview may download sources and write plans/cache, but leaves both targets unchanged. Resolve formal main to fixed commits once and reuse `sources.lock.json` in that work directory. Explicit `--knowledge-ref` or `--workspace-ref` can select a trial source; label it accordingly. Use a new work directory for a changed source and let the update skills handle adopted capabilities. The pinned updater blob is checked before execution; refresh this installer if the official helper changes.
 
