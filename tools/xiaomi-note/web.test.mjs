@@ -185,3 +185,31 @@ test('personal tasks preserve existing days and legacy work sections', async () 
   assert.equal((await notebook.save(move)).outcome, 'already-current');
   assert.ok(cloud.content.endsWith(oldWork));
 });
+
+test('attributed ongoing headings retain section boundaries, editable rows and original formatting', async () => {
+  const work = '<text indent="1">工作待办（持续）</text>\r\n<input type="checkbox" indent="1" level="3" />原有工作项';
+  const content = [
+    '<text indent="1">01/01/2027</text>',
+    '<input type="checkbox" indent="1" level="3" />当天事项',
+    work,
+    '<text indent="1">个人待办（持续）</text>',
+    '<input type="checkbox" indent="1" level="3" />办公用具',
+    '<text indent="1">01/02/2027</text>',
+    '<input type="checkbox" indent="1" level="3" />Email',
+  ].join('\r\n');
+  const cloud = fixture(content);
+  const notebook = createNotebook({ cloud, month: '2027-01', title: '示例日程', xmlToMarkdown });
+  const before = await notebook.load();
+  assert.deepEqual(before.days.find(day => day.date === '2027-01-01').rows.map(row => row.title), ['当天事项']);
+  assert.equal(before.ongoing[0].rows[0].title, '办公用具');
+  assert.equal(cloud.content, content);
+  assert.equal(cloud.writes, 0);
+  const source = before.ongoing[0].rows[0];
+  const saved = await notebook.save({ ongoing: [{ date: 'personal', changes: [
+    { key: source.key, title: source.title, before: false, checked: true },
+  ] }] });
+  assert.equal(saved.ongoing[0].rows[0].checked, true);
+  assert.deepEqual(saved.days, before.days);
+  assert.equal(cloud.content, content.replace(' />办公用具', ' checked="true" />办公用具'));
+  assert.equal(cloud.writes, 1);
+});

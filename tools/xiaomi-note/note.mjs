@@ -7,7 +7,6 @@ const checkbox = /^(<input\s+[^>]*?)(\s*\/>)(.*)$/u;
 const checkedAttr = /(\s+checked=")(true|false)(")/gu;
 const digest = value => createHash('sha256').update(value).digest('hex');
 const personalHeading = '<text>个人待办（持续）</text>';
-const legacyWorkHeading = '<text>工作待办（持续）</text>';
 
 export class PageError extends Error {
   constructor(status, message) {
@@ -50,12 +49,12 @@ function parse(content, month, xmlToMarkdown) {
   let personal = false;
   for (let index = 0; index < lines.length; index += 2) {
     const heading = dateLine.exec(lines[index]);
-    if (lines[index] === legacyWorkHeading) {
+    if (/^<text(?: [^>]+)?>工作待办（持续）<\/text>$/u.test(lines[index])) {
       // Previously synced work sections stay intact and end any preceding editable list.
       rows = undefined;
       continue;
     }
-    if (lines[index] === personalHeading || heading) {
+    if (/^<text(?: [^>]+)?>个人待办（持续）<\/text>$/u.test(lines[index]) || heading) {
       personal = !heading;
       const date = personal ? 'personal' : heading[3] + '-' + heading[1] + '-' + heading[2];
       if (personal) personalIndex = index;

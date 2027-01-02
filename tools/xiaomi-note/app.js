@@ -425,6 +425,8 @@ function stageFollowupsForSelectedDate() {
       candidates.push({ title: change?.renameTo ?? row.title });
     }
   }
+  const positions = new Map([...element('personal-tasks').children].map((item, index) => [item.dataset.title, index]));
+  candidates.sort((a, b) => (positions.get(a.title) ?? Infinity) - (positions.get(b.title) ?? Infinity));
   let added = 0;
   for (const { title } of candidates) {
     if (known.has(title)) continue;
@@ -460,9 +462,16 @@ function stageFollowupsForSelectedDate() {
       '\n本次只保存关系，不改现有勾选；以后勾选任一关联项将同步其持续来源及所有明确关联的日期副本。')) {
     bindingDrafts.push(...suggestions.map(item => item.binding));
   }
-  if (added || bindingDrafts.length) updateDrafts(activeDate, changes);
-  status(added ? '已为 ' + activeDate + ' 暂存 ' + added + ' 项缺项，点“提交全部到小米”保存。'
-    : '所选日期已包含持续跟进事项，没有重复添加。');
+  if (changes.size) drafts.set(activeDate, changes);
+  const list = currentList(activeDate) ?? { date: activeDate, rows: [] };
+  const orderedRows = displayedRows(list, changes).slice().sort((a, b) =>
+    (positions.get(changes.get(a.key)?.renameTo ?? a.title) ?? Infinity) -
+    (positions.get(changes.get(b.key)?.renameTo ?? b.title) ?? Infinity));
+  orderDrafts.set(activeDate, { before: orderDrafts.get(activeDate)?.before ?? list.rows.map(row => row.key), keys: orderedRows.map(row => row.key) });
+  storeDrafts();
+  render();
+  status(added ? '已为 ' + activeDate + ' 暂存 ' + added + ' 项缺项及所选日顺序，点“提交全部到小米”保存。'
+    : '所选日期没有缺项；已按持续区顺序暂存，点“提交全部到小米”保存。');
 }
 
 function restoreMoveSource(change) {
@@ -646,9 +655,10 @@ function renderPersonalTasks() {
     .map(row => createRow(row, list, row.add ? '待提交' : '持续'));
   const completed = personalRows.filter(row => (personalPending?.get(row.key)?.checked ?? row.checked) && !row.add)
     .map(row => createRow(row, list, '持续'));
-  element('followup-count').textContent = (routines.length + followups.length + open.length) + ' 项';
+  const routineTitles = new Set(routines.map(item => item.dataset.title));
+  const all = [...routines, ...followups, ...open.filter(item => !routineTitles.has(item.dataset.title))];
+  element('followup-count').textContent = all.length + ' 项';
   const positions = new Map(followupOrder.map((title, index) => [title, index]));
-  const all = [...routines, ...followups, ...open];
   all.sort((a, b) => (positions.get(a.dataset.title) ?? Infinity) - (positions.get(b.dataset.title) ?? Infinity));
   element('personal-tasks').replaceChildren(...all);
   element('personal-completed').hidden = !completed.length;
@@ -823,7 +833,7 @@ element('save').addEventListener('click', () => {
   }));
   const orders = [...orderDrafts].map(([date, order]) => ({
     date, before: order.before,
-    titles: displayedRows(currentList(date), drafts.get(date))
+    titles: displayedRows(currentList(date) ?? { date, rows: [] }, drafts.get(date))
       .filter(row => !drafts.get(date)?.get(row.key)?.remove && !drafts.get(date)?.get(row.key)?.moveToPersonal)
       .map(row => drafts.get(date)?.get(row.key)?.renameTo ?? row.title),
   }));
