@@ -70,4 +70,12 @@
 
 只有清单无漏项／多项／版本错配，且逐项有已核终态，才返回 `maintenance_complete=true`。`eligible`、预览、待核和结果未知均不是终态；重复身份、空理由或空证据直接拒绝。`already_done`、`verified_deleted`、`confirmed`、`preserved` 仍须 `disposition_verified=true`，调用方承担核实这些证据的责任。CLI 将摘要写至标准输出，完整完成返回0，其余或无效输入返回2；不读取云端、不写状态、不提供真实动作传输。
 
+### 迁接旧收尾调用方
+
+`classify_source_branch`返回字典，字段为`state`、`reason`、`merged_prs`和`disposition_verified`；旧函数返回`(state, reason)`时须显式取字段，不直接覆盖后沿旧方式解包。旧回执的`object`、`observed_version`、`decision`分别映射为`key`、`version`、`state`，原理由和证据保留。
+
+`disposition_verified`只来自已经逐项核实的实际处置或政策／在用依据，不能从读取完成或`preserved`文字推导。旧`usage`只有两个布尔值时，须先取得绑定精确`repo`、`branch`、`head`的新证据，再按上方合同传入，不能由适配器擅自补身份并冒称已核。迁入旧字符串回执时保持未验证是正确结果，不把这些标记变成新的清理义务。
+
+CLI退出2同时覆盖待核和无效输入，调用方须看输出JSON的`status`／`maintenance_complete`，不把退出2一律重试或当成脚本故障。迁接不重放旧动作、不改变原成功游标；正式包采用与实际运行分别回读。
+
 原扫描器的成功游标继续按读取规则推进，未终结维护候选独立接续。报告可以是“采集完成、维护待核”，不能为使维护完成而清空候选、重置游标或重放已有动作。
