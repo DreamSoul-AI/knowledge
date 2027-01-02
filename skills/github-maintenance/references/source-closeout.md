@@ -57,3 +57,17 @@
 读取远端确认分支精确引用已消失、PR 已合及实际提交、Issue 已关闭或新 CI 已满足门禁。请求成功或派发回执不等于实际完成。返回未知时先查询，再决定是否需要重试，已有对象沿同一记录接续。
 
 写前已消失的分支记为回读不存在，不计本次删除。报告实际执行、保留、受阻和未验证的对象，以及原因、固定版本、可恢复入口与下一步。其他已授权、可独立完成的项继续处理。
+
+## 本地接收器与完成条件
+
+随包 `maintenance_runtime.classify_source_branch(repo, branch, head, prs, verified_actions=..., usage=...)` 只判读已经取得的证据。它保留精确已合 PR；产品未发布、分支仍检出、或仓库名字本身都不是最终保留依据。`usage` 必须同时绑定 `repo`、`branch`、`head` 并明确 `verified=true`、`in_use=true` 才证明在用。已删除回执同样绑定三者，`status=verified_deleted` 只复用相同头，不授权任何新动作。
+
+完成回执用 `closeout_coverage(expected, decisions, read_complete=...)`，或在技能根运行 `python scripts/maintenance_closeout.py --input REVIEWED.json`。输入为本地已审 JSON，包含：
+
+- `expected`：本轮实际清单的对象键到观察版本的映射，不能仅从决定列表自造覆盖清单。
+- `decisions`：每项含 `key`、`version`、`state`、具体 `reason`、证据路径／链接 `evidence`，以及 `disposition_verified`。合法保留也须有当前政策或实际在用证据；不能因为填了一句理由就写为 true。
+- `read_complete`：本轮读取窗口是否完整。它不代表业务接收或动作执行。
+
+只有清单无漏项／多项／版本错配，且逐项有已核终态，才返回 `maintenance_complete=true`。`eligible`、预览、待核和结果未知均不是终态；重复身份、空理由或空证据直接拒绝。`already_done`、`verified_deleted`、`confirmed`、`preserved` 仍须 `disposition_verified=true`，调用方承担核实这些证据的责任。CLI 将摘要写至标准输出，完整完成返回0，其余或无效输入返回2；不读取云端、不写状态、不提供真实动作传输。
+
+原扫描器的成功游标继续按读取规则推进，未终结维护候选独立接续。报告可以是“采集完成、维护待核”，不能为使维护完成而清空候选、重置游标或重放已有动作。

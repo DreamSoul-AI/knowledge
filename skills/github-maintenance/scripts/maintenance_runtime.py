@@ -220,6 +220,75 @@ def coverage(expected, decisions):
     return {'complete': not missing and not unexpected, 'missing': missing, 'unexpected': unexpected,
             'expected': len(expected), 'decisions': len(keys)}
 
+
+def classify_source_branch(repo, branch, head, prs, *, verified_actions=(), usage=None):
+    """Classify local evidence only; never authorize or execute a deletion.
+
+    A merged PR preserves reception evidence, not proof of current non-use.
+    Use/previous-action evidence must belong to this exact source version.
+    """
+    if not all(isinstance(v, str) and v.strip() for v in (repo, branch, head)):
+        raise ValueError('Repository, branch and exact head are required')
+    def same_source(row):
+        return (row.get('repo') == repo and row.get('branch') == branch
+                and row.get('head', row.get('expected_head')) == head)
+    received = []
+    for pr in prs:
+        source = pr.get('head') or {}
+        source_repo = source.get('repo') or {}
+        if (pr.get('merged_at') and source.get('sha') == head
+                and source.get('ref', branch) == branch
+                and source_repo.get('full_name', repo) == repo):
+            received.append(pr.get('html_url') or pr.get('number'))
+    if any(same_source(a) and a.get('status') == 'verified_deleted' for a in verified_actions):
+        return {'state': 'already_done', 'disposition_verified': True, 'merged_prs': received,
+                'reason': 'This exact source head was deleted and read back; do not repeat'}
+    if usage and same_source(usage) and usage.get('verified') is True and usage.get('in_use') is True:
+        return {'state': 'preserved', 'disposition_verified': True, 'merged_prs': received,
+                'reason': 'Verified current use protects this source; checkout alone does not'}
+    return {'state': 'needs_followup', 'disposition_verified': False, 'merged_prs': received,
+            'reason': ('Exact merged PR recorded; verify current use, dependencies and recovery'
+                       if received else 'Verify exact reception, current use, dependencies and recovery')}
+
+
+def closeout_coverage(expected, decisions, *, read_complete):
+    """Require version-bound dispositions, separately from read coverage.
+
+    expected maps stable object keys to observed versions. Concrete evidence and
+    an explicit verified disposition are required even for a preserved object.
+    Eligible, previewed, unknown or merely read objects remain follow-ups.
+    """
+    if (not isinstance(expected, dict) or not isinstance(read_complete, bool)
+            or any(not isinstance(v, str) or not v.strip() for pair in expected.items() for v in pair)):
+        raise ValueError('Expected object/version mapping and boolean read_complete required')
+    terminal = {'already_done', 'verified_deleted', 'confirmed', 'preserved'}
+    indexed = {}
+    for row in decisions:
+        key = row.get('key')
+        evidence = row.get('evidence')
+        evidence_ok = (isinstance(evidence, str) and bool(evidence.strip())) or (
+            isinstance(evidence, list) and bool(evidence)
+            and all(isinstance(v, str) and v.strip() for v in evidence))
+        if (not isinstance(key, str) or not key or key in indexed
+                or not isinstance(row.get('version'), str) or not row['version']
+                or not isinstance(row.get('state'), str) or not row['state']
+                or not isinstance(row.get('reason'), str) or not row['reason'].strip()
+                or not evidence_ok):
+            raise ValueError('Unique identity/version, state, concrete reason and evidence required')
+        indexed[key] = row
+    missing = sorted(set(expected) - set(indexed))
+    unexpected = sorted(set(indexed) - set(expected))
+    stale = sorted(key for key in set(expected) & set(indexed) if indexed[key]['version'] != expected[key])
+    pending = sorted(key for key in expected if key not in indexed or key in stale
+                     or indexed[key]['state'] not in terminal
+                     or indexed[key].get('disposition_verified') is not True)
+    done = read_complete and not (missing or unexpected or stale or pending)
+    return {'collection_complete': read_complete, 'maintenance_complete': done,
+            'status': ('complete' if done else 'collection_complete_maintenance_followups_pending'
+                       if read_complete else 'collection_incomplete'),
+            'expected': len(expected), 'decisions': len(indexed), 'missing': missing,
+            'unexpected': unexpected, 'stale': stale, 'pending': pending}
+
 class OfflineMutationJournal:
     """Only fixtures may supply mutation callbacks; not a production GitHub client."""
     def __init__(self, path, scope): self.path, self.scope = Path(path), scope
