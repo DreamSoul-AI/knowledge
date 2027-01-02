@@ -8,9 +8,11 @@ Review ongoing agent work, conversations, or long-running tasks within the autho
 
 ## Installation and use
 
-Ask your Agent to install the complete package into its local skills directory, or copy the full `skills/agent-patrol/` directory there. Once the Agent discovers it, ask it to use `agent-patrol` to review the authorized tasks and advance the next complete stage.
+Selecting `agent-patrol` through the matching knowledge-install resolves `conversation-management` first. When copying manually, use both complete packages from the same revision as siblings under one skills directory. Once the Agent discovers it, ask it to use `agent-patrol` to review the authorized tasks and advance the next complete stage.
 
 [Skill entry](../SKILL.md) · [Runtime and deduplication](runtime.md) · [Evidence and checkpoints](evidence.md) · [简体中文](README_zh.md)
 
 - [Run a patrol sweep and check coverage](sweep.md): freeze the scope from the register and detect missing or unreadable targets.
 - [Code Mode usage and adapter boundaries](code-mode.md): use the bundled JavaScript modules and distinguish reads, sends, and business acceptance.
+
+For the batch coordinator, install the matching complete conversation-management package beside agent-patrol. Load its exports first in Code Mode as shown in [the adapter guide](code-mode.md). Keep existing checkpoints and the same dispatch journal. A missing dependency stops the adapter.

@@ -338,3 +338,12 @@ trial-reader-preferences.local.md
 
 !skills/lark/lark-comment-review/scripts/
 !skills/lark/lark-comment-review/scripts/*.py
+
+# Native conversation batches and the patrol test adapter.
+!/skills/conversation-management/scripts/
+!/skills/conversation-management/scripts/conversation_batch.js
+!/skills/conversation-management/scripts/agent_dispatch_state.py
+!/skills/conversation/conversation-management/scripts/
+!/skills/conversation/conversation-management/scripts/conversation_batch.js
+!/skills/conversation/conversation-management/scripts/agent_dispatch_state.py
+!/skills/agent/coordination/agent-patrol/tests/scripts/mock_journal.js

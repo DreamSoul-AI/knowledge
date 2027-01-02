@@ -9,6 +9,7 @@ class DispatchRecoveryTests(unittest.TestCase):
         self.directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)
         self.store = Path(self.directory.name) / 'dispatch.json'
+        self.store.write_text(json.dumps({"schema": 1, "records": {}}), encoding="utf-8")
         self.item = dict(marker='[dashboard-task:test|stage:stage]',target_key='local:test',task_key='test',stage_id='stage')
         claim(self.store,[self.item])
         original = json.loads(self.store.read_text())['records'][self.item['marker']]

@@ -1,3 +1,4 @@
+const mockJournal = require('./mock_journal.js');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -7,8 +8,8 @@ const reply = (payload) => ({content: [{type: 'text', text: JSON.stringify(paylo
 const context = {
   schema: 'dashboard-agent-context/v1', round_id: '2026-12-18T03:00:00Z/7', selection_revision: 4,
   conversations: [
-    {target_key: 'local:agent-a', selected: true, status: 'idle'},
-    {target_key: 'local:agent-b', selected: true, status: 'active'},
+    {target_key: 'local:agent-a', selected: true, updated_at: 1, status: 'idle'},
+    {target_key: 'local:agent-b', selected: true, updated_at: 1, status: 'active'},
     {target_key: 'local:excluded', selected: false, status: 'idle'},
   ],
 };
@@ -20,7 +21,7 @@ const batch = (assignments, extra = {}) => ({
   selection_revision: context.selection_revision, assignments, ...extra,
 });
 const thread = (id, status = 'idle', items = [], hostId = 'local') => ({thread: {
-  id, kind: 'codex', hostId, status: {type: status},
+  id, kind: 'codex', hostId, updatedAt: 1, status: {type: status},
 }, turns: [{items}]});
 
 test('dry-run previews one merged message per selected target and never sends', async () => {
@@ -40,7 +41,7 @@ test('local journal uses the installed script directory and a separate project s
   const tools = {
     async exec_command(args) {
       calls.push(args);
-      if (args.cmd.startsWith('New-Item')) return {exit_code: 0, output: ''};
+      if (args.cmd.startsWith('Test-Path')) return {exit_code: 0, output: 'True'};
       return {exit_code: 0, output: JSON.stringify({items: [{marker: '[dashboard-task:todo-41|stage:stage-1]', claimed: true}]})};
     },
     async apply_patch(patch) { patches.push(patch); return {isError: false}; },
@@ -142,7 +143,7 @@ test('one synthetic 52-target live-pinned orchestration drains every assignment 
   const ids = Array.from({length: 52}, (_, i) => `target-${i}`);
   const keys = ids.map(id => `local:${id}`);
   const liveContext = {schema: 'dashboard-agent-context/v1', round_id: 'round-52', selection_revision: 0,
-    scope_source: 'live-pinned', conversations: keys.map(target_key => ({target_key, selected: true, status: 'idle'}))};
+    scope_source: 'live-pinned', conversations: keys.map(target_key => ({target_key, selected: true, updated_at: 1, status: 'idle'}))};
   const authorisation = {user_approved: true, source_message_ref: 'synthetic current user turn',
     quote: '仅用于模拟的52个合成目标', approved_targets: keys};
   const liveBatch = {schema: 'dashboard-agent-dispatch/v1', batch_id: 'synthetic-52', round_id: 'round-52',
@@ -162,7 +163,7 @@ test('one synthetic 52-target live-pinned orchestration drains every assignment 
     },
     async mcp__codex_app__send_message_to_thread() { sends++; await new Promise(setImmediate); return reply({accepted: true}); },
   };
-  const result = await dispatchBatch(tools, liveContext, liveBatch, {mode: 'send', confirm: false, concurrency: 6});
+  const result = await dispatchBatch(tools, liveContext, liveBatch, {mode: 'send', journal: mockJournal(), confirm: false, concurrency: 6});
   assert.equal(reads, 52);
   assert.equal(sends, 52);
   assert.equal(result.assignments.length, 52);
@@ -172,8 +173,8 @@ test('one synthetic 52-target live-pinned orchestration drains every assignment 
 
 test('a missing roster metadata row blocks only its assignment while verified targets proceed', async () => {
   const liveContext = {...context, scope_source: 'live-pinned', conversations: [
-    {target_key: 'local:agent-a', selected: true, status: 'idle'},
-    {target_key: 'local:agent-b', selected: true, status: 'idle'},
+    {target_key: 'local:agent-a', selected: true, updated_at: 1, status: 'idle'},
+    {target_key: 'local:agent-b', selected: true, updated_at: 1, status: 'idle'},
   ]};
   const liveBatch = batch([assignment('local:agent-a', 'verified-task'), assignment('local:agent-b', 'missing-task')]);
   let reads = 0;
@@ -240,7 +241,7 @@ test('live dispatch sends eligible assignments concurrently and reports exact re
       return reply({accepted: threadId});
     },
   }, context, batch([assignment('local:agent-a', 'todo-41'), assignment('local:agent-b', 'todo-43')], {authorization}),
-  {mode: 'send'});
+  {mode: 'send', journal: mockJournal()});
   assert.equal(sends, 2);
   assert.ok(peak > 1);
   assert.deepEqual(result.assignments.map((row) => row.status), ['accepted_by_tool', 'accepted_by_tool']);

@@ -29,3 +29,5 @@ For task completion or a recoverable stage handoff, select `conversation-wrap-up
 - [Project and sidebar organization](organization.md)
 - [Delegation and handoff conventions](delegation.md)
 - [Native host tools reference](native-tools.md)
+
+[Explicit batch operations](explicit-batch.md) use this package alone. Only approved targets may be inspected. Default to a preview, reuse the existing journal for authorized sends, and reconcile unknown outcomes before considering a retry. Pinned selection and scheduled patrols remain in agent-patrol.

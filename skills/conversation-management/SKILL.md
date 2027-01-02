@@ -9,6 +9,7 @@ description: 对话能力的统一入口，衔接侧栏分区整理、归属管�
 
 | 要做的事 | 去哪里 |
 | --- | --- |
+| 批量核对指定对话的公开消息、预览或按明确授权发送 | [显式目标批次](references/explicit-batch.md)，不扩展到置顶名单、侧栏操作或任务恢复 |
 | 整理项目、目录或侧栏，核对当前身份、用途与本轮调整对象 | 用下文和[按用途整理侧栏](references/organization.md#按用途整理侧栏) |
 | 检查对话环境、核实关联和执行已获准的清理 | `conversation-maintenance` |
 | 回顾讨论、决定和纠正 | `conversation-review`，默认在当前对话回答 |

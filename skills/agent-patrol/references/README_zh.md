@@ -8,9 +8,11 @@
 
 ## 安装与使用
 
-请当前 Agent 把完整的 `skills/agent-patrol/` 目录安装到其本机技能目录，也可手动复制整个目录。识别后，请它用 `agent-patrol` 巡检指定的已授权事项，推进下一项能完整验收的工作。
+通过同版 knowledge-install 选取 `agent-patrol` 时，技能清单会先解析 `conversation-management`。手动采用时，将同版两个完整包并列复制到同一技能根。识别后，请它用 `agent-patrol` 巡检指定的已授权事项，推进下一项能完整验收的工作。
 
 [技能入口](../SKILL.md) · [运行方式与防重](runtime.md) · [状态证据与断点](evidence.md) · [English](README.md)
 
 - [每轮巡检操作与覆盖自检](sweep.md)：从同一台账定范围，检查漏项与读取缺口。
 - [Code Mode 用法与接口边界](code-mode.md)：使用随包 JavaScript 模块，区分读取、发送和业务验收。
+
+使用批量协调器须在同一技能根并列放置同版完整 conversation-management 包。按[加载说明](code-mode.md)先注入公共模块。保留原断点和同一派发台账，缺依赖时停止。
