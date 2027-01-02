@@ -4,6 +4,7 @@
 
 | 任务 | 入口 |
 | --- | --- |
+| GitHub维护收尾判读 | [实际接收器](<开发记录 Development Record/2027-01-03 GitHub维护收尾接收器.md>) · [验证范围](<运行记录 Run Record/2027-01-03 GitHub维护收尾验证.md>) |
 | 项目说明与使用 | [README.md](../README.md) |
 | 仓库专用工作约定 | [REPO.md](../REPO.md) |
 | knowledge 文档规范 | [首页、说明、命名与分发一致性](<knowledge 文档规范.md>) |
